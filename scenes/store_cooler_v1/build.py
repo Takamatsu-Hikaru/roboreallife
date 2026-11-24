@@ -33,9 +33,15 @@ BAY = COOLER.meta("gravity_bay")
 SHELF = COOLER.meta("stock_shelf")
 ROOM = COOLER.meta("cooler_room")
 SLOPE = np.radians(BAY["slope_deg"])
-EDGE = .475                                  # half corridor width: bay and shelf loading edges
+# Half corridor width (bay and shelf loading edges). 1.10 m corridor: at 0.95 m (reference-photo
+# estimate 0.8-1.0 m) the idle elbow of the 0.6 m-wide Galbot torso swept into the shelves during
+# the 178-degree waist turn and stalled the waist (store_v1_ref4/ref5).
+EDGE = .55
 BAY_X = [-BAY["dimensions_m"][1], 0., BAY["dimensions_m"][1]]   # three bays, the middle one is worked
-SHELF_X = [-.52, .52]                        # two stock-shelf units
+# Two stock-shelf units with a 0.32 m gap beside the robot: with the units butted at x = 0 a post
+# stood where the idle left elbow sweeps during the 178-degree waist turn, and the waist stalled
+# against it at -0.67 rad (tools/replay_probe, store_v1_ref4).
+SHELF_X = [-.66, .66]
 BOTTLE_R, BOTTLE_H = .0325, DRINKS.meta("drink_v1_01")["dimensions_m"][2]
 PITCH = .067                                 # bottle spacing in a lane
 # The robot.yaml ready pose puts the hands at y = +-0.47 m, on the shelves of a 0.95 m corridor.
@@ -146,7 +152,7 @@ def lights(world):
         ET.SubElement(world, "light", name=f"lamp_{i}", pos=f"{x} 0 2.2", dir="0 0 -1", type="spot",
                       diffuse="1 .84 .64", intensity="26000", cutoff="80", castshadow="true")
     for i, x in enumerate((-.7, 0., .7)):
-        ET.SubElement(world, "light", name=f"store_{i}", pos=f"{x} -1.10 1.25", dir="0 1 -.08", type="spot",
+        ET.SubElement(world, "light", name=f"store_{i}", pos=f"{x} -1.195 1.25", dir="0 1 -.08", type="spot",
                       diffuse=".86 .91 1", intensity="14000", cutoff="85", castshadow=str(i == 1).lower())
     ET.SubElement(world, "light", name="fill", pos="0 .6 2", dir="0 -.3 -1", type="directional",
                   diffuse=".55 .52 .48", intensity="30000", castshadow="false")
@@ -167,7 +173,7 @@ def overview(world):
     camera(world, "review_corridor", (1.25, .05, 1.65), (-.2, -.05, 1.0), 66)
     camera(world, "review_lanes", (.05, .40, 1.45), (.0, -.75, 1.05), 70)
     camera(world, "review_stock", (.25, -.40, 1.40), (.35, .70, 1.0), 70)
-    camera(world, "review_customer", (.05, -1.36, 1.35), (.0, -.40, 1.05), 70)
+    camera(world, "review_customer", (.05, -1.42, 1.35), (.0, -.40, 1.05), 70)
     camera(world, "review_top", (.10, .0, 2.20), (.10, -.05, .30), 80)
 
 
@@ -244,7 +250,7 @@ STOCK_LEVEL = 3
 # Front-row slots on the stock shelf: the right hand reaches x = 0.19-0.47 m at this height with the
 # waist turned (tools/reach_waist); 10.5 cm apart so the half-open four-bar fingers clear the
 # neighbours (9.5 cm grazed them by 2-4 mm in tools/path_check).
-STOCK_XS = [.14, .245, .35, .455]
+STOCK_XS = [.27, .375, .48, .585]           # clear of the post at x = 0.175; all reachable (reach_waist)
 TARGET_LANE = 4
 
 
@@ -255,7 +261,10 @@ def lane_regions(level, lane, prefix="lane"):
     depth = BAY["shelf_depth_m"]
     front = top - depth * np.tan(SLOPE)
     x = lane_world_x(lane)
-    w = BAY["lane_width_m"] / 2 - .002
+    # Half the clear width between the divider faces (88 mm lane, 3 mm dividers) plus 1 mm for soft
+    # contact. With 2 mm less, a bottle resting against a divider read as "outside" by 0.3 mm
+    # (store_v1_ref8, tools/why_region).
+    w = BAY["lane_width_m"] / 2 - .0015 + .001
     return {prefix: {"min": [round(x - w, 4), round(-EDGE - depth + .004, 4), round(front - .012, 4)],
                      "max": [round(x + w, 4), round(-EDGE - .001, 4), round(top + BOTTLE_H + .02, 4)]},
             f"{prefix}_floor": {"min": [round(x - w, 4), round(-EDGE - depth, 4), round(front - .012, 4)],

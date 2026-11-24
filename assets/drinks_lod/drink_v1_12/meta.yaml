@@ -1,0 +1,24 @@
+id: drink_v1_12
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: drink_v1_12 的低模替身（布景用，不可交互）：外形、标签网格与贴图、液体和瓶盖颜色同原模型。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+full_model: assets/drinks/drink_v1_12
+brand: 焙时岬
+product: 冷萃黑咖啡
+pack: 黑咖啡 500mL
+sha256:
+  body.obj: 99f67ca2042bf808bc512c934e1fba7af6b98753cce311fad2096cba5821c019
+  cap.obj: ef0a7dcb98901a2df8cb038674ed5eb7a6530431809a9c4e3caa8e4c7abee207
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: faf66285c97dec537f13e01b8d21cb346e35d224c8e1da013487d4d13a02fc5b
+  model.xml: 721a62f2c0e7fadb83a1631164965c2d203f3b4ecc497ee5213bed77c93b510f

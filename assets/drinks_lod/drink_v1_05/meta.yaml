@@ -1,0 +1,24 @@
+id: drink_v1_05
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: drink_v1_05 的低模替身（布景用，不可交互）：外形、标签网格与贴图、液体和瓶盖颜色同原模型。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+full_model: assets/drinks/drink_v1_05
+brand: 砾汀序
+product: 饮用矿泉水
+pack: 静水 500mL
+sha256:
+  body.obj: 99f67ca2042bf808bc512c934e1fba7af6b98753cce311fad2096cba5821c019
+  cap.obj: ef0a7dcb98901a2df8cb038674ed5eb7a6530431809a9c4e3caa8e4c7abee207
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: a365a2f00742616ddf1eda247ae43be9d18c70eb796946a62d48a6c3e2e7ac6a
+  model.xml: f1b6ac030756ad7f66dc39e3040766a1860a1214f559c8cb93d0b5b084607868

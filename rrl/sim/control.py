@@ -41,16 +41,15 @@ def _joint_ik(env, arm, action, limits, preset=None):
     local_rot_error = np.empty(3)
     rng = env.rng("ik")
     damping = 0.0004 * np.eye(6)
-    for attempt in range(6):
-        if attempt:
-            scratch.qpos[qadr] = rng.uniform(lower, upper)
+
+    def solve():
         for _ in range(150):
             mujoco.mj_kinematics(model, scratch)
             mujoco.mj_comPos(model, scratch)
             delta = position - scratch.xpos[tcp]
             mujoco.mju_subQuat(local_rot_error, orientation, scratch.xquat[tcp])
             if np.linalg.norm(delta) < 0.0003 and np.linalg.norm(local_rot_error) < 0.002:
-                return dict(zip(arm["joints"], scratch.qpos[qadr].tolist()))
+                return scratch.qpos[qadr].copy()
             # mj_jacBody uses world-frame angular velocities; mju_subQuat uses local axes.
             rot_error = scratch.xmat[tcp].reshape(3, 3) @ local_rot_error
             mujoco.mj_jacBody(model, scratch, jac[:3], jac[3:], tcp)
@@ -58,6 +57,32 @@ def _joint_ik(env, arm, action, limits, preset=None):
             step = J.T @ np.linalg.solve(J @ J.T + damping, np.r_[delta, rot_error])
             proposal = scratch.qpos[qadr] + np.clip(step, -0.15, 0.15)
             scratch.qpos[qadr] = np.clip(proposal, lower, upper)
+        return None
+
+    start = scratch.qpos[qadr].copy()
+    for attempt in range(6):
+        if attempt:
+            scratch.qpos[qadr] = rng.uniform(lower, upper)
+        found = solve()
+        if found is not None:
+            return dict(zip(arm["joints"], found.tolist()))
+    # Fallback, reached only when the original six attempts all failed (so every action that
+    # solved before solves identically): seed from the robot's ready pose, the scene's initial arm
+    # pose and more random poses, and keep the solution closest to the current joint angles. A
+    # reachable target far from the current posture (e.g. right after a waist turn) otherwise
+    # fails or succeeds by luck of the random restarts.
+    initial = env.scene.get("initial_joints", {})
+    seeds = [np.asarray(arm["ready"], float), np.array([initial.get(j, r) for j, r in zip(arm["joints"], arm["ready"])])]
+    fallback = env.rng("ik_fallback")
+    seeds += [fallback.uniform(lower, upper) for _ in range(24)]
+    best = None
+    for seed in seeds:
+        scratch.qpos[qadr] = np.clip(seed, lower, upper)
+        found = solve()
+        if found is not None and (best is None or np.abs(found - start).max() < np.abs(best - start).max()):
+            best = found
+    if best is not None:
+        return dict(zip(arm["joints"], best.tolist()))
     raise ValueError("IK failed: TCP target pose was not reached within joint limits")
 
 

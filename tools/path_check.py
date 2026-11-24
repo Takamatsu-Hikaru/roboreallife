@@ -92,10 +92,14 @@ def main():
             goal = start.copy()        # hold, gripper or body-only action: the arm keeps its angles
         jump = np.abs(goal - start).max()
         seen = set()
-        for k in range(1, SAMPLES + 1):
-            d.qpos[qadr] = start + (goal - start) * k / SAMPLES
+        # Sample about every 0.05 rad of the largest joint motion (at least SAMPLES poses): six
+        # samples over a 178-degree waist turn skipped the moment the idle elbow crossed a post.
+        largest = max(jump, np.abs(bgoal - bstart).max() if len(badr) else 0.)
+        samples = max(SAMPLES, int(np.ceil(largest / .05)))
+        for k in range(1, samples + 1):
+            d.qpos[qadr] = start + (goal - start) * k / samples
             if len(badr):
-                d.qpos[badr] = bstart + (bgoal - bstart) * k / SAMPLES
+                d.qpos[badr] = bstart + (bgoal - bstart) * k / samples
             if held is not None:
                 mujoco.mj_kinematics(m, d)
                 d.qpos[tq:tq + 3] = d.xpos[tcp] + d.xmat[tcp].reshape(3, 3) @ held[0]

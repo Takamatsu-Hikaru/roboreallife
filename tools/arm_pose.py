@@ -57,6 +57,12 @@ def main():
     print(f"largest joint change in one step: {worst:.3f} rad (a jump > 1 rad means an IK branch switch)")
     print("initial_joints:", {j: round(float(a), 4) for j, a in angles.items()})
     print("tcp:", d.xpos[m.body(arm["tcp"]).id].round(3).tolist())
+    # How far the arm reaches out sideways and from the waist axis (elbow included): a waist turn
+    # sweeps this radius through the corridor.
+    links = {m.jnt_bodyid[m.joint(j).id] for j in arm["joints"]}
+    reach = max(np.hypot(*d.xpos[b][:2]) for b in links)
+    side = max(abs(d.xpos[b][1]) for b in links)
+    print(f"arm links: max |y| {side:.3f} m, max horizontal radius {reach:.3f} m")
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         renderer = Renderer(env)

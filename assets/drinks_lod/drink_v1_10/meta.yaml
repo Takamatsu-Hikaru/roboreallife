@@ -1,0 +1,24 @@
+id: drink_v1_10
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: drink_v1_10 的低模替身（布景用，不可交互）：外形、标签网格与贴图、液体和瓶盖颜色同原模型。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+full_model: assets/drinks/drink_v1_10
+brand: 弧跃汀
+product: 电解质饮料
+pack: 青柠味 500mL
+sha256:
+  body.obj: 99f67ca2042bf808bc512c934e1fba7af6b98753cce311fad2096cba5821c019
+  cap.obj: ef0a7dcb98901a2df8cb038674ed5eb7a6530431809a9c4e3caa8e4c7abee207
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: f92482ed78a1e2973c00e2e94fbc3223294c91235b39f5eb240a97f2d0550aa7
+  model.xml: ce125f68e211c259e89ef01ad13358ace7b0c5527105677955e5b28b22322541

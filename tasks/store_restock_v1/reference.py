@@ -13,7 +13,7 @@ from rrl.subjects.cartesian import CartesianScript
 
 WAIST = 1.55              # leg_joint4: +89 deg faces the stock shelf (+Y), -89 deg the lanes (-Y)
 FACE_STOCK, FACE_LANES = np.pi / 2, -np.pi / 2     # gripper yaw (world) when facing each side
-STOCK_OUT_Y = .43         # hand line in front of the stock shelf: a carried bottle clears the lip
+STOCK_OUT = .045          # hand line this far in front of the stock shelf edge: a carried bottle clears the lip
 
 
 class Reference(CartesianScript):
@@ -51,6 +51,9 @@ class Reference(CartesianScript):
         yield {"duration_s": .6}
         self.tcp = self.env.data.body(self.env.robot["arms"][self.arm]["tcp"]).xpos.copy()
 
+    def out_y(self):
+        return self.env.scene["restock"]["edge_m"] - STOCK_OUT
+
     def carry_z(self):
         r = self.env.scene["restock"]
         return r["lane_back_z_m"] + self.clearance + self.env.task.half_extents[self.env.task.target][2] + self.grip_up
@@ -70,11 +73,19 @@ class Reference(CartesianScript):
         yield self.move(grasp, self.closure, .6, FACE_STOCK)
         lifted = grasp + [0., 0., .03]                  # over the 12 mm shelf lip
         yield from self.line(lifted, self.closure, .5, FACE_STOCK)
-        yield from self.line([lifted[0], STOCK_OUT_Y, lifted[2]], self.closure, .6, FACE_STOCK)
+        yield from self.line([lifted[0], self.out_y(), lifted[2]], self.closure, .6, FACE_STOCK)
         # Slide toward the waist axis and down to carrying height, so the rigid swing keeps the
-        # bottle inside the 0.95 m corridor.
-        yield from self.line([.08, STOCK_OUT_Y, lifted[2]], self.closure, 1.0, FACE_STOCK)
-        yield from self.line([.08, STOCK_OUT_Y, self.carry_z()], self.closure, .6, FACE_STOCK)
+        # bottle inside the corridor. Not closer than x = 0.20: at 0.08 the IK needed a different arm
+        # posture and the switch flung the bottle at 2 m/s (store_v1_ref7, 4 of 10 episodes).
+        yield from self.carry([.20, self.out_y(), lifted[2]], FACE_STOCK)
+        yield from self.carry([.20, self.out_y(), self.carry_z()], FACE_STOCK)
+
+    CARRY_SPEED = .15     # m/s with a bottle in hand: at 0.7 m/s it slipped out and flew (store_v1_ref6)
+
+    def carry(self, xyz, yaw):
+        """Straight-line move with the bottle held, its duration set by distance at CARRY_SPEED."""
+        distance = float(np.linalg.norm(np.asarray(xyz, float) - self.tcp))
+        yield from self.line(xyz, self.closure, max(.5, distance / self.CARRY_SPEED), yaw)
 
     def stow(self, lane_x, insert_depth=None):
         """Bottle in hand -> standing at the loading end of a lane, released, hand back out."""
@@ -89,7 +100,9 @@ class Reference(CartesianScript):
         # One joint-space move from wherever the rigid turn left the hand (the waist axis is neither
         # vertical nor at the base origin). Straight-line steps from there sit at the edge of the
         # IK's reach: in physics they failed, the hand later jumped and threw the bottle (store_v1_ref1).
-        yield self.move(standby, self.closure, 1.4, FACE_LANES)
+        # 2 s with a bottle in hand: at 1.4 s the swing reached 1.1 m/s and knocked the bottle 43
+        # degrees askew in the grip (store_v1_ref3, tools/trace_object).
+        yield self.move(standby, self.closure, 2.0, FACE_LANES)
         # Into the loading end, down to 1 cm above the shelf there, release, back out. Facing -Y the
         # hand is on the corridor side of the bottle: pads 8 mm short of its axis.
         y_in = -edge - depth
@@ -129,11 +142,11 @@ class Reference(CartesianScript):
         top = r["stock_top_m"]
         z = top + .012 + .015 + half + self.grip_up      # base over the lip
         yield from self.turn(WAIST, .15, 3.0)
-        yield self.move([slot_x, STOCK_OUT_Y, z], self.closure, 1.4, FACE_STOCK)
+        yield self.move([slot_x, self.out_y(), z], self.closure, 1.4, FACE_STOCK)
         slot_y = r["edge_m"] + .007 + .0325 + .014 - self.reach_short
         yield from self.line([slot_x, slot_y, z], self.closure, .8, FACE_STOCK)
         down = [slot_x, slot_y, top + .004 + half + self.grip_up]
         yield from self.line(down, self.closure, .6, FACE_STOCK)
         yield self.move(down, self.preclose, .5, FACE_STOCK)
         yield self.move(down, self.preclose, .3, FACE_STOCK)
-        yield from self.line([slot_x, STOCK_OUT_Y, down[2] + .02], self.preclose, .6, FACE_STOCK)
+        yield from self.line([slot_x, self.out_y(), down[2] + .02], self.preclose, .6, FACE_STOCK)

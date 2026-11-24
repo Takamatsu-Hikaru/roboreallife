@@ -137,7 +137,9 @@ def stock_shelf():
 
 # ---------------------------------------------------------------- cooler room
 LX = 1.35                  # half length of the corridor
-Y_DOORS, Y_WALL = -1.15, .95   # store-side door line (behind the bays) and stock-side wall
+# Store-side door line just beyond the bays and the stock-side wall behind the stock shelf, for a
+# 1.10 m corridor (bays 0.62 m deep, stock shelf 0.45 m deep).
+Y_DOORS, Y_WALL = -1.22, 1.03
 CEIL = 2.30
 GLOW = Y_DOORS - .26           # bright store interior seen through the doors
 

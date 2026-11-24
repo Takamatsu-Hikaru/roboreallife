@@ -1,0 +1,24 @@
+id: drink_v1_11
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: drink_v1_11 的低模替身（布景用，不可交互）：外形、标签网格与贴图、液体和瓶盖颜色同原模型。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+full_model: assets/drinks/drink_v1_11
+brand: 霁阶集
+product: 电解质饮料
+pack: 海盐西柚味 500mL
+sha256:
+  body.obj: 99f67ca2042bf808bc512c934e1fba7af6b98753cce311fad2096cba5821c019
+  cap.obj: ef0a7dcb98901a2df8cb038674ed5eb7a6530431809a9c4e3caa8e4c7abee207
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: 7dfb3b91c456387fb4617fd28903a9e00f6d690e5481e0c49885c3883fde434d
+  model.xml: c12d0bcf99e9f4842ff5618496280f9626ffb90133dd4855ce902b26affb5511
