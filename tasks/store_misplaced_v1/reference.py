@@ -22,6 +22,7 @@ class Reference(_Base):
         yield from self.shelve(self.free_slot())
         yield from self.fetch(item)
         yield from self.stow(lane_x, SLOT_DEPTH)
+        yield {"duration_s": self.SETTLE_S}
 
 
 class SkipReturn(Reference):

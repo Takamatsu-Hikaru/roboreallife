@@ -1,0 +1,142 @@
+id: store_empty_lane_v1
+version: 0.1.0
+draft: true
+level: L2
+case_card:
+  source:
+    company: Telexistence Inc. × FamilyMart
+    product: TX SCARA / TX GHOST 冷藏库饮料补货机器人
+    url: https://www.family.co.jp/company/news_releases/2026/20261119_02.html
+    date: '2026-11-19'
+    publisher: FamilyMart（官方新闻稿）
+    coverage:
+    - publisher: The Robot Report
+      date: '2022-08-12'
+      url: https://www.therobotreport.com/restocking-robots-deployed-in-300-japanese-convenience-stores/
+      evidence: 2022 年 8 月起在 300 家 FamilyMart 冷藏库内补货
+    - publisher: Telexistence
+      date: '2021-11-02'
+      url: https://tx-inc.com/en/blog/2021/11/02/11451/
+      evidence: TX SCARA 在冷藏库走道里从货道后端补瓶
+  evidence_level: scaled
+  real_action: 机器人在冷藏库窄走道里，从一侧库存架取下饮料，转身从卖场侧货道的后端把瓶子放上向卖场倾斜的层板，瓶子靠重力滑到前端。TX GHOST 每天最多补约 1,800 瓶，2027 年 1 月起在全家逐步导入。
+  work_unit: 从库存架取下指定饮料，补进这一层已经卖空的那条货道，瓶子直立、受层板支撑、已松手且放稳 0.5 秒；货道里原有的饮料和库存架上的其他饮料保持原位。
+  our_changes: 补货机器人换成 Galbot One Golf 固定底盘双臂模型，靠转腰面向两侧；单瓶补货，不做缺货判断和遥操作接管。 走道宽 0.95 米、重力货道下倾 7°（Madix 写明 5°，日本门店目测 5–10°）、货道宽 88 毫米等尺寸为参考照片估计。 饮料、品牌和包装均为虚构重建。放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计（层板本身倾斜
+    7°）； 夹持中至少抬高 0.01 米；其他饮料相对初态的中心位移须小于 0.02 米。 这一层 7 条货道里每个初态恰好有一条是空的（哪一条随初态变化），卖空那一道的饮料作为库存放在低层库存架上；判定区域随初态绑定到空的那一道。
+instruction: 请从库存架上取一瓶「澄棱记 焙香乌龙 微糖」，补进卖场侧这一层已经卖空的那条货道。
+scene:
+  config: scenes/store_cooler_v1/empty_lane/layout.yaml
+  ref: scenes/store_cooler_v1/empty_lane/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+target: stock_02
+init_states:
+  - {id: "shelf_01", hash: "7436c6bc1df57602d3aa4ca89c46c929b8ee6b9404b3f32cc809240310ccd254", bind: {"lane": "lane4", "lane_floor": "lane4_floor"}}
+  - {id: "shelf_02", hash: "869ff935ae67bc6ec2d314640eb3d16afbee2770f2dd6ad354575018aa928f83", bind: {"lane": "lane2", "lane_floor": "lane2_floor"}}
+  - {id: "shelf_03", hash: "6a4c93b30f3765f5b5f884cc027a8f91255dd35a7e852dbbdf5f6768d4305c6d", bind: {"lane": "lane6", "lane_floor": "lane6_floor"}}
+  - {id: "shelf_04", hash: "99b5ec3a36a5d5c48c6aa8d3f338bf56e2407581557784f31162201f4cd34daa", bind: {"lane": "lane1", "lane_floor": "lane1_floor"}}
+  - {id: "shelf_05", hash: "ceb2411c63023038168903a61dbace2d1d5be8846aa27cb6e1e085161f54bd1b", bind: {"lane": "lane5", "lane_floor": "lane5_floor"}}
+  - {id: "shelf_06", hash: "09e81a59fd79ce1c88bc870bed413a59a743c258b2e83ec077bf3e29ffd3ed35", bind: {"lane": "lane3", "lane_floor": "lane3_floor"}}
+  - {id: "shelf_07", hash: "0001bb76af0097aa4ad7d74ecbd922a5f478216470d0e3f9698b88288651f9e1", bind: {"lane": "lane7", "lane_floor": "lane7_floor"}}
+  - {id: "shelf_08", hash: "ca5750377047ed050f6ca92c6c1a8967369bfe409d53387340ff61505493aa46", bind: {"lane": "lane4", "lane_floor": "lane4_floor"}}
+  - {id: "shelf_09", hash: "11af15a1cfc63a79527983c461635813e8796e7d44659699765d9347b39f15e9", bind: {"lane": "lane2", "lane_floor": "lane2_floor"}}
+  - {id: "shelf_10", hash: "ba724119f2938b36ab198fd1ce66f5230dfc739fe7cde05b35a2330f35183172", bind: {"lane": "lane6", "lane_floor": "lane6_floor"}}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: $lane
+    margin: 0
+  basis: 补进这一层已经卖空的那条货道
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: $lane_floor
+  basis: 受层板支撑
+- name: upright
+  kind: upright
+  params:
+    object: $target
+    max_tilt_deg: 15
+  basis: 瓶子直立
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: $lane
+    min_lift: 0.01
+  basis: 从库存架取下指定饮料
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 取下指定饮料
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.01
+  basis: 夹持中至少抬高 0.01 米
+- name: undisturbed
+  kind: others_undisturbed
+  params:
+    max_displacement: 0.02
+  basis: 其他饮料保持原位
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - upright
+  - released
+  - settled
+  - carried
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+- path: solutions.yaml#stocked_lane
+  expected_failures:
+  - inside
+  - supported
+  - carried

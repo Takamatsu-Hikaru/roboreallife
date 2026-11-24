@@ -15,6 +15,8 @@ class Reference(_Base):
         for bottle in self.bottles:
             yield from self.fetch(bottle)
             yield from self.stow(lane_x)
+        # The last bottle was still sliding when done was declared once (shelf_08, first run).
+        yield {"duration_s": self.SETTLE_S}
 
 
 class TwoOnly(Reference):

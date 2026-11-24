@@ -22,6 +22,8 @@ class Reference(CartesianScript):
     lane = None            # None: the task's target lane
     closure = .72          # 65 mm bottle: firm two-jaw grip (store v0)
     preclose = .45         # ~80 mm opening, fingers clear the 10.5 cm-spaced neighbours
+    guide = .52            # fingers just off the 65 mm bottle: it can right itself but not fall (store v0)
+    SETTLE_S = 1.0         # hold still before declaring done, so the last bottle's 0.5 s rest is seen
     # Pads stop 8 mm short of the bottle axis (palm clears the radius) and 15 mm above its centre.
     reach_short, grip_up = .008, .015
     insert_depth = .07     # bottle centre this far into the lane's loading end
@@ -41,6 +43,7 @@ class Reference(CartesianScript):
         r, item, lane_x = self.plan()
         yield from self.fetch(item)
         yield from self.stow(lane_x)
+        yield {"duration_s": self.SETTLE_S}
 
     # ---------------------------------------------------------------- steps
     def turn(self, waist, head_pitch, duration=2.0):
@@ -160,7 +163,11 @@ class Reference(CartesianScript):
         yield from self.line([slot_x, slot_y, z], self.closure, .8, FACE_STOCK)
         down = [slot_x, slot_y, top + .004 + half + self.grip_up]
         yield from self.line(down, self.closure, .6, FACE_STOCK)
-        # Open fully, as in the lanes: a half-open hand can drag the bottle on the way out.
+        # A bottle taken from a sloped lane hangs 7 degrees askew in the hand; set down like that
+        # it leaned on the row behind (misplaced task). Loosen to a guiding opening first so it
+        # stands up square between the fingers, then open fully so they do not drag it.
+        yield self.move(down, self.guide, .5, FACE_STOCK)
+        yield self.move(down, self.guide, .4, FACE_STOCK)
         yield self.move(down, 0., .5, FACE_STOCK)
         yield self.move(down, 0., .3, FACE_STOCK)
         yield from self.line([slot_x, self.out_y(), down[2] + .02], 0., .6, FACE_STOCK)

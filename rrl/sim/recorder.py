@@ -19,7 +19,10 @@ class Recorder:
         if not np.isclose(self.period * self.dt * frequency, 1, rtol=0, atol=1e-10):
             raise ValueError("sampling period must be a multiple of the physics timestep")
         self.objects = {m.body(name).id: name for name in env.task.half_extents}
-        self.surfaces = {m.geom(g).id: region for region, g in env.scene["surfaces"].items()}
+        # One geom can carry several support regions (e.g. seven lanes on one shelf plate).
+        self.surfaces = {}
+        for region, g in env.scene["surfaces"].items():
+            self.surfaces.setdefault(m.geom(g).id, []).append(region)
         # Per arm, the two jaws as sets of bodies. An object is held when it touches both jaws.
         # Robots without "jaws" fall back to one body per jaw (the listed fingers).
         self.jaws = [[{m.body(n).id for n in jaw} for jaw in arm["jaws"]] if "jaws" in arm
@@ -42,7 +45,7 @@ class Recorder:
                     continue
                 body = m.geom_bodyid[other]
                 touches[obj].add(body)
-                for name in (self.objects.get(body), self.surfaces.get(other)):
+                for name in (self.objects.get(body), *self.surfaces.get(other, ())):
                     if name and name != obj:
                         pairs.add(tuple(sorted((obj, name))))
         holding = sorted(obj for obj, bodies in touches.items()

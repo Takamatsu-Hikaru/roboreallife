@@ -43,7 +43,9 @@ BAY_X = [-BAY["dimensions_m"][1], 0., BAY["dimensions_m"][1]]   # three bays, th
 # against it at -0.67 rad (tools/replay_probe, store_v1_ref4).
 SHELF_X = [-.66, .66]
 BOTTLE_R, BOTTLE_H = .0325, DRINKS.meta("drink_v1_01")["dimensions_m"][2]
-PITCH = .067                                 # bottle spacing in a lane
+# Bottle spacing in a lane: diameter + 0.5 mm. With 67 mm a full lane kept creeping forward after
+# reset (up to 21 mm, misplaced task) and read as disturbed.
+PITCH = .0655
 # The robot.yaml ready pose puts the hands at y = +-0.47 m, on the shelves of a 0.95 m corridor.
 # Tucked: TCPs at (0.38, +-0.30, 1.18), solved in 8 small steps from ready (tools/arm_pose, largest
 # joint step 0.29 rad, no IK branch switch).
@@ -269,7 +271,10 @@ def lane_regions(level, lane, prefix="lane"):
     # contact. With 2 mm less, a bottle resting against a divider read as "outside" by 0.3 mm
     # (store_v1_ref8, tools/why_region).
     w = BAY["lane_width_m"] / 2 - .0015 + .001
-    return {prefix: {"min": [round(x - w, 4), round(-EDGE - depth + .004, 4), round(front - .012, 4)],
+    # Toward the store the slot reaches 3 cm past the stop: a bottle resting on the stop stands
+    # square to the 7-degree shelf, so its top leans about 2.5 cm out over the stop line
+    # (empty-lane task: a bottle at the stop read as outside by 12 mm).
+    return {prefix: {"min": [round(x - w, 4), round(-EDGE - depth - .03, 4), round(front - .012, 4)],
                      "max": [round(x + w, 4), round(-EDGE - .001, 4), round(top + BOTTLE_H + .02, 4)]},
             f"{prefix}_floor": {"min": [round(x - w, 4), round(-EDGE - depth, 4), round(front - .012, 4)],
                                 "max": [round(x + w, 4), round(-EDGE, 4), round(float(top), 4)]}}
