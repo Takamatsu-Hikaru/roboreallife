@@ -4,8 +4,8 @@ source: RoboRealLife procedural asset
 license: CC0-1.0
 dimensions_m:
 - 2.7
-- 2.41
-- 2.3699999999999997
+- 2.56
+- 2.368
 mass_kg: 9000.0
 measurement_basis: 设计标称便利店饮料冷藏库：铝花纹防滑地板、米白保温库板墙和顶、两盏暖色顶灯、卖场侧铝框玻璃门与门外卖场光；场景中固定。
 friction:
@@ -13,8 +13,8 @@ friction:
 - 0.005
 - 0.0001
 origin: corridor centre on the floor; X along the corridor, -Y toward the store
-door_line_y_m: -1.15
-stock_wall_y_m: 0.95
+door_line_y_m: -1.22
+stock_wall_y_m: 1.03
 ceiling_m: 2.3
 door_pitch_m: 0.7
 third_party:
@@ -25,19 +25,23 @@ sha256:
   alu-color.png: 6e33bb30b3e2badc4f23460857596c8ae263bd5df8cd2c6fb1784bed7d1cf449
   alu-normalgl.png: 1980059a09e0d527546472149ca98574dc4507c1b6841cfe4f0e59ebdbb6f2ee
   alu-roughness.png: 9781dcd3caa10da57af2e20dd819232e84956deba4251e416e2af6db35153ee9
-  alu.obj: cd4f1f36b3a720669f7b04a810a88d847202b58a6bae1d65211994bd6515e9c5
-  glass.obj: db2cd276702b7417f156ee3caec0794469c2d40592dfe4ea49d40d9c919bbc3f
+  alu.obj: d70bc944d171f110208e0c194b0ab99f6b4bbec2bc4528a995a56a4e7e4d34a3
+  controller.obj: 5e23498776b038adc4c7de9765160c479219770d8fb056e85eff0df1ae4b4036
+  controller.png: 94c4de8fa71381233cf404e100686bc5bae289aac9cac796730506ae7c9aae14
+  door.obj: 2f6fea0c2af70fb8237b8c2ca12c95596a6bddb7f4cc5992a9f08252106a5d94
+  glass.obj: bc211b62c7d29b781b51267d7d974ad756d4b16bbd0772fb54a15d47ad3a9b9a
   lamp.obj: 6efe7591b5e68ed43844fba9aa9eddcebe6619b39eddf89d0538216467aca895
-  led.obj: 4d70f86901139a9e36901176043362ae15db37297208a85d10107cee21478d7f
-  model.xml: 12d2154b08585f0c5f4886e5c70474f34221837479f725be68b04386a50e8254
+  led.obj: 1cf411185b17f7c7e1cf5d0000c6453ff284dc0086ef308824bfbe1adbbbf00a
+  model.xml: 95a59036d28f1c33faf2cd184cc9e64d41c83096717568d1cf50283b95287601
   panel-color.png: fd6135db7c22bcd6bd16f1c1d428cbb5d75dbc90dbce9273d5ceb90d16ccf1c0
   panel-normalgl.png: c48bff19def14ed4202c8169cddd7215771f50b5b764b9d16f946bb14159ae98
   panel-roughness.png: a3ec7566b8aedb5d8d2572d903eed62ad84d3ab6a149f2a6b07893584dec4ffc
-  panel.obj: d1eda5ecff18af9b928e0deb7e9ffc37a29e2149f365d846b346a70abc03996d
-  seam.obj: e905fc5e23473e67c16b59173597831eddb59536051011aa8298cdebb0932566
-  store.obj: b0851ad04cc6258d38a710cc889af9f7d5ee49cbb784e66477e26131efa3bb48
+  panel.obj: 936936f7269b6a03b66ba4104c5b8d138059f27d1d1256e862fdb4a04f274b8a
+  seam.obj: 02d646c2f9992819728b6a36408f4624d631ac9033888095d9d7a2efd0a54092
+  store.obj: 3f206013609354743ed6f2998a9e1d078f128c64b6154aebcf241ecf2bf125ca
   tread-color.png: 8e2a6cd4b454f4b88c52cf3774bc31637b100dac545ff9f7c3a489b8f3f54a46
   tread-normalgl.png: b58ef5dc693c25f04c1c99bec5adf7870e63a0b57c0855e66a8554ddc38615e1
   tread-roughness.png: 5f30e6ed1b7716c6bc9ccec6da4d2b8900f65b04c11528ae4ec7116ba4ecef9c
-  tread.obj: 2cdc0a752b9243fe080bbc4f0af9af18c4523dc51808bde170bb3414dfa10699
-  vent.obj: 2ebbfd72002aab0699928b20f197802d3b8b0e898ad040520b2936c6ae2609b3
+  tread.obj: 699d1c8e2b84d58e7e9f749a24372cf2cfe75b66b33f5ea6c4184752b1616384
+  vent.obj: 5d776401807df80eaefdaf02a5983801e5afce284f0bd596b3f5a218797718e3
+  window.obj: 3f906d218c191b7d79219ff07897fb6b8d72eab1f1dc901f1ce8ad3e7cfb49ba

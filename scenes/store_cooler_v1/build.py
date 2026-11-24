@@ -223,13 +223,22 @@ def build_variant(name, *, lanes, stock, layout, regions, surfaces, extra=None):
                     dyn = b == 1 and (level, lane) in lanes
                     inst = f"l{level}_{lane}_{k}" if dyn else f"s{b}_{level}_{lane}_{k}"
                     place(DRINKS if dyn else DRESSING, sku, inst, pos, dynamic=dyn, quat=q)
-    # Stock shelves: full rows of each SKU behind the front row (static), front row from `stock`.
+    # Stock shelves: full rows of each SKU behind the front row, front row from `stock`. Bottles
+    # stand on the shelf (origin at the bottle's centre; they were half sunk into it before).
+    # The row right behind the working front row is dynamic and judged like the rest of the task
+    # objects: a hand reaching for a front-row bottle is the thing most likely to push it.
+    # Everything else is static set dressing (out of the arm's way; a known limit of the scene).
     for level in range(len(SHELF["shelf_heights_m"])):
         for unit, sx in enumerate(SHELF_X):
             for c, x in enumerate(np.arange(sx - .44, sx + .44, .08)):
                 for row in (1, 2, 3, 4):
                     sku = SKUS[(c + 2 * level + 5 * unit) % 12]
-                    place(DRESSING, sku, f"k{unit}_{level}_{c}_{row}", stock_pos(level, x, row), yaw=90 + rng.uniform(-8, 8))
+                    p = stock_pos(level, x, row)
+                    pos = (p[0], p[1], round(p[2] + BOTTLE_H / 2 + .0005, 5))
+                    if level == STOCK_LEVEL and unit == 1 and row == 1:
+                        place(DRINKS, sku, f"r1_{c}", pos, dynamic=True, yaw=90)
+                    else:
+                        place(DRESSING, sku, f"k{unit}_{level}_{c}_{row}", pos, yaw=90 + rng.uniform(-8, 8))
     for level, x, row, sku, inst in stock:
         p = stock_pos(level, x, row)
         place(DRINKS, sku, inst, (p[0], p[1], p[2] + BOTTLE_H / 2 + .0005), dynamic=True, yaw=90)
@@ -250,7 +259,7 @@ def build_variant(name, *, lanes, stock, layout, regions, surfaces, extra=None):
 
 
 # ------------------------------------------------------------------ variants
-WORK_LEVEL = 3          # lane shelf whose loading end is at 1.08 m (reach-probed)
+WORK_LEVEL = 3          # lane shelf whose loading end is at 1.12 m (reach-probed)
 # Stock shelf at 1.24 m (eye level): the whole front row x = 0.05-0.47 m is inside the right hand's
 # reach with the waist turned; at 0.90 m only the far end is, at the edge of the IK's reach.
 STOCK_LEVEL = 3
@@ -287,6 +296,7 @@ LANE_SKUS = {1: "drink_v1_05", 2: "drink_v1_09", 3: "drink_v1_03", 4: "drink_v1_
              6: "drink_v1_07", 7: "drink_v1_12"}
 L1_COUNTS = {1: 5, 2: 4, 3: 6, 4: 2, 5: 5, 6: 4, 7: 6}
 STATES = [f"shelf_{i:02d}" for i in range(1, 11)]
+FILL_STATES = STATES[:4]      # the fill-lane task has only four distinct arrangements
 
 
 def work_lanes(counts, extra=None, skus=None):
@@ -297,20 +307,35 @@ def work_lanes(counts, extra=None, skus=None):
     return lanes
 
 
-def stock_row(skus, slots=STOCK_XS):
-    """Dynamic bottles for the stock shelf's front row, shuffled over `slots` per initial state."""
-    seen = {}
-    stock = []
+def stock_row(skus, key, slots=STOCK_XS, states=None):
+    """Dynamic bottles for the stock shelf's front row with an explicit arrangement per initial state.
+
+    `key(state_index, slot_of)` says which arrangements are acceptable for a state, so the thing
+    that matters for the task cycles over the four slots (the target's slot, the odd bottle's slot,
+    or the free slot). Arrangements never repeat: a seeded random permutation per state made two of
+    ten states identical (review finding)."""
+    from itertools import permutations
+
+    seen, insts = {}, []
     for sku in skus:
         seen[sku] = seen.get(sku, 0) + 1
-        inst = f"stock_{sku[-2:]}" + (f"_{'abc'[seen[sku] - 1]}" if skus.count(sku) > 1 else "")
-        stock.append((STOCK_LEVEL, slots[0], 0, sku, inst))
+        insts.append(f"stock_{sku[-2:]}" + (f"_{'abc'[seen[sku] - 1]}" if skus.count(sku) > 1 else ""))
+    stock = [(STOCK_LEVEL, x, 0, sku, inst) for x, sku, inst in zip(slots, skus, insts)]
     top = SHELF["shelf_heights_m"][STOCK_LEVEL]
-    layout = {"objects": [inst for *_, inst in stock], "slots": [stock_pos(STOCK_LEVEL, x)[:2] + [top] for x in slots],
-              "yaw_deg": 0}
-    # Default positions differ (one per slot); the layout then shuffles them.
-    stock = [(lvl, x, row, sku, inst) for (lvl, _, row, sku, inst), x in zip(stock, slots)]
-    return stock, layout
+    # Identical products are interchangeable: compare arrangements by which product is where.
+    canonical = lambda p: tuple(sorted((slot, sku) for slot, sku in zip(p, skus)))
+    used, poses = set(), {}
+    for i, state in enumerate(states or STATES):
+        perm = next(p for p in permutations(range(len(slots)), len(skus))
+                    if canonical(p) not in used and key(i, dict(zip(insts, p))))
+        used.add(canonical(perm))
+        poses[state] = {inst: [*stock_pos(STOCK_LEVEL, slots[s])[:2], round(top + BOTTLE_H / 2 + .0005, 5), *yaw_q(90)]
+                        for inst, s in zip(insts, perm)}
+    return stock, {"states": poses}
+
+
+def target_cycles(i, slot_of):
+    return slot_of["stock_02"] == i % len(STOCK_XS)
 
 
 def restock_config(**more):
@@ -330,7 +355,7 @@ def all_lane_regions():
 
 
 def restock_l1():
-    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"])
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"], target_cycles)
     build_variant("restock", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
                   regions=lane_regions(WORK_LEVEL, TARGET_LANE),
                   surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
@@ -338,22 +363,22 @@ def restock_l1():
 
 def lookalike_l2():
     # Two lookalike pairs share the front row: 微糖/无糖 (group A) and 黄桃/杏子 (group B).
-    stock, layout = stock_row(["drink_v1_02", "drink_v1_03", "drink_v1_07", "drink_v1_08"])
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_03", "drink_v1_07", "drink_v1_08"], target_cycles)
     build_variant("lookalike", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
                   regions=lane_regions(WORK_LEVEL, TARGET_LANE),
                   surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
 
 
-# Which lane is sold out in each initial state of the empty-lane task (all seven are reachable).
-EMPTY = [4, 2, 6, 1, 5, 3, 7, 4, 2, 6]
+# Which lane is sold out in each initial state of the empty-lane task. Lane 4 (the requested
+# drink's own lane, as its price tag says) is never the empty one: its bottles would then stand on
+# the stock shelf and the requested drink would no longer be unique there.
+EMPTY = [2, 6, 1, 5, 3, 7, 2, 6, 1, 5]
 
 
 def empty_lane_l2():
     counts = {1: 5, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 6}
-    # Lane 4 holds another product here: when a lane is sold out its bottles stand on the stock
-    # shelf, and the requested drink must stay unique there so any bottle of it counts.
-    lanes = work_lanes(counts, skus={4: "drink_v1_11"})
-    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"])
+    lanes = work_lanes(counts)
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"], target_cycles)
     # In each state the sold-out lane's bottles stand as stock on the low shelf (0.56 m) instead.
     low = SHELF["shelf_heights_m"][1]
     states = {}
@@ -362,15 +387,19 @@ def empty_lane_l2():
         for k in range(counts[lane]):
             x, y, _ = stock_pos(1, -.85 + k * .08)
             poses[f"l{WORK_LEVEL}_{lane}_{k}"] = [x, y, round(low + BOTTLE_H / 2 + .0005, 5), *yaw_q(90)]
-        states[state] = poses
-    layout["states"] = states
+        layout["states"][state].update(poses)
     regions, surfaces = all_lane_regions()
     build_variant("empty_lane", lanes=lanes, stock=stock, layout=layout, regions=regions, surfaces=surfaces,
                   extra=restock_config(empty_lane_by_state=dict(zip(STATES, EMPTY))))
 
 
 def fill_lane_l3():
-    stock, layout = stock_row(["drink_v1_02", "drink_v1_02", "drink_v1_02", "drink_v1_10"])
+    # The three requested bottles are interchangeable, so the front row has only four distinct
+    # arrangements (where the odd one stands): this task has four initial states, not ten. (Varying
+    # lane 4's starting queue instead would park the requested drink elsewhere on the stock shelf
+    # and make "the 3 bottles in the front row" ambiguous.)
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_02", "drink_v1_02", "drink_v1_10"],
+                              lambda i, slot_of: slot_of["stock_10"] == i % len(STOCK_XS), states=FILL_STATES)
     build_variant("fill_lane", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
                   regions=lane_regions(WORK_LEVEL, TARGET_LANE),
                   surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
@@ -381,7 +410,9 @@ def misplaced_l4():
     # the four front-row stock slots, so one slot is free for the return.
     counts = {**L1_COUNTS, 4: 8}
     lanes = work_lanes(counts, extra={4: ["drink_v1_09"]})
-    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_10"])
+    # The free slot (where the wrong bottle goes back) cycles over the four slots.
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_10"],
+                              lambda i, slot_of: i % len(STOCK_XS) not in slot_of.values())
     top = SHELF["shelf_heights_m"][STOCK_LEVEL]
     regions = lane_regions(WORK_LEVEL, TARGET_LANE)
     regions["return"] = {"min": [round(STOCK_XS[0] - .06, 4), round(EDGE + .006, 4), round(top - .005, 4)],

@@ -26,37 +26,38 @@ lane_centres_y_m:
 - 0.176
 - 0.264
 shelf_back_heights_m:
-- 0.24
+- 0.22
 - 0.52
-- 0.8
-- 1.08
-- 1.36
-- 1.64
+- 0.82
+- 1.12
+- 1.42
+- 1.72
 shelf_front_heights_m:
-- 0.1639
+- 0.1439
 - 0.4439
-- 0.7239
-- 1.0039
-- 1.2839
-- 1.5639
+- 0.7439
+- 1.0439
+- 1.3439
+- 1.6439
 shelf_depth_m: 0.62
-divider_height_m: 0.045
+divider_height_m: 0.028
 front_stop_height_m: 0.075
 lane_friction:
-- 0.1
+- 0.11
 - 0.003
 - 0.0001
-friction_basis: 立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.10，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。
+friction_basis: 立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.11，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。
 third_party:
 - assets/third_party/ambientcg_metal028/source.yaml
 sha256:
-  acrylic.obj: cdc7b24b09e9f1ce682f67fbc3c7ae2230f156efd2fb9b160cf2f87e121b8a16
-  divider.obj: 7ec0ab8ab074040d0023ff4c9b0b31e767085596bc23454f7f729adcf541e548
-  model.xml: e81f96cdad4c72a11030d3f3229d1987e9ce6f441176e5821a963c1b871519da
+  acrylic.obj: f0bb18ab8619fbfd93c3f49736e4cd6a6edaee7bd6aa83c7e992cd4f1261c906
+  divider.obj: cee9d957bfed97ba9e1f4932e3ca05def2484f1fc3c9d7242af4e3703b1eb776
+  model.xml: 77af0e5025968fc0779b1b05f0449e19c440c742c5fafa508d3ce59edae6255d
   powder-color.png: 934f709b37850d2716210395a4e068fe47927cd74cfd212068789a97737bbd2b
   powder-normalgl.png: d1c9d985fd9e243206be55fb1ce9cb749f487e6cfdddace4d82b441a9254a99c
   powder-roughness.png: 530f53601157aa73037c3666e4392e6ae4182bbdee372f22a4b15914fcd44283
-  powder.obj: 1f0057b933508b3e8f76315d994c55e39ce1fa905dc19a9d2be0ec259870b9a4
-  rail.obj: bc0f1fc53ed33bb728137ff35cd8d196708de131c783e4dcf2692e6db3c13a95
+  powder.obj: dba85eca56207834409e0ae6af3c19fe5e5454b638749df85fe5ad78d0b3e4e2
+  price_strip.png: a78535fbe34af97d49e62dec358f264d851278d112cef58bd2e67807b5edc1ef
+  rail.obj: 86ad298dc5fac49f478e79b1f3662344c1adf6dc73298ecc2ac9e684c016e907
   slot.obj: a49913a2e93b61fa4ddf0b1abbe5882fab67c3bdb70fd17a7ceaa9c1a1a065a9
-  tag.obj: a3a5c60d586d6f2c1357709f2a22296b6b559e5693040c40e076737e8d42bc8b
+  tag.obj: ec3aef6e4c3c8174b2bdad67141bc1e9c83b5384a21f8f1df74baadd33e6e7da

@@ -38,7 +38,11 @@ try {
                  'pyproject.toml', 'requirements.txt', 'REVISION') | Where-Object { Test-Path $_ }
     & "$env:SystemRoot\System32\tar.exe" -czf $archive --exclude '*__pycache__*' --exclude '*.pytest_cache*' @include
     if ($LASTEXITCODE) { throw "tar failed ($LASTEXITCODE)" }
-} finally { Pop-Location }
+} finally {
+    # The stamp belongs to the synced copy only; left behind, local runs would record a stale revision.
+    Remove-Item (Join-Path $repo 'REVISION') -ErrorAction SilentlyContinue
+    Pop-Location
+}
 
 $env:MT_PW_NAME = 'default'
 $env:SSH_ASKPASS = Join-Path $env:USERPROFILE '.ssh\askpass\askpass.cmd'

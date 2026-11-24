@@ -99,7 +99,7 @@ def bay():
               lane_centres_y_m=[round((j - (LANES - 1) / 2) * LANE_W, 4) for j in range(LANES)],
               shelf_back_heights_m=BACK, shelf_front_heights_m=[round(float(z - D * tan), 4) for z in BACK],
               shelf_depth_m=D, divider_height_m=DIV_H, front_stop_height_m=STOP_H, lane_friction=list(LANE_FRICTION),
-              friction_basis="立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.10，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。",
+              friction_basis="立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.11，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。",
               third_party=["assets/third_party/ambientcg_metal028/source.yaml"])
     a.material("powder", (1, 1, 1), rough=.5, layers=maps(a, "metal028", "powder", ((168, 168, 162), (247, 247, 243))))
     a.material("slot", (.20, .21, .22), rough=.7)

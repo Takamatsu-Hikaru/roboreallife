@@ -141,6 +141,17 @@ def upright(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield 1 - 2*(x*x + y*y) >= limit - 1e-12
 
 
+def kept_near(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Each listed object stays within max_displacement of where it started (a looser bound for
+    objects that legitimately shift a little, e.g. a gravity-lane queue that compacts)."""
+    objects = [task.target if name == "$target" else name for name in p["objects"]]
+    origin = {k: trace.frames[0]["objects"][k]["pos"] for k in objects} if trace.frames else {}
+    kept = True
+    for frame in trace.frames:
+        kept &= all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"] for obj, pos in origin.items())
+        yield kept
+
+
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Every object except the listed ones (the work items of a multi-item task) stays put."""
     movable = {task.target if name == "$target" else name for name in p["movable"]}
@@ -172,5 +183,6 @@ PREDICATES = {
     "was_carried_into": (was_carried_into, ("object", "region", "min_lift")),
     "others_undisturbed": (others_undisturbed, ("max_displacement",)),
     "undisturbed_except": (undisturbed_except, ("max_displacement", "movable")),
+    "kept_near": (kept_near, ("max_displacement", "objects")),
     "upright": (upright, ("object", "max_tilt_deg")),
 }

@@ -21,8 +21,8 @@ case_card:
   evidence_level: scaled
   real_action: 机器人在冷藏库窄走道里，从一侧库存架取下饮料，转身从卖场侧货道的后端把瓶子放上向卖场倾斜的层板，瓶子靠重力滑到前端。TX GHOST 每天最多补约 1,800 瓶，2027 年 1 月起在全家逐步导入。
   work_unit: 从库存架取下指定饮料，3 瓶都补进指定号码的货道，每一瓶都瓶子直立、受层板支撑、已松手且放稳 0.5 秒；货道里原有的饮料和库存架上的其他饮料保持原位。
-  our_changes: 补货机器人换成 Galbot One Golf 固定底盘双臂模型，靠转腰面向两侧；单瓶补货，不做缺货判断和遥操作接管。 走道宽 0.95 米、重力货道下倾 7°（Madix 写明 5°，日本门店目测 5–10°）、货道宽 88 毫米等尺寸为参考照片估计。 饮料、品牌和包装均为虚构重建。放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计（层板本身倾斜
-    7°）； 夹持中至少抬高 0.01 米；其他饮料相对初态的中心位移须小于 0.02 米。 库存架前排有 3 瓶同款和 1 瓶别的饮料，3 瓶都要补进同一条货道，后放的瓶子顶住前一瓶；每瓶单独判定，另报放好了几瓶（b1/b2/b3 的 inside 时间线）。
+  our_changes: 补货机器人换成 Galbot One Golf 固定底盘双臂模型，靠转腰面向两侧，起始时面朝走道；单瓶补货，不做缺货判断和遥操作接管。 走道宽 1.10 米（照片估计 0.8–1.0 米，为 Galbot 较宽的躯干放宽）、重力货道下倾 7°（Madix 写明 5°，日本门店目测 5–10°）、 货道宽 88 毫米、层距 0.30 米等尺寸为参考照片估计。只有工作层的货道饮料和库存架取货层前两排是可被推动的物体，其余饮料是固定布景。
+    饮料、品牌和包装均为虚构重建。放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计（层板本身倾斜 7°）； 夹持中至少抬高 0.01 米；其他饮料相对初态的中心位移须小于 0.02 米。 库存架前排有 3 瓶同款和 1 瓶别的饮料，3 瓶都要补进同一条货道，后放的瓶子顶住前一瓶；每瓶单独判定，另报放好了几瓶（b1/b2/b3 的 inside 时间线）。
 instruction: 请把库存架前排的 3 瓶「澄棱记 焙香乌龙 微糖」全部补进卖场侧第 4 号货道。
 scene:
   config: scenes/store_cooler_v1/fill_lane/layout.yaml
@@ -42,16 +42,10 @@ scene:
       height: 240
 target: stock_02_a
 init_states:
-  - {id: "shelf_01", hash: "5950f1622ab7036e917ce0e86c5c8f86c23de35b154f9b1583bd6733bd1d2323"}
-  - {id: "shelf_02", hash: "a76d905881f36bacfc30bd83bef4d931d3fa11a3045076ee5565a662e12883e1"}
-  - {id: "shelf_03", hash: "a76d905881f36bacfc30bd83bef4d931d3fa11a3045076ee5565a662e12883e1"}
-  - {id: "shelf_04", hash: "b586fec7c6225f7e2ccbf97c2a87055816ca81ed6ec70ace60abf671a02b1e0d"}
-  - {id: "shelf_05", hash: "c40307b2ac44e353f95efd8aa672ca8afaa0ae9a4903f5deccc038762e2f4e3e"}
-  - {id: "shelf_06", hash: "3671fa3ecafe8126dea5afa215b6fcdd9610517af0d0a95dd4dd1fae8f4b8100"}
-  - {id: "shelf_07", hash: "7efc1eddc73420004862b43ccc0a0e2fb0c8dc1822ebe73e31d1cf9eea4fa5e5"}
-  - {id: "shelf_08", hash: "a73f46681ec11affff6f1bb5b13b9eeb4aa1cd62d0d1487afa2399da7207e8b0"}
-  - {id: "shelf_09", hash: "b9f4a8287d9041b387a024f0b222e92fbb1bed659691fa33bb3ceae031cf0d15"}
-  - {id: "shelf_10", hash: "416255753ec2bb34f4f59ec7ce35772089530ce2486e065265e6d2bfb7a7af90"}
+  - {id: "shelf_01", hash: "16af4608916fdcfc5aba97f27708b0cc6db5cef46e642e6b643408e60761d609"}
+  - {id: "shelf_02", hash: "8370f152f68cfc0479ce0d3444228dc4539309b3fe47f031c49a6b4a90f09788"}
+  - {id: "shelf_03", hash: "c343c2e38e745d7d451d34c9b340e25a9d11175e9dd7ea7411de9e63a25360fb"}
+  - {id: "shelf_04", hash: "efe8b37c42fe34a6a6a4bd8d03bc5cd7d74831f3f062d6c106ea7b1de1839100"}
 conditions:
 - name: b1_inside
   kind: inside_region

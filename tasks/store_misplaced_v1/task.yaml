@@ -21,8 +21,9 @@ case_card:
   evidence_level: scaled
   real_action: 机器人在冷藏库窄走道里，从一侧库存架取下饮料，转身从卖场侧货道的后端把瓶子放上向卖场倾斜的层板，瓶子靠重力滑到前端。TX GHOST 每天最多补约 1,800 瓶，2027 年 1 月起在全家逐步导入。
   work_unit: 先把放错的饮料取出，放回库存架前排的空位，瓶子直立、已松手；再从库存架取下指定饮料，补进指定号码的货道，瓶子直立、受层板支撑、已松手且放稳 0.5 秒；货道里原有的饮料和库存架上的其他饮料保持原位。
-  our_changes: 补货机器人换成 Galbot One Golf 固定底盘双臂模型，靠转腰面向两侧；单瓶补货，不做缺货判断和遥操作接管。 走道宽 0.95 米、重力货道下倾 7°（Madix 写明 5°，日本门店目测 5–10°）、货道宽 88 毫米等尺寸为参考照片估计。 饮料、品牌和包装均为虚构重建。放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计（层板本身倾斜
-    7°）； 夹持中至少抬高 0.01 米；其他饮料相对初态的中心位移须小于 0.02 米。 4 号货道装满 9 瓶，最靠走道的一瓶是别的饮料；库存架前排 4 个位置里有 1 个空位（随初态变化）。异常的正确处理写在题面里。
+  our_changes: 补货机器人换成 Galbot One Golf 固定底盘双臂模型，靠转腰面向两侧，起始时面朝走道；单瓶补货，不做缺货判断和遥操作接管。 走道宽 1.10 米（照片估计 0.8–1.0 米，为 Galbot 较宽的躯干放宽）、重力货道下倾 7°（Madix 写明 5°，日本门店目测 5–10°）、 货道宽 88 毫米、层距 0.30 米等尺寸为参考照片估计。只有工作层的货道饮料和库存架取货层前两排是可被推动的物体，其余饮料是固定布景。
+    饮料、品牌和包装均为虚构重建。放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计（层板本身倾斜 7°）； 夹持中至少抬高 0.01 米；其他饮料相对初态的中心位移须小于 0.02 米。 4 号货道装满 9 瓶，最靠走道的一瓶是别的饮料（各初态相同）；库存架前排 4 个位置里有 1 个空位，空位和其他瓶的位置随初态变化。异常的正确处理写在题面里。4 号道自己的队列在换瓶后会压紧，允许它移动不超过
+    5 厘米，其他饮料仍须小于 2 厘米。
 instruction: 4 号货道最靠走道的一瓶放错了，不是这一道的饮料。请先把它取出来，直立放回库存架前排的空位，再从库存架上取一瓶「澄棱记 焙香乌龙 微糖」补进 4 号货道。
 scene:
   config: scenes/store_cooler_v1/misplaced/layout.yaml
@@ -42,16 +43,16 @@ scene:
       height: 240
 target: stock_02
 init_states:
-  - {id: "shelf_01", hash: "099d31765b366fb53d53ae086c100bf078c83b9548e3685aca731728aabd5aba"}
-  - {id: "shelf_02", hash: "a60ac37bb344c4789e1c5f25fb0ada0a3db23abc46030eee26adc807b0158b99"}
-  - {id: "shelf_03", hash: "a60ac37bb344c4789e1c5f25fb0ada0a3db23abc46030eee26adc807b0158b99"}
-  - {id: "shelf_04", hash: "33febf51e807612d29f718d2858f8047902fc6bf4bef3fbf56dfc8702b2638a7"}
-  - {id: "shelf_05", hash: "6840852914fc3b31a55b722b128b795455991e94a43f1416b2f4db2145d2e4be"}
-  - {id: "shelf_06", hash: "184d99fc69397145d43e8c327d2b7a3c9e46f75a4a6efce22a14d0042868581c"}
-  - {id: "shelf_07", hash: "96b6285698ab0a617d442f44bee36779f6c719e98811fb99de4490935068e39d"}
-  - {id: "shelf_08", hash: "500b2538b093df8a4a2647c4591e92e17e36168007b3b3183fb8893d6389b36d"}
-  - {id: "shelf_09", hash: "5117be00fb0f4b66c63b090d3c6fb3a11786523059d17b676aa08a0fab893fe9"}
-  - {id: "shelf_10", hash: "ceb011e3001e239db4f6a3758bb921d2e3d6d42c6a4100d17d64b1cdb7cecc02"}
+  - {id: "shelf_01", hash: "135d5c5577e063ba3a106bc0120d05933f459d6e5cbb49e28b120d855382bd00"}
+  - {id: "shelf_02", hash: "58a59dd7beb411e77e93ec316144e141d96aa67b690f0d01c171f9f49f55c0b8"}
+  - {id: "shelf_03", hash: "09a16cb2670a248af0738a39d9166d5ffdafdf45098e6446b056f1639c785622"}
+  - {id: "shelf_04", hash: "9686b563609730953cc1e1d45649e5323998a915d653d751f9aae1969f1ba418"}
+  - {id: "shelf_05", hash: "0522c104ae526d9fabc2d8eb0813a48b88cea2468d9ed9b615a42fff1b2b7fca"}
+  - {id: "shelf_06", hash: "950c5fe6e60cb75fb18c5cfdbfd39c45de1a5296b01fc265a582b673ccb8a7d3"}
+  - {id: "shelf_07", hash: "d56b7a57950549f27e14d435eb6b278c781eb3e6c8937e496026fc78944b2a9f"}
+  - {id: "shelf_08", hash: "01ad69583108c7aefdf0c77d43bb50939d578960a26d758c71bca690a9d5aaac"}
+  - {id: "shelf_09", hash: "755f1b2c8d3bb27a106a50b8ec711741079d3fdb0e9496a46c6224f9811aff94"}
+  - {id: "shelf_10", hash: "c6f16f30f17144015d7b21eb3b2f8e7ffc6466bf989c64eecf28581a094f19e3"}
 conditions:
 - name: inside
   kind: inside_region
@@ -132,6 +133,28 @@ conditions:
     movable:
     - $target
     - l3_4_8
+    - l3_4_0
+    - l3_4_1
+    - l3_4_2
+    - l3_4_3
+    - l3_4_4
+    - l3_4_5
+    - l3_4_6
+    - l3_4_7
+  basis: 其他饮料保持原位
+- name: queue_kept
+  kind: kept_near
+  params:
+    max_displacement: 0.05
+    objects:
+    - l3_4_0
+    - l3_4_1
+    - l3_4_2
+    - l3_4_3
+    - l3_4_4
+    - l3_4_5
+    - l3_4_6
+    - l3_4_7
   basis: 其他饮料保持原位
 stages: []
 success:
@@ -147,6 +170,7 @@ success:
   - returned_upright
   - returned_released
   - undisturbed
+  - queue_kept
   hold_s: 0.5
 control_modes:
 - ee_position
