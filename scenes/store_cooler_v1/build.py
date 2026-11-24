@@ -151,9 +151,13 @@ def lights(world):
     for i, x in enumerate((-.6, .6)):
         ET.SubElement(world, "light", name=f"lamp_{i}", pos=f"{x} 0 2.2", dir="0 0 -1", type="spot",
                       diffuse="1 .84 .64", intensity="26000", cutoff="80", castshadow="true")
+    # Store spots at 5000 (14000 left a glare spot on the customer side); a weak shadowless
+    # directional light from the store gives the customer-facing bottle fronts their brightness.
     for i, x in enumerate((-.7, 0., .7)):
         ET.SubElement(world, "light", name=f"store_{i}", pos=f"{x} -1.195 1.25", dir="0 1 -.08", type="spot",
-                      diffuse=".86 .91 1", intensity="14000", cutoff="85", castshadow=str(i == 1).lower())
+                      diffuse=".86 .91 1", intensity="5000", cutoff="85", castshadow=str(i == 1).lower())
+    ET.SubElement(world, "light", name="store_fill", pos="0 -1.4 1.5", dir="0 1 -.2", type="directional",
+                  diffuse=".80 .85 .95", intensity="18000", castshadow="false")
     ET.SubElement(world, "light", name="fill", pos="0 .6 2", dir="0 -.3 -1", type="directional",
                   diffuse=".55 .52 .48", intensity="30000", castshadow="false")
 

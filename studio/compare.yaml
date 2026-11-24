@@ -6,7 +6,7 @@ scenes:
   - id: store
     title: 便利店补货
     real: [refs/store]
-    sim: [panorama/store_restock_v0, render/store_restock_v0]
+    sim: [panorama/store_restock_v1, panorama/store_restock_v0]
     notes: docs/refs/store-reference.md
   - id: pharmacy
     title: 药店取药
