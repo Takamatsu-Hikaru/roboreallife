@@ -1,0 +1,47 @@
+{
+  "asset": "med_02",
+  "mujoco": "4.0.1",
+  "option": {},
+  "tilt": {
+    "expected_event": "tip",
+    "expected_deg": 25.64,
+    "event": "slide",
+    "at_deg": 16.52,
+    "tip_deg_theory": 25.64,
+    "slide_deg_theory": 35.75,
+    "mu": 0.72,
+    "com_height_m": 0.0375,
+    "downhill_edge_m": 0.018,
+    "passed": false
+  },
+  "push": {
+    "threshold_height_m": 0.025,
+    "mu": 0.72,
+    "far_edge_m": 0.018,
+    "trials": [
+      {
+        "push_height_m": 0.01,
+        "expected": "slide",
+        "event": "tip backwards"
+      },
+      {
+        "push_height_m": 0.045,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": false
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.414,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": false
+}

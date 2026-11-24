@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboRealLife Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="nav">
+    <div class="brand"><span class="mark"></span><div><b>RoboRealLife</b><small>Studio</small></div></div>
+    <a href="#/" data-route="overview"><span class="ico">▦</span>总览</a>
+    <a href="#/compare" data-route="compare"><span class="ico">◧</span>真实对比</a>
+    <a href="#/assets" data-route="assets"><span class="ico">◇</span>素材</a>
+    <div class="nav-foot">
+      <button id="sync" class="ghost" title="从摩尔拉取所有运行的小文件">同步运行数据</button>
+      <small id="sync-state"></small>
+    </div>
+  </aside>
+  <main id="view"><div class="empty">加载中…</div></main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

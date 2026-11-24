@@ -50,6 +50,28 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def backfill(run_dir, task):
+    """Manifest for a run made before manifests existed, rebuilt from its report and trace headers."""
+    run_dir = Path(run_dir)
+    headers = []
+    for path in sorted(run_dir.glob("traces/*/trace.jsonl")):
+        with open(path, encoding="utf-8") as stream:
+            headers.append(json.loads(stream.readline()))
+    check_ids = {(h["task_id"], h["task_version"]) for h in headers}
+    if check_ids != {(task.id, task.version)}:
+        raise ValueError(f"{run_dir.name}: traces are for {sorted(check_ids)}, not {task.id} {task.version}")
+    report = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    created = datetime.fromtimestamp((run_dir / "report.json").stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+    return dict(run_id=run_dir.name, created_utc=created, finished_utc=created, backfilled=True,
+                task=dict(id=task.id, version=task.version, level=task.level, path=None),
+                subject=sorted({h["subject"]["name"] for h in headers})[0] if headers else None,
+                init_states=sorted({h["init_state"] for h in headers}),
+                repeats=max((h["repeat_index"] for h in headers), default=0) + 1, workers=None,
+                versions=dict(code="unknown (run predates manifests)", rrl=headers[0]["versions"]["rrl"] if headers else None,
+                              judge=report.get("judge_version"), simulator=headers[0]["versions"]["simulator"] if headers else None),
+                host=None)
+
+
 def record(out_dir, meta):
     """Write the manifest and append a summary line to the parent's index."""
     out_dir = Path(out_dir)
@@ -62,3 +84,31 @@ def record(out_dir, meta):
     with open(out_dir.parent / "index.jsonl", "a", encoding="utf-8") as index:
         index.write(json.dumps(line, ensure_ascii=False) + "\n")
     return line
+
+
+def main():
+    """python -m rrl.runs backfill <run_dir> --task <task_dir>: manifest, index line and timelines."""
+    import argparse
+
+    from rrl.judge.timeline import write_timeline
+    from rrl.task import load_task
+    from rrl.trace import read_trace
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["backfill"])
+    parser.add_argument("run_dir", type=Path)
+    parser.add_argument("--task", type=Path, required=True)
+    args = parser.parse_args()
+    task = load_task(args.task, verify_basis=False)
+    if (args.run_dir / "manifest.json").exists():
+        raise SystemExit(f"{args.run_dir.name}: already has a manifest")
+    meta = backfill(args.run_dir, task)
+    meta["task"]["path"] = str(args.task)
+    for episode in sorted(p.parent for p in args.run_dir.glob("traces/*/trace.jsonl")):
+        if not (episode / "timeline.json").exists():
+            write_timeline(task, read_trace(episode / "trace.jsonl"), episode)
+    print(json.dumps(record(args.run_dir, meta), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

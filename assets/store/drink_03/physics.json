@@ -1,0 +1,51 @@
+{
+  "asset": "drink_03",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "tip",
+    "expected_deg": 17.6,
+    "event": "tip",
+    "at_deg": 16.44,
+    "tip_deg_theory": 17.6,
+    "slide_deg_theory": 28.81,
+    "mu": 0.55,
+    "com_height_m": 0.1025,
+    "downhill_edge_m": 0.0325,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.0591,
+    "mu": 0.55,
+    "far_edge_m": 0.0325,
+    "trials": [
+      {
+        "push_height_m": 0.0236,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.1064,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 2.504,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 3e-06,
+    "rotation_deg": 0.0016,
+    "passed": true
+  },
+  "passed": true
+}

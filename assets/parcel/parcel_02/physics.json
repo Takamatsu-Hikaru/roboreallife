@@ -1,0 +1,51 @@
+{
+  "asset": "parcel_02",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "slide",
+    "expected_deg": 31.8,
+    "event": "slide",
+    "at_deg": 32.64,
+    "tip_deg_theory": 55.49,
+    "slide_deg_theory": 31.8,
+    "mu": 0.62,
+    "com_height_m": 0.055,
+    "downhill_edge_m": 0.08,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.129,
+    "mu": 0.62,
+    "far_edge_m": 0.08,
+    "trials": [
+      {
+        "push_height_m": 0.0516,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.099,
+        "expected": "tip",
+        "event": "n/a (object too short to tip by pushing)"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.41,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": true
+}

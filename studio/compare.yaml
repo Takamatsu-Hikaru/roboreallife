@@ -1,0 +1,22 @@
+# Realism comparison: real reference photos (left) next to our renders (right), per scene.
+# Paths are <root>/<folder> under the studio's readable roots: refs = out/refs, panorama = out/panorama,
+# render = out/render. Reference photos are third-party images kept out of git; only their source
+# list (notes) is committed.
+scenes:
+  - id: store
+    title: 便利店补货
+    real: [refs/store]
+    sim: [panorama/store_restock_v0, render/store_restock_v0]
+    notes: docs/refs/store-reference.md
+  - id: pharmacy
+    title: 药店取药
+    real: [refs/pharmacy]
+    sim: [panorama/pharmacy_pick_v0]
+  - id: parcel
+    title: 快递站供件
+    real: [refs/parcel]
+    sim: [panorama/parcel_induct_v0]
+  - id: bolts
+    title: 螺栓分拣
+    real: [refs/bolts]
+    sim: [panorama/bolt_sort_v0]
