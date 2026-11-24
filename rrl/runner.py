@@ -13,6 +13,7 @@ import mujoco
 from rrl import __version__
 from rrl.judge import JUDGE_VERSION, judge
 from rrl.judge.live import LiveJudge
+from rrl.judge.timeline import write_timeline
 from rrl.schema import check, integer
 from rrl.sim.control import Controller
 from rrl.sim.env import Env, SimFault, random_stream
@@ -164,6 +165,10 @@ def run_episode(task_dir, subject, init_state, repeat, out_dir, *, judge_mode="i
     timing["judge_s"] += monotonic() - start
     write_trace(path, [*records, trace.end])
     (directory / "online-verdict.json").write_text(json.dumps(verdict, indent=2), encoding="utf-8")
+    try:  # replay aid for the studio; never affects the verdict
+        write_timeline(task, trace, directory)
+    except Exception as exc:
+        (directory / "timeline.json").write_text(json.dumps({"error": f"{type(exc).__name__}: {exc}"}), encoding="utf-8")
     timing.update(wall_s=monotonic() - started, episode_id=episode_id,
                   n_frames=len(trace.frames), n_decisions=len(trace.decisions))
     (directory / "timing.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")

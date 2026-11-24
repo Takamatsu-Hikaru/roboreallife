@@ -27,10 +27,15 @@ $archive = Join-Path $repo ("out\rrl-sync-{0}.tgz" -f [guid]::NewGuid())
 
 Push-Location $repo
 try {
+    # The synced copy has no .git; stamp the code revision so run manifests can name it.
+    $head = (& git rev-parse --short HEAD 2>$null)
+    $dirty = (& git status --porcelain 2>$null)
+    $stamp = if ($head) { $head + $(if ($dirty) { '+dirty' } else { '' }) } else { 'unknown' }
+    [IO.File]::WriteAllText((Join-Path $repo 'REVISION'), "$stamp`n")
     # Windows' own bsdtar: Git's msys tar crashes inside sandboxed agents (no shared-memory mapping).
     # Only source paths are shipped (caches and venvs may be unreadable inside a sandbox).
     $include = @('rrl', 'tests', 'tasks', 'docs', 'tools', 'assets', 'scenes', 'README.md', 'SPEC.md',
-                 'pyproject.toml', 'requirements.txt') | Where-Object { Test-Path $_ }
+                 'pyproject.toml', 'requirements.txt', 'REVISION') | Where-Object { Test-Path $_ }
     & "$env:SystemRoot\System32\tar.exe" -czf $archive --exclude '*__pycache__*' --exclude '*.pytest_cache*' @include
     if ($LASTEXITCODE) { throw "tar failed ($LASTEXITCODE)" }
 } finally { Pop-Location }

@@ -70,6 +70,8 @@ class Task:
     scene: dict
     # Collision envelope per object: "box" (default) or "cylinder" (axis = the body's +Z).
     shapes: dict[str, str] = field(default_factory=dict)
+    # Difficulty ladder (D19): L1 single step, L2 variation, L3 dynamic or long-horizon, L4 exceptions.
+    level: str = "L1"
 
     def validate_scoring(self) -> None:
         check(self.target in self.half_extents, "target: unknown object")
@@ -212,6 +214,8 @@ def load_task(directory: str | Path, *, verify_basis=True) -> Task:
     task = Task(task_id, version, draft, card, string(scene.get("ref"), "scene.ref"), regions,
                 _init_states(data.get("init_states")), instruction, sizes,
                 string(data.get("target"), "target"), conditions, required, stages, success.get("hold_s"),
-                modes, mapping(data.get("budget"), "budget"), reference, wrong, scene, shapes)
+                modes, mapping(data.get("budget"), "budget"), reference, wrong, scene, shapes,
+                string(data.get("level", "L1"), "level"))
+    check(task.level in ("L1", "L2", "L3", "L4"), "level must be one of L1, L2, L3, L4")
     task.validate_scoring()
     return task

@@ -3,6 +3,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 
+from rrl import runs
 from rrl.report import write_report
 from rrl.schema import check
 from rrl.subjects.loader import subject_factory
@@ -21,6 +22,7 @@ def run_batch(task, args):
     check(len(set(states)) == len(states) and set(states) <= task.init_states.keys(),
           "--init-states must contain distinct known state IDs")
     subject_factory(args.task, args.subject)
+    started = runs.now()
     traces = args.out_dir / "traces"
     check(not traces.exists() or not any(traces.iterdir()), "select a fresh batch output directory")
     trials = [(args.task, args.subject, state, repeat, traces)
@@ -32,3 +34,4 @@ def run_batch(task, args):
         with ProcessPoolExecutor(min(args.workers, len(trials)), mp_context=get_context("spawn")) as pool:
             list(pool.map(_trial, trials))
     write_report(traces, task, args.out_dir, k=args.repeats)
+    runs.record(args.out_dir, runs.manifest(task, args, states, started))
