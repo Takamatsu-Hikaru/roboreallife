@@ -163,11 +163,14 @@ def test_two_arm_action_is_atomic_and_unambiguous(env):
 def test_ee_gripper_only_action_keeps_the_arms(env):
     ctrl = Controller(env, "ee_position")
     q0 = ctrl.proprioception()["joints"]
-    result = ctrl.execute({"grippers": {"right": 1}, "duration_s": .4})
+    # The gripper servo is force-limited, so a full close takes most of a second.
+    result = ctrl.execute({"grippers": {"right": 1}, "duration_s": 1.})
     assert result["ok"], result
     q1 = ctrl.proprioception()["joints"]
+    closed = ctrl.proprioception()["grippers"]["right"]
+    print(f"arm drift {max(abs(q1[n] - q0[n]) for n in q0):.5f} rad, right gripper closed {closed:.3f}")
     assert max(abs(q1[n] - q0[n]) for n in q0) < 0.01
-    assert ctrl.proprioception()["grippers"]["right"] > 0.9
+    assert closed > 0.9
 
 
 def test_ee_idle_advances_time_without_a_servo_command(env):
