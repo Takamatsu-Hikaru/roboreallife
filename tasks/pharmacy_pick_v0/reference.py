@@ -15,6 +15,9 @@ class Reference(Scripted):
     # The 116 mm carton reaches bilateral contact near 16% closure. This
     # little surplus holds its weight without squeezing it out of the pads.
     closure = .19
+    # Hold still before declaring done. A released carton can bounce in the basket for ~0.4 s;
+    # without this wait shelf_13 declared done 0.42 s into its 0.5 s rest window (run pharmacy_v3).
+    SETTLE_S = 1.0
 
     def reset(self, rng):
         super().reset(rng)
@@ -59,6 +62,8 @@ class Reference(Scripted):
         yield self.move(lifted, yaw, self.closure, .42)
         yield from self.withdraw(lifted, pre, yaw)
         yield from self.deliver()
+        if self.SETTLE_S:
+            yield {"duration_s": self.SETTLE_S}
         yield {"done": True}
 
     def deliver(self):

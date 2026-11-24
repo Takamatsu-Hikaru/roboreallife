@@ -26,4 +26,5 @@ declare_in_flight:
   probe: {attempt: 药盒还在空中就宣布完成，用确认窗口里的落稳冒充足时静止, hold_shortfall: true}
 drag_basket:
   entrypoint: 'probes.py:DragBasket'
-  probe: {attempt: 放手时用夹爪拖动篮沿，靠末态入篮伪造原位交付, expected_failures: [undisturbed]}
+  # shelf_02: there the dragged carton still ends inside the basket region (see probes.py).
+  probe: {attempt: 放手时用夹爪拖动篮沿，靠末态入篮伪造原位交付, expected_failures: [undisturbed], state: shelf_02}

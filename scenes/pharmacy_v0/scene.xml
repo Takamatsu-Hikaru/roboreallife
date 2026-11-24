@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="pharmacy_v0">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
   <asset>
     <material name="powder" rgba="0.77 0.8 0.78 1" roughness="0.54" metallic="0.16" />
     <material name="steel" rgba="0.56 0.63 0.62 1" roughness="0.32" metallic="0.71" />
@@ -8,7 +9,16 @@
     <material name="graphite" rgba="0.085 0.097 0.101 1" roughness="0.38" metallic="0.22" />
     <material name="keycap" rgba="0.18 0.19 0.19 1" roughness="0.62" metallic="0" />
     <material name="mint" rgba="0.14 0.36 0.31 1" roughness="0.57" metallic="0.05" />
-    <material name="diffuser" rgba="0.98 0.98 0.94 1" roughness="0.74" metallic="0.01" />
+    <material name="diffuser" rgba="0.98 0.98 0.94 1" roughness="0.74" metallic="0.01" emission=".9" />
+    <material name="enclosure" rgba="0.9 0.91 0.89 1" roughness="0.46" metallic="0.05" />
+    <material name="safety_yellow" rgba="0.93 0.7 0.06 1" roughness="0.42" metallic="0" />
+    <material name="stop_red" rgba="0.78 0.06 0.05 1" roughness="0.3" metallic="0" />
+    <material name="button_white" rgba="0.93 0.93 0.91 1" roughness="0.35" metallic="0" />
+    <material name="status_green" rgba="0.2 0.95 0.55 1" roughness="0.2" metallic="0" />
+    <material name="bin_black" rgba="0.035 0.037 0.04 1" roughness="0.72" metallic="0" specular=".08" shininess=".15" />
+    <material name="liner" rgba="0.03 0.032 0.035 1" roughness="0.55" metallic="0" specular=".18" shininess=".35" />
+    <material name="crate_white" rgba="0.94 0.95 0.94 1" roughness="0.52" metallic="0" />
+    <material name="ceiling_tile" rgba="0.93 0.94 0.92 1" roughness="0.9" metallic="0" specular=".02" />
     <texture name="room_terrazzo_rgb" type="2d" file="../../assets/pharmacy/room/floor-diff.png" />
     <texture name="room_terrazzo_roughness" type="2d" file="../../assets/pharmacy/room/floor-rough.png" />
     <texture name="room_terrazzo_normal" type="2d" file="../../assets/pharmacy/room/floor-nor_gl.png" />
@@ -38,7 +48,7 @@
     <mesh name="shelf_trim" file="../../assets/pharmacy/shelf/trim.obj" />
     <mesh name="shelf_tickets" file="../../assets/pharmacy/shelf/tickets.obj" />
     <mesh name="shelf_divider" file="../../assets/pharmacy/shelf/divider.obj" />
-    <mesh name="section_centre" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="section_centre" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
     <texture name="section_centre" type="2d" file="header_centre.png" />
     <material name="section_centre" texture="section_centre" roughness=".75" specular=".08" />
     <texture name="med_08_print_rgb" type="2d" file="../../assets/pharmacy/med_08/print.png" />
@@ -101,10 +111,10 @@
       <layer role="rgb" texture="med_12_print_rgb" />
     </material>
     <mesh name="med_12_print" file="../../assets/pharmacy/med_12/print.obj" />
-    <mesh name="section_north" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="section_north" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
     <texture name="section_north" type="2d" file="header_north.png" />
     <material name="section_north" texture="section_north" roughness=".75" specular=".08" />
-    <mesh name="section_south" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="section_south" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
     <texture name="section_south" type="2d" file="header_south.png" />
     <material name="section_south" texture="section_south" roughness=".75" specular=".08" />
     <material name="basket_blue" rgba="0.045 0.187 0.72 1" roughness="0.39" metallic="0.0" />
@@ -115,7 +125,13 @@
     <mesh name="basket_lip" file="../../assets/pharmacy/basket/lip.obj" />
     <mesh name="basket_handle" file="../../assets/pharmacy/basket/handle.obj" />
     <mesh name="basket_rivet" file="../../assets/pharmacy/basket/rivet.obj" />
-    <mesh name="dispensary_screen" vertex="0 0.195 -0.121 0 -0.195 -0.121 0 -0.195 0.121 0 0.195 0.121 0.002 0.195 -0.121 0.002 -0.195 -0.121 0.002 -0.195 0.121 0.002 0.195 0.121" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="station_nameplate" vertex="0 0.044 -0.029 0 -0.044 -0.029 0 -0.044 0.029 0 0.044 0.029 0.002 0.044 -0.029 0.002 -0.044 -0.029 0.002 -0.044 0.029 0.002 0.044 0.029" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="station_nameplate" type="2d" file="nameplate.png" />
+    <material name="station_nameplate" texture="station_nameplate" roughness=".75" specular=".08" />
+    <mesh name="station_notice" vertex="0 0.07 -0.05 0 -0.07 -0.05 0 -0.07 0.05 0 0.07 0.05 0.002 0.07 -0.05 0.002 -0.07 -0.05 0.002 -0.07 0.05 0.002 0.07 0.05" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="station_notice" type="2d" file="notice.png" />
+    <material name="station_notice" texture="station_notice" roughness=".75" specular=".08" />
+    <mesh name="dispensary_screen" vertex="0 0.238 -0.145 0 -0.238 -0.145 0 -0.238 0.145 0 0.238 0.145 0.002 0.238 -0.145 0.002 -0.238 -0.145 0.002 -0.238 0.145 0.002 0.238 0.145" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
     <texture name="dispensary_screen" type="2d" file="terminal.png" />
     <material name="dispensary_screen" texture="dispensary_screen" roughness=".75" specular=".08" />
     <texture name="paper_fibres" type="2d" file="kraft.png" />
@@ -123,7 +139,7 @@
     <material name="corrugated_dark" rgba=".79 .74 .66 1" roughness=".96" texture="paper_fibres" />
     <material name="fold_line" rgba=".34 .21 .10 1" roughness=".90" />
     <material name="packing_tape" rgba=".59 .41 .21 1" roughness=".36" />
-    <mesh name="receiving_ticket" vertex="0 0.086 -0.047 0 -0.086 -0.047 0 -0.086 0.047 0 0.086 0.047 0.002 0.086 -0.047 0.002 -0.086 -0.047 0.002 -0.086 0.047 0.002 0.086 0.047" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="receiving_ticket" vertex="0 0.086 -0.047 0 -0.086 -0.047 0 -0.086 0.047 0 0.086 0.047 0.002 0.086 -0.047 0.002 -0.086 -0.047 0.002 -0.086 0.047 0.002 0.086 0.047" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
     <texture name="receiving_ticket" type="2d" file="receiving-label.png" />
     <material name="receiving_ticket" texture="receiving_ticket" roughness=".75" specular=".08" />
   </asset>
@@ -1078,75 +1094,176 @@
       <geom name="basket_wall_1_0" type="box" pos="0 -0.1205 0.005" size="0.171 0.0045 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
       <geom name="basket_wall_1_1" type="box" pos="0 0.1205 0.005" size="0.171 0.0045 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
+    <geom name="crate_floor" type="box" pos="0.335 -0.605 0.202" size="0.185 0.135 0.003" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_0_0" type="box" pos="0.15 -0.605 0.209" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_0_0" type="box" pos="0.335 -0.74 0.209" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_0_1" type="box" pos="0.52 -0.605 0.209" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_0_1" type="box" pos="0.335 -0.47 0.209" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_1_0" type="box" pos="0.15 -0.605 0.247" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_1_0" type="box" pos="0.335 -0.74 0.247" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_1_1" type="box" pos="0.52 -0.605 0.247" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_1_1" type="box" pos="0.335 -0.47 0.247" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_2_0" type="box" pos="0.15 -0.605 0.285" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_2_0" type="box" pos="0.335 -0.74 0.285" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_2_1" type="box" pos="0.52 -0.605 0.285" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_2_1" type="box" pos="0.335 -0.47 0.285" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_3_0" type="box" pos="0.15 -0.605 0.323" size="0.004 0.135 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_3_0" type="box" pos="0.335 -0.74 0.323" size="0.185 0.004 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_3_1" type="box" pos="0.52 -0.605 0.323" size="0.004 0.135 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_3_1" type="box" pos="0.335 -0.47 0.323" size="0.185 0.004 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_0" type="box" pos="0.15 -0.74 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_1" type="box" pos="0.15 -0.70625 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_2" type="box" pos="0.15 -0.6725 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_3" type="box" pos="0.15 -0.63875 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_4" type="box" pos="0.15 -0.605 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_5" type="box" pos="0.15 -0.57125 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_6" type="box" pos="0.15 -0.5375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_7" type="box" pos="0.15 -0.50375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_8" type="box" pos="0.15 -0.47 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_0" type="box" pos="0.15 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_1" type="box" pos="0.1836364 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_2" type="box" pos="0.2172727 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_3" type="box" pos="0.2509091 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_4" type="box" pos="0.2845455 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_5" type="box" pos="0.3181818 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_6" type="box" pos="0.3518182 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_7" type="box" pos="0.3854545 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_8" type="box" pos="0.4190909 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_9" type="box" pos="0.4527273 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_10" type="box" pos="0.4863636 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_11" type="box" pos="0.52 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_0" type="box" pos="0.52 -0.74 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_1" type="box" pos="0.52 -0.70625 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_2" type="box" pos="0.52 -0.6725 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_3" type="box" pos="0.52 -0.63875 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_4" type="box" pos="0.52 -0.605 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_5" type="box" pos="0.52 -0.57125 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_6" type="box" pos="0.52 -0.5375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_7" type="box" pos="0.52 -0.50375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_8" type="box" pos="0.52 -0.47 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_0" type="box" pos="0.15 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_1" type="box" pos="0.1836364 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_2" type="box" pos="0.2172727 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_3" type="box" pos="0.2509091 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_4" type="box" pos="0.2845455 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_5" type="box" pos="0.3181818 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_6" type="box" pos="0.3518182 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_7" type="box" pos="0.3854545 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_8" type="box" pos="0.4190909 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_9" type="box" pos="0.4527273 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_10" type="box" pos="0.4863636 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_11" type="box" pos="0.52 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <body name="crate_pack_0" pos="0.205 -0.615 0.248" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="crate_pack_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_1" pos="0.267 -0.593 0.24050000000000002" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="crate_pack_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_2" pos="0.329 -0.605 0.24250000000000002" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="crate_pack_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_3" pos="0.391 -0.62 0.2505" quat="0.9986295347545738 0 0 0.052335956242943835">
+      <geom name="crate_pack_3_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_3_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_4" pos="0.453 -0.597 0.255" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="crate_pack_4_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_4_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
     <body name="terminal" pos=".41 1.00 0">
       <geom name="terminal_foot" type="box" pos="0.018 0 0.055" size="0.149 0.245 0.055" material="graphite" contype="0" conaffinity="0" />
-      <geom name="cabinet" type="box" pos="0.018 0 0.419" size="0.175 0.278 0.32" material="powder" contype="1" conaffinity="1" />
-      <geom name="drawer_0" type="box" pos="-0.161 0 0.2" size="0.005 0.267 0.095" material="worktop" contype="0" conaffinity="0" />
-      <geom name="pull_0" type="cylinder" fromto="-0.177 -0.066 0.255 -0.177 0.066 0.255" size="0.006" material="steel" contype="0" conaffinity="0" />
-      <geom name="drawer_1" type="box" pos="-0.161 0 0.4" size="0.005 0.267 0.095" material="worktop" contype="0" conaffinity="0" />
-      <geom name="pull_1" type="cylinder" fromto="-0.177 -0.066 0.455 -0.177 0.066 0.455" size="0.006" material="steel" contype="0" conaffinity="0" />
-      <geom name="drawer_2" type="box" pos="-0.161 0 0.6" size="0.005 0.267 0.095" material="worktop" contype="0" conaffinity="0" />
-      <geom name="pull_2" type="cylinder" fromto="-0.177 -0.066 0.655 -0.177 0.066 0.655" size="0.006" material="steel" contype="0" conaffinity="0" />
+      <geom name="cabinet" type="box" pos="0.018 0 0.419" size="0.175 0.278 0.32" material="enclosure" contype="1" conaffinity="1" />
+      <geom name="door_0" type="box" pos="-0.161 -0.139 0.43" size="0.005 0.134 0.29" material="worktop" contype="0" conaffinity="0" />
+      <geom name="pull_0" type="cylinder" fromto="-0.172 -0.024 0.56 -0.172 -0.024 0.66" size="0.006" material="steel" contype="0" conaffinity="0" />
+      <geom name="door_1" type="box" pos="-0.161 0.139 0.43" size="0.005 0.134 0.29" material="worktop" contype="0" conaffinity="0" />
+      <geom name="pull_1" type="cylinder" fromto="-0.172 0.024 0.56 -0.172 0.024 0.66" size="0.006" material="steel" contype="0" conaffinity="0" />
+      <geom name="station_nameplate" type="mesh" mesh="station_nameplate" material="station_nameplate" pos="-0.1665 0.175 0.64" conaffinity="0" contype="0" />
+      <geom name="station_notice" type="mesh" mesh="station_notice" material="station_notice" pos="-0.1665 -0.13 0.63" conaffinity="0" contype="0" />
+      <geom name="estop_guard_0" type="box" pos="-0.17 0.205 0.505" size="0.008 0.036 0.036" material="safety_yellow" contype="0" conaffinity="0" />
+      <geom name="estop_stem_0" type="cylinder" fromto="-0.178 0.205 0.505 -0.19 0.205 0.505" size="0.012" material="graphite" contype="0" conaffinity="0" />
+      <geom name="estop_head_0" type="cylinder" fromto="-0.19 0.205 0.505 -0.206 0.205 0.505" size="0.021" material="stop_red" contype="0" conaffinity="0" />
+      <geom name="estop_guard_1" type="box" pos="-0.17 0.205 0.325" size="0.008 0.036 0.036" material="safety_yellow" contype="0" conaffinity="0" />
+      <geom name="estop_stem_1" type="cylinder" fromto="-0.178 0.205 0.325 -0.19 0.205 0.325" size="0.012" material="graphite" contype="0" conaffinity="0" />
+      <geom name="estop_head_1" type="cylinder" fromto="-0.19 0.205 0.325 -0.206 0.205 0.325" size="0.021" material="stop_red" contype="0" conaffinity="0" />
+      <geom name="reset_button" type="cylinder" fromto="-0.166 0.205 0.415 -0.176 0.205 0.415" size="0.011" material="button_white" contype="0" conaffinity="0" />
       <geom name="bench" type="box" pos="0.01 0 0.752" size="0.212 0.303 0.014" material="worktop" contype="1" conaffinity="1" />
-      <geom name="display_base" type="box" pos="0.073 -0.032 0.776" size="0.055 0.095 0.007" material="graphite" contype="0" conaffinity="0" />
-      <geom name="display_stem" type="box" pos="0.117 -0.032 0.88" size="0.013 0.018 0.1" material="steel" contype="0" conaffinity="0" />
-      <body name="terminal_panel" pos=".115 -.032 1.085" quat=".997564 0 .069756 0">
-        <geom name="panel" type="box" pos="0 0 0" size="0.012 0.207 0.135" material="graphite" contype="1" conaffinity="1" />
-        <geom name="dispensary_screen" type="mesh" mesh="dispensary_screen" material="dispensary_screen" pos="-0.0122 0 0.003" conaffinity="0" contype="0" />
+      <geom name="tower_back" type="box" pos="0.16 0 1.3" size="0.033 0.278 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_cheek_0" type="box" pos="0.035 -0.272 1.3" size="0.158 0.006 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_cheek_1" type="box" pos="0.035 0.272 1.3" size="0.158 0.006 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_hood" type="box" pos="0.035 0 1.849" size="0.17 0.286 0.015" material="worktop" contype="0" conaffinity="0" />
+      <geom name="hood_lip" type="box" pos="-0.131 0 1.822" size="0.004 0.278 0.012" material="powder" contype="0" conaffinity="0" />
+      <geom name="status_lamp" type="box" pos="-0.124 0.255 1.8" size="0.004 0.01 0.006" material="status_green" contype="0" conaffinity="0" />
+      <geom name="bracket" type="box" pos="0.118 0 1.4" size="0.01 0.05 0.06" material="steel" contype="0" conaffinity="0" />
+      <body name="terminal_panel" pos=".080 0 1.40" quat=".996195 0 .087156 0">
+        <geom name="panel" type="box" pos="0 0 0" size="0.016 0.25 0.16" material="graphite" contype="1" conaffinity="1" />
+        <geom name="dispensary_screen" type="mesh" mesh="dispensary_screen" material="dispensary_screen" pos="-0.0162 0 0.004" conaffinity="0" contype="0" />
       </body>
-      <geom name="keyboard" type="box" pos="-0.091 -0.02 0.778" size="0.048 0.159 0.006" material="graphite" contype="0" conaffinity="0" />
-      <geom name="key_0_0" type="box" pos="-0.126 -0.16 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_1" type="box" pos="-0.126 -0.137 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_2" type="box" pos="-0.126 -0.114 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_3" type="box" pos="-0.126 -0.091 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_4" type="box" pos="-0.126 -0.068 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_5" type="box" pos="-0.126 -0.045 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_6" type="box" pos="-0.126 -0.022 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_7" type="box" pos="-0.126 0.001 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_8" type="box" pos="-0.126 0.024 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_9" type="box" pos="-0.126 0.047 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_10" type="box" pos="-0.126 0.07 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_11" type="box" pos="-0.126 0.093 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_0_12" type="box" pos="-0.126 0.116 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_0" type="box" pos="-0.105 -0.16 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_1" type="box" pos="-0.105 -0.137 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_2" type="box" pos="-0.105 -0.114 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_3" type="box" pos="-0.105 -0.091 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_4" type="box" pos="-0.105 -0.068 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_5" type="box" pos="-0.105 -0.045 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_6" type="box" pos="-0.105 -0.022 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_7" type="box" pos="-0.105 0.001 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_8" type="box" pos="-0.105 0.024 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_9" type="box" pos="-0.105 0.047 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_10" type="box" pos="-0.105 0.07 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_11" type="box" pos="-0.105 0.093 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_1_12" type="box" pos="-0.105 0.116 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_0" type="box" pos="-0.084 -0.16 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_1" type="box" pos="-0.084 -0.137 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_2" type="box" pos="-0.084 -0.114 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_3" type="box" pos="-0.084 -0.091 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_4" type="box" pos="-0.084 -0.068 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_5" type="box" pos="-0.084 -0.045 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_6" type="box" pos="-0.084 -0.022 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_7" type="box" pos="-0.084 0.001 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_8" type="box" pos="-0.084 0.024 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_9" type="box" pos="-0.084 0.047 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_10" type="box" pos="-0.084 0.07 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_11" type="box" pos="-0.084 0.093 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_2_12" type="box" pos="-0.084 0.116 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_0" type="box" pos="-0.063 -0.16 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_1" type="box" pos="-0.063 -0.137 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_2" type="box" pos="-0.063 -0.114 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_3" type="box" pos="-0.063 -0.091 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_4" type="box" pos="-0.063 -0.068 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_5" type="box" pos="-0.063 -0.045 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_6" type="box" pos="-0.063 -0.022 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_7" type="box" pos="-0.063 0.001 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_8" type="box" pos="-0.063 0.024 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_9" type="box" pos="-0.063 0.047 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_10" type="box" pos="-0.063 0.07 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_11" type="box" pos="-0.063 0.093 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
-      <geom name="key_3_12" type="box" pos="-0.063 0.116 0.786" size="0.008 0.009 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="keyboard" type="box" pos="-0.091 0.12 0.774" size="0.06 0.14 0.008" material="graphite" contype="0" conaffinity="0" />
+      <geom name="key_0_0" type="box" pos="-0.136 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_1" type="box" pos="-0.136 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_2" type="box" pos="-0.136 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_3" type="box" pos="-0.136 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_4" type="box" pos="-0.136 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_5" type="box" pos="-0.136 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_6" type="box" pos="-0.136 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_7" type="box" pos="-0.136 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_8" type="box" pos="-0.136 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_9" type="box" pos="-0.136 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_10" type="box" pos="-0.136 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_11" type="box" pos="-0.136 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_0" type="box" pos="-0.11 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_1" type="box" pos="-0.11 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_2" type="box" pos="-0.11 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_3" type="box" pos="-0.11 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_4" type="box" pos="-0.11 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_5" type="box" pos="-0.11 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_6" type="box" pos="-0.11 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_7" type="box" pos="-0.11 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_8" type="box" pos="-0.11 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_9" type="box" pos="-0.11 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_10" type="box" pos="-0.11 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_11" type="box" pos="-0.11 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_0" type="box" pos="-0.084 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_1" type="box" pos="-0.084 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_2" type="box" pos="-0.084 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_3" type="box" pos="-0.084 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_4" type="box" pos="-0.084 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_5" type="box" pos="-0.084 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_6" type="box" pos="-0.084 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_7" type="box" pos="-0.084 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_8" type="box" pos="-0.084 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_9" type="box" pos="-0.084 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_10" type="box" pos="-0.084 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_11" type="box" pos="-0.084 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_0" type="box" pos="-0.058 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_1" type="box" pos="-0.058 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_2" type="box" pos="-0.058 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_3" type="box" pos="-0.058 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_4" type="box" pos="-0.058 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_5" type="box" pos="-0.058 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_6" type="box" pos="-0.058 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_7" type="box" pos="-0.058 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_8" type="box" pos="-0.058 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_9" type="box" pos="-0.058 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_10" type="box" pos="-0.058 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_11" type="box" pos="-0.058 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="chute_slat_0" type="box" pos="-0.165 -0.155 0.792" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_0" type="box" pos="-0.145 -0.155 0.778" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_1" type="box" pos="-0.119 -0.155 0.822" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_1" type="box" pos="-0.099 -0.155 0.808" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_2" type="box" pos="-0.073 -0.155 0.852" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_2" type="box" pos="-0.053 -0.155 0.838" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_3" type="box" pos="-0.027 -0.155 0.882" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_3" type="box" pos="-0.007 -0.155 0.868" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_4" type="box" pos="0.019 -0.155 0.912" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_4" type="box" pos="0.039 -0.155 0.898" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_5" type="box" pos="0.065 -0.155 0.942" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_5" type="box" pos="0.085 -0.155 0.928" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_side_0" type="box" pos="-0.05 -0.268 0.86" size="0.15 0.005 0.03" material="enclosure" contype="0" conaffinity="0" quat="0.9588197 0 -0.2840153 0" />
+      <geom name="chute_side_1" type="box" pos="-0.05 -0.042 0.86" size="0.15 0.005 0.03" material="enclosure" contype="0" conaffinity="0" quat="0.9588197 0 -0.2840153 0" />
     </body>
     <frame pos="-.24 1.23 .002" quat=".99863 0 0 -.052336">
       <geom name="sealed_case" type="box" pos="0 0 0.11" size="0.228 0.246 0.11" material="corrugated_dark" contype="0" conaffinity="0" />
@@ -1178,15 +1295,64 @@
         <geom name="receiving_ticket" type="mesh" mesh="receiving_ticket" material="receiving_ticket" pos="0 0 0" conaffinity="0" contype="0" />
       </frame>
     </frame>
-    <geom name="ceiling_panel_0" type="box" pos="0.24 -1.55 2.78" size="0.15 0.56 0.019" material="powder" contype="0" conaffinity="0" />
-    <geom name="ceiling_panel_0_lens" type="box" pos="0.24 -1.55 2.758" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
-    <geom name="ceiling_panel_1" type="box" pos="0.24 0.06 2.78" size="0.15 0.56 0.019" material="powder" contype="0" conaffinity="0" />
-    <geom name="ceiling_panel_1_lens" type="box" pos="0.24 0.06 2.758" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
-    <geom name="ceiling_panel_2" type="box" pos="0.24 1.67 2.78" size="0.15 0.56 0.019" material="powder" contype="0" conaffinity="0" />
-    <geom name="ceiling_panel_2_lens" type="box" pos="0.24 1.67 2.758" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
-    <light name="aisle_key" pos="-.65 -.68 2.65" dir=".70 .19 -.69" type="directional" diffuse=".65 .65 .65" intensity="145000" specular=".16 .16 .15" castshadow="true" />
-    <light name="aisle_fill" pos="-.4 1.2 2.5" dir=".54 -.42 -.73" type="directional" diffuse=".34 .37 .38" intensity="82000" specular=".06 .06 .07" castshadow="false" />
-    <light name="ceiling_panel_light" pos=".24 .06 2.74" dir="0 0 -1" type="spot" intensity="20000" bulbradius=".16" cutoff="76" castshadow="true" />
+    <frame pos="-0.32 -1.08 0.002" quat=".99619 0 0 .08716">
+      <geom name="bin_carton" type="box" pos="0 0 0.115" size="0.205 0.18 0.115" material="corrugated_dark" contype="1" conaffinity="1" />
+      <geom name="bin_carton_tape" type="box" pos="0 0 0.2305" size="0.022 0.18 0.001" material="packing_tape" contype="0" conaffinity="0" />
+      <geom name="bin_floor" type="box" pos="0 0 0.235" size="0.155 0.145 0.005" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_x_0" type="box" pos="-0.149 0 0.44" size="0.006 0.145 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_y_0" type="box" pos="0 -0.139 0.44" size="0.155 0.006 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="liner_x_0" type="box" pos="-0.157 0 0.624" size="0.002 0.148 0.03" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_y_0" type="box" pos="0 -0.147 0.618" size="0.158 0.002 0.036" material="liner" contype="0" conaffinity="0" />
+      <geom name="bin_wall_x_1" type="box" pos="0.149 0 0.44" size="0.006 0.145 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_y_1" type="box" pos="0 0.139 0.44" size="0.155 0.006 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="liner_x_1" type="box" pos="0.157 0 0.6115" size="0.002 0.148 0.0425" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_y_1" type="box" pos="0 0.147 0.6055" size="0.158 0.002 0.0485" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_0" type="ellipsoid" pos="0 0 0.655" size="0.15 0.14 0.022" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_1" type="ellipsoid" pos="0.05 -0.03 0.655" size="0.09 0.07 0.034" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_2" type="ellipsoid" pos="-0.06 0.045 0.655" size="0.08 0.06 0.028" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_0" type="capsule" fromto="0.159 -0.07 0.58 0.159 -0.07 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_1" type="capsule" fromto="0.159 0.06 0.58 0.159 0.06 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_2" type="capsule" fromto="-0.08 0.149 0.58 -0.08 0.149 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_3" type="capsule" fromto="0.09 -0.149 0.58 0.09 -0.149 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+    </frame>
+    <geom name="wall_south" type="box" pos="-2.4 -3.96 1.48" size="3.5 0.04 1.48" material="room_paint" contype="0" conaffinity="0" />
+    <geom name="wall_west" type="box" pos="-3.2 0 1.48" size="0.04 4 1.48" material="room_paint" contype="0" conaffinity="0" />
+    <geom name="ceiling" type="box" pos="-2.4 0 2.985" size="3.5 4 0.025" material="ceiling_tile" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_0" type="box" pos="0.24 -1.55 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_0_lens" type="box" pos="0.24 -1.55 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_0" pos=".10 -1.55 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="true" />
+    <geom name="ceiling_panel_1" type="box" pos="0.24 0.06 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_1_lens" type="box" pos="0.24 0.06 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_1" pos=".10 0.06 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="true" />
+    <geom name="ceiling_panel_2" type="box" pos="0.24 1.67 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_2_lens" type="box" pos="0.24 1.67 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_2" pos=".10 1.67 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="false" />
+    <geom name="ceiling_panel_3" type="box" pos="-1 -1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_3_lens" type="box" pos="-1 -1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_4" type="box" pos="-1 0 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_4_lens" type="box" pos="-1 0 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_5" type="box" pos="-1 1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_5_lens" type="box" pos="-1 1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_6" type="box" pos="-2.4 -1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_6_lens" type="box" pos="-2.4 -1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_7" type="box" pos="-2.4 0 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_7_lens" type="box" pos="-2.4 0 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_8" type="box" pos="-2.4 1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_8_lens" type="box" pos="-2.4 1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="gi_fill_0" pos="-1.0 -1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_1" pos="-1.0 0.0 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_2" pos="-1.0 1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_3" pos="-2.4 -1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_4" pos="-2.4 0.0 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_5" pos="-2.4 1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_bounce_0" pos="-1.0 -1.2 1.2" dir="0 0 1" type="spot" diffuse=".22 .22 .22" specular="0 0 0" intensity="300000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_bounce_1" pos="-1.0 1.2 1.2" dir="0 0 1" type="spot" diffuse=".22 .22 .22" specular="0 0 0" intensity="300000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_aisle" pos="-1.30 -.30 2.30" dir=".86 .08 -.50" type="spot" diffuse=".34 .34 .34" specular=".04 .04 .04" intensity="200000" cutoff="70" exponent="1" castshadow="false" />
     <camera name="overview" pos="-0.58 -1.46 1.86" xyaxes="0.8103504 -0.5859456 0 0.3077175 0.4255667 0.8510011" fovy="48" />
+    <camera name="review_photo" pos="-0.8 0.72 1.62" xyaxes="-0.5244774 -0.8514244 0 0.3534886 -0.217749 0.9097424" fovy="68" />
+    <camera name="review_south" pos="-0.15 -1.95 1.55" xyaxes="0.9647638 -0.2631174 0 0.06695198 0.2454906 0.9670842" fovy="66" />
+    <camera name="review_north" pos="-0.2 2.05 1.6" xyaxes="-0.9652264 -0.2614155 0 0.06611625 -0.2441216 0.9674881" fovy="66" />
+    <camera name="review_shelf" pos="-1.3 -0.22 1.45" xyaxes="0 -1 0 0.2483754 0 0.9686639" fovy="58" />
+    <camera name="review_top" pos="0.05 -0.2 2.7" xyaxes="-0.2747211 -0.9615239 0 0.9610819 -0.2745948 0.03031985" fovy="84" />
   </worldbody>
 </mujoco>

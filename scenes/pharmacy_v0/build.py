@@ -20,6 +20,10 @@ SLOTS = [[.70,round(CENTRE+(i-2)*.15,3),.76] for i in range(5)]
 def build():
     lib = AssetLibrary()
     scene = ET.Element("mujoco", model="pharmacy_v0")
+    # Same contact model as the store scenes. With MuJoCo's defaults (pyramidal cone, impratio 1)
+    # a medicine box crept down a 16.5-degree slope that statics says it should hold to 25.6 degrees
+    # and tip (rrl.assets.physics; tests/test_asset_physics.py).
+    ET.SubElement(scene, "option", cone="elliptic", impratio="10", noslip_iterations="5")
     assets = ET.SubElement(scene,"asset")
     world = ET.SubElement(scene,"worldbody")
     shopfit.finishes(assets)
@@ -75,8 +79,18 @@ def build():
     half_height = basket_meta["dimensions_m"][2]/2
     shopfit.cart(world,BASKET[:2],BASKET[2]-half_height)
     place("basket","basket",BASKET,dynamic=True)
+    # A white crate of packed orders on the cart's lower tray, as in the deployment photo. The packs
+    # are static: nothing in the task reaches under the cart top.
+    tray_top = .199
+    shopfit.crate(world,BASKET[:2],tray_top)
+    for i,sku in enumerate(("med_07","med_09","med_06","med_11","med_08")):
+        half_z = lib.meta(sku)["dimensions_m"][2]/2
+        place(sku,f"crate_pack_{i}",(round(BASKET[0]-.13+i*.062,4),round(BASKET[1]+(-.01,.012,0,-.015,.008)[i],4),
+                                     tray_top+.006+half_z),yaw=(-4,3,-1,6,-2)[i])
     shopfit.terminal(world,assets)
     shopfit.receiving_cartons(world,assets)
+    shopfit.waste_bin(world,assets,(-.32,-1.08))
+    shopfit.enclosure(world)
     shopfit.illumination(world)
     shopfit.overview(world)
 

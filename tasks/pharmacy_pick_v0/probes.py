@@ -21,6 +21,7 @@ class TossFromOutside(Reference):
 
 class DeclareInFlight(Reference):
     name = "declare_in_flight"
+    SETTLE_S = 0  # declare while the carton is still falling
 
     def release(self, destination):
         # Keep the opening command active throughout the declaration window.
@@ -47,3 +48,10 @@ class DragBasket(Reference):
         point[2] = .605
         yield self.move(point, 0., 0, .28)
         yield self.move(point, 0., 0, .56)
+        # Let go of the rim so the basket drops back flat at its new place. With elliptic-cone
+        # contacts (task 0.3.0) the open gripper otherwise keeps the basket hooked and tilted.
+        # Measured over shelf_01-03: the basket peaks 6-8 cm away and rests 1-4 cm away. On
+        # shelf_02 and shelf_03 the carton stays in the basket region, so only `undisturbed`
+        # catches the drag; on shelf_01 the carton also leaves the region. solutions.yaml runs
+        # this probe on shelf_02.
+        yield self.move(point + [0., .03, .16], 0., 0, .5)

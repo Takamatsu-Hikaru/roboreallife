@@ -11,7 +11,8 @@ scenes:
   - id: pharmacy
     title: 药店取药
     real: [refs/pharmacy]
-    sim: [panorama/pharmacy_pick_v0]
+    sim: [quality/pharmacy_v0, panorama/pharmacy_pick_v0]
+    notes: docs/refs/pharmacy-reference.md
   - id: parcel
     title: 快递站供件
     real: [refs/parcel]

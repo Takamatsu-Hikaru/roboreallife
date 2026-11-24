@@ -16,20 +16,65 @@ def label(draw, pos, text, size, ink, bold=False):
 
 
 def screen():
-    image = Image.new("RGB", (640, 390), "#edf2ed")
+    # Order-picking grid like the one on the deployment photo: a dense table whose pending rows are
+    # highlighted green, a title bar and a status strip with action buttons.
+    rng = np.random.default_rng(7)
+    width, height = 960, 580
+    image = Image.new("RGB", (width, height), "#f4f6f3")
     d = ImageDraw.Draw(image)
-    d.rectangle((0, 0, 640, 53), fill="#266e68")
-    label(d, (18, 13), "门店配药工作台", 26, "white", True)
-    label(d, (487, 21), "DISPENSARY   01", 14, "#c6e5dd")
-    label(d, (20, 75), "货位库存", 19, "#264b48", True)
-    for col, title in zip((24, 124, 348, 479), ("货位", "品类", "在库数量", "状态")):
-        label(d, (col, 116), title, 16, "#395f5b")
-    for row, kind in enumerate(("胶囊剂", "片剂", "冲剂", "含片", "口服制剂", "颗粒剂")):
-        y = 145 + row*34
-        d.rectangle((14, y, 624, y+31), fill="#deeddf" if row % 2 else "#f8faf4")
-        for col, text in zip((24, 124, 367, 479), (f"B{2+row:02d}", kind, str(24-row*2), "已登记")):
-            label(d, (col, y+8), text, 14, "#2d5651")
+    d.rectangle((0, 0, width, 34), fill="#2f5d8a")
+    label(d, (12, 6), "门店订单拣药   ·   B 区货架", 18, "white", True)
+    label(d, (760, 9), "工位 01   14:26", 14, "#d6e4f2")
+    columns = (0, 62, 190, 420, 540, 640, 760, 960)
+    titles = ("序号", "订单号", "品名规格", "货位", "数量", "状态", "复核")
+    d.rectangle((0, 38, width, 62), fill="#dfe5e3")
+    for x, title in zip(columns, titles):
+        label(d, (x+6, 42), title, 14, "#3a4746", True)
+    names = ("星苓胶囊 0.25g", "晴露颗粒 10g", "橙穗胶囊 0.3g", "白棠片 0.5g", "青柚含片", "夏萤冲剂 6g",
+             "温宁口服液 10mL", "鹿禾片 0.3g")
+    for row in range(18):
+        y = 64 + row*24
+        pending = row < 11 and row % 4 != 3
+        fill = ("#9fdc8f" if row % 2 else "#b4e6a5") if pending else ("#ffffff" if row % 2 else "#f3f5f2")
+        d.rectangle((0, y, width, y+23), fill=fill)
+        cells = (str(row+1), f"R{2611240+int(rng.integers(100, 999))}", names[int(rng.integers(len(names)))],
+                 f"B-0{int(rng.integers(1, 4))}-{int(rng.integers(1, 6))}{int(rng.integers(1, 8))}",
+                 str(int(rng.integers(1, 4))), "待拣" if pending else "已拣", "" if pending else "已复核")
+        for x, text in zip(columns, cells):
+            label(d, (x+6, y+4), text, 13, "#24412a" if pending else "#4b5653")
+        for x in columns[1:-1]:
+            d.line((x, y, x, y+23), fill="#c8d0cc")
+    d.rectangle((0, 500, width, height), fill="#e6eae8")
+    for i, (text, colour) in enumerate((("确认出库", "#2f8a4c"), ("打印小票", "#3f6f9e"), ("异常上报", "#b0473b"))):
+        d.rounded_rectangle((14+i*150, 514, 150+i*150, 556), 6, fill=colour)
+        label(d, (36+i*150, 524), text, 17, "white", True)
+    label(d, (620, 526), "待拣 9   已拣 9   共 18", 16, "#3a4746")
     image.save(HERE/"terminal.png", optimize=True)
+
+
+def nameplate():
+    image = Image.new("RGB", (352, 232), "#e9ebe8")
+    d = ImageDraw.Draw(image)
+    d.rectangle((0, 0, 351, 231), outline="#8c9290", width=4)
+    label(d, (16, 12), "智能配药工作站", 26, "#232a28", True)
+    for i, (key, value) in enumerate((("型号", "RX-DS200"), ("电源", "AC 220V 50Hz"), ("功率", "350 W"),
+                                      ("编号", "2611-0237"))):
+        label(d, (18, 60+i*36), key, 18, "#4b5250")
+        label(d, (98, 60+i*36), value, 18, "#232a28")
+    d.rectangle((262, 170, 336, 218), outline="#232a28", width=3)
+    label(d, (275, 180), "CCC", 20, "#232a28", True)
+    image.save(HERE/"nameplate.png", optimize=True)
+
+
+def notice():
+    image = Image.new("RGB", (420, 300), "#fbfbf8")
+    d = ImageDraw.Draw(image)
+    d.rectangle((0, 0, 419, 52), fill="#c6372d")
+    label(d, (18, 9), "设备使用须知", 28, "white", True)
+    for i, line in enumerate(("1. 拣药前核对订单号与品名规格", "2. 出药口有药品时请勿伸手", "3. 异常时按下红色急停按钮",
+                              "4. 每日营业结束后清洁台面")):
+        label(d, (18, 72+i*52), line, 20, "#2b2f2e")
+    image.save(HERE/"notice.png", optimize=True)
 
 
 def headers():
@@ -75,5 +120,7 @@ def receiving_print():
 
 if __name__ == "__main__":
     screen()
+    nameplate()
+    notice()
     headers()
     receiving_print()

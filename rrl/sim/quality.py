@@ -102,6 +102,25 @@ def _mesh_arrays(model, mesh):
     return vertices, faces.astype(np.uint32), normals, texcoords
 
 
+def _ellipsoid_arrays(semi_axes, rings=16, segments=32):
+    """UV-sphere mesh scaled to the semi-axes. Mitsuba spheres reject non-uniform scales."""
+    theta = np.linspace(0, np.pi, rings + 1)[:, None]
+    phi = np.linspace(0, 2 * np.pi, segments + 1)[None, :]
+    unit = np.stack([np.sin(theta) * np.cos(phi), np.sin(theta) * np.sin(phi),
+                     np.cos(theta) * np.ones_like(phi)], -1).reshape(-1, 3)
+    axes = np.asarray(semi_axes, float)
+    normals = unit / axes
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    row = segments + 1
+    quads = [(r * row + s, (r + 1) * row + s, (r + 1) * row + s + 1, r * row + s + 1)
+             for r in range(rings) for s in range(segments)]
+    # The pole rows collapse to one point; drop their zero-area triangles (NaN shading frames).
+    faces = np.array([tri for i, (a, b, c, d) in enumerate(quads)
+                      for tri, keep in (((a, b, c), i < (rings - 1) * segments), ((a, c, d), i >= segments))
+                      if keep], dtype=np.uint32)
+    return unit * axes, faces, normals, None
+
+
 def _mesh_shape(mi, name, arrays, bsdf, emitter=None, position=None, rotation=None):
     vertices, faces, normals, uv = arrays
     if position is not None:
@@ -130,7 +149,12 @@ def _add_geometry(mi, scene, model, data):
     # Visual geoms: group 2, plus pure decoration in groups 0-1 that never collides (e.g. printed
     # tags built as scene meshes). Collision geoms (group 3, or colliding ones) are never drawn.
     decoration = (model.geom_group < 2) & (model.geom_contype == 0) & (model.geom_conaffinity == 0)
-    for geom in np.flatnonzero((model.geom_group == 2) | decoration):
+    # Scene-built fixtures whose one box is both the look and the contact (pharmacy cart top,
+    # terminal cabinet, bin) carry a material; pure collision proxies do not. The environment's
+    # ground plane is excluded: rooms draw their own floor.
+    fixture = ((model.geom_group < 2) & (model.geom_matid >= 0)
+               & (model.geom_type != _GEOM.mjGEOM_PLANE))
+    for geom in np.flatnonzero((model.geom_group == 2) | decoration | fixture):
         material = int(model.geom_matid[geom])
         rgba = _rgba(model, geom, material)
         if rgba[3] <= 0:
@@ -184,6 +208,15 @@ def _add_geometry(mi, scene, model, data):
         elif kind == _GEOM.mjGEOM_SPHERE:
             scene[name] = {"type": "sphere", **surface,
                            "center": position.tolist(), "radius": float(size[0])}
+        elif kind == _GEOM.mjGEOM_ELLIPSOID:
+            scene[name] = _mesh_shape(mi, name, _ellipsoid_arrays(size), bsdf, emitter, position, rotation)
+        elif kind == _GEOM.mjGEOM_CAPSULE:
+            radius, half_length = map(float, size[:2])
+            axis = rotation[:, 2] * half_length
+            scene[name] = {"type": "cylinder", "p0": (position - axis).tolist(),
+                           "p1": (position + axis).tolist(), "radius": radius, **surface}
+            for end, centre in (("_top", position + axis), ("_bottom", position - axis)):
+                scene[name + end] = {"type": "sphere", **surface, "center": centre.tolist(), "radius": radius}
         else:
             raise ValueError(f"unsupported visual geom {model.geom(geom).name or geom}: type {kind}")
 
@@ -191,7 +224,8 @@ def _add_geometry(mi, scene, model, data):
 def _add_lights(mi, scene, model, data):
     physical = np.any(model.light_intensity > 0)
     for i, kind in enumerate(model.light_type):
-        if not model.light_active[i]:
+        # "gi_" lights stand in for indirect light in the rasteriser; path tracing computes it.
+        if not model.light_active[i] or model.light(i).name.startswith("gi_"):
             continue
         intensity = model.light_intensity[i] if physical else 80000 / model.nlight
         rgb = model.light_diffuse[i] * (float(intensity) * _EXPOSURE)

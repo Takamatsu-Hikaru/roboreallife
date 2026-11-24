@@ -9,9 +9,18 @@ def numbers(values):
     return " ".join(f"{value:.7g}" for value in values)
 
 
-def box(parent, name, pos, half, material, *, collision=False):
-    return ET.SubElement(parent, "geom", name=name, type="box", pos=numbers(pos), size=numbers(half),
+def box(parent, name, pos, half, material, *, collision=False, quat=None):
+    geom = ET.SubElement(parent, "geom", name=name, type="box", pos=numbers(pos), size=numbers(half),
                          material=material, contype=str(int(collision)), conaffinity=str(int(collision)))
+    if quat is not None:
+        geom.set("quat", numbers(quat))
+    return geom
+
+
+def pitch_y(degrees):
+    """Rotation about +Y that lifts local +X towards +Z by `degrees`."""
+    half = np.radians(-degrees)/2
+    return (np.cos(half), 0, np.sin(half), 0)
 
 
 def tube(parent, name, start, end, radius, material):
@@ -25,9 +34,21 @@ def finishes(asset):
         ("caster", (.085,.10,.105), .8, 0), ("worktop", (.85,.87,.83), .49, .08),
         ("graphite", (.085,.097,.101), .38, .22), ("keycap", (.18,.19,.19), .62, 0),
         ("mint", (.14,.36,.31), .57, .05), ("diffuser", (.98,.98,.94), .74, .01),
+        # Dispensing-station and back-of-shop finishes matched to the deployment photo.
+        ("enclosure", (.90,.91,.89), .46, .05), ("safety_yellow", (.93,.70,.06), .42, 0),
+        ("stop_red", (.78,.06,.05), .30, 0), ("button_white", (.93,.93,.91), .35, 0),
+        ("status_green", (.20,.95,.55), .2, 0), ("bin_black", (.035,.037,.04), .72, 0),
+        ("liner", (.03,.032,.035), .55, 0), ("crate_white", (.94,.95,.94), .52, 0),
+        ("ceiling_tile", (.93,.94,.92), .9, 0),
     ):
         ET.SubElement(asset, "material", name=name, rgba=numbers((*rgb,1)),
                       roughness=str(rough), metallic=str(metal))
+    # Fast-renderer (OpenGL) terms: the classic default specular .5 turns black plastic into mirrors,
+    # and the luminaire lenses glow.
+    for material in asset.iter("material"):
+        extra = {"bin_black": dict(specular=".08", shininess=".15"), "liner": dict(specular=".18", shininess=".35"),
+                 "diffuser": dict(emission=".9"), "ceiling_tile": dict(specular=".02")}.get(material.get("name"))
+        material.attrib.update(extra or {})
 
 
 def graphic(body, assets, name, pos, width, height, file):
@@ -36,8 +57,10 @@ def graphic(body, assets, name, pos, width, height, file):
     w, h = width/2, height/2
     vertices = [(x,y,z) for x in (0,.002) for y,z in ((w,-h),(-w,-h),(-w,h),(w,h))]
     faces = "0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0"
+    # The back face's UVs sit 0.001 off the front's so no side triangle has zero UV area; the path
+    # tracer derives surface tangents from UVs and returned NaN (black speckles) on those sides.
     ET.SubElement(assets, "mesh", name=name, vertex=numbers(np.ravel(vertices)), face=faces,
-                  texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0")
+                  texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001")
     ET.SubElement(assets, "texture", name=name, type="2d", file=file)
     ET.SubElement(assets, "material", name=name, texture=name, roughness=".75", specular=".08")
     ET.SubElement(body, "geom", name=name, type="mesh", mesh=name, material=name, pos=numbers(pos),
@@ -67,22 +90,47 @@ def terminal(world, assets):
     # A dispensing terminal on the neighbouring bay, outside the picking lane.
     body = ET.SubElement(world, "body", name="terminal", pos=".41 1.00 0")
     box(body,"terminal_foot",(.018,0,.055),(.149,.245,.055),"graphite")
-    box(body,"cabinet",(.018,0,.419),(.175,.278,.32),"powder",collision=True)
-    for i,z in enumerate((.20,.40,.60)):
-        box(body,f"drawer_{i}",(-.161,0,z),(.005,.267,.095),"worktop")
-        tube(body,f"pull_{i}",(-.177,-.066,z+.055),(-.177,.066,z+.055),.006,"steel")
+    # Reference photo (lead/reference/galbot_pharmacy_photo.png): a tall enclosed dispensing station
+    # with the monitor in an upper recess, a stepped output chute beside the keyboard, and red
+    # mushroom emergency stops on yellow guards low on the front. Collision boxes (cabinet, bench,
+    # panel) keep their footprint; everything else is visual.
+    box(body,"cabinet",(.018,0,.419),(.175,.278,.32),"enclosure",collision=True)
+    for i,y in enumerate((-.139,.139)):
+        box(body,f"door_{i}",(-.161,y,.43),(.005,.134,.29),"worktop")
+        tube(body,f"pull_{i}",(-.172,y-np.sign(y)*.115,.56),(-.172,y-np.sign(y)*.115,.66),.006,"steel")
+    graphic(body,assets,"station_nameplate",(-.1665,.175,.64),.088,.058,"nameplate.png")
+    graphic(body,assets,"station_notice",(-.1665,-.13,.63),.14,.10,"notice.png")
+    # Emergency stops: yellow guard plate, red mushroom head; a white reset button between them.
+    for i,(y,z) in enumerate(((.205,.505),(.205,.325))):
+        box(body,f"estop_guard_{i}",(-.170,y,z),(.008,.036,.036),"safety_yellow")
+        tube(body,f"estop_stem_{i}",(-.178,y,z),(-.190,y,z),.012,"graphite")
+        tube(body,f"estop_head_{i}",(-.190,y,z),(-.206,y,z),.021,"stop_red")
+    tube(body,"reset_button",(-.166,.205,.415),(-.176,.205,.415),.011,"button_white")
     box(body,"bench",(.010,0,.752),(.212,.303,.014),"worktop",collision=True)
-    box(body,"display_base",(.073,-.032,.776),(.055,.095,.007),"graphite")
-    box(body,"display_stem",(.117,-.032,.88),(.013,.018,.100),"steel")
-    monitor = ET.SubElement(body,"body",name="terminal_panel",pos=".115 -.032 1.085",
-                            quat=".997564 0 .069756 0")
-    box(monitor,"panel",(0,0,0),(.012,.207,.135),"graphite",collision=True)
-    graphic(monitor,assets,"dispensary_screen",(-.0122,0,.003),.39,.242,"terminal.png")
-    box(body,"keyboard",(-.091,-.02,.778),(.048,.159,.006),"graphite")
+    # Upper recess: back column, two cheeks and a hood.
+    box(body,"tower_back",(.160,0,1.30),(.033,.278,.534),"enclosure")
+    for i,y in enumerate((-.272,.272)):
+        box(body,f"tower_cheek_{i}",(.035,y,1.30),(.158,.006,.534),"enclosure")
+    box(body,"tower_hood",(.035,0,1.849),(.170,.286,.015),"worktop")
+    box(body,"hood_lip",(-.131,0,1.822),(.004,.278,.012),"powder")
+    box(body,"status_lamp",(-.124,.255,1.80),(.004,.010,.006),"status_green")
+    box(body,"bracket",(.118,0,1.40),(.010,.05,.06),"steel")
+    monitor = ET.SubElement(body,"body",name="terminal_panel",pos=".080 0 1.40",
+                            quat=".996195 0 .087156 0")
+    box(monitor,"panel",(0,0,0),(.016,.250,.160),"graphite",collision=True)
+    graphic(monitor,assets,"dispensary_screen",(-.0162,0,.004),.476,.290,"terminal.png")
+    # Keyboard on the far half of the bench, stepped output chute on the half facing the robot.
+    box(body,"keyboard",(-.091,.12,.774),(.060,.140,.008),"graphite")
     for row in range(4):
-        for col in range(13):
-            box(body,f"key_{row}_{col}",(-.126+row*.021,-.16+col*.023,.786),
-                (.008,.009,.003),"keycap")
+        for col in range(12):
+            box(body,f"key_{row}_{col}",(-.136+row*.026,.008+col*.0205,.784),
+                (.010,.0085,.003),"keycap")
+    ramp = 33
+    for i in range(6):
+        box(body,f"chute_slat_{i}",(-.165+i*.046,-.155,.792+i*.030),(.021,.108,.005),"graphite")
+        box(body,f"chute_riser_{i}",(-.145+i*.046,-.155,.778+i*.030),(.003,.108,.014),"powder")
+    for i,y in enumerate((-.268,-.042)):
+        box(body,f"chute_side_{i}",(-.050,y,.860),(.150,.005,.030),"enclosure",quat=pitch_y(ramp))
 
 
 def receiving_cartons(world, assets):
@@ -128,27 +176,101 @@ def receiving_cartons(world, assets):
     graphic(label_face,assets,"receiving_ticket",(0,0,0),.172,.094,"receiving-label.png")
 
 
+def waste_bin(world, assets, centre):
+    # Black square bin with a glossy liner folded over the rim, standing on a sealed carton
+    # (reference photo, right of the robot).
+    area = ET.SubElement(world,"frame",pos=numbers((*centre,.002)),quat=".99619 0 0 .08716")
+    box(area,"bin_carton",(0,0,.115),(.205,.180,.115),"corrugated_dark",collision=True)
+    box(area,"bin_carton_tape",(0,0,.2305),(.022,.180,.001),"packing_tape")
+    base, height, hx, hy, wall = .23, .42, .155, .145, .006
+    box(area,"bin_floor",(0,0,base+.005),(hx,hy,.005),"bin_black",collision=True)
+    for i,sign in enumerate((-1,1)):
+        box(area,f"bin_wall_x_{i}",(sign*(hx-wall),0,base+height/2),(wall,hy,height/2),"bin_black",collision=True)
+        box(area,f"bin_wall_y_{i}",(0,sign*(hy-wall),base+height/2),(hx,wall,height/2),"bin_black",collision=True)
+        # Liner turned down over the rim, hanging unevenly.
+        drop = (.060,.085)[i]
+        box(area,f"liner_x_{i}",(sign*(hx+.002),0,base+height-drop/2+.004),(.002,hy+.003,drop/2),"liner")
+        box(area,f"liner_y_{i}",(0,sign*(hy+.002),base+height-(drop+.012)/2+.004),(hx+.003,.002,(drop+.012)/2),"liner")
+    top = base+height
+    # Bunched bag above the rim and folds in the turn-down.
+    for i,(x,y,sx,sy,sz) in enumerate(((0,0,.150,.140,.022),(.05,-.03,.09,.07,.034),(-.06,.045,.08,.06,.028))):
+        ET.SubElement(area,"geom",name=f"liner_bunch_{i}",type="ellipsoid",pos=numbers((x,y,top+.005)),
+                      size=numbers((sx,sy,sz)),material="liner",contype="0",conaffinity="0")
+    for i,(x,y) in enumerate(((hx+.004,-.07),(hx+.004,.06),(-.08,hy+.004),(.09,-(hy+.004)))):
+        ET.SubElement(area,"geom",name=f"liner_fold_{i}",type="capsule",
+                      fromto=numbers((x,y,top-.07,x,y,top+.002)),size=".008",material="liner",
+                      contype="0",conaffinity="0")
+
+
+def crate(world, centre, floor):
+    """White ventilated plastic crate on the cart's lower tray (reference photo, lower left)."""
+    x0, y0 = centre
+    hx, hy, height, bar = .185, .135, .130, .004
+    box(world,"crate_floor",(x0,y0,floor+.003),(hx,hy,.003),"crate_white")
+    for i,z in enumerate((.010,.048,.086,.124)):
+        thick = .007 if i == 3 else .004
+        for j,sign in enumerate((-1,1)):
+            box(world,f"crate_rail_x_{i}_{j}",(x0+sign*hx,y0,floor+z),(bar,hy,thick),"crate_white")
+            box(world,f"crate_rail_y_{i}_{j}",(x0,y0+sign*hy,floor+z),(hx,bar,thick),"crate_white")
+    for j,sign in enumerate((-1,1)):
+        for k,y in enumerate(np.linspace(-hy,hy,9)):
+            box(world,f"crate_post_x_{j}_{k}",(x0+sign*hx,y0+y,floor+height/2),(bar,.003,height/2),"crate_white")
+        for k,x in enumerate(np.linspace(-hx,hx,12)):
+            box(world,f"crate_post_y_{j}_{k}",(x0+x,y0+sign*hy,floor+height/2),(.003,bar,height/2),"crate_white")
+
+
+def enclosure(world):
+    # The room asset has two walls. Close the other two sides and add a ceiling so review cameras
+    # and the path tracer never see past the shop. Visual only; nothing reaches them.
+    box(world,"wall_south",(-2.40,-3.96,1.48),(3.50,.04,1.48),"room_paint")
+    box(world,"wall_west",(-3.20,0,1.48),(.04,4.0,1.48),"room_paint")
+    box(world,"ceiling",(-2.40,0,2.985),(3.50,4.0,.025),"ceiling_tile")
+
+
 def illumination(world):
-    for i,y in enumerate((-1.55,.06,1.67)):
-        box(world,f"ceiling_panel_{i}",(.24,y,2.78),(.15,.56,.019),"powder")
-        box(world,f"ceiling_panel_{i}_lens",(.24,y,2.758),(.13,.54,.003),"diffuser")
-    # Soft ceiling light from the aisle illuminates the front artwork on the packs.
-    ET.SubElement(world,"light",name="aisle_key",pos="-.65 -.68 2.65",dir=".70 .19 -.69",
-                  type="directional",diffuse=".65 .65 .65",intensity="145000",
-                  specular=".16 .16 .15",castshadow="true")
-    ET.SubElement(world,"light",name="aisle_fill",pos="-.4 1.2 2.5",dir=".54 -.42 -.73",
-                  type="directional",diffuse=".34 .37 .38",intensity="82000",
-                  specular=".06 .06 .07",castshadow="false")
-    ET.SubElement(world,"light",name="ceiling_panel_light",pos=".24 .06 2.74",dir="0 0 -1",
-                  type="spot",intensity="20000",bulbradius=".16",cutoff="76",castshadow="true")
+    # Recessed panel luminaires (cool white, about 4500 K as in the photo): three over the aisle and
+    # six over the rest of the shop. Their lenses glow, which the path tracer treats as area lights.
+    # The aisle panels also get a shadow-casting spot each. No directional lights: the ceiling
+    # would block them.
+    rest = ((-1.0,-1.6),(-1.0,0.),(-1.0,1.6),(-2.4,-1.6),(-2.4,0.),(-2.4,1.6))
+    for i,(x,y) in enumerate([(.24,-1.55),(.24,.06),(.24,1.67),*rest]):
+        box(world,f"ceiling_panel_{i}",(x,y,2.945),(.15,.56,.015),"powder")
+        box(world,f"ceiling_panel_{i}_lens",(x,y,2.928),(.13,.54,.003),"diffuser")
+        if i < 3:
+            ET.SubElement(world,"light",name=f"panel_light_{i}",pos=f".10 {y} 2.90",dir="0.25 0 -1",
+                          type="spot",diffuse=".50 .51 .52",specular=".10 .10 .10",intensity="260000",
+                          cutoff="80",exponent="2",bulbradius=".28",castshadow=str(i < 2).lower())
+    # "gi_" lights exist for the rasteriser only (rrl.sim.quality skips them): Filament neither lets
+    # glowing lenses light the room nor bounces light off the pale walls, floor and shelves.
+    for i,(x,y) in enumerate(rest):
+        ET.SubElement(world,"light",name=f"gi_fill_{i}",pos=f"{x} {y} 2.85",dir="0 0 -1",type="spot",
+                      diffuse=".40 .40 .41",specular="0 0 0",intensity="150000",cutoff="88",exponent="1",
+                      castshadow="false")
+    for i,y in enumerate((-1.2,1.2)):
+        ET.SubElement(world,"light",name=f"gi_bounce_{i}",pos=f"-1.0 {y} 1.2",dir="0 0 1",type="spot",
+                      diffuse=".22 .22 .22",specular="0 0 0",intensity="300000",cutoff="88",exponent="1",
+                      castshadow="false")
+    ET.SubElement(world,"light",name="gi_aisle",pos="-1.30 -.30 2.30",dir=".86 .08 -.50",type="spot",
+                  diffuse=".34 .34 .34",specular=".04 .04 .04",intensity="200000",cutoff="70",
+                  exponent="1",castshadow="false")
 
 
-def overview(world):
-    eye = np.array([-.58,-1.46,1.86])
-    look = np.array([.36,-.16,.87])
+def camera(world, name, eye, look, fovy):
+    eye, look = np.asarray(eye, float), np.asarray(look, float)
     forward = look-eye
     right = np.cross(forward,[0,0,1])
     right /= np.linalg.norm(right)
     up = np.cross(right,forward)
     up /= np.linalg.norm(up)
-    ET.SubElement(world,"camera",name="overview",pos=numbers(eye),xyaxes=numbers((*right,*up)),fovy="48")
+    ET.SubElement(world,"camera",name=name,pos=numbers(eye),xyaxes=numbers((*right,*up)),fovy=str(fovy))
+
+
+def overview(world):
+    camera(world,"overview",(-.58,-1.46,1.86),(.36,-.16,.87),48)
+    # Observer cameras for review only (never given to the subject). tools/panorama renders every
+    # camera whose name starts with "review_". review_photo approximates the deployment photo.
+    camera(world,"review_photo",(-.80,.72,1.62),(.45,-.05,.95),68)
+    camera(world,"review_south",(-.15,-1.95,1.55),(.45,.25,.95),66)
+    camera(world,"review_north",(-.20,2.05,1.60),(.45,-.35,.95),66)
+    camera(world,"review_shelf",(-1.30,-.22,1.45),(.65,-.22,.95),58)
+    camera(world,"review_top",(.05,-.20,2.70),(.12,-.22,.30),84)

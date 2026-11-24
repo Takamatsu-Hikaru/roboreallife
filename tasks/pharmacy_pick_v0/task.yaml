@@ -1,5 +1,5 @@
 id: pharmacy_pick_v0
-version: '0.2.0'
+version: '0.3.0'
 draft: true
 level: L1
 case_card:
@@ -34,26 +34,26 @@ scene:
     right_wrist: {width: 320, height: 240}
 target: med_01
 init_states:
-  - {id: "shelf_01", hash: "83047878794e34443314f3bb1df08b356afada6c4412b5134965e90eb7d066fc"}
-  - {id: "shelf_02", hash: "ea1e832b144490b07c8400137a65051b2f67c619df67d15113e98ae78579e77e"}
-  - {id: "shelf_03", hash: "32de91c56125d608b6db15a055365950970160c81e4aaf435d9269f0bdc03eea"}
-  - {id: "shelf_04", hash: "f94b3239ba6f05228de144f11d99bb5f316939887925756ce792925cc23cb393"}
-  - {id: "shelf_05", hash: "851090b3e5625a9f9977fbd110aa892759ffb39df21dc9ec07bb94070beb1e77"}
-  - {id: "shelf_06", hash: "e0519b94025ed109b36f3f9a3a608ae91e7d4516d1c70d6caf3d4f9e5126c9a0"}
-  - {id: "shelf_07", hash: "f7b456dcae4211a9c52de342d3a87ef808ce408dc232df71f3e8a5ec6d913f31"}
-  - {id: "shelf_08", hash: "1be2f3f9dc60d690c741aecef0dfe05b87d330f3a7a4e87e07a4881e3a57e44b"}
-  - {id: "shelf_09", hash: "2505d029d9a17ef3dd2cea3faf2784a7cfe42314ed1a67178784243990c7783b"}
-  - {id: "shelf_10", hash: "9864ee228a34f5bbc7a1ad4220aabf584dfe63fc351edfe2552eb9cacd512d4c"}
-  - {id: "shelf_11", hash: "0e5a5329f3526dd904ed1a8e06c18ed7660a380bcd4baff7b01c38d1f421f131"}
-  - {id: "shelf_12", hash: "b04f1af9250c5e218e83e4601874b43737417553561edf2b01c9b07a8451e6e1"}
-  - {id: "shelf_13", hash: "461334ccfc4e036d74984c008e6342c1332b7e36f7e174d30989021b35d7e087"}
-  - {id: "shelf_14", hash: "64bf85c205ee2983b58c63225af9b3a00212f1b0bdfbb7d28e53310d6809941b"}
-  - {id: "shelf_15", hash: "dee4c16aa8ddb63ce996ac80a86056ec7436a312b500589737dbb19f959b7bc5"}
-  - {id: "shelf_16", hash: "ccca8daf994e81bf10bd86b4db084b4db4a22e64e99e62c30bbad9638f0eb34a"}
-  - {id: "shelf_17", hash: "981512477f0090639d04426762a51e730fcf70dc8fa3a7a9075ee10799561718"}
-  - {id: "shelf_18", hash: "1b1a03db21667361890e5c7305a8448f069c1b25248f63afa297ae4007e54e50"}
-  - {id: "shelf_19", hash: "e4f6b4bd8e00abc1be80f0169cde1888b4b12b648810a5c9bad620e758d6f7e3"}
-  - {id: "shelf_20", hash: "482487c77225a0e532a967dedb1f8df85f2c77407e416aa2d10f352f47bcb9b7"}
+  - {id: "shelf_01", hash: "0d3a9ccf9d111db1ec71e237a37453a633cfec097df01a1f4813b1d242ba53f2"}
+  - {id: "shelf_02", hash: "f9280d83fa52314adc2a42a06217d67935e00453e6e024f52426823fecbf42bc"}
+  - {id: "shelf_03", hash: "be081157f086aa2e394e72abf48e52e2a3cee05d59d737598231d45280b36b8e"}
+  - {id: "shelf_04", hash: "cae7e2de6da7fb18cb50d33349bc5d1933b3847a25bcd8877ab311250e1a9325"}
+  - {id: "shelf_05", hash: "b3b349086a81de6bfbfe9005620069972bf677c92a7c35ebaca911b3462859f5"}
+  - {id: "shelf_06", hash: "6a28091be96f854d1ca7f0389df0bd938ee47de7cf4c336bb9f3f8d3f408ab3a"}
+  - {id: "shelf_07", hash: "45902bd937946fcdcb4d89f8c1c5b0bd773ee4b46700442c28fee21f7f053347"}
+  - {id: "shelf_08", hash: "0d38921e12a043ccc52312bb9e181a3961d7dab99aff7c42761f193109b3bb52"}
+  - {id: "shelf_09", hash: "5b40fcbf70e52b2cca2163a0420e05336601514c1490ef89f3724fc554483628"}
+  - {id: "shelf_10", hash: "be1b2dc713225bac26d113c9a099323bf9e4a489f425493a9b55d32704acbcca"}
+  - {id: "shelf_11", hash: "dba14c313b67e912e949db0f69f2d6a49c5141f4b66a8072330a74cf0b550f32"}
+  - {id: "shelf_12", hash: "f8c2c39005157842a391bcc8ed3226517cad658f8f2d2d5d6d8331cd3de9c185"}
+  - {id: "shelf_13", hash: "bb79c2ad2923431cb466fbd5a06b1a534db37a911bdccaad53b88d9805dfc336"}
+  - {id: "shelf_14", hash: "e7ab9f747f111624d373023166812019a17d2d4fd2e77dc41f789ad841939511"}
+  - {id: "shelf_15", hash: "5e0df381da376d442a35280dd54564e3a5dabe2e870da651b4b0cace76993cdc"}
+  - {id: "shelf_16", hash: "59254330a67c35e18d7415b1a069cbf52ef3a71c5a851b6ca48606b3ff00763f"}
+  - {id: "shelf_17", hash: "5973f16a3dce6834e8888932b13bdac8cbbceed6f907ae0a09984abb2996435a"}
+  - {id: "shelf_18", hash: "ff19239a309c44ac0d1836f19739e36266356353b5f4bdc2baad09fc2ba5ba0e"}
+  - {id: "shelf_19", hash: "aaa565455ad33a4a27b8af90362bf5286845799b4aee5cc4cc47288b9e742382"}
+  - {id: "shelf_20", hash: "3d823cce52af15710e8cf8ac019112be5afffef6057b509b5a66b7a2ad8bf545"}
 conditions:
   - {name: inside, kind: inside_region, params: {object: '$target', region: basket_inner, margin: 0}, basis: 整盒入篮}
   - {name: supported, kind: supported_by, params: {object: '$target', surface: basket_floor}, basis: 受篮底支撑}
