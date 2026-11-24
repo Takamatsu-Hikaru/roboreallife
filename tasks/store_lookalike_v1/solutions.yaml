@@ -1,0 +1,4 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'reference.py:Noop'}
+lookalike: {entrypoint: 'reference.py:Lookalike'}
+lookalike_lane: {entrypoint: 'reference.py:LookalikeLane'}

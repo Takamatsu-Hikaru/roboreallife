@@ -40,9 +40,10 @@ LANES, LANE_W = 7, .088
 # leaves a carried bottle 3.5 cm under the shelf above while it moves in over the dividers.
 BACK = [.22, .52, .82, 1.12, 1.42, 1.72]
 PLATE_T, DIV_H, STOP_H = .010, .028, .075     # low divider strips, as in reference photos 02/19
-# Lane surface: PE slide rails under a PET bottle. tan(7 deg) = 0.123, so mu = 0.10 lets a bottle
-# glide down slowly. Priority makes this friction govern the pair (MuJoCo otherwise takes the max).
-LANE_FRICTION = (.10, .003, .0001)
+# Lane surface: PE slide rails under a PET bottle. tan(7 deg) = 0.123, so mu = 0.11 lets a bottle
+# glide down slowly (about 0.13 m/s^2; with 0.10 it reached the queue fast enough to topple after
+# a robot release). Priority makes this friction govern the pair (MuJoCo otherwise takes the max).
+LANE_FRICTION = (.11, .003, .0001)
 
 
 def bay():

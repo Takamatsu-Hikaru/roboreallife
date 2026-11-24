@@ -1,0 +1,4 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'reference.py:Noop'}
+two_only: {entrypoint: 'reference.py:TwoOnly'}
+mixed: {entrypoint: 'reference.py:Mixed'}

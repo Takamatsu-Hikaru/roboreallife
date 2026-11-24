@@ -1,0 +1,4 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'reference.py:Noop'}
+skip_return: {entrypoint: 'reference.py:SkipReturn'}
+return_to_lane: {entrypoint: 'reference.py:ReturnToLane'}

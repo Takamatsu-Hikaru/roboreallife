@@ -1,0 +1,3 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'reference.py:Noop'}
+stocked_lane: {entrypoint: 'reference.py:StockedLane'}
