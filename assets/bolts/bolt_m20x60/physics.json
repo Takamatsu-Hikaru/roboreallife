@@ -1,0 +1,51 @@
+{
+  "asset": "bolt_m20x60",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "slide",
+    "expected_deg": 24.23,
+    "event": "slide",
+    "at_deg": 24.98,
+    "tip_deg_theory": 30.16,
+    "slide_deg_theory": 24.23,
+    "mu": 0.45,
+    "com_height_m": 0.0298,
+    "downhill_edge_m": 0.0173,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.0385,
+    "mu": 0.45,
+    "far_edge_m": 0.0173,
+    "trials": [
+      {
+        "push_height_m": 0.0154,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.0652,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": null,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": true
+}

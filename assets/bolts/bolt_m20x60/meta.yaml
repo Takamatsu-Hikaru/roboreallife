@@ -1,0 +1,22 @@
+id: bolt_m20x60
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.03464102
+- 0.03
+- 0.0725
+mass_kg: 0.2141
+measurement_basis: ISO 4014 六角头螺栓 M20×60 公称尺寸，质量按钢密度 7850 kg/m³ 计算（螺纹段按 93% 实心）。
+friction:
+- 0.45
+- 0.02
+- 0.0001
+friction_basis: 钢-钢设计接触参数，接触维度 4（含扭转摩擦），未经实测标定。
+origin: geometric centre; head down, shank up (+Z)
+thread: M20
+finish: 发黑
+grasp_z_from_bottom_m: 0.0455
+sha256:
+  model.xml: 87dabf1b568d3f51e54c7f7d89970c417cc456ff331b9b476738b59768daaa8e
+  steel.obj: 8e21ed52b1f99cb44d6f6e5d437e43f138bd6b66dc88b806df6a86e64b34e0bf

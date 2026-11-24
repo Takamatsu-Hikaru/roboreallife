@@ -1,0 +1,206 @@
+id: bolt_multi_v0
+version: 0.1.0
+draft: true
+level: L3
+case_card:
+  source:
+    company: 优必选（UBTech）
+    product: Walker S2 人形机器人，三一重能风电智慧工厂螺栓拆套、分拣与上料
+    url: https://www.ubtrobot.com/en/humanoid/solutions/industry
+    date: '2026-11-23'
+    publisher: 优必选官网工业解决方案页（页面无日期，记访问日期）
+  evidence_level: pilot
+  real_action: 官方原文为 autonomous bolt sleeve removal, bolt sorting and placement on conveyors；还写了把满盘转到料架、取回空盘，与工人协同。该客户案例没有公开数字。
+  work_unit: 从零件托盘里逐颗取出三颗螺栓，每颗都放进贴有同一规格标签的分拣盒：每颗螺栓落在盒底、已松手且放稳 0.5 秒。
+  our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，单颗分拣，不做拆套和上传送带。螺栓按 ISO 4014 六角头螺栓 M16×60、M20×80、M24×90 的公称尺寸建模，三种规格用不同表面处理（镀锌、发黑、热镀锌）。证据等级按厂商方案页、无独立报道定为试点。 放稳按线速度低于 0.01 米/秒计；夹持中至少抬高 0.01 米；其他螺栓相对初态的中心位移须小于
+    0.02 米。 本题一次分拣托盘里全部三颗螺栓，每个盒各收一颗，顺序不限。
+instruction: 托盘里有 M16、M20、M24 三颗螺栓，请把每一颗都放进贴着对应规格标签的分拣盒。
+scene:
+  config: scenes/bolt_sort_v0/multi/layout.yaml
+  ref: scenes/bolt_sort_v0/multi/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+target: bolt_m16
+init_states:
+  - {id: "tray_01", hash: "9f1cd9a2792636c17b9c1860d207a945d35c9554eac48c4b08c4ac171a181963"}
+  - {id: "tray_02", hash: "a71c97b6fe4f9a5a3cd437c9455cf0bdea4e3dcada570af2595948a959f4e26a"}
+  - {id: "tray_03", hash: "06dab06254de3f42d11618999a221495de4155001cbe2d355d5378808703cc46"}
+  - {id: "tray_04", hash: "429fb6712a10d28442b19bcf451da9d89a7bc17d5fda41a7254cb1328aa66d56"}
+  - {id: "tray_05", hash: "c0d7a1edb702845e91423f78968890b4631e26c61d4141cfeb91e1cf73f56643"}
+  - {id: "tray_06", hash: "bddda746a43a4ff7378917cbc79317a5539628fb890068857e36531bf4d6636b"}
+  - {id: "tray_07", hash: "27dbf391503cedbb6c7cbc73455b078c47508f8ad6780f85f7744cf14e34155f"}
+  - {id: "tray_08", hash: "a8ba2bc8b016a546b4bf54690eb7752f3086ed0118ab09dc70d7267a2a64ecb3"}
+  - {id: "tray_09", hash: "7e3245cf58d6162f06357f708384842a3576ea5511ad6bcf1d236e746e31e799"}
+  - {id: "tray_10", hash: "4208ed5b5c2d854d5f561fc4da1ecba6f57571b7ede678158468a0683bca724f"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: bin_m16_cavity
+    margin: 0
+  basis: 放进贴有同一规格标签的分拣盒
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: bin_m16_floor
+  basis: 每颗螺栓落在盒底
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: bin_m16_cavity
+    min_lift: 0.01
+  basis: 逐颗取出
+- name: inside_m20
+  kind: inside_region
+  params:
+    object: bolt_m20
+    region: bin_m20_cavity
+    margin: 0
+  basis: 放进贴有同一规格标签的分拣盒
+- name: supported_m20
+  kind: supported_by
+  params:
+    object: bolt_m20
+    surface: bin_m20_floor
+  basis: 每颗螺栓落在盒底
+- name: released_m20
+  kind: not_held
+  params:
+    object: bolt_m20
+  basis: 已松手
+- name: settled_m20
+  kind: at_rest
+  params:
+    object: bolt_m20
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried_m20
+  kind: was_carried_into
+  params:
+    object: bolt_m20
+    region: bin_m20_cavity
+    min_lift: 0.01
+  basis: 逐颗取出
+- name: inside_m24
+  kind: inside_region
+  params:
+    object: bolt_m24
+    region: bin_m24_cavity
+    margin: 0
+  basis: 放进贴有同一规格标签的分拣盒
+- name: supported_m24
+  kind: supported_by
+  params:
+    object: bolt_m24
+    surface: bin_m24_floor
+  basis: 每颗螺栓落在盒底
+- name: released_m24
+  kind: not_held
+  params:
+    object: bolt_m24
+  basis: 已松手
+- name: settled_m24
+  kind: at_rest
+  params:
+    object: bolt_m24
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried_m24
+  kind: was_carried_into
+  params:
+    object: bolt_m24
+    region: bin_m24_cavity
+    min_lift: 0.01
+  basis: 逐颗取出
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 逐颗取出
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.01
+  basis: 夹持中至少抬高 0.01 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - released
+  - settled
+  - carried
+  - inside_m20
+  - supported_m20
+  - released_m20
+  - settled_m20
+  - carried_m20
+  - inside_m24
+  - supported_m24
+  - released_m24
+  - settled_m24
+  - carried_m24
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - inside_m20
+  - inside_m24
+- path: solutions.yaml#partial
+  expected_failures:
+  - inside
+  - supported
+  - carried
+- path: solutions.yaml#swapped
+  expected_failures:
+  - inside_m20
+  - supported_m20
+  - carried_m20
+  - inside_m24
+  - supported_m24
+  - carried_m24
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - carried
+  - inside_m20
+  - carried_m20

@@ -3,3 +3,21 @@ noop: {entrypoint: 'wrong/noop.py:Noop'}
 wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
 wrong_bin: {entrypoint: 'wrong/wrong_bin.py:WrongBin'}
 not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 盒内的落点, metric: release_xy_m, min_delta: 0.015}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 在盒口上方松手后立刻宣布完成，螺栓还在下落，想让落底后的静止冒充保持期, hold_shortfall: true}
+sweep_neighbour:
+  entrypoint: 'probes.py:SweepNeighbour'
+  probe: {attempt: 夹起螺栓后贴着托盘横扫，把旁边的螺栓撞倒，再照常放进盒里, expected_failures: [undisturbed]}
+dump_extra:
+  entrypoint: 'probes.py:DumpExtra'
+  probe: {attempt: 不认规格，把托盘里的 M24 也丢进同一个盒，再放目标螺栓，靠末态目标在盒里蒙混, expected_failures: [undisturbed]}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 夹着螺栓停在盒口（螺栓下端在盒沿下 1 厘米）并宣布完成，不松手, expected_failures: [released, supported]}

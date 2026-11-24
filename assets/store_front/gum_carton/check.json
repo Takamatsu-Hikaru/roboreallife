@@ -1,0 +1,36 @@
+{
+  "asset": "gum_carton",
+  "version": "1.0.0",
+  "metadata_sha256": "76430b1cbe3603f658de9c0699cc36587fd6aff82c70a84348bcbf14a23d976c",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.20000000298023277,
+      0.2599999904632575,
+      0.1000000014901164
+    ],
+    "collision": [
+      0.2,
+      0.26,
+      0.1
+    ]
+  },
+  "mass_kg": 0.17999999999999997,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 7.601240763314535e-11,
+  "max_angular_rad_s": 4.655088608661087e-09,
+  "max_penetration_m": 1.4569932585211613e-05,
+  "vertical_jitter_m": 4.013456234019941e-14
+}

@@ -1,0 +1,26 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+wrong_slot: {entrypoint: 'wrong/wrong_slot.py:WrongSlot'}
+drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  # 2 cm commanded; the bag settles back ~0.6 cm toward the slot's middle after release (a1 counter_03:
+  # 1.36 cm). There is no more room in the slot (3.35 cm of slack each side, less when it tilts).
+  variant: {dimension: 格内的落点, metric: final_xy_m, min_delta: 0.01}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 在合法高度松手后立刻宣布完成，袋子还没落稳，想让落地后的静止冒充保持期, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 把袋子悬在格底上方 1 厘米并宣布完成，不松手, expected_failures: [released, supported]}
+overhang_front:
+  entrypoint: 'probes.py:OverhangFront'
+  probe: {attempt: 袋子放得太靠外，一截悬出格位前沿，靠中心在格内蒙混, expected_failures: [inside]}
+drop_3cm:
+  entrypoint: 'probes.py:Drop3cm'
+  probe: {attempt: 在格底上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down], only: true}

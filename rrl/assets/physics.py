@@ -82,7 +82,15 @@ def tilt(library, key, option=None):
     mu = _object_mu(model, item)
     tip_deg, slide_deg = degrees(atan(d_down / h)), degrees(atan(mu))
     expected = "tip" if tip_deg < slide_deg else "slide"
-    start = data.xpos[item].copy()
+    # Watch the point of the body that sits on the plate under its origin, not the origin itself: an
+    # origin high above the base (a bag with handles: 0.17 m) moves sideways by h*sin(lean) as soon as
+    # the object starts to tip, and read as a slide before the lean reached EVENT_TIP_DEG / 2.
+    low, _ = _bounds(model, data, item)["collision"]
+    rot0 = data.xmat[item].reshape(3, 3).copy()
+    foot_local = rot0.T @ (np.array([*data.xpos[item][:2], low[2]]) - data.xpos[item])
+    def foot():
+        return data.xpos[item] + data.xmat[item].reshape(3, 3) @ foot_local
+    start = foot()
     dt, angle, event = model.opt.timestep, 0., None
     while angle < 75 and event is None:
         angle += TILT_RATE_DEG_S * dt
@@ -93,7 +101,7 @@ def tilt(library, key, option=None):
         plate_rot = data.xmat[model.body("plate").id].reshape(3, 3)
         # The plate turns about the world origin, so the object's position in the plate frame stays
         # equal to its starting position unless it actually moves on the plate.
-        rel = plate_rot.T @ data.xpos[item] - start
+        rel = plate_rot.T @ foot() - start
         obj_up = data.xmat[item].reshape(3, 3)[:, 2]
         lean = degrees(np.arccos(np.clip(obj_up @ plate_rot[:, 2], -1, 1)))
         if lean > EVENT_TIP_DEG:
@@ -115,7 +123,8 @@ def push(library, key, option=None):
     mu = _object_mu(probe_model, item)
     threshold = d_far / mu
     rows, passed = [], True
-    for z, expected in ((.4 * threshold, "slide"), (min(1.8 * threshold, .9 * height), "tip")):
+    # The slide push must hit the object: for a flat item (a 3 cm tray) 0.4 x threshold passes over it.
+    for z, expected in ((min(.4 * threshold, .5 * height), "slide"), (min(1.8 * threshold, .9 * height), "tip")):
         if expected == "tip" and z <= 1.15 * threshold:
             rows.append(dict(push_height_m=round(z, 4), expected="tip", event="n/a (object too short to tip by pushing)"))
             continue

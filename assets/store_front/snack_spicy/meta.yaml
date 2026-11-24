@@ -1,0 +1,22 @@
+id: snack_spicy
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.055
+- 0.1
+- 0.12
+mass_kg: 0.16
+measurement_basis: 设计标称炸鸡块立式纸袋（55×100×120 mm）装 5 块炸鸡的工程估重；口味：香辣。
+friction:
+- 0.55
+- 0.01
+- 0.0001
+friction_basis: 涂布纸盒的设计接触参数，未经实测标定。
+origin: geometric centre
+flavour: 香辣
+lookalike_group: snack
+sha256:
+  model.xml: e3e2b39cc5aa50a84bb062330d796c7cccd0328de42cc768b165c03bde5fc9da
+  print.obj: 42bb65b794fce0812ba237d55aabdf95f9d15fce51c696b18a631864361c47bc
+  print.png: a4287164e687ef2fb4dbe3fadc5a8500eb5daf80c6e08cbc18b3d45935e7a1d8

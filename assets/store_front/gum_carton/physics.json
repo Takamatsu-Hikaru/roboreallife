@@ -1,0 +1,51 @@
+{
+  "asset": "gum_carton",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "slide",
+    "expected_deg": 30.96,
+    "event": "slide",
+    "at_deg": 31.7,
+    "tip_deg_theory": 75.56,
+    "slide_deg_theory": 30.96,
+    "mu": 0.6,
+    "com_height_m": 0.0258,
+    "downhill_edge_m": 0.1,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.1667,
+    "mu": 0.6,
+    "far_edge_m": 0.1,
+    "trials": [
+      {
+        "push_height_m": 0.0667,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.09,
+        "expected": "tip",
+        "event": "n/a (object too short to tip by pushing)"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.43,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": true
+}

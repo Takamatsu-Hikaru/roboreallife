@@ -1,0 +1,19 @@
+id: gum_carton
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.12
+- 0.24
+- 0.03
+mass_kg: 0.1
+measurement_basis: 设计标称补货纸箱裁成的浅盘（120×240×30 mm，瓦楞纸）。
+friction:
+- 0.6
+- 0.01
+- 0.0001
+friction_basis: 瓦楞纸的设计接触参数，未经实测标定。
+origin: geometric centre
+sha256:
+  board.obj: b138b3360e653b7cd71c7cf8f42aaf5b134fd07e5edba5a3a16d702a6fd85c17
+  model.xml: ca8f6508a8801621b74f6d252a789aecc8ee33882d8ceb16911cbe67a8822cd9

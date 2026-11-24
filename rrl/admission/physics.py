@@ -14,20 +14,24 @@ def _bounds(m, g):
     rotation = np.empty(9)
     mujoco.mju_quat2Mat(rotation, m.geom_quat[g])
     axes = rotation.reshape(3, 3)
-    size, pos, kind = m.geom_size[g], m.geom_pos[g], m.geom_type[g]
-    shape = mujoco.mjtGeom
-    if kind == shape.mjGEOM_MESH:
+    # Plain ints: `np.int32 in (mjtGeom..., mjtGeom...)` is False even where `==` is True, so the
+    # capsule/cylinder branch was never taken (bolt shanks were reported as unsupported).
+    size, pos, kind = m.geom_size[g], m.geom_pos[g], int(m.geom_type[g])
+    G = mujoco.mjtGeom
+    mesh_, box_, sphere_, ellipsoid_, capsule_, cylinder_ = (int(t) for t in (
+        G.mjGEOM_MESH, G.mjGEOM_BOX, G.mjGEOM_SPHERE, G.mjGEOM_ELLIPSOID, G.mjGEOM_CAPSULE, G.mjGEOM_CYLINDER))
+    if kind == mesh_:
         mesh = m.mesh(m.geom_dataid[g])
         vertices = m.mesh_vert[mesh.vertadr[0]:mesh.vertadr[0]+mesh.vertnum[0]] @ axes.T + pos
         return vertices.min(axis=0), vertices.max(axis=0)
-    if kind == shape.mjGEOM_BOX:
+    if kind == box_:
         half = abs(axes) @ size
-    elif kind == shape.mjGEOM_SPHERE:
+    elif kind == sphere_:
         half = size[0]
-    elif kind == shape.mjGEOM_ELLIPSOID:
+    elif kind == ellipsoid_:
         half = np.linalg.norm(axes * size, axis=1)
-    elif kind in (shape.mjGEOM_CAPSULE, shape.mjGEOM_CYLINDER):
-        radial = 1 if kind == shape.mjGEOM_CAPSULE else np.linalg.norm(axes[:, :2], axis=1)
+    elif kind in (capsule_, cylinder_):
+        radial = 1 if kind == capsule_ else np.linalg.norm(axes[:, :2], axis=1)
         half = size[0] * radial + abs(axes[:, 2]) * size[1]
     else:
         raise ValueError(f"unbounded or unsupported collision geom: {m.geom(g).name}")

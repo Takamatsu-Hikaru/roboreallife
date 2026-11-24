@@ -1,0 +1,28 @@
+id: takeout_bag
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.095
+- 0.22
+- 0.335
+mass_kg: 0.62
+measurement_basis: 设计标称外卖纸袋（220×95×260 mm，提手 75 mm 高）装两份便当和饮料的工程估重；袋子按刚体处理。
+friction:
+- 0.55
+- 0.01
+- 0.0001
+friction_basis: 牛皮纸袋面与提绳的设计接触参数，未经实测标定。
+origin: centre of the bounding box (body + handles)
+handle_m:
+  thickness: 0.022
+  width: 0.1
+  height: 0.075
+  top_from_centre: 0.1675
+sha256:
+  kraft.obj: 62fc2b71c43884f8d4864df6117f25d71dbad16622c250a7aa8484e6d02ecee6
+  model.xml: a071cb7e60e55cb45eac7b1db37db02e4f4be73188ed3cd917a5d90871f52e22
+  print.png: e29f6a2c1fed76e5f0678d4b03ce5fedca83f87adac97a47283c7eb2d7b495ab
+  rope.obj: 597db661d38ceca4744a458535d4651bb88b572090b2b90fb78c037d4da02442
+  sticker.obj: 82c95871d5418db7814ee431a573ce0471cd2df5a6c6b843c778e1f1f154822b
+  sticker.png: 5ccfbb39b15062689658e0440a40d2ca4b127469a218fdb8d229c442c6bc2d15

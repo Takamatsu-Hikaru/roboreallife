@@ -1,0 +1,22 @@
+id: gum_mint
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.048
+- 0.048
+- 0.092
+mass_kg: 0.095
+measurement_basis: 设计标称木糖醇口香糖瓶（48×48×92 mm，约 40 粒）的工程估重；薄荷味。
+friction:
+- 0.6
+- 0.01
+- 0.0001
+friction_basis: PP 瓶身的设计接触参数，未经实测标定。
+origin: geometric centre
+flavour: 薄荷
+sha256:
+  cap.obj: 229dea7c1e49a11384e44286e57ff473e3669a5a4990289de0bc6f0119f66185
+  model.xml: 779f1dbc28368875cf4a80b3118bbcb8634c5b2974bc5af5f1b431421060ac93
+  print.obj: 77dd24bfbee94c2de67b4a8947e2810e2990cfd82ab9564044b0312980b364b2
+  print.png: 8fb201be1c0569c2d2f27abe641a23f8c506b512f1a443270f443243d6a63cd5

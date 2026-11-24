@@ -1,0 +1,25 @@
+id: bin_m16_shallow
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.14
+- 0.16
+- 0.045
+mass_kg: 0.25
+measurement_basis: 设计标称浅口零件分拣盒（聚丙烯）。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: centre of the outer bottom
+thread: M16
+cavity_m:
+- 0.12
+- 0.14
+- 0.037
+sha256:
+  label.obj: a391c7612a1a871852e97f47ba168fae2990ee134ca2a0a9a6a9410235ef6098
+  label.png: 1add13fe2f6e5c6d07ea0f4f8b5d27ed0bff3916e27f2e1de428be388af02bde
+  model.xml: 8484bf0c2f96918d52d540e957f21942e3469770f4667dcbba0362a589cbbcff
+  pp.obj: d10450fd99c2f05ea1e74d4a413c96e9f8d057edc436f489622765548a56ed88

@@ -1,0 +1,168 @@
+id: warehouse_queue_v0
+version: 0.1.0
+draft: true
+level: L2
+case_card:
+  source:
+    company: Agility Robotics
+    product: Digit，GXO Logistics 仓库料箱搬运
+    url: https://www.agilityrobotics.com/content/digits-next-steps
+    date: '2025-10-02'
+    publisher: Agility Robotics
+  evidence_level: deployment
+  real_action: AMR 把装货的周转箱从拣货区送到 Digit 工位，Digit 卸下料箱、放上输送线送往打包台；下游堵塞时把料箱码在旁边暂存。官方称已全职部署满一年。
+  work_unit: 双手抬起 AMR 顶层的周转箱，转身放到输送线入口段的空位，箱子放平、受辊面支撑、已松手且放稳 0.5 秒。输送线上已在等待的周转箱和 AMR 下层的周转箱保持原位。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。 AMR、输送线、周转箱和库位号均为重建，辊筒不转动，没有暂存分支。夹持中至少抬高 0.03 米； 放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。 输送线上已有一个周转箱在等（离空位的远边约
+    6 厘米），新箱只能放进它前面的空位。
+instruction: 请用双手把 AMR 顶层的周转箱放到右侧输送线入口段的空位上，放平后松手；不要碰到线上已经在等的箱子，AMR 下层的箱子也不要动。
+scene:
+  config: scenes/warehouse_v0/queue/layout.yaml
+  ref: scenes/warehouse_v0/queue/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    left_wrist:
+      width: 320
+      height: 240
+    right_wrist:
+      width: 320
+      height: 240
+target: tote_a
+init_states:
+  - {id: "amr_01", hash: "6164d150000df3541def612481a6dee4354b16e4eedd9660a637a84f61b3a887"}
+  - {id: "amr_02", hash: "7c2e67b5b3dabf7a6dce0db3e20ddcf0d5e45eeb813602c00224ff822844e132"}
+  - {id: "amr_03", hash: "5e535038308013d08ef448d30bd5012b278cb1a2b8d4a5f6e8f9796dabaf33d9"}
+  - {id: "amr_04", hash: "47b0fe7fd4381c959f49f4bf7eb2b823caf523967fef66606b78079fad289837"}
+  - {id: "amr_05", hash: "39817e1016fbaf52c13b530049a1f3097a29efe65f6200f2bc0f7899890988dc"}
+  - {id: "amr_06", hash: "4d436261e8960d397d5eefd25c325c0ac2a5f1a6408148c65576768955f53c4e"}
+  - {id: "amr_07", hash: "e22a0e81092f55bb56096276ac087a84170170da789c5e8645471b2448702109"}
+  - {id: "amr_08", hash: "5ad3c98a67e5c7f234e335450e2cdf411005551b0687d47e57b2a8f4449ea014"}
+  - {id: "amr_09", hash: "e60f5a6c5cf23ec9a114948533bd667e69f7e865333c502f4ebf61435c46c82d"}
+  - {id: "amr_10", hash: "0d2845a77be722390926a77ad081aefb61dc551162c9c23332c6f7b5ebbcb7e6"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: inlet_free
+    margin: 0
+  basis: 放到输送线入口
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: conveyor_rollers
+  basis: 受辊面支撑
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: level
+  kind: upright
+  params:
+    object: $target
+    max_tilt_deg: 5
+  basis: 箱子放平
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: inlet_free
+    min_lift: 0.03
+  basis: 双手抬起 AMR 顶层的周转箱
+- name: set_down
+  kind: was_set_down
+  params:
+    object: $target
+    region: inlet_free
+    max_gap: 0.02
+  basis: 放平后松手
+- name: undisturbed
+  kind: others_undisturbed
+  params:
+    max_displacement: 0.02
+  basis: 输送线上已在等待的周转箱和 AMR 下层的周转箱保持原位
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 双手抬起 AMR 顶层的周转箱
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.03
+  basis: 夹持中至少抬高 0.03 米
+- name: two_hands
+  kind: lifted_by_hands
+  params:
+    object: $target
+    hands: 2
+    min_lift: 0.03
+  basis: 双手抬起 AMR 顶层的周转箱
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - released
+  - settled
+  - level
+  - carried
+  - set_down
+  - two_hands
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+  - set_down
+- path: solutions.yaml#back_on_amr
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - released

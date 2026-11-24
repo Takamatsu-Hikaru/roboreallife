@@ -1,0 +1,36 @@
+{
+  "asset": "snack_spicy",
+  "version": "1.0.0",
+  "metadata_sha256": "2e0cf2cf74d00312493b0e8164db83d48e430a4dfd1f9b16feb07b5ebc159e92",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.10000000149011638,
+      0.1199999973177913,
+      0.05499999970197692
+    ],
+    "collision": [
+      0.1,
+      0.12,
+      0.055
+    ]
+  },
+  "mass_kg": 0.16,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.497419818814456e-10,
+  "max_angular_rad_s": 1.2902139836026495e-08,
+  "max_penetration_m": 7.240219001031917e-05,
+  "vertical_jitter_m": 0.0
+}

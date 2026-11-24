@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="gum_mint">
+  <asset>
+    <texture name="gum_mint_print_rgb" type="2d" file="print.png" />
+    <material name="gum_mint_print" rgba="1 1 1 1" roughness="0.35" metallic="0.0">
+      <layer role="rgb" texture="gum_mint_print_rgb" />
+    </material>
+    <material name="gum_mint_cap" rgba="0.95 0.95 0.95 1" roughness="0.3" metallic="0.0" />
+    <mesh name="gum_mint_print" file="print.obj" />
+    <mesh name="gum_mint_cap" file="cap.obj" />
+  </asset>
+  <worldbody>
+    <body name="gum_mint">
+      <geom name="view_print" type="mesh" mesh="gum_mint_print" material="gum_mint_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_cap" type="mesh" mesh="gum_mint_cap" material="gum_mint_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bottle" type="box" pos="0 0 0" condim="4" size="0.024 0.024 0.046" mass="0.095" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

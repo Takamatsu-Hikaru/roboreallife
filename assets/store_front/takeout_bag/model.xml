@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="takeout_bag">
+  <asset>
+    <texture name="takeout_bag_kraft_rgb" type="2d" file="print.png" />
+    <material name="takeout_bag_kraft" rgba="1 1 1 1" roughness="0.85" metallic="0.0">
+      <layer role="rgb" texture="takeout_bag_kraft_rgb" />
+    </material>
+    <material name="takeout_bag_rope" rgba="0.62 0.44 0.25 1" roughness="0.9" metallic="0.0" />
+    <texture name="takeout_bag_sticker_rgb" type="2d" file="sticker.png" />
+    <material name="takeout_bag_sticker" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="takeout_bag_sticker_rgb" />
+    </material>
+    <mesh name="takeout_bag_kraft" file="kraft.obj" />
+    <mesh name="takeout_bag_sticker" file="sticker.obj" />
+    <mesh name="takeout_bag_rope" file="rope.obj" />
+  </asset>
+  <worldbody>
+    <body name="takeout_bag">
+      <geom name="view_kraft" type="mesh" mesh="takeout_bag_kraft" material="takeout_bag_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_sticker" type="mesh" mesh="takeout_bag_sticker" material="takeout_bag_sticker" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_rope" type="mesh" mesh="takeout_bag_rope" material="takeout_bag_rope" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="body" type="box" pos="0 0 -0.0375" condim="4" size="0.0475 0.11 0.13" mass="0.558" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="handle" type="box" pos="0 0 0.13" condim="4" size="0.011 0.05 0.0375" mass="0.062" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

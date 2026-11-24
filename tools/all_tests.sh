@@ -11,6 +11,14 @@ step python assets/build/warehouse.py
 step python -m scenes.warehouse_v0.build
 step python -m scenes.warehouse_v0.tasks
 for t in tasks/warehouse_*_v0; do step python -m tools.freeze_initial_states "$t"; done
+step python assets/build/store_front.py
+step python -m scenes.store_front_v1.build
+step python -m scenes.store_front_v1.tasks
+for t in tasks/store_front_*_v1; do step python -m tools.freeze_initial_states "$t"; done
+step python assets/build/bolts.py
+step python -m scenes.bolt_sort_v0.build
+step python -m scenes.bolt_sort_v0.tasks
+for t in tasks/bolt_*_v0; do step python -m tools.freeze_initial_states "$t"; done
 bash tools/store_suite.sh none none >/dev/null 2>&1 || { echo "BUILD STEP FAILED: store_suite"; exit 2; }
 for t in store_restock_v1 store_lookalike_v1 store_empty_lane_v1 store_fill_lane_v1 store_misplaced_v1; do
   step python -m tools.freeze_initial_states "tasks/$t"

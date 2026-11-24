@@ -1,0 +1,160 @@
+id: store_front_hot_v1
+version: 0.1.0
+draft: true
+level: L2
+case_card:
+  source:
+    company: Telexistence × 7-Eleven Japan
+    product: 人形机器人「Astra」，以收银台内的高频作业为目标
+    url: https://www.watch.impress.co.jp/docs/news/2051153.html
+    date: '2025-09-25'
+    publisher: Impress Watch
+  evidence_level: demo
+  real_action: 7-Eleven 与 Telexistence 签约，目标是让人形机器人自动完成收银台内的高频作业，计划 2029 年进店。
+  work_unit: 从热柜下层取出香辣味的炸鸡块盒，放进柜台上的托盘，盒子平放在托盘内、受托盘支撑、已松手且放稳 0.5 秒。热柜里的其他盒子和柜台上的其他物品保持原位。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人站在收银台内侧，代替 Astra。收银台、取餐架、外卖袋和店铺均为重建，品牌虚构。 袋子按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米。 本题热柜下层并排三盒外观相近的金脆鸡块（两盒原味、一盒香辣），只有色带深浅和口味字不同，香辣那盒每个初态换一个位置；用左手取放。
+instruction: 请从热柜里取一盒香辣味的金脆鸡块，放到柜台上的托盘里。
+scene:
+  config: scenes/store_front_v1/layout_hot.yaml
+  ref: scenes/store_front_v1/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    left_wrist:
+      width: 320
+      height: 240
+    right_wrist:
+      width: 320
+      height: 240
+target: snack_spicy
+init_states:
+  - {id: "counter_01", hash: "f54f3a28abd14a060126ed528e9885e9ecefc4d9448915263083486428306cc6"}
+  - {id: "counter_02", hash: "d102e6637bfd3a2b4b9754ed6d18a2946a1c5e36dc51b39ad9d768c24072771b"}
+  - {id: "counter_03", hash: "e5774d215e925f5be5092324c234a6ba6cb0c79d5253bddecc1a5e02ff68142c"}
+  - {id: "counter_04", hash: "22d94556fdd06f5e106b9c6aeb2da7821dafaf42b6f5853a4400b63aa81cca30"}
+  - {id: "counter_05", hash: "c4db7d9983ab38a26b979ed9bd3f8621562b57d3a3a5151164a890f073c79da4"}
+  - {id: "counter_06", hash: "e2b59c0c35d7397e6119db1e2d17d07c4a7a8ffdf7928397ac73e2115de6461d"}
+  - {id: "counter_07", hash: "6cd424097a272849f143e4cdb44d61e3a51d3dc25637621b6ce2dd69d0d8d16f"}
+  - {id: "counter_08", hash: "8ae201c8c8da87c0ee5c42cac4af0bb91dde05f0ed6bc36a79044afff527c071"}
+  - {id: "counter_09", hash: "c483d72e405f5c6d424a25ac6dd05334ad2274d464402acd1ead9761b98c1b30"}
+  - {id: "counter_10", hash: "276775be63eeed98e6adf89c2ebe3a245f0a8c12d87b1892c29812765228aaad"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: snack_tray
+    margin: 0
+  basis: 放进柜台上的托盘
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: snack_tray_floor
+  basis: 受托盘支撑
+- name: upright
+  kind: upright
+  params:
+    object: $target
+    max_tilt_deg: 10
+  basis: 盒子平放在托盘内
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: snack_tray
+    min_lift: 0.02
+  basis: 夹持中至少抬高 0.02 米
+- name: set_down
+  kind: was_set_down
+  params:
+    object: $target
+    region: snack_tray
+    max_gap: 0.02
+  basis: 盒子平放在托盘内
+- name: undisturbed
+  kind: others_undisturbed
+  params:
+    max_displacement: 0.02
+  basis: 热柜里的其他盒子和柜台上的其他物品保持原位
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 取出香辣味的炸鸡块盒
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.02
+  basis: 夹持中至少抬高 0.02 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - upright
+  - released
+  - settled
+  - carried
+  - set_down
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#wrong_flavour
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - undisturbed
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+  - set_down
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - released

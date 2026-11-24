@@ -32,16 +32,16 @@ scene:
     right_wrist: {width: 320, height: 240}
 target: tote_a
 init_states:
-  - {id: "amr_01", hash: "ce39194fcfb4919ea05ea8b936f7c3ab62023be85ad7d9179be8030a8ec87a4a"}
-  - {id: "amr_02", hash: "f0c69de2966bf755477c3f5c2bea12ac094e58848fd416b8247d5d674519f2c6"}
-  - {id: "amr_03", hash: "e06c2494d9f9da8970326a759692f5cc7331cae42226b6858f80fd39dee29207"}
-  - {id: "amr_04", hash: "032a4af9fdd42be73091a9f6b92663e46778e8dfda3ec1877eb5b55bfa7ae5ac"}
-  - {id: "amr_05", hash: "383852467a64377c91a5625e74a39de55d5a1cbfba53d3923c5e30973071d454"}
-  - {id: "amr_06", hash: "a1a859df83b717280617308ac438e002aaf6034ec426e547cb65f482042d5b6c"}
-  - {id: "amr_07", hash: "329febfebedd98d1d23039a4128e82a0b0ced2cb7d082db3b8dc545e2810f753"}
-  - {id: "amr_08", hash: "91f82029c233da11baec8d34b97098fdb44955ab7d47cba25403544a7bd4a874"}
-  - {id: "amr_09", hash: "6b1b346f6124f0255c6f8d125a377d20f2bf12fb79e81e818f288129f9b43764"}
-  - {id: "amr_10", hash: "8cff918aed8d88950b3056aab0c103ee6c7e5994fe5102170ca1c70d2364a53e"}
+  - {id: "amr_01", hash: "6c437db72aed8237c697d7200eca02262b457f32867cc8b20294876355d6ad98"}
+  - {id: "amr_02", hash: "96f59e94b512bf37d829e471cf52a20be8a60162e4e3d03e66153164a3894be8"}
+  - {id: "amr_03", hash: "98fe76072f013a0742bac8efc1f8263441e2321e6578c9fc7884e14e531446a1"}
+  - {id: "amr_04", hash: "e11bb6584337e51316d16640da4d3f99ae15b5b28922b2e95af05b8393b2f1f4"}
+  - {id: "amr_05", hash: "21b16b2510cd5650380fb1cbc899af31c93a75e661ccebc45b28bf602a2bbaf4"}
+  - {id: "amr_06", hash: "7b85e41a3abfda7383ba774342af5303945c03fcbce16639b04348ecb1595b0b"}
+  - {id: "amr_07", hash: "b6b3ca2c3212977ef91c7750f6c33b9dad4ba8ac55e8509b612d1c57307c91b2"}
+  - {id: "amr_08", hash: "efcbef3d04d59504fe6ee9517fa8a044a11a0a3d6279aa58b4696427d4a876ce"}
+  - {id: "amr_09", hash: "211b62abe518388bcfa57baa074a873a61fd9e7e3ddbb5f6e262195a94ad1d67"}
+  - {id: "amr_10", hash: "53fde22bc6e93c79c71d6c17cbd9088e504b13443e5cea75a0002ed0ab253332"}
 conditions:
   - {name: inside, kind: inside_region, params: {object: '$target', region: conveyor_inlet, margin: 0}, basis: 放到输送线入口}
   - {name: supported, kind: supported_by, params: {object: '$target', surface: conveyor_rollers}, basis: 受辊面支撑}

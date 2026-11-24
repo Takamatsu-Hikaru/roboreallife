@@ -1,0 +1,51 @@
+{
+  "asset": "takeout_bag",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "tip",
+    "expected_deg": 22.24,
+    "event": "tip",
+    "at_deg": 23.27,
+    "tip_deg_theory": 22.24,
+    "slide_deg_theory": 28.81,
+    "mu": 0.55,
+    "com_height_m": 0.1468,
+    "downhill_edge_m": 0.06,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.1091,
+    "mu": 0.55,
+    "far_edge_m": 0.06,
+    "trials": [
+      {
+        "push_height_m": 0.0436,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.1964,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.41,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": true
+}

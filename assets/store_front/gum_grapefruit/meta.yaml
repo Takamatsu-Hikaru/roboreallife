@@ -1,0 +1,22 @@
+id: gum_grapefruit
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.048
+- 0.048
+- 0.092
+mass_kg: 0.095
+measurement_basis: 设计标称木糖醇口香糖瓶（48×48×92 mm，约 40 粒）的工程估重；西柚味。
+friction:
+- 0.6
+- 0.01
+- 0.0001
+friction_basis: PP 瓶身的设计接触参数，未经实测标定。
+origin: geometric centre
+flavour: 西柚
+sha256:
+  cap.obj: 229dea7c1e49a11384e44286e57ff473e3669a5a4990289de0bc6f0119f66185
+  model.xml: 0cfeb2ff8450161b80a4317d89f7880f8b94d16d6235325e4ce029769bff595d
+  print.obj: 77dd24bfbee94c2de67b4a8947e2810e2990cfd82ab9564044b0312980b364b2
+  print.png: 01c206630062fab95f05700ff9cf583d546dbbca458a859f67a1253a6c92f22e

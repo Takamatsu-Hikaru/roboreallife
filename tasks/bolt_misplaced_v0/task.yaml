@@ -1,0 +1,154 @@
+id: bolt_misplaced_v0
+version: 0.1.0
+draft: true
+level: L4
+case_card:
+  source:
+    company: 优必选（UBTech）
+    product: Walker S2 人形机器人，三一重能风电智慧工厂螺栓拆套、分拣与上料
+    url: https://www.ubtrobot.com/en/humanoid/solutions/industry
+    date: '2026-11-23'
+    publisher: 优必选官网工业解决方案页（页面无日期，记访问日期）
+  evidence_level: pilot
+  real_action: 官方原文为 autonomous bolt sleeve removal, bolt sorting and placement on conveyors；还写了把满盘转到料架、取回空盘，与工人协同。该客户案例没有公开数字。
+  work_unit: 从 M16 盒里挑出混进去的那颗 M20 螺栓，放进贴有同一规格标签的分拣盒，螺栓落在盒底、已松手且放稳 0.5 秒；M16 盒里的其他螺栓保持原位。
+  our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，单颗分拣，不做拆套和上传送带。螺栓按 ISO 4014 六角头螺栓 M16×60、M20×80、M24×90 的公称尺寸建模，三种规格用不同表面处理（镀锌、发黑、热镀锌）。证据等级按厂商方案页、无独立报道定为试点。 放稳按线速度低于 0.01 米/秒计；夹持中至少抬高 0.01 米；其他螺栓相对初态的中心位移须小于
+    0.02 米。 本题台上没有零件托盘；分拣盒从左到右为 M24、M20、M16，M16 盒换成 45 毫米高的浅口盒（手能从前方伸进去），盒里立着三颗 M16，混进的 M20 立在前排左侧或右侧。M16 螺栓相对初态的中心位移须小于 0.02 米。
+instruction: M16 分拣盒里混进了一颗 M20 螺栓。请把它挑出来，放进贴着 M20 标签的分拣盒；M16 盒里的其他螺栓不要动。
+scene:
+  config: scenes/bolt_sort_v0/misplaced/layout.yaml
+  ref: scenes/bolt_sort_v0/misplaced/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+target: bolt_m20
+init_states:
+  - {id: "bin_01", hash: "dd83401cac1a705d8b1a576444cd3762a784dc62eac58fbe224f5fbf8849e8f4"}
+  - {id: "bin_02", hash: "91144527921635f1f672d10402d0cd49bf7cc5f59f7d87b6cf4cd1c999246f1d"}
+  - {id: "bin_03", hash: "f5739bf8adcc1cb2992f19203a231cd64a61bfe1a8fa4cccc537f521c669604a"}
+  - {id: "bin_04", hash: "7e7057db07289e4f220f01d1796e1b241dde7a8f996a6b5a5c09c7ca2089161f"}
+  - {id: "bin_05", hash: "7291ea2ffebb59efaa6d339cc54556e6f7bc7e1a9a877de25fa6c4ffe7ec1515"}
+  - {id: "bin_06", hash: "c8a1b3f14b0e7b03c911ccce4ce995b45410af50593d41ce06cb023968aa2034"}
+  - {id: "bin_07", hash: "4eb46cc6ba76c04cbe3d56b752460c7cd50be07ccb88eed0df401beed1322b2a"}
+  - {id: "bin_08", hash: "342038e6a2c37075d31de51f5d75ec50d436174c8344936bcdb99c21b8ac7c38"}
+  - {id: "bin_09", hash: "cde6375d9244cd3824cfec0fc64a8d5f242ea8c9509fa94fab6b7f3f16ab1f23"}
+  - {id: "bin_10", hash: "9815f56644feb6df98d7de759ac73ae9156f5a81cf3b7951f4da8ea1867aa2e6"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: bin_m20_cavity
+    margin: 0
+  basis: 放进贴有同一规格标签的分拣盒
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: bin_m20_floor
+  basis: 螺栓落在盒底
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: bin_m20_cavity
+    min_lift: 0.01
+  basis: 挑出混进去的那颗 M20 螺栓
+- name: m16_kept
+  kind: near_start
+  params:
+    objects:
+    - bolt_m16_a
+    - bolt_m16_b
+    - bolt_m16_c
+    max_displacement: 0.02
+  basis: M16 盒里的其他螺栓保持原位
+- name: undisturbed
+  kind: undisturbed_except
+  params:
+    max_displacement: 0.02
+    movable:
+    - $target
+  basis: 其他螺栓保持原位
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 挑出混进去的那颗 M20 螺栓
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.01
+  basis: 夹持中至少抬高 0.01 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - released
+  - settled
+  - carried
+  - m16_kept
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+- path: solutions.yaml#wrong_item
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - m16_kept
+  - undisturbed
+- path: solutions.yaml#wrong_bin
+  expected_failures:
+  - inside
+  - supported
+  - carried
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - released

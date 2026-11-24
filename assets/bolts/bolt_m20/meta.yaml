@@ -3,7 +3,7 @@ version: 1.0.0
 source: RoboRealLife procedural asset
 license: CC0-1.0
 dimensions_m:
-- 0.034641
+- 0.03464102
 - 0.03
 - 0.0925
 mass_kg: 0.26

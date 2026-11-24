@@ -1,0 +1,36 @@
+{
+  "asset": "gum_mint",
+  "version": "1.0.0",
+  "metadata_sha256": "14658635c5479b218c791ed625acbd3d9b72fc784a7d7296b09ca481cbeeed94",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.04800000041723264,
+      0.04800000041723264,
+      0.09199999831616881
+    ],
+    "collision": [
+      0.048,
+      0.048,
+      0.092
+    ]
+  },
+  "mass_kg": 0.095,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.876170602819207e-10,
+  "max_angular_rad_s": 3.578498625611654e-09,
+  "max_penetration_m": 7.240217371402152e-05,
+  "vertical_jitter_m": 4.613739945646955e-13
+}

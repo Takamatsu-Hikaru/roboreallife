@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="warehouse_v0_queue">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <asset>
+    <texture name="wh_floor_rgb" type="2d" file="../floor_rgb.png" />
+    <texture name="wh_floor_roughness" type="2d" file="../floor_roughness.png" />
+    <texture name="wh_floor_normal" type="2d" file="../floor_normal.png" />
+    <material name="wh_floor" rgba=".95 .95 .93 1" roughness=".7" texrepeat=".5 .5" texuniform="true">
+      <layer role="rgb" texture="wh_floor_rgb" />
+      <layer role="roughness" texture="wh_floor_roughness" />
+      <layer role="normal" texture="wh_floor_normal" />
+    </material>
+    <material name="wh_wall" rgba="0.72 0.75 0.78 1" roughness="0.8" metallic="0.1" />
+    <material name="wh_wall_band" rgba="0.2 0.32 0.48 1" roughness="0.6" metallic="0.2" />
+    <material name="wh_ceiling" rgba="0.55 0.57 0.6 1" roughness="0.7" metallic="0.4" />
+    <material name="wh_safety" rgba="0.95 0.76 0.08 1" roughness="0.55" metallic="0" />
+    <material name="wh_walkway" rgba="0.22 0.45 0.3 1" roughness="0.6" metallic="0" />
+    <material name="wh_upright" rgba="0.12 0.3 0.62 1" roughness="0.4" metallic="0.5" />
+    <material name="wh_beam" rgba="0.93 0.45 0.08 1" roughness="0.45" metallic="0.4" />
+    <material name="wh_pallet" rgba="0.62 0.48 0.3 1" roughness="0.85" metallic="0" />
+    <material name="wh_carton" rgba="0.7 0.55 0.38 1" roughness="0.85" metallic="0" />
+    <material name="wh_carton_dark" rgba="0.55 0.42 0.29 1" roughness="0.9" metallic="0" />
+    <material name="wh_wrap" rgba="0.86 0.88 0.9 0.22" roughness="0.2" metallic="0" />
+    <material name="wh_lamp" rgba="0.96 0.97 1 1" roughness="0.3" metallic="0" emission="1" />
+    <material name="wh_lamp_body" rgba="0.3 0.32 0.34 1" roughness="0.4" metallic="0.6" />
+    <material name="wh_guard" rgba="0.95 0.76 0.08 1" roughness="0.4" metallic="0.3" />
+    <material name="amr_rack_shell" rgba="0.16 0.17 0.19 1" roughness="0.45" metallic="0.1" />
+    <material name="amr_rack_bumper" rgba="0.95 0.72 0.08 1" roughness="0.5" metallic="0.0" />
+    <material name="amr_rack_rack" rgba="0.78 0.8 0.82 1" roughness="0.35" metallic="0.7" />
+    <material name="amr_rack_deck" rgba="0.3 0.32 0.35 1" roughness="0.6" metallic="0.3" />
+    <material name="amr_rack_lidar" rgba="0.04 0.05 0.06 1" roughness="0.15" metallic="0.0" />
+    <material name="amr_rack_led" rgba="0.25 0.75 1 1" roughness="0.3" metallic="0.0" emission=".8" />
+    <material name="amr_rack_tyre" rgba="0.05 0.05 0.05 1" roughness="0.9" metallic="0.0" />
+    <mesh name="amr_rack_shell" file="../../../assets/warehouse/amr_rack/shell.obj" />
+    <mesh name="amr_rack_bumper" file="../../../assets/warehouse/amr_rack/bumper.obj" />
+    <mesh name="amr_rack_led" file="../../../assets/warehouse/amr_rack/led.obj" />
+    <mesh name="amr_rack_lidar" file="../../../assets/warehouse/amr_rack/lidar.obj" />
+    <mesh name="amr_rack_tyre" file="../../../assets/warehouse/amr_rack/tyre.obj" />
+    <mesh name="amr_rack_rack" file="../../../assets/warehouse/amr_rack/rack.obj" />
+    <mesh name="amr_rack_deck" file="../../../assets/warehouse/amr_rack/deck.obj" />
+    <material name="roller_conveyor_frame" rgba="0.3 0.45 0.62 1" roughness="0.4" metallic="0.6" />
+    <material name="roller_conveyor_roller" rgba="0.8 0.82 0.84 1" roughness="0.25" metallic="0.9" />
+    <material name="roller_conveyor_rail" rgba="0.92 0.93 0.94 1" roughness="0.3" metallic="0.8" />
+    <material name="roller_conveyor_leg" rgba="0.35 0.37 0.4 1" roughness="0.5" metallic="0.5" />
+    <material name="roller_conveyor_sensor" rgba="0.95 0.65 0.1 1" roughness="0.4" metallic="0.0" />
+    <material name="roller_conveyor_reflector" rgba="0.85 0.12 0.1 1" roughness="0.2" metallic="0.0" />
+    <mesh name="roller_conveyor_roller" file="../../../assets/warehouse/roller_conveyor/roller.obj" />
+    <mesh name="roller_conveyor_frame" file="../../../assets/warehouse/roller_conveyor/frame.obj" />
+    <mesh name="roller_conveyor_rail" file="../../../assets/warehouse/roller_conveyor/rail.obj" />
+    <mesh name="roller_conveyor_leg" file="../../../assets/warehouse/roller_conveyor/leg.obj" />
+    <mesh name="roller_conveyor_sensor" file="../../../assets/warehouse/roller_conveyor/sensor.obj" />
+    <mesh name="roller_conveyor_reflector" file="../../../assets/warehouse/roller_conveyor/reflector.obj" />
+    <material name="tote_a_pp" rgba="0.16 0.38 0.7 1" roughness="0.62" metallic="0.0" />
+    <material name="tote_a_pp_dark" rgba="0.088 0.209 0.385 1" roughness="0.7" metallic="0.0" />
+    <texture name="tote_a_tag_rgb" type="2d" file="../../../assets/warehouse/tote_a/tag.png" />
+    <material name="tote_a_tag" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="tote_a_tag_rgb" />
+    </material>
+    <material name="tote_a_contents" rgba="0.74 0.6 0.43 1" roughness="0.85" metallic="0.0" />
+    <mesh name="tote_a_pp" file="../../../assets/warehouse/tote_a/pp.obj" />
+    <mesh name="tote_a_pp_dark" file="../../../assets/warehouse/tote_a/pp_dark.obj" />
+    <mesh name="tote_a_tag" file="../../../assets/warehouse/tote_a/tag.obj" />
+    <mesh name="tote_a_contents" file="../../../assets/warehouse/tote_a/contents.obj" />
+    <material name="tote_c_pp" rgba="0.78 0.2 0.16 1" roughness="0.62" metallic="0.0" />
+    <material name="tote_c_pp_dark" rgba="0.429 0.11 0.088 1" roughness="0.7" metallic="0.0" />
+    <texture name="tote_c_tag_rgb" type="2d" file="../../../assets/warehouse/tote_c/tag.png" />
+    <material name="tote_c_tag" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="tote_c_tag_rgb" />
+    </material>
+    <material name="tote_c_contents" rgba="0.74 0.6 0.43 1" roughness="0.85" metallic="0.0" />
+    <mesh name="tote_c_pp" file="../../../assets/warehouse/tote_c/pp.obj" />
+    <mesh name="tote_c_pp_dark" file="../../../assets/warehouse/tote_c/pp_dark.obj" />
+    <mesh name="tote_c_tag" file="../../../assets/warehouse/tote_c/tag.obj" />
+    <mesh name="tote_c_contents" file="../../../assets/warehouse/tote_c/contents.obj" />
+    <material name="tote_b_pp" rgba="0.16 0.38 0.7 1" roughness="0.62" metallic="0.0" />
+    <material name="tote_b_pp_dark" rgba="0.088 0.209 0.385 1" roughness="0.7" metallic="0.0" />
+    <texture name="tote_b_tag_rgb" type="2d" file="../../../assets/warehouse/tote_b/tag.png" />
+    <material name="tote_b_tag" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="tote_b_tag_rgb" />
+    </material>
+    <material name="tote_b_contents" rgba="0.74 0.6 0.43 1" roughness="0.85" metallic="0.0" />
+    <mesh name="tote_b_pp" file="../../../assets/warehouse/tote_b/pp.obj" />
+    <mesh name="tote_b_pp_dark" file="../../../assets/warehouse/tote_b/pp_dark.obj" />
+    <mesh name="tote_b_tag" file="../../../assets/warehouse/tote_b/tag.obj" />
+    <mesh name="tote_b_contents" file="../../../assets/warehouse/tote_b/contents.obj" />
+  </asset>
+  <worldbody>
+    <geom name="wh_floor" type="box" pos="0.5 0 -0.004" size="4.5 4 0.005" material="wh_floor" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_wall_e" type="box" pos="5 0 3" size="0.05 4 3" material="wh_wall" contype="0" conaffinity="0" />
+    <geom name="wh_wall_w" type="box" pos="-4 0 3" size="0.05 4 3" material="wh_wall" contype="0" conaffinity="0" />
+    <geom name="wh_wall_n" type="box" pos="0.5 4 3" size="4.5 0.05 3" material="wh_wall" contype="0" conaffinity="0" />
+    <geom name="wh_wall_s" type="box" pos="0.5 -4 3" size="4.5 0.05 3" material="wh_wall" contype="0" conaffinity="0" />
+    <geom name="wh_band_e" type="box" pos="4.94 0 0.6" size="0.01 4 0.6" material="wh_wall_band" contype="0" conaffinity="0" />
+    <geom name="wh_band_w" type="box" pos="-3.94 0 0.6" size="0.01 4 0.6" material="wh_wall_band" contype="0" conaffinity="0" />
+    <geom name="wh_band_n" type="box" pos="0.5 3.94 0.6" size="4.5 0.01 0.6" material="wh_wall_band" contype="0" conaffinity="0" />
+    <geom name="wh_band_s" type="box" pos="0.5 -3.94 0.6" size="4.5 0.01 0.6" material="wh_wall_band" contype="0" conaffinity="0" />
+    <geom name="wh_roof" type="box" pos="0.5 0 6.05" size="4.5 4 0.05" material="wh_ceiling" contype="0" conaffinity="0" />
+    <geom name="wh_cell_a" type="box" pos="-0.2 -1.7 0.0015" size="0.5 0.05 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_cell_b" type="box" pos="-0.2 0.7 0.0015" size="0.5 0.05 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_cell_c" type="box" pos="-0.7 -0.5 0.0015" size="0.05 1.2 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_cell_d" type="box" pos="0.3 -0.5 0.0015" size="0.05 1.2 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_amr_box_a" type="box" pos="0.75 -0.4 0.0015" size="0.45 0.05 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_amr_box_b" type="box" pos="0.75 0.4 0.0015" size="0.45 0.05 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_amr_box_c" type="box" pos="0.3 0 0.0015" size="0.05 0.4 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_amr_box_d" type="box" pos="1.2 0 0.0015" size="0.05 0.4 0.0015" material="wh_safety" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_walkway" type="box" pos="-1.6 0 0.0012" size="0.45 3.9 0.0012" material="wh_walkway" contype="0" conaffinity="0" group="2" />
+    <geom name="wh_post_0" type="cylinder" pos="-0.7 0.7 0.55" size=".05 .55" material="wh_guard" contype="1" conaffinity="1" />
+    <geom name="wh_post_1" type="cylinder" pos="-0.7 -1.7 0.55" size=".05 .55" material="wh_guard" contype="1" conaffinity="1" />
+    <geom name="wh_post_2" type="cylinder" pos="0.3 0.7 0.55" size=".05 .55" material="wh_guard" contype="1" conaffinity="1" />
+    <frame pos="4.3 -1.5 0" quat="1 0 0 0">
+      <geom name="wh_rack_e1_up_0_0" type="box" pos="-0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_up_0_1" type="box" pos="0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_up_1_0" type="box" pos="-0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_up_1_1" type="box" pos="0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_0_0" type="box" pos="-0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_0_1" type="box" pos="0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_1_0" type="box" pos="-0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_1_1" type="box" pos="0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_2_0" type="box" pos="-0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_beam_2_1" type="box" pos="0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_0_0" type="box" pos="0 -0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_0_0" type="box" pos="0 -0.68 0.415" size="0.48 0.58 0.275" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_0_0" type="box" pos="-0.485 -0.68 0.415" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_0_1" type="box" pos="0 0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_0_1" type="box" pos="0 0.68 0.515" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_0_1" type="box" pos="-0.485 0.68 0.515" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_1_0" type="box" pos="0 -0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_1_0" type="box" pos="0 -0.68 2.075" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_1_0" type="box" pos="-0.485 -0.68 2.075" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_1_1" type="box" pos="0 0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_1_1" type="box" pos="0 0.68 1.925" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_1_1" type="box" pos="-0.485 0.68 1.925" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_2_0" type="box" pos="0 -0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_2_0" type="box" pos="0 -0.68 3.425" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_2_0" type="box" pos="-0.485 -0.68 3.425" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_pal_2_1" type="box" pos="0 0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_load_2_1" type="box" pos="0 0.68 3.475" size="0.48 0.58 0.275" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e1_wrap_2_1" type="box" pos="-0.485 0.68 3.475" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+    </frame>
+    <frame pos="4.3 1.5 0" quat="1 0 0 0">
+      <geom name="wh_rack_e2_up_0_0" type="box" pos="-0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_up_0_1" type="box" pos="0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_up_1_0" type="box" pos="-0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_up_1_1" type="box" pos="0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_0_0" type="box" pos="-0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_0_1" type="box" pos="0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_1_0" type="box" pos="-0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_1_1" type="box" pos="0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_2_0" type="box" pos="-0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_beam_2_1" type="box" pos="0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_0_0" type="box" pos="0 -0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_0_0" type="box" pos="0 -0.68 0.415" size="0.48 0.58 0.275" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_0_0" type="box" pos="-0.485 -0.68 0.415" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_0_1" type="box" pos="0 0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_0_1" type="box" pos="0 0.68 0.515" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_0_1" type="box" pos="-0.485 0.68 0.515" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_1_0" type="box" pos="0 -0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_1_0" type="box" pos="0 -0.68 2.075" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_1_0" type="box" pos="-0.485 -0.68 2.075" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_1_1" type="box" pos="0 0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_1_1" type="box" pos="0 0.68 1.925" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_1_1" type="box" pos="-0.485 0.68 1.925" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_2_0" type="box" pos="0 -0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_2_0" type="box" pos="0 -0.68 3.425" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_2_0" type="box" pos="-0.485 -0.68 3.425" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_pal_2_1" type="box" pos="0 0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_load_2_1" type="box" pos="0 0.68 3.475" size="0.48 0.58 0.275" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_e2_wrap_2_1" type="box" pos="-0.485 0.68 3.475" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+    </frame>
+    <frame pos="1.4 3.3 0" quat="0.707107 0 0 0.707107">
+      <geom name="wh_rack_n_up_0_0" type="box" pos="-0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_up_0_1" type="box" pos="0.5 -1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_up_1_0" type="box" pos="-0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_up_1_1" type="box" pos="0.5 1.35 2.25" size="0.045 0.045 2.25" material="wh_upright" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_0_0" type="box" pos="-0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_0_1" type="box" pos="0.5 0 1.5" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_1_0" type="box" pos="-0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_1_1" type="box" pos="0.5 0 3" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_2_0" type="box" pos="-0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_beam_2_1" type="box" pos="0.5 0 4.4" size="0.03 1.32 0.06" material="wh_beam" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_0_0" type="box" pos="0 -0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_0_0" type="box" pos="0 -0.68 0.415" size="0.48 0.58 0.275" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_0_0" type="box" pos="-0.485 -0.68 0.415" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_0_1" type="box" pos="0 0.68 0.07" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_0_1" type="box" pos="0 0.68 0.515" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_0_1" type="box" pos="-0.485 0.68 0.515" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_1_0" type="box" pos="0 -0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_1_0" type="box" pos="0 -0.68 2.075" size="0.48 0.58 0.375" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_1_0" type="box" pos="-0.485 -0.68 2.075" size="0.003 0.585 0.365" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_1_1" type="box" pos="0 0.68 1.63" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_1_1" type="box" pos="0 0.68 1.925" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_1_1" type="box" pos="-0.485 0.68 1.925" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_2_0" type="box" pos="0 -0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_2_0" type="box" pos="0 -0.68 3.425" size="0.48 0.58 0.225" material="wh_carton_dark" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_2_0" type="box" pos="-0.485 -0.68 3.425" size="0.003 0.585 0.215" material="wh_wrap" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_pal_2_1" type="box" pos="0 0.68 3.13" size="0.5 0.6 0.07" material="wh_pallet" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_load_2_1" type="box" pos="0 0.68 3.475" size="0.48 0.58 0.275" material="wh_carton" contype="0" conaffinity="0" />
+      <geom name="wh_rack_n_wrap_2_1" type="box" pos="-0.485 0.68 3.475" size="0.003 0.585 0.265" material="wh_wrap" contype="0" conaffinity="0" />
+    </frame>
+    <geom name="wh_lamp_body_0" type="cylinder" pos="0.3 -0.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_0" type="cylinder" pos="0.3 -0.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_0" pos="0.3 -0.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="true" />
+    <geom name="wh_lamp_body_1" type="cylinder" pos="0.3 1.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_1" type="cylinder" pos="0.3 1.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_1" pos="0.3 1.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="true" />
+    <geom name="wh_lamp_body_2" type="cylinder" pos="2.6 -0.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_2" type="cylinder" pos="2.6 -0.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_2" pos="2.6 -0.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="false" />
+    <geom name="wh_lamp_body_3" type="cylinder" pos="2.6 1.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_3" type="cylinder" pos="2.6 1.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_3" pos="2.6 1.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="false" />
+    <geom name="wh_lamp_body_4" type="cylinder" pos="-1.8 -0.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_4" type="cylinder" pos="-1.8 -0.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_4" pos="-1.8 -0.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="false" />
+    <geom name="wh_lamp_body_5" type="cylinder" pos="-1.8 1.6 5.3" size=".26 .08" material="wh_lamp_body" contype="0" conaffinity="0" />
+    <geom name="wh_lamp_lens_5" type="cylinder" pos="-1.8 1.6 5.215" size=".24 .005" material="wh_lamp" contype="0" conaffinity="0" />
+    <light name="high_bay_5" pos="-1.8 1.6 5.15" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="450000" cutoff="70" exponent="2" bulbradius=".24" castshadow="false" />
+    <light name="gi_fill_0" pos="-1.2 -2.2 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_1" pos="-1.2 1.8 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_2" pos="1.8 -2.2 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_3" pos="1.8 2 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_4" pos="-2.8 0 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_5" pos="3.4 0 3" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_bounce" pos="0 0 1.2" dir="0 0 1" type="spot" diffuse=".25 .25 .25" specular="0 0 0" intensity="600000" cutoff="88" exponent="1" castshadow="false" />
+    <body name="amr" pos="0.72 0 0" quat="1.0 0 0 0.0">
+      <geom name="amr_view_shell" type="mesh" mesh="amr_rack_shell" material="amr_rack_shell" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_bumper" type="mesh" mesh="amr_rack_bumper" material="amr_rack_bumper" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_led" type="mesh" mesh="amr_rack_led" material="amr_rack_led" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_lidar" type="mesh" mesh="amr_rack_lidar" material="amr_rack_lidar" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_tyre" type="mesh" mesh="amr_rack_tyre" material="amr_rack_tyre" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_rack" type="mesh" mesh="amr_rack_rack" material="amr_rack_rack" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_view_deck" type="mesh" mesh="amr_rack_deck" material="amr_rack_deck" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="amr_body" type="box" pos="0 0 0.165" size="0.4 0.28 0.165" mass="109.0909" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_deck_0" type="box" pos="0 0 0.42" size="0.37 0.27 0.01" mass="18.18182" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_lip_0_0" type="box" pos="0 -0.265 0.445" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_lip_0_1" type="box" pos="0 0.265 0.445" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_deck_1" type="box" pos="0 0 0.73" size="0.37 0.27 0.01" mass="18.18182" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_lip_1_0" type="box" pos="0 -0.265 0.755" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="amr_lip_1_1" type="box" pos="0 0.265 0.755" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="conveyor" pos="0.168 -0.24 0" quat="0.7071067811865476 0 0 -0.7071067811865475">
+      <geom name="conveyor_view_roller" type="mesh" mesh="roller_conveyor_roller" material="roller_conveyor_roller" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_frame" type="mesh" mesh="roller_conveyor_frame" material="roller_conveyor_frame" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_rail" type="mesh" mesh="roller_conveyor_rail" material="roller_conveyor_rail" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_leg" type="mesh" mesh="roller_conveyor_leg" material="roller_conveyor_leg" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_sensor" type="mesh" mesh="roller_conveyor_sensor" material="roller_conveyor_sensor" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_reflector" type="mesh" mesh="roller_conveyor_reflector" material="roller_conveyor_reflector" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_roller_00" type="cylinder" pos="0.05 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_01" type="cylinder" pos="0.125 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_02" type="cylinder" pos="0.2 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_03" type="cylinder" pos="0.275 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_04" type="cylinder" pos="0.35 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_05" type="cylinder" pos="0.425 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_06" type="cylinder" pos="0.5 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_07" type="cylinder" pos="0.575 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_08" type="cylinder" pos="0.65 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_09" type="cylinder" pos="0.725 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_10" type="cylinder" pos="0.8 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_11" type="cylinder" pos="0.875 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_12" type="cylinder" pos="0.95 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_13" type="cylinder" pos="1.025 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_14" type="cylinder" pos="1.1 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_roller_15" type="cylinder" pos="1.175 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
+      <geom name="conveyor_frame_0" type="box" pos="0.6 -0.255 0.715" size="0.6 0.025 0.045" mass="17.52577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_guide_0" type="box" pos="0.65 -0.243 0.785" size="0.55 0.004 0.015" mass="2.190722" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_0_0" type="box" pos="0.08 -0.255 0.335" size="0.02 0.02 0.335" mass="4.381443" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_0_1" type="box" pos="1.12 -0.255 0.335" size="0.02 0.02 0.335" mass="4.381443" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_frame_1" type="box" pos="0.6 0.255 0.715" size="0.6 0.025 0.045" mass="17.52577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_guide_1" type="box" pos="0.65 0.243 0.785" size="0.55 0.004 0.015" mass="2.190722" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_1_0" type="box" pos="0.08 0.255 0.335" size="0.02 0.02 0.335" mass="4.381443" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_1_1" type="box" pos="1.12 0.255 0.335" size="0.02 0.02 0.335" mass="4.381443" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tote_a" pos="0.485 0.0 0.8135" quat="1.0 0 0 0.0">
+      <freejoint name="tote_a_free" />
+      <geom name="tote_a_view_pp" type="mesh" mesh="tote_a_pp" material="tote_a_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_a_view_pp_dark" type="mesh" mesh="tote_a_pp_dark" material="tote_a_pp_dark" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_a_view_tag" type="mesh" mesh="tote_a_tag" material="tote_a_tag" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_a_view_contents" type="mesh" mesh="tote_a_contents" material="tote_a_contents" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_a_floor" type="box" pos="0 0 -0.0715" condim="4" size="0.1 0.15 0.002" mass="0.8409091" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_wall_x0" type="box" pos="-0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2102273" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_wall_y0" type="box" pos="0 -0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2102273" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_grip_rim_0" type="box" pos="0 -0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.08409091" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_wall_x1" type="box" pos="0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2102273" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_wall_y1" type="box" pos="0 0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2102273" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_a_grip_rim_1" type="box" pos="0 0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.08409091" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tote_c" pos="0.78 0 0.5035" quat="1.0 0 0 0.0">
+      <freejoint name="tote_c_free" />
+      <geom name="tote_c_view_pp" type="mesh" mesh="tote_c_pp" material="tote_c_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_c_view_pp_dark" type="mesh" mesh="tote_c_pp_dark" material="tote_c_pp_dark" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_c_view_tag" type="mesh" mesh="tote_c_tag" material="tote_c_tag" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_c_view_contents" type="mesh" mesh="tote_c_contents" material="tote_c_contents" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_c_floor" type="box" pos="0 0 -0.0715" condim="4" size="0.1 0.15 0.002" mass="0.9772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_wall_x0" type="box" pos="-0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_wall_y0" type="box" pos="0 -0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_grip_rim_0" type="box" pos="0 -0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.09772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_wall_x1" type="box" pos="0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_wall_y1" type="box" pos="0 0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_c_grip_rim_1" type="box" pos="0 0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.09772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tote_b" pos="0.168 -0.65 0.8135" quat="0.7071067811865476 0 0 -0.7071067811865475">
+      <freejoint name="tote_b_free" />
+      <geom name="tote_b_view_pp" type="mesh" mesh="tote_b_pp" material="tote_b_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_b_view_pp_dark" type="mesh" mesh="tote_b_pp_dark" material="tote_b_pp_dark" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_b_view_tag" type="mesh" mesh="tote_b_tag" material="tote_b_tag" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_b_view_contents" type="mesh" mesh="tote_b_contents" material="tote_b_contents" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tote_b_floor" type="box" pos="0 0 -0.0715" condim="4" size="0.1 0.15 0.002" mass="0.75" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_wall_x0" type="box" pos="-0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.1875" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_wall_y0" type="box" pos="0 -0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.1875" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_grip_rim_0" type="box" pos="0 -0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.075" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_wall_x1" type="box" pos="0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.1875" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_wall_y1" type="box" pos="0 0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.1875" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tote_b_grip_rim_1" type="box" pos="0 0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.075" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <camera name="overview" pos="-1.3 1.2 1.9" xyaxes="-0.660115 -0.751165 0 0.336348 -0.295579 0.894149" fovy="55" />
+    <camera name="review_cell" pos="-1.6 -0.9 1.7" xyaxes="0.323688 -0.946164 0 0.386967 0.132384 0.912541" fovy="55" />
+    <camera name="review_amr" pos="0.1 1.3 1.5" xyaxes="-0.941742 -0.336336 0 0.143281 -0.401188 0.90472" fovy="60" />
+    <camera name="review_conveyor" pos="0.9 -1.6 1.4" xyaxes="0.784046 0.620703 -0 -0.226544 0.286161 0.931016" fovy="60" />
+    <camera name="review_top" pos="0.15 -0.25 3.2" xyaxes="-1 -0 0 0 -0.999851 0.0172388" fovy="70" />
+    <camera name="review_hall" pos="-3.5 -3.3 3" xyaxes="0.605083 -0.796162 0 0.219362 0.166715 0.961294" fovy="62" />
+  </worldbody>
+</mujoco>

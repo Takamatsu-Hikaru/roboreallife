@@ -1,0 +1,36 @@
+{
+  "asset": "gum_berry",
+  "version": "1.0.0",
+  "metadata_sha256": "91db17e42bf0ba9ec1d37b46012a3b77b7324dba9f49ae75f0337ea3d53d4630",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.04800000041723264,
+      0.04800000041723264,
+      0.09199999831616881
+    ],
+    "collision": [
+      0.048,
+      0.048,
+      0.092
+    ]
+  },
+  "mass_kg": 0.095,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.876170602819207e-10,
+  "max_angular_rad_s": 3.578498625611654e-09,
+  "max_penetration_m": 7.240217371402152e-05,
+  "vertical_jitter_m": 4.613739945646955e-13
+}

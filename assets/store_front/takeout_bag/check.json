@@ -1,0 +1,36 @@
+{
+  "asset": "takeout_bag",
+  "version": "1.0.0",
+  "metadata_sha256": "47fedec5187d4487975291ceb26a2f1bd7ba6d4c6e73af24dacd8f3f9281b395",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.0949999988079071,
+      0.2199999988079071,
+      0.33499999434116684
+    ],
+    "collision": [
+      0.095,
+      0.22,
+      0.335
+    ]
+  },
+  "mass_kg": 0.6200000000000001,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.1884978507802407e-10,
+  "max_angular_rad_s": 1.3227390930041285e-09,
+  "max_penetration_m": 7.240217469708932e-05,
+  "vertical_jitter_m": 1.5543122344752192e-15
+}

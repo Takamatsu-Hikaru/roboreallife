@@ -1,0 +1,8 @@
+# Physical declarations for task admission (python -m rrl admit). Asset paths are repository-relative.
+trajectory_witness: witnesses.py:measure
+reset:
+  supports: {bolt_m20x60: tray_floor, bolt_m20x80: tray_floor, bolt_m16: tray_floor}
+assets:
+  assets/bolts/bolt_m20x60/meta.yaml: [bolt_m20x60]
+  assets/bolts/bolt_m20/meta.yaml: [bolt_m20x80]
+  assets/bolts/bolt_m16/meta.yaml: [bolt_m16]

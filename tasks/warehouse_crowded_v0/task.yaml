@@ -1,0 +1,188 @@
+id: warehouse_crowded_v0
+version: 0.1.0
+draft: true
+level: L3
+case_card:
+  source:
+    company: Agility Robotics
+    product: Digit，GXO Logistics 仓库料箱搬运
+    url: https://www.agilityrobotics.com/content/digits-next-steps
+    date: '2025-10-02'
+    publisher: Agility Robotics
+  evidence_level: deployment
+  real_action: AMR 把装货的周转箱从拣货区送到 Digit 工位，Digit 卸下料箱、放上输送线送往打包台；下游堵塞时把料箱码在旁边暂存。官方称已全职部署满一年。
+  work_unit: 先把占住输送线入口的周转箱推到下游、让它仍平放在辊面上，再双手抬起 AMR 顶层的周转箱，转身放到输送线入口，箱子放平、受辊面支撑、已松手且放稳 0.5 秒。AMR 下层的周转箱保持原位。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。 AMR、输送线、周转箱和库位号均为重建，辊筒不转动，没有暂存分支。夹持中至少抬高 0.03 米； 放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。 输送线上一个周转箱停在入口段中间，挡住一半放置位，需要先推开。
+instruction: 请用双手把 AMR 顶层的周转箱搬到右侧输送线的入口段，放平后松手。入口段被线上一个箱子占了一半，先把它沿输送线推到下游腾出位置；AMR 下层的箱子不要动。
+scene:
+  config: scenes/warehouse_v0/crowded/layout.yaml
+  ref: scenes/warehouse_v0/crowded/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    left_wrist:
+      width: 320
+      height: 240
+    right_wrist:
+      width: 320
+      height: 240
+target: tote_a
+init_states:
+  - {id: "amr_01", hash: "6249b6bb54547624d4029e6936d193a12bda2b3c6eb5729dd51bde3111cdf870"}
+  - {id: "amr_02", hash: "b0527e903ab3ddfc3c4291a62c93edf7fcb1a253b665422bbdd91e5ac2ab40cf"}
+  - {id: "amr_03", hash: "53cbd196ddfefb99e06f987045813821bf6fb5208e914aa72a17831eebd34afc"}
+  - {id: "amr_04", hash: "672ac0328d29caaaa1dc8e6e19a866eee55347659f0a2c6a5353f58d675674ea"}
+  - {id: "amr_05", hash: "0fb3637bd40d48af26e0b37c0e5db2f474c8e605e87a241c93e58996bbf72c64"}
+  - {id: "amr_06", hash: "f605974876f4e79c9da5c4be8718a341eb4759a06a958382fa6bcd9e8a99737c"}
+  - {id: "amr_07", hash: "f50cbb82743fa7efc9631dd7ff6a61b34ffadd165c4ed1add23e3489ab579ff5"}
+  - {id: "amr_08", hash: "26e41a3ed9fc8565648799c3a70d1712bf6dc855ac0b4b3827554fdb0869f558"}
+  - {id: "amr_09", hash: "38a880c7f90503ee1bb0dc5a65c238e4d179562ffeb37448029a423a39515085"}
+  - {id: "amr_10", hash: "af58cdd64034501435bab37eeee5e9797660a6df72009e3cd2667ff380c55f36"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: conveyor_inlet
+    margin: 0
+  basis: 放到输送线入口
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: conveyor_rollers
+  basis: 受辊面支撑
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: level
+  kind: upright
+  params:
+    object: $target
+    max_tilt_deg: 5
+  basis: 箱子放平
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: conveyor_inlet
+    min_lift: 0.03
+  basis: 双手抬起 AMR 顶层的周转箱
+- name: set_down
+  kind: was_set_down
+  params:
+    object: $target
+    region: conveyor_inlet
+    max_gap: 0.02
+  basis: 放平后松手
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 双手抬起 AMR 顶层的周转箱
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.03
+  basis: 夹持中至少抬高 0.03 米
+- name: two_hands
+  kind: lifted_by_hands
+  params:
+    object: $target
+    hands: 2
+    min_lift: 0.03
+  basis: 双手抬起 AMR 顶层的周转箱
+- name: pushed_on
+  kind: inside_region
+  params:
+    object: tote_b
+    region: conveyor_downstream
+    margin: 0
+  basis: 推到下游
+- name: pushed_level
+  kind: upright
+  params:
+    object: tote_b
+    max_tilt_deg: 5
+  basis: 仍平放在辊面上
+- name: undisturbed
+  kind: undisturbed_except
+  params:
+    max_displacement: 0.02
+    movable:
+    - $target
+    - tote_b
+  basis: AMR 下层的周转箱保持原位
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - released
+  - settled
+  - level
+  - carried
+  - set_down
+  - two_hands
+  - undisturbed
+  - pushed_on
+  - pushed_level
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+  - set_down
+- path: solutions.yaml#back_on_amr
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - released
+- path: solutions.yaml#skip_push
+  expected_failures:
+  - pushed_on

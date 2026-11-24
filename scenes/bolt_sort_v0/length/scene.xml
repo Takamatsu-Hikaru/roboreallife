@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="bolt_sort_v0_length">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <asset>
+    <material name="epoxy_green" rgba="0.3 0.42 0.36 1" roughness="0.55" metallic="0" />
+    <material name="wall_paint" rgba="0.82 0.83 0.8 1" roughness="0.75" metallic="0" />
+    <material name="pegboard" rgba="0.55 0.45 0.33 1" roughness="0.8" metallic="0" />
+    <material name="tool_red" rgba="0.75 0.12 0.1 1" roughness="0.5" metallic="0.2" />
+    <material name="lamp" rgba="1 1 1 1" roughness="0.9" metallic="0.0" emission="2.5" />
+    <material name="workbench_frame" rgba="0.2 0.36 0.62 1" roughness="0.45" metallic="0.5" />
+    <material name="workbench_top" rgba="0.62 0.58 0.52 1" roughness="0.8" metallic="0.0" />
+    <mesh name="workbench_frame" file="../../../assets/bolts/workbench/frame.obj" />
+    <mesh name="workbench_top" file="../../../assets/bolts/workbench/top.obj" />
+    <material name="part_tray_low_shell" rgba="0.85 0.42 0.1 1" roughness="0.6" metallic="0.0" />
+    <material name="part_tray_low_foam" rgba="0.16 0.17 0.18 1" roughness="0.95" metallic="0.0" />
+    <mesh name="part_tray_low_foam" file="../../../assets/bolts/part_tray_low/foam.obj" />
+    <mesh name="part_tray_low_shell" file="../../../assets/bolts/part_tray_low/shell.obj" />
+    <material name="bolt_m20x60_steel" rgba="0.13 0.13 0.14 1" roughness="0.45" metallic="0.6" />
+    <mesh name="bolt_m20x60_steel" file="../../../assets/bolts/bolt_m20x60/steel.obj" />
+    <material name="bolt_m20_steel" rgba="0.13 0.13 0.14 1" roughness="0.45" metallic="0.6" />
+    <mesh name="bolt_m20_steel" file="../../../assets/bolts/bolt_m20/steel.obj" />
+    <material name="bolt_m16_steel" rgba="0.8 0.82 0.84 1" roughness="0.3" metallic="0.85" />
+    <mesh name="bolt_m16_steel" file="../../../assets/bolts/bolt_m16/steel.obj" />
+    <material name="bin_m16_pp" rgba="0.2 0.45 0.8 1" roughness="0.6" metallic="0.0" />
+    <texture name="bin_m16_label_rgb" type="2d" file="../../../assets/bolts/bin_m16/label.png" />
+    <material name="bin_m16_label" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="bin_m16_label_rgb" />
+    </material>
+    <mesh name="bin_m16_pp" file="../../../assets/bolts/bin_m16/pp.obj" />
+    <mesh name="bin_m16_label" file="../../../assets/bolts/bin_m16/label.obj" />
+    <material name="bin_m20x60_pp" rgba="0.15 0.62 0.3 1" roughness="0.6" metallic="0.0" />
+    <texture name="bin_m20x60_label_rgb" type="2d" file="../../../assets/bolts/bin_m20x60/label.png" />
+    <material name="bin_m20x60_label" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="bin_m20x60_label_rgb" />
+    </material>
+    <mesh name="bin_m20x60_pp" file="../../../assets/bolts/bin_m20x60/pp.obj" />
+    <mesh name="bin_m20x60_label" file="../../../assets/bolts/bin_m20x60/label.obj" />
+    <material name="bin_m20x80_pp" rgba="0.15 0.62 0.3 1" roughness="0.6" metallic="0.0" />
+    <texture name="bin_m20x80_label_rgb" type="2d" file="../../../assets/bolts/bin_m20x80/label.png" />
+    <material name="bin_m20x80_label" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="bin_m20x80_label_rgb" />
+    </material>
+    <mesh name="bin_m20x80_pp" file="../../../assets/bolts/bin_m20x80/pp.obj" />
+    <mesh name="bin_m20x80_label" file="../../../assets/bolts/bin_m20x80/label.obj" />
+  </asset>
+  <worldbody>
+    <geom name="shop_floor" type="box" pos="0 0 -0.008" size="4 4 0.01" material="epoxy_green" contype="1" conaffinity="1" />
+    <geom name="shop_wall_far" type="box" pos="1.35 -0.3 1.5" size="0.05 2.5 1.5" material="wall_paint" contype="0" conaffinity="0" />
+    <geom name="shop_wall_left" type="box" pos="0 1.6 1.5" size="2.5 0.05 1.5" material="wall_paint" contype="0" conaffinity="0" />
+    <geom name="shop_wall_right" type="box" pos="0 -2 1.5" size="2.5 0.05 1.5" material="wall_paint" contype="0" conaffinity="0" />
+    <geom name="shop_wall_back" type="box" pos="-1.5 -0.2 1.5" size="0.05 2.2 1.5" material="wall_paint" contype="0" conaffinity="0" />
+    <geom name="shop_pegboard" type="box" pos="1.29 -0.33 1.25" size="0.01 0.55 0.35" material="pegboard" contype="0" conaffinity="0" />
+    <geom name="shop_tool_0" type="box" pos="1.27 -0.63 1.3" size="0.012 0.015 0.1" material="tool_red" contype="0" conaffinity="0" />
+    <geom name="shop_tool_1" type="box" pos="1.27 -0.43 1.22" size="0.012 0.015 0.14" material="tool_red" contype="0" conaffinity="0" />
+    <geom name="shop_tool_2" type="box" pos="1.27 -0.18 1.32" size="0.012 0.015 0.08" material="tool_red" contype="0" conaffinity="0" />
+    <geom name="shop_tool_3" type="box" pos="1.27 0.02 1.2" size="0.012 0.015 0.12" material="tool_red" contype="0" conaffinity="0" />
+    <geom name="shop_lamp_0" type="box" pos="0.6 -0.9 2.6" size="0.7 0.04 0.01" material="lamp" contype="0" conaffinity="0" />
+    <geom name="shop_lamp_1" type="box" pos="0.6 0.3 2.6" size="0.7 0.04 0.01" material="lamp" contype="0" conaffinity="0" />
+    <body name="bench" pos="0.78 -0.33 0" quat="1.0 0 0 0.0">
+      <geom name="bench_view_frame" type="mesh" mesh="workbench_frame" material="workbench_frame" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bench_view_top" type="mesh" mesh="workbench_top" material="workbench_top" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bench_leg_00" type="box" pos="-0.27 -0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bench_leg_01" type="box" pos="-0.27 0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bench_leg_10" type="box" pos="0.27 -0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bench_leg_11" type="box" pos="0.27 0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bench_shelf" type="box" pos="0 0 0.15" size="0.275 0.425 0.01" mass="9.230769" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bench_top" type="box" pos="0 0 0.745" size="0.3 0.45 0.015" mass="27.69231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tray" pos="0.62 -0.6 0.76" quat="1.0 0 0 0.0">
+      <geom name="tray_view_foam" type="mesh" mesh="part_tray_low_foam" material="part_tray_low_foam" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tray_view_shell" type="mesh" mesh="part_tray_low_shell" material="part_tray_low_shell" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tray_floor" type="box" pos="0 0 0.006" size="0.13 0.18 0.006" mass="0.54" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tray_wall_x0" type="box" pos="-0.125 0 0.0075" size="0.005 0.18 0.0075" mass="0.09" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tray_wall_x1" type="box" pos="0.125 0 0.02" size="0.005 0.18 0.02" mass="0.09" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tray_wall_y0" type="box" pos="0 -0.175 0.02" size="0.13 0.005 0.02" mass="0.09" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="tray_wall_y1" type="box" pos="0 0.175 0.02" size="0.13 0.005 0.02" mass="0.09" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bolt_m20x60" pos="0.58 -0.49 0.80875" quat="1.0 0 0 0.0">
+      <freejoint name="bolt_m20x60_free" />
+      <geom name="bolt_m20x60_view_steel" type="mesh" mesh="bolt_m20x60_steel" material="bolt_m20x60_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bolt_m20x60_head" type="box" pos="0 0 -0.03" condim="4" size="0.01732051 0.015 0.00625" mass="0.074935" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bolt_m20x60_shank" type="cylinder" pos="0 0 0.00625" condim="4" size="0.01 0.03" mass="0.139165" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bolt_m20x80" pos="0.58 -0.59 0.81875" quat="1.0 0 0 0.0">
+      <freejoint name="bolt_m20x80_free" />
+      <geom name="bolt_m20x80_view_steel" type="mesh" mesh="bolt_m20_steel" material="bolt_m20_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bolt_m20x80_head" type="box" pos="0 0 -0.04" condim="4" size="0.01732051 0.015 0.00625" mass="0.091" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bolt_m20x80_shank" type="cylinder" pos="0 0 0.00625" condim="4" size="0.01 0.04" mass="0.169" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bolt_m16" pos="0.58 -0.69 0.8075" quat="1.0 0 0 0.0">
+      <freejoint name="bolt_m16_free" />
+      <geom name="bolt_m16_view_steel" type="mesh" mesh="bolt_m16_steel" material="bolt_m16_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bolt_m16_head" type="box" pos="0 0 -0.03" condim="4" size="0.01385641 0.012 0.005" mass="0.04452" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bolt_m16_shank" type="cylinder" pos="0 0 0.005" condim="4" size="0.008 0.03" mass="0.08268" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bin_m16" pos="0.72 0.0 0.76" quat="1.0 0 0 0.0">
+      <geom name="bin_m16_view_pp" type="mesh" mesh="bin_m16_pp" material="bin_m16_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m16_view_label" type="mesh" mesh="bin_m16_label" material="bin_m16_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m16_floor" type="box" pos="0 0 0.004" size="0.07 0.08 0.004" mass="0.1166667" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m16_wall_x0" type="box" pos="-0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m16_wall_x1" type="box" pos="0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m16_wall_y0" type="box" pos="0 -0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m16_wall_y1" type="box" pos="0 0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bin_m20x60" pos="0.72 -0.17 0.76" quat="1.0 0 0 0.0">
+      <geom name="bin_m20x60_view_pp" type="mesh" mesh="bin_m20x60_pp" material="bin_m20x60_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m20x60_view_label" type="mesh" mesh="bin_m20x60_label" material="bin_m20x60_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m20x60_floor" type="box" pos="0 0 0.004" size="0.07 0.08 0.004" mass="0.1166667" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x60_wall_x0" type="box" pos="-0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x60_wall_x1" type="box" pos="0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x60_wall_y0" type="box" pos="0 -0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x60_wall_y1" type="box" pos="0 0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="bin_m20x80" pos="0.72 -0.34 0.76" quat="1.0 0 0 0.0">
+      <geom name="bin_m20x80_view_pp" type="mesh" mesh="bin_m20x80_pp" material="bin_m20x80_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m20x80_view_label" type="mesh" mesh="bin_m20x80_label" material="bin_m20x80_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="bin_m20x80_floor" type="box" pos="0 0 0.004" size="0.07 0.08 0.004" mass="0.1166667" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x80_wall_x0" type="box" pos="-0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x80_wall_x1" type="box" pos="0.065 0 0.05" size="0.005 0.08 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x80_wall_y0" type="box" pos="0 -0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bin_m20x80_wall_y1" type="box" pos="0 0.075 0.05" size="0.06 0.005 0.05" mass="0.05833333" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <light name="shop_key" pos="-.5 -.9 2.6" dir=".55 .3 -.78" type="directional" diffuse=".80 .79 .76" intensity="155000" specular=".22 .22 .22" castshadow="true" />
+    <light name="shop_fill" pos="-.3 1.1 2.4" dir=".45 -.5 -.74" type="directional" diffuse=".36 .37 .40" intensity="80000" specular=".05 .05 .06" castshadow="false" />
+    <camera name="overview" pos="-0.5 -1.3 1.75" xyaxes="0.6295835 -0.7769328 0 0.4170777 0.3379768 0.843693" fovy="50" />
+  </worldbody>
+</mujoco>

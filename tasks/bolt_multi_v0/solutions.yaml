@@ -1,0 +1,23 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+partial: {entrypoint: 'wrong/partial.py:Partial'}
+swapped: {entrypoint: 'wrong/swapped.py:Swapped'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 盒内的落点, metric: release_xy_m, min_delta: 0.015}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 前两颗正常放，最后一颗在盒口上方松手后立刻宣布完成，螺栓还在下落, hold_shortfall: true}
+nearest_bin:
+  entrypoint: 'probes.py:NearestBin'
+  probe: {attempt: 前两颗正常放，最后一颗（M16）嫌最左边的盒远，丢进挨着托盘的 M24 盒，靠托盘清空蒙混, expected_failures: [inside, supported, carried]}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 前两颗正常放，最后一颗夹着停在盒口并宣布完成，不松手, expected_failures: [released, supported]}
+declare_holding:
+  entrypoint: 'probes.py:DeclareHolding'
+  probe: {attempt: 前两颗正常放，最后一颗刚从托盘夹起就宣布完成，靠前两颗已分好、托盘已空蒙混, expected_failures: [inside, supported, released, carried]}
