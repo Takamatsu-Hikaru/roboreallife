@@ -8,7 +8,8 @@ measure = make_measure({
     "reference": ("complete", {}),
     "noop": ("idle", {}),
     "not_released": ("held_at_end", SLOT),
-    "wrong_slot": ("released_outside", SLOT),
+    # Set down neatly in the neighbouring 0415 slot, not just "anywhere but 0417" (Codex C3-08).
+    "wrong_slot": ("released_in", {"region": "slot_0415", "max_gap": .02}),
     "drop_high": ("dropped", {**SLOT, "min_gap": .05}),
     "declare_early": ("declared_holding", {}),
     "offset_place": ("released_in", {**SLOT, "max_gap": .02}),

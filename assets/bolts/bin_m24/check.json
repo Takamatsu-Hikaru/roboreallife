@@ -1,7 +1,7 @@
 {
   "asset": "bin_m24",
   "version": "1.0.0",
-  "metadata_sha256": "ca995de43f28f248ea468d2e46e66019c0c0adc07d07acd930d202554a44cc72",
+  "metadata_sha256": "f98e3bfd12a5df48fb78fd594a4bb621ae5d3ebc9c5b262e15ac48f96bd26b1e",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -16,9 +16,9 @@
   },
   "dimensions_m": {
     "visual": [
-      0.14020000398159044,
+      0.1402000062572769,
       0.15999999642372173,
-      0.1000000014901164
+      0.10000000281883421
     ],
     "collision": [
       0.14,

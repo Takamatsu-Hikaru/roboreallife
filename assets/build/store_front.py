@@ -94,15 +94,26 @@ def snack(key, flavour, band, mark):
               f"设计标称炸鸡块立式纸袋（55×100×120 mm）装 5 块炸鸡的工程估重；口味：{flavour}。", library=LIB,
               friction_basis="涂布纸盒的设计接触参数，未经实测标定。", origin="geometric centre",
               flavour=flavour, lookalike_group="snack")
-    def art(d, w, h):
+    def art(d, w, h):            # the 100 x 120 mm face toward the clerk (portrait)
         d.rectangle((0, 0, w, h), fill="#fbf4e4")
-        d.rectangle((0, 0, w, h*.22), fill=band)
-        d.text((w/2, h*.11), "金脆鸡块", font=font(46, True), fill="#ffffff", anchor="mm")
-        d.ellipse((w*.30, h*.30, w*.70, h*.70), fill="#d89a3c")
-        d.text((w/2, h*.82), flavour, font=font(52, True), fill=mark, anchor="mm")
-    print_png(a.folder, (400, 260), "#fbf4e4", art)
+        d.rectangle((0, 0, w, h*.20), fill=band)
+        d.text((w/2, h*.10), "金脆鸡块", font=font(50, True), fill="#ffffff", anchor="mm")
+        d.ellipse((w*.28, h*.25, w*.72, h*.55), fill="#d89a3c")
+        d.rectangle((0, h*.62, w, h), fill="#ffffff")
+        d.text((w/2, h*.81), flavour, font=font(110, True), fill=mark, anchor="mm")
+    print_png(a.folder, (300, 360), "#fbf4e4", art)
+    # Top face: the flavour again, large, for cameras looking down into the case (Codex C3-02: from
+    # the robot's own cameras the side print was cut off or in shadow).
+    top = Image.new("RGB", (400, 220), band)
+    td = ImageDraw.Draw(top)
+    td.rectangle((14, 14, 386, 206), fill="#ffffff")
+    td.text((200, 110), flavour, font=font(130, True), fill=mark, anchor="mm")
+    top.save(a.folder / "top.png", optimize=True)
     a.material("print", (1, 1, 1), rough=.6, texture="print.png")
+    a.material("top", (1, 1, 1), rough=.6, texture="top.png")
     a.mesh["print"].box((0, 0, 0), SNACK, face_uv=faces())
+    full = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    a.mesh["top"].box((0, 0, z/2 + .0004), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
     a.collision("box", (0, 0, 0), SNACK, 1, condim=4)
     a.save()
 
@@ -125,10 +136,20 @@ def gum(key, flavour, colour):
         d.text((w/2, h*.43), "清屿", font=font(40, True), fill=colour, anchor="mm")
         d.text((w/2, h*.62), flavour, font=font(46, True), fill="#222222", anchor="mm")
     print_png(a.folder, (240, 460), colour, art)
+    # Cap top printed with the flavour in large type: the head camera looks down on the carton and the
+    # rack, and the side print was ~3 px tall there (Codex C3-02).
+    cap = Image.new("RGB", (240, 240), colour)
+    cd = ImageDraw.Draw(cap)
+    cd.ellipse((18, 18, 222, 222), fill="#ffffff")
+    cd.text((120, 120), flavour, font=font(84, True), fill=colour, anchor="mm")
+    cap.save(a.folder / "cap.png", optimize=True)
     a.material("print", (1, 1, 1), rough=.35, texture="print.png")
     a.material("cap", (.95, .95, .95), rough=.3)
+    a.material("cap_print", (1, 1, 1), rough=.3, texture="cap.png")
     a.mesh["print"].box((0, 0, -.006), (x, y, z - .012), face_uv=faces())
     a.mesh["cap"].box((0, 0, z/2 - .006), (x, y, .012))
+    full = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    a.mesh["cap_print"].box((0, 0, z/2 + .0004), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
     a.collision("bottle", (0, 0, 0), GUM, 1, condim=4)
     a.save()
 

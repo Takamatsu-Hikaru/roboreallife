@@ -1,0 +1,36 @@
+{
+  "asset": "bin_m20x80",
+  "version": "1.0.0",
+  "metadata_sha256": "a9e68ae85cf1ac627425454b934db1e66d45993fa651a5d2f9700a530889912d",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.1402000062572769,
+      0.15999999642372173,
+      0.10000000281883421
+    ],
+    "collision": [
+      0.14,
+      0.16,
+      0.1
+    ]
+  },
+  "mass_kg": 0.35000002,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.4906304253144633e-10,
+  "max_angular_rad_s": 4.260369205956161e-09,
+  "max_penetration_m": 2.1847809825441267e-05,
+  "vertical_jitter_m": 8.162402536911282e-13
+}

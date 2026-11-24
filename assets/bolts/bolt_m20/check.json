@@ -1,7 +1,7 @@
 {
   "asset": "bolt_m20",
   "version": "1.0.0",
-  "metadata_sha256": "944dab8da81d907f987566a90c5c7037b760f6b52849eaefedffffc134cba9ab",
+  "metadata_sha256": "164b25ca3aed8e2a54e9e6de5abedb76a97d441d093bb52211bc80b3a866a8f6",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {

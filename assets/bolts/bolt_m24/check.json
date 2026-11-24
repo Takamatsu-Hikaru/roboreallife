@@ -1,7 +1,7 @@
 {
   "asset": "bolt_m24",
   "version": "1.0.0",
-  "metadata_sha256": "9b593f2e127aa62a463f9c4443be1611547100887ff15947ea2af92f1d21a6c1",
+  "metadata_sha256": "baedd8f16f06e8d2892ead06b0a792fa2791ceae6c706ac01f3752c74bc775ae",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {

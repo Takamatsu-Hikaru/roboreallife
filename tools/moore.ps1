@@ -59,7 +59,9 @@ try {
 $script = @"
 set -e
 R=$remoteRoot
-rm -rf `$R/$Workspace && mkdir -p `$R/$Workspace && tar -xzf `$R/$Workspace-sync.tgz -C `$R/$Workspace && rm -f `$R/$Workspace-sync.tgz
+# -m / no-timestamp: files pulled back earlier can carry mtimes ahead of this node's clock; GNU tar's
+# warning on stderr made this script abort mid-extract (2026-11-25).
+rm -rf `$R/$Workspace && mkdir -p `$R/$Workspace && tar -xzmf `$R/$Workspace-sync.tgz --warning=no-timestamp -C `$R/$Workspace && rm -f `$R/$Workspace-sync.tgz
 source `$R/env.sh
 source `$R/render-env.sh
 export PATH=`$R/$Venv/bin:`$PATH VIRTUAL_ENV=`$R/$Venv
@@ -81,7 +83,8 @@ if ($status -eq 0 -and $Pull.Count) {
     try {
         & $scp @sshOpts -q "${Node}:$remoteTar" $local
         if ($LASTEXITCODE) { throw "scp back failed ($LASTEXITCODE)" }
-        & "$env:SystemRoot\System32\tar.exe" -xzf $local -C $repo
+        # -m: give pulled files this machine's time, not the node's (its clock runs ahead of ours).
+        & "$env:SystemRoot\System32\tar.exe" -xzmf $local -C $repo
         if ($LASTEXITCODE) { throw "local extract failed ($LASTEXITCODE)" }
         Write-Host "pulled: $($Pull -join ', ')"
     } finally { Remove-Item $local -ErrorAction SilentlyContinue }

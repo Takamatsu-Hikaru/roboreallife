@@ -18,5 +18,5 @@ thread: M16
 finish: 镀锌
 grasp_z_from_bottom_m: 0.043
 sha256:
-  model.xml: 57b713c1e9e9e9c3f18d8bbb529b2e4e1459e4bdbbbaf9364d6a46c8ab3fe82c
+  model.xml: 363cbc677e3c8ad6b4c1f417ec4aa3c26c5a8480c8269fa4d8da3fb73c87d6d3
   steel.obj: a565d1d796cae4fe340f105693eae31d5867dbbea12e005c4544a0800a4bc064

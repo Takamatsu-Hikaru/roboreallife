@@ -11,7 +11,8 @@ import numpy as np
 import yaml
 
 from rrl.assets.library import AssetLibrary
-from scenes.pharmacy_v0.shopfit import box, numbers
+from scenes.bolt_sort_v0 import workshop
+from scenes.pharmacy_v0.shopfit import box
 
 HERE = Path(__file__).resolve().parent
 BOLTS = Path(__file__).resolve().parents[2] / "assets" / "bolts"
@@ -70,42 +71,6 @@ TUCKED_RIGHT = {"right_arm_joint1": .3935, "right_arm_joint2": -1.4879, "right_a
                 "right_arm_joint5": 2.6955, "right_arm_joint6": -.5051, "right_arm_joint7": -.2}
 
 
-def workshop(world, assets):
-    for name, rgb, rough, metal, extra in (
-        ("epoxy_green", (.30, .42, .36), .55, 0, {}), ("wall_paint", (.82, .83, .80), .75, 0, {}),
-        ("pegboard", (.55, .45, .33), .8, 0, {}), ("tool_red", (.75, .12, .10), .5, .2, {}),
-        ("lamp", (1., 1., 1.), .9, 0., {"emission": "2.5"}),
-    ):
-        ET.SubElement(assets, "material", name=name, rgba=numbers((*rgb, 1)), roughness=str(rough),
-                      metallic=str(metal), **extra)
-    box(world, "shop_floor", (0, 0, -.008), (4, 4, .01), "epoxy_green", collision=True)
-    box(world, "shop_wall_far", (1.35, -.3, 1.5), (.05, 2.5, 1.5), "wall_paint")
-    box(world, "shop_wall_left", (0, 1.6, 1.5), (2.5, .05, 1.5), "wall_paint")
-    box(world, "shop_wall_right", (0, -2.0, 1.5), (2.5, .05, 1.5), "wall_paint")
-    box(world, "shop_wall_back", (-1.5, -.2, 1.5), (.05, 2.2, 1.5), "wall_paint")
-    # Pegboard with a few tools behind the bench, for a real workshop look (visual only).
-    box(world, "shop_pegboard", (1.29, BENCH[1], 1.25), (.01, .55, .35), "pegboard")
-    for i, (y, z, h) in enumerate(((-.60, 1.30, .10), (-.40, 1.22, .14), (-.15, 1.32, .08), (.05, 1.20, .12))):
-        box(world, f"shop_tool_{i}", (1.27, BENCH[1] + y + .3, z), (.012, .015, h), "tool_red")
-    for i, y in enumerate((-.9, .3)):
-        box(world, f"shop_lamp_{i}", (.6, y, 2.6), (.7, .04, .01), "lamp")
-
-
-def illumination(world):
-    ET.SubElement(world, "light", name="shop_key", pos="-.5 -.9 2.6", dir=".55 .3 -.78", type="directional",
-                  diffuse=".80 .79 .76", intensity="155000", specular=".22 .22 .22", castshadow="true")
-    ET.SubElement(world, "light", name="shop_fill", pos="-.3 1.1 2.4", dir=".45 -.5 -.74", type="directional",
-                  diffuse=".36 .37 .40", intensity="80000", specular=".05 .05 .06", castshadow="false")
-
-
-def overview(world):
-    eye, look = np.array([-.50, -1.30, 1.75]), np.array([.66, -.36, .80])
-    forward = look - eye
-    right = np.cross(forward, [0, 0, 1]); right /= np.linalg.norm(right)
-    up = np.cross(right, forward); up /= np.linalg.norm(up)
-    ET.SubElement(world, "camera", name="overview", pos=numbers(eye), xyaxes=numbers((*right, *up)), fovy="50")
-
-
 def build(variant="base"):
     spec = VARIANTS[variant]
     out = HERE if variant == "base" else HERE / variant
@@ -115,7 +80,9 @@ def build(variant="base"):
     ET.SubElement(scene, "option", cone="elliptic", impratio="10", noslip_iterations="5")
     assets = ET.SubElement(scene, "asset")
     world = ET.SubElement(scene, "worldbody")
-    workshop(world, assets)
+    prefix = "" if variant == "base" else "../"
+    workshop.finishes(assets, prefix)
+    box(world, "shop_floor", (0, 0, -.008), (4, 4, .01), "epoxy_green", collision=True)
     objects = []
 
     def place(asset, name, pos, *, dynamic=False, yaw=0):
@@ -146,8 +113,9 @@ def build(variant="base"):
                                        float(np.cos(half)), 0., 0., float(np.sin(half))]
         for name, pose in states[BIN_STATES[0]].items():
             place(STRAY_ASSETS[name], name, tuple(pose[:3]), dynamic=True)
-    illumination(world)
-    overview(world)
+    workshop.fit_out(world, assets, prefix)
+    workshop.illumination(world)
+    workshop.review_cameras(world)
 
     def bin_regions(name):
         key, by = spec["bins"][name]
@@ -198,5 +166,6 @@ def build(variant="base"):
 
 
 if __name__ == "__main__":
+    workshop.graphics(HERE)
     for name in VARIANTS:
         build(name)

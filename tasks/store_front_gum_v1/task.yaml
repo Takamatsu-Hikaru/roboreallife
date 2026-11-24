@@ -12,7 +12,8 @@ case_card:
   evidence_level: demo
   real_action: 7-Eleven 与 Telexistence 签约，目标是让人形机器人自动完成收银台内的高频作业，计划 2029 年进店。
   work_unit: 把补货盘里的三瓶口香糖按价签放进收银台前小货架上对应口味的格位，每瓶立在格内、受格底支撑、已松手且放稳 0.5 秒。补货盘和柜台上的其他物品保持原位。
-  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人站在收银台内侧，代替 Astra。收银台、取餐架、外卖袋和店铺均为重建，品牌虚构。 袋子按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米。 本题补货盘里三瓶口香糖排成一排，顺序每个初态不同；价签贴在格位朝店员一侧，瓶身印有口味；用右手逐瓶取放。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人站在收银台内侧，代替 Astra。收银台、口香糖货架、补货盘和店铺均为重建，品牌虚构。补货盘里三瓶口香糖排成一排，瓶身和瓶盖顶面印有口味；十个初态覆盖全部六种排列，其中四种另有整排平移和转角；价签斜贴在各格前沿朝向店员。瓶子按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于
+    0.02 米；松手时瓶底离格底不超过 0.02 米、倾斜不超过 10 度。参考解用右手，题目不限定用哪只手。
 instruction: 请把补货盘里的三瓶清屿木糖醇按价签补到收银台前的小货架上：薄荷、蓝莓、西柚各放进自己的格位。
 scene:
   config: scenes/store_front_v1/layout_gum.yaml
@@ -35,16 +36,16 @@ scene:
       height: 240
 target: gum_mint
 init_states:
-  - {id: "counter_01", hash: "f04ee22f53d064ccec0db65c9bf8b8247ff99e5e4472ae3d204134fa7ca1dc4c"}
-  - {id: "counter_02", hash: "54e6d4fa41ed4e88477c1f0f1702fd1ff3d9a49293046a14e2f2bfe51947ebd1"}
-  - {id: "counter_03", hash: "d056291b5333a4b420e5d8b71e6cdb44ee3b0889001f63b67cdf1498f1fd5814"}
-  - {id: "counter_04", hash: "a0e119988db13964c94b1ff61233d6e8ea24724be040b5aae9538a110641a422"}
-  - {id: "counter_05", hash: "e42a31e11c3c69b8eb015dd69a9d0c00a541ed545fe8539d9bbaba4ad2761394"}
-  - {id: "counter_06", hash: "f11630f3c11bc4f063a8f5b92828065c97ab2aa9ffa6de765054fdba91b26755"}
-  - {id: "counter_07", hash: "9c431bcbdc17fc25d332b09c8e31fb8405df34515e46ecfa23907fc1c166bf0f"}
-  - {id: "counter_08", hash: "6eb8fb157e458a7f5d3b238783fb955072b85be78155cb91cf4d6b6592d1b802"}
-  - {id: "counter_09", hash: "9ca524bd94476918322b4394815ddbc056699d1d950e25500dbc80ed1a7c7f0e"}
-  - {id: "counter_10", hash: "4a868f119c01e9f16375ae4dab02e75a53590a91cdcf14ec7ecfbef2096f4aa1"}
+  - {id: "counter_01", hash: "3f051bcc62f58f4466bda7541bc079a3f89b5f83d4fb9846064c4348bcfb5e1a"}
+  - {id: "counter_02", hash: "7c1f7019b8c466f8e501308c3b1b900d20810873ebb19fc7719c9cb8cf4c0db4"}
+  - {id: "counter_03", hash: "c7092a211a819263620f40bab1fe923897599f3bb0203c12ba800e3ba2705d8d"}
+  - {id: "counter_04", hash: "de1200950f556aa47b69e0576e23cda9a3153e251b2f8d8dd427b1f7d0bd28c6"}
+  - {id: "counter_05", hash: "68916c7384c20f35bc8d61fbb7362a2b95e736a4b3f468732ed1576a6bdb814c"}
+  - {id: "counter_06", hash: "84ad9468f536ce3fc66cb6bda3af555c8afe06d40131281a491c040974d659d3"}
+  - {id: "counter_07", hash: "05f4d4b032850739a7c5c4d5d49916e09d40c878d4b6cb494148a13d31cca529"}
+  - {id: "counter_08", hash: "7ec6b09d60d4bdde6b25dcadb278c246b1d6c2f002bd1499af1986b185beaef7"}
+  - {id: "counter_09", hash: "8ef7a9ca6e36714e4645a120811266d12bcbcdff6117f01b9101f3dff3581af4"}
+  - {id: "counter_10", hash: "4a8b8cba2b8ca5f7cc3c01d7e8a273701ada5641eae27dbc87be297ff86cc5ae"}
 conditions:
 - name: inside
   kind: inside_region

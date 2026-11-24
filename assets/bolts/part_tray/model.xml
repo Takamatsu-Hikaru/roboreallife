@@ -1,8 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="part_tray">
   <asset>
-    <material name="part_tray_shell" rgba="0.85 0.42 0.1 1" roughness="0.6" metallic="0.0" />
-    <material name="part_tray_foam" rgba="0.16 0.17 0.18 1" roughness="0.95" metallic="0.0" />
+    <material name="part_tray_shell" rgba="0.31 0.34 0.37 1" roughness="0.47" metallic="0.0" />
+    <texture name="part_tray_foam_rgb" type="2d" file="pockets.png" />
+    <material name="part_tray_foam" rgba="1 1 1 1" roughness="0.91" metallic="0.0">
+      <layer role="rgb" texture="part_tray_foam_rgb" />
+    </material>
     <mesh name="part_tray_foam" file="foam.obj" />
     <mesh name="part_tray_shell" file="shell.obj" />
   </asset>

@@ -6,13 +6,19 @@
       <layer role="rgb" texture="gum_berry_print_rgb" />
     </material>
     <material name="gum_berry_cap" rgba="0.95 0.95 0.95 1" roughness="0.3" metallic="0.0" />
+    <texture name="gum_berry_cap_print_rgb" type="2d" file="cap.png" />
+    <material name="gum_berry_cap_print" rgba="1 1 1 1" roughness="0.3" metallic="0.0">
+      <layer role="rgb" texture="gum_berry_cap_print_rgb" />
+    </material>
     <mesh name="gum_berry_print" file="print.obj" />
     <mesh name="gum_berry_cap" file="cap.obj" />
+    <mesh name="gum_berry_cap_print" file="cap_print.obj" />
   </asset>
   <worldbody>
     <body name="gum_berry">
       <geom name="view_print" type="mesh" mesh="gum_berry_print" material="gum_berry_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_cap" type="mesh" mesh="gum_berry_cap" material="gum_berry_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_cap_print" type="mesh" mesh="gum_berry_cap_print" material="gum_berry_cap_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="bottle" type="box" pos="0 0 0" condim="4" size="0.024 0.024 0.046" mass="0.095" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
   </worldbody>

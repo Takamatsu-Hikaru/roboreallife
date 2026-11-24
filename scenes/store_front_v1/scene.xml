@@ -62,12 +62,22 @@
     <material name="snack_plain_print" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
       <layer role="rgb" texture="snack_plain_print_rgb" />
     </material>
+    <texture name="snack_plain_top_rgb" type="2d" file="../../assets/store_front/snack_plain/top.png" />
+    <material name="snack_plain_top" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
+      <layer role="rgb" texture="snack_plain_top_rgb" />
+    </material>
     <mesh name="snack_plain_print" file="../../assets/store_front/snack_plain/print.obj" />
+    <mesh name="snack_plain_top" file="../../assets/store_front/snack_plain/top.obj" />
     <texture name="snack_spicy_print_rgb" type="2d" file="../../assets/store_front/snack_spicy/print.png" />
     <material name="snack_spicy_print" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
       <layer role="rgb" texture="snack_spicy_print_rgb" />
     </material>
+    <texture name="snack_spicy_top_rgb" type="2d" file="../../assets/store_front/snack_spicy/top.png" />
+    <material name="snack_spicy_top" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
+      <layer role="rgb" texture="snack_spicy_top_rgb" />
+    </material>
     <mesh name="snack_spicy_print" file="../../assets/store_front/snack_spicy/print.obj" />
+    <mesh name="snack_spicy_top" file="../../assets/store_front/snack_spicy/top.obj" />
     <material name="gum_carton_board" rgba="0.72 0.55 0.36 1" roughness="0.9" metallic="0.0" />
     <mesh name="gum_carton_board" file="../../assets/store_front/gum_carton/board.obj" />
     <texture name="gum_mint_print_rgb" type="2d" file="../../assets/store_front/gum_mint/print.png" />
@@ -75,22 +85,37 @@
       <layer role="rgb" texture="gum_mint_print_rgb" />
     </material>
     <material name="gum_mint_cap" rgba="0.95 0.95 0.95 1" roughness="0.3" metallic="0.0" />
+    <texture name="gum_mint_cap_print_rgb" type="2d" file="../../assets/store_front/gum_mint/cap.png" />
+    <material name="gum_mint_cap_print" rgba="1 1 1 1" roughness="0.3" metallic="0.0">
+      <layer role="rgb" texture="gum_mint_cap_print_rgb" />
+    </material>
     <mesh name="gum_mint_print" file="../../assets/store_front/gum_mint/print.obj" />
     <mesh name="gum_mint_cap" file="../../assets/store_front/gum_mint/cap.obj" />
+    <mesh name="gum_mint_cap_print" file="../../assets/store_front/gum_mint/cap_print.obj" />
     <texture name="gum_berry_print_rgb" type="2d" file="../../assets/store_front/gum_berry/print.png" />
     <material name="gum_berry_print" rgba="1 1 1 1" roughness="0.35" metallic="0.0">
       <layer role="rgb" texture="gum_berry_print_rgb" />
     </material>
     <material name="gum_berry_cap" rgba="0.95 0.95 0.95 1" roughness="0.3" metallic="0.0" />
+    <texture name="gum_berry_cap_print_rgb" type="2d" file="../../assets/store_front/gum_berry/cap.png" />
+    <material name="gum_berry_cap_print" rgba="1 1 1 1" roughness="0.3" metallic="0.0">
+      <layer role="rgb" texture="gum_berry_cap_print_rgb" />
+    </material>
     <mesh name="gum_berry_print" file="../../assets/store_front/gum_berry/print.obj" />
     <mesh name="gum_berry_cap" file="../../assets/store_front/gum_berry/cap.obj" />
+    <mesh name="gum_berry_cap_print" file="../../assets/store_front/gum_berry/cap_print.obj" />
     <texture name="gum_grapefruit_print_rgb" type="2d" file="../../assets/store_front/gum_grapefruit/print.png" />
     <material name="gum_grapefruit_print" rgba="1 1 1 1" roughness="0.35" metallic="0.0">
       <layer role="rgb" texture="gum_grapefruit_print_rgb" />
     </material>
     <material name="gum_grapefruit_cap" rgba="0.95 0.95 0.95 1" roughness="0.3" metallic="0.0" />
+    <texture name="gum_grapefruit_cap_print_rgb" type="2d" file="../../assets/store_front/gum_grapefruit/cap.png" />
+    <material name="gum_grapefruit_cap_print" rgba="1 1 1 1" roughness="0.3" metallic="0.0">
+      <layer role="rgb" texture="gum_grapefruit_cap_print_rgb" />
+    </material>
     <mesh name="gum_grapefruit_print" file="../../assets/store_front/gum_grapefruit/print.obj" />
     <mesh name="gum_grapefruit_cap" file="../../assets/store_front/gum_grapefruit/cap.obj" />
+    <mesh name="gum_grapefruit_cap_print" file="../../assets/store_front/gum_grapefruit/cap_print.obj" />
   </asset>
   <worldbody>
     <geom name="sf_floor" type="box" pos="2 0 -0.004" size="5 4 0.005" material="sf_floor" contype="0" conaffinity="0" group="2" />
@@ -148,17 +173,17 @@
     <geom name="sf_pickup_div_1" type="box" pos="0.72 -0.585 0.922" size="0.135 0.004 0.01" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_pickup_div_2" type="box" pos="0.72 -0.755 0.922" size="0.135 0.004 0.01" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_pickup_div_3" type="box" pos="0.72 -0.925 0.922" size="0.135 0.004 0.01" material="sf_rack" contype="1" conaffinity="1" />
-    <geom name="sf_pickup_tag_0" type="box" pos="0.582 -0.5 0.93" size="0.0015 0.05 0.02" material="sf_pickup_tag_0" contype="0" conaffinity="0" />
-    <geom name="sf_pickup_tag_1" type="box" pos="0.582 -0.67 0.93" size="0.0015 0.05 0.02" material="sf_pickup_tag_1" contype="0" conaffinity="0" />
-    <geom name="sf_pickup_tag_2" type="box" pos="0.582 -0.84 0.93" size="0.0015 0.05 0.02" material="sf_pickup_tag_2" contype="0" conaffinity="0" />
+    <geom name="sf_pickup_tag_0" type="box" pos="0.555 -0.5 0.922" size="0.0015 0.06 0.0225" material="sf_pickup_tag_0" contype="0" conaffinity="0" quat="0.906308 0 0.422618 0" />
+    <geom name="sf_pickup_tag_1" type="box" pos="0.555 -0.67 0.922" size="0.0015 0.06 0.0225" material="sf_pickup_tag_1" contype="0" conaffinity="0" quat="0.906308 0 0.422618 0" />
+    <geom name="sf_pickup_tag_2" type="box" pos="0.555 -0.84 0.922" size="0.0015 0.06 0.0225" material="sf_pickup_tag_2" contype="0" conaffinity="0" quat="0.906308 0 0.422618 0" />
     <geom name="sf_gum_base" type="box" pos="0.66 -0.02 0.906" size="0.06 0.12 0.006" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_gum_div_0" type="box" pos="0.66 -0.14 0.922" size="0.06 0.003 0.02" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_gum_div_1" type="box" pos="0.66 -0.06 0.922" size="0.06 0.003 0.02" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_gum_div_2" type="box" pos="0.66 0.02 0.922" size="0.06 0.003 0.02" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_gum_div_end" type="box" pos="0.66 0.1 0.922" size="0.06 0.003 0.02" material="sf_rack" contype="1" conaffinity="1" />
-    <geom name="sf_gum_tag_0" type="box" pos="0.598 -0.1 0.912" size="0.0015 0.035 0.012" material="sf_gum_tag_0" contype="0" conaffinity="0" />
-    <geom name="sf_gum_tag_1" type="box" pos="0.598 -0.02 0.912" size="0.0015 0.035 0.012" material="sf_gum_tag_1" contype="0" conaffinity="0" />
-    <geom name="sf_gum_tag_2" type="box" pos="0.598 0.06 0.912" size="0.0015 0.035 0.012" material="sf_gum_tag_2" contype="0" conaffinity="0" />
+    <geom name="sf_gum_tag_0" type="box" pos="0.575 -0.1 0.918" size="0.0015 0.037 0.021" material="sf_gum_tag_0" contype="0" conaffinity="0" quat="0.887011 0 0.461749 0" />
+    <geom name="sf_gum_tag_1" type="box" pos="0.575 -0.02 0.918" size="0.0015 0.037 0.021" material="sf_gum_tag_1" contype="0" conaffinity="0" quat="0.887011 0 0.461749 0" />
+    <geom name="sf_gum_tag_2" type="box" pos="0.575 0.06 0.918" size="0.0015 0.037 0.021" material="sf_gum_tag_2" contype="0" conaffinity="0" quat="0.887011 0 0.461749 0" />
     <geom name="sf_snack_tray" type="box" pos="0.47 0.63 0.902" size="0.09 0.09 0.002" material="sf_tray" contype="1" conaffinity="1" />
     <geom name="sf_snack_tray_rim_x0" type="box" pos="0.383 0.63 0.908" size="0.003 0.09 0.004" material="sf_tray" contype="1" conaffinity="1" />
     <geom name="sf_snack_tray_rim_y0" type="box" pos="0.47 0.543 0.908" size="0.084 0.003 0.004" material="sf_tray" contype="1" conaffinity="1" />
@@ -445,16 +470,19 @@
     <body name="snack_plain_a" pos="0.61 0.48 1.0050000000000001" quat="1.0 0 0 0.0">
       <freejoint name="snack_plain_a_free" />
       <geom name="snack_plain_a_view_print" type="mesh" mesh="snack_plain_print" material="snack_plain_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="snack_plain_a_view_top" type="mesh" mesh="snack_plain_top" material="snack_plain_top" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="snack_plain_a_box" type="box" pos="0 0 0" condim="4" size="0.0275 0.05 0.06" mass="0.16" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <body name="snack_spicy" pos="0.61 0.63 1.0050000000000001" quat="1.0 0 0 0.0">
       <freejoint name="snack_spicy_free" />
       <geom name="snack_spicy_view_print" type="mesh" mesh="snack_spicy_print" material="snack_spicy_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="snack_spicy_view_top" type="mesh" mesh="snack_spicy_top" material="snack_spicy_top" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="snack_spicy_box" type="box" pos="0 0 0" condim="4" size="0.0275 0.05 0.06" mass="0.16" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <body name="snack_plain_b" pos="0.61 0.78 1.0050000000000001" quat="1.0 0 0 0.0">
       <freejoint name="snack_plain_b_free" />
       <geom name="snack_plain_b_view_print" type="mesh" mesh="snack_plain_print" material="snack_plain_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="snack_plain_b_view_top" type="mesh" mesh="snack_plain_top" material="snack_plain_top" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="snack_plain_b_box" type="box" pos="0 0 0" condim="4" size="0.0275 0.05 0.06" mass="0.16" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <body name="gum_carton" pos="0.49 -0.02 0.915" quat="1.0 0 0 0.0">
@@ -470,18 +498,21 @@
       <freejoint name="gum_mint_free" />
       <geom name="gum_mint_view_print" type="mesh" mesh="gum_mint_print" material="gum_mint_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_mint_view_cap" type="mesh" mesh="gum_mint_cap" material="gum_mint_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="gum_mint_view_cap_print" type="mesh" mesh="gum_mint_cap_print" material="gum_mint_cap_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_mint_bottle" type="box" pos="0 0 0" condim="4" size="0.024 0.024 0.046" mass="0.095" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <body name="gum_berry" pos="0.49 -0.02 0.9490000000000001" quat="1.0 0 0 0.0">
       <freejoint name="gum_berry_free" />
       <geom name="gum_berry_view_print" type="mesh" mesh="gum_berry_print" material="gum_berry_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_berry_view_cap" type="mesh" mesh="gum_berry_cap" material="gum_berry_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="gum_berry_view_cap_print" type="mesh" mesh="gum_berry_cap_print" material="gum_berry_cap_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_berry_bottle" type="box" pos="0 0 0" condim="4" size="0.024 0.024 0.046" mass="0.095" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <body name="gum_grapefruit" pos="0.49 0.05499999999999999 0.9490000000000001" quat="1.0 0 0 0.0">
       <freejoint name="gum_grapefruit_free" />
       <geom name="gum_grapefruit_view_print" type="mesh" mesh="gum_grapefruit_print" material="gum_grapefruit_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_grapefruit_view_cap" type="mesh" mesh="gum_grapefruit_cap" material="gum_grapefruit_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="gum_grapefruit_view_cap_print" type="mesh" mesh="gum_grapefruit_cap_print" material="gum_grapefruit_cap_print" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="gum_grapefruit_bottle" type="box" pos="0 0 0" condim="4" size="0.024 0.024 0.046" mass="0.095" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
     <camera name="overview" pos="-0.6 -1.3 1.9" xyaxes="0.732793 -0.680451 0 0.302967 0.326272 0.895409" fovy="60" />

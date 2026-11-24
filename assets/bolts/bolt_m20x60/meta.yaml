@@ -18,5 +18,5 @@ thread: M20
 finish: 发黑
 grasp_z_from_bottom_m: 0.0455
 sha256:
-  model.xml: 87dabf1b568d3f51e54c7f7d89970c417cc456ff331b9b476738b59768daaa8e
+  model.xml: 9da5c312ba2d8758d22053f0fbf9a36eb6b5b2ee64014b51460b76ae9e20b3b1
   steel.obj: 8e21ed52b1f99cb44d6f6e5d437e43f138bd6b66dc88b806df6a86e64b34e0bf

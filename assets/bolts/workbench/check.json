@@ -1,7 +1,7 @@
 {
   "asset": "workbench",
   "version": "1.0.0",
-  "metadata_sha256": "d1ae0e947d40b99f0e7bb40bb9c66017ccb4f9ad494beb3e630b62a1a1ba1257",
+  "metadata_sha256": "b669edd5ea646100249638fc8a743c6054d9dc7eb196113191796e7fda2d322a",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       0.6000000238418595,
       0.8999999761581445,
-      0.7599999846467442
+      0.759999980745885
     ],
     "collision": [
       0.6,

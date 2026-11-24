@@ -31,16 +31,16 @@ scene:
     right_wrist: {width: 320, height: 240}
 target: takeout_bag
 init_states:
-  - {id: "counter_01", hash: "95a8abfb072ba584c1758f60c7fe2409ff4763a0a86fb0f135ba926f2d41e8fe"}
-  - {id: "counter_02", hash: "8f692dad46d692a7448e6e72b3281f1a953da5cf48ded78a3c3ed64ecef0b4b5"}
-  - {id: "counter_03", hash: "c12156dd8aba49cb8d0d170269bcf76895da911865e9b30268393d4e46b1edc6"}
-  - {id: "counter_04", hash: "db38fedcdf7ad5d159d1cacc27ae2ab072faa22a52ff42ab740a98677e5562a9"}
-  - {id: "counter_05", hash: "c8d03fcd68c33a97fa4d4b8123a07ef74fb5271acb029aa3d2b15df12e6f0562"}
-  - {id: "counter_06", hash: "d68a550957886392f2f8bfff89cb006c3b2630b59e855ec46a3c4b1aa420f6e8"}
-  - {id: "counter_07", hash: "a0ca0f5c0ceda1466fab2fee2eb5c1ed319664333a1ae41a429d1296d837d9e5"}
-  - {id: "counter_08", hash: "2943eaaa0341ed089a7ceb438807d93740611a66d8b13e606ee8dcb0392ba922"}
-  - {id: "counter_09", hash: "f7d5797158914b02c8d2ab5331113878914332a5a536c86444154734c1e4603c"}
-  - {id: "counter_10", hash: "e2790a4b4bb0b1f953802e954699d398e703dd1bab7a9356a497450d2dc23e1d"}
+  - {id: "counter_01", hash: "0cc8c8fa17ff94d62890d495d1bcc64ed2e034b6813c660c989b2b3a3a6ad262"}
+  - {id: "counter_02", hash: "112b85c31a5240d150fd69fd04e581f2e2152f2e26b6ef1dfc6241950e57f466"}
+  - {id: "counter_03", hash: "40621280a550ac3feb6bc67f5523a1fd49896750f323e31aa01cc7c508698045"}
+  - {id: "counter_04", hash: "f86713900ccac598e4abb1d1334393d2c5475f153c703f6c285a93c6ef071416"}
+  - {id: "counter_05", hash: "b0b210566059c0c8c25e25e6042c9f8cf9bc13c2cdb2dae937a0abae20359c06"}
+  - {id: "counter_06", hash: "45cea87d429e5621dcea6f4807ae7cec82ee8ee922f265aff9daf6d22a6f741d"}
+  - {id: "counter_07", hash: "e36423e9fe7bddb431e2cb76e216359c4dab86f515bf49471a34ff3541af624a"}
+  - {id: "counter_08", hash: "1a5911e85117e6a6712e53c91afdf55e5bf873eb5935aa30969e492eb9b1af73"}
+  - {id: "counter_09", hash: "768d738137206f90870a493433aeb440d9ed36daf488375fa42a9dccda81d9f2"}
+  - {id: "counter_10", hash: "4b2a19f52aa2f91cf85f572e83f0c643c2dea839b5c8e724ecb68c255e2a8e93"}
 conditions:
   - {name: inside, kind: inside_region, params: {object: '$target', region: slot_0417, margin: 0}, basis: 放进取餐架上对应单号的格位}
   - {name: supported, kind: supported_by, params: {object: '$target', surface: slot_0417_floor}, basis: 受格底支撑}

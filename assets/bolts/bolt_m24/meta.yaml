@@ -18,5 +18,5 @@ thread: M24
 finish: 热镀锌
 grasp_z_from_bottom_m: 0.0645
 sha256:
-  model.xml: 22ab1cd80a8c07593986195e838d5be257b0d2e0aa8781c5f90a303f51038fb0
+  model.xml: 2d4f401a7bd7a654c026ec1a6e52434cc7def5eca50697397768291def6d034c
   steel.obj: 7e39af5737cb0a6d67a4ad04b61f1e83d116d431130487df336dc3488a1577bd

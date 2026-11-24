@@ -17,6 +17,8 @@ origin: geometric centre
 flavour: 香辣
 lookalike_group: snack
 sha256:
-  model.xml: e3e2b39cc5aa50a84bb062330d796c7cccd0328de42cc768b165c03bde5fc9da
+  model.xml: 21cc3f3f95eaae6fc6638cd21208d16df3ed8aee9a2a3ad40560341a02423bf3
   print.obj: 42bb65b794fce0812ba237d55aabdf95f9d15fce51c696b18a631864361c47bc
-  print.png: a4287164e687ef2fb4dbe3fadc5a8500eb5daf80c6e08cbc18b3d45935e7a1d8
+  print.png: 59c9ada3c614804d7af21c776cce0c608e5fdb74b1aeaf4c05b74e9176272ade
+  top.obj: be2ee47921b9284fbd5a5a21f771e48c1f21af7a793dd636e600d4644978cf12
+  top.png: dea2ebf8d00358a11d91f84517de19848809f144dbca88ae4cac95fafea432e0

@@ -1,7 +1,7 @@
 {
   "asset": "part_tray",
   "version": "1.0.0",
-  "metadata_sha256": "3790bf4fd1ee283123f69a7876c68a6144b631f9c07b753c3e6717ef424debeb",
+  "metadata_sha256": "022c98e663a48a3f35b64af396d8500c9db01344a4ad3d2055a4d1d3ce8b4a70",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       0.2599999904632575,
       0.3600000143051157,
-      0.039999999105930426
+      0.039999999754286
     ],
     "collision": [
       0.26,

@@ -41,7 +41,7 @@ def package(task_id, level, layout, target, instruction, work_unit, changes, con
     t.update(id=task_id, version="0.1.0", draft=True, level=level, instruction=instruction, target=target)
     t["scene"]["config"] = f"scenes/store_front_v1/{layout}"
     t["case_card"]["work_unit"] = work_unit
-    t["case_card"]["our_changes"] = BASE["case_card"]["our_changes"] + " " + changes
+    t["case_card"]["our_changes"] = changes          # each task states its own (Codex C3-08)
     t["init_states"] = list(STATES)
     t["conditions"] = conditions
     t["stages"] = stages
@@ -57,20 +57,24 @@ def package(task_id, level, layout, target, instruction, work_unit, changes, con
 
 
 def main():
-    unit = ("从热柜下层取出香辣味的炸鸡块盒，放进柜台上的托盘，盒子平放在托盘内、受托盘支撑、已松手且放稳 0.5 秒。"
-            "热柜里的其他盒子和柜台上的其他物品保持原位。")
+    unit = ("从热柜下层取出香辣味的炸鸡块纸袋，放进热柜前的托盘，纸袋以袋底立稳在托盘内、受托盘支撑、已松手且放稳 0.5 秒。"
+            "热柜里的其他纸袋和柜台上的其他物品保持原位。")
     conds = placed("$target", "", "snack_tray", "snack_tray_floor",
-                   {"inside": "放进柜台上的托盘", "supported": "受托盘支撑", "upright": "盒子平放在托盘内"})
+                   {"inside": "放进热柜前的托盘", "supported": "受托盘支撑", "upright": "纸袋以袋底立稳在托盘内"})
     conds += [
-        cond("undisturbed", "others_undisturbed", "热柜里的其他盒子和柜台上的其他物品保持原位", max_displacement=0.02),
-        cond("grasped", "was_grasped", "取出香辣味的炸鸡块盒", object="$target"),
+        cond("undisturbed", "others_undisturbed", "热柜里的其他纸袋和柜台上的其他物品保持原位", max_displacement=0.02),
+        cond("grasped", "was_grasped", "取出香辣味的炸鸡块纸袋", object="$target"),
         cond("lifted", "was_lifted", "夹持中至少抬高 0.02 米", object="$target", min_lift=0.02),
     ]
     package(
         "store_front_hot_v1", "L2", "layout_hot.yaml", "snack_spicy",
-        "请从热柜里取一盒香辣味的金脆鸡块，放到柜台上的托盘里。",
+        "请从热柜里取一袋香辣味的金脆鸡块，放到热柜前的托盘里。",
         unit,
-        "本题热柜下层并排三盒外观相近的金脆鸡块（两盒原味、一盒香辣），只有色带深浅和口味字不同，香辣那盒每个初态换一个位置；用左手取放。",
+        "仿真采用 Galbot One Golf 固定底盘双臂机器人站在收银台内侧，代替 Astra。收银台、热柜、托盘和店铺均为重建，品牌虚构。"
+        "热柜下层并排三个外观相近的立式炸鸡纸袋（两个原味、一个香辣），只有色带深浅和口味字（正面和顶面）不同；"
+        "香辣那袋的位置与整排的平移、转角无关，十个初态里三个位置都出现；托盘初始为空。"
+        "纸袋按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米；"
+        "松手时纸袋最低点离托盘区下沿不超过 0.02 米、倾斜不超过 10 度。参考解用左手，题目不限定用哪只手。",
         conds,
         [c["name"] for c in conds if c["name"] not in ("grasped", "lifted")],
         [("noop", ["inside", "supported", "carried", "set_down"]),
@@ -98,7 +102,10 @@ def main():
         "store_front_gum_v1", "L3", "layout_gum.yaml", keys[0],
         f"请把补货盘里的三瓶清屿木糖醇按价签补到收银台前的小货架上：{names}各放进自己的格位。",
         unit,
-        "本题补货盘里三瓶口香糖排成一排，顺序每个初态不同；价签贴在格位朝店员一侧，瓶身印有口味；用右手逐瓶取放。",
+        "仿真采用 Galbot One Golf 固定底盘双臂机器人站在收银台内侧，代替 Astra。收银台、口香糖货架、补货盘和店铺均为重建，品牌虚构。"
+        "补货盘里三瓶口香糖排成一排，瓶身和瓶盖顶面印有口味；十个初态覆盖全部六种排列，其中四种另有整排平移和转角；"
+        "价签斜贴在各格前沿朝向店员。瓶子按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，"
+        "其他物品中心位移须小于 0.02 米；松手时瓶底离格底不超过 0.02 米、倾斜不超过 10 度。参考解用右手，题目不限定用哪只手。",
         conds,
         [c["name"] for c in conds if c["name"] not in ("grasped", "lifted")],
         # The reference stocks blueberry (_2), grapefruit (_3), then mint (the target, no suffix).

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="bin_m20">
   <asset>
-    <material name="bin_m20_pp" rgba="0.15 0.62 0.3 1" roughness="0.6" metallic="0.0" />
+    <material name="bin_m20_pp" rgba="0.075 0.3 0.56 1" roughness="0.43" metallic="0.0" />
     <texture name="bin_m20_label_rgb" type="2d" file="label.png" />
     <material name="bin_m20_label" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
       <layer role="rgb" texture="bin_m20_label_rgb" />

@@ -66,7 +66,7 @@ def box(parent, name, pos, half, material, *, collision=False, quat=None, group=
     return geom
 
 
-def label_png(path, text, sub, bg="#ffffff", ink="#1d1d1d", size=(320, 120)):
+def label_png(path, text, sub, bg="#ffffff", ink="#1d1d1d", size=(320, 120), mirror=False):
     from PIL import Image, ImageDraw, ImageFont
     import os
     fp = os.environ.get("RRL_FONT_BOLD", "C:/Windows/Fonts/msyhbd.ttc")
@@ -76,6 +76,8 @@ def label_png(path, text, sub, bg="#ffffff", ink="#1d1d1d", size=(320, 120)):
     d.text((size[0] / 2, size[1] * .40), text, font=ImageFont.truetype(fp, int(size[1] * .38)), fill=ink, anchor="mm")
     if sub:
         d.text((size[0] / 2, size[1] * .80), sub, font=ImageFont.truetype(fp, int(size[1] * .18)), fill="#555555", anchor="mm")
+    if mirror:          # a box's -X face shows its texture mirrored (seen on the tilted tags)
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     im.save(path, optimize=True)
 
 
@@ -202,9 +204,12 @@ def pickup_rack(world, assets):
     edges = [PICKUP_Y[0] + hy + .004] + [(a + b) / 2 for a, b in zip(PICKUP_Y, PICKUP_Y[1:])] + [PICKUP_Y[-1] - hy - .004]
     for i, y in enumerate(edges):
         box(world, f"sf_pickup_div_{i}", (x, y, TOP + .022), (hx, .004, .01), "sf_rack", collision=True)
+    # Number cards tilted back toward the robot's head (upright they were cut off or hidden by the
+    # rack's edge in the wrist views, Codex C3-02).
+    tilt = (np.cos(np.radians(50) / 2), 0, np.sin(np.radians(50) / 2), 0)
     for i, (y, code) in enumerate(zip(PICKUP_Y, PICKUP_CODES)):
-        label_png(HERE / f"pickup_{code}.png", code, "外卖取餐", bg="#ffffff", ink="#2f6a3b")
-        sign(world, assets, f"sf_pickup_tag_{i}", (x - hx - .003, y, TOP + .03), (.10, .04), f"pickup_{code}.png")
+        label_png(HERE / f"pickup_{code}.png", code, "外卖取餐", bg="#ffffff", ink="#2f6a3b", mirror=True)
+        sign(world, assets, f"sf_pickup_tag_{i}", (x - hx - .03, y, TOP + .022), (.12, .045), f"pickup_{code}.png", quat=tilt)
 
 
 def gum_rack(world, assets):
@@ -216,9 +221,12 @@ def gum_rack(world, assets):
     for i, dy in enumerate((-.08, 0, .08)):
         box(world, f"sf_gum_div_{i}", (x, y + dy - .04, TOP + .022), (.06, .003, .02), "sf_rack", collision=True)
     box(world, "sf_gum_div_end", (x, y + .12, TOP + .022), (.06, .003, .02), "sf_rack", collision=True)
+    # Price tags tilted 55 deg back to face the robot's head and twice as large: upright 24 mm cards at
+    # counter height were unreadable from the head camera (Codex C3-02).
+    tilt = (np.cos(np.radians(55) / 2), 0, np.sin(np.radians(55) / 2), 0)
     for i, (dy, (_, flavour)) in enumerate(zip((-.08, 0, .08), GUM_FLAVOURS)):
-        label_png(HERE / f"gum_tag_{i}.png", flavour, "清屿木糖醇", bg="#ffffff")
-        sign(world, assets, f"sf_gum_tag_{i}", (x - .062, y + dy, TOP + .012), (.07, .024), f"gum_tag_{i}.png")
+        label_png(HERE / f"gum_tag_{i}.png", flavour, "清屿木糖醇 ¥ 12.80", bg="#ffffff", size=(320, 180), mirror=True)
+        sign(world, assets, f"sf_gum_tag_{i}", (x - .085, y + dy, TOP + .018), (.074, .042), f"gum_tag_{i}.png", quat=tilt)
 
 
 def snack_tray(world):
@@ -357,15 +365,18 @@ def build():
         h = np.radians(yaw_deg) / 2
         return [round(float(v), 6) for v in (x, y, z, np.cos(h), 0., 0., np.sin(h))]
 
-    # Hot-snack task: the spicy box takes each of the three spots in turn; small shifts and turns make
-    # every state distinct.
+    # Hot-snack task: the row's shift and turn must not reveal where the spicy sleeve is (Codex C3-01:
+    # with shift and turn tied to the spot, the left wrist's first frame picked the slot in 9/10
+    # states). Each row geometry carries the spicy sleeve in all three spots (states 1-9); state 10
+    # adds a fourth geometry. Every sleeve gets the same pose offsets, so the row looks alike whatever
+    # the flavour order.
     hot_states = {}
+    geometries = ((-.01, -4), (0., 4), (.01, 0), (0., -4))
     for i, state in enumerate(STATES):
-        spot = i % 3
+        spot = (i + i // 3) % 3                       # each geometry: spots 0,1,2 in a rotated order
         order = [n for _, n in snacks if n != "snack_spicy"]
         names = order[:spot] + ["snack_spicy"] + order[spot:]
-        # (i + i // 3 + i // 9): state 10 would otherwise repeat state 1.
-        dx, dyaw = (-.01, 0., .01)[(i // 3) % 3], (-4, 0, 4)[(i + i // 3 + i // 9) % 3]
+        dx, dyaw = geometries[i // 3]
         hot_states[state] = {n: pose(SNACK_X + dx, y, snack_z, dyaw) for n, y in zip(names, SNACK_YS)}
     # Gum task: the six orders of the three flavours in the tray, then four with the tray row shifted.
     from itertools import permutations
@@ -377,18 +388,21 @@ def build():
         gum_states[state] = {k: pose(cx + dx, cy + dy, gum_z, dyaw) for k, dy in zip(order, GUM_YS)}
     # Between the carton (y <= 0.04) and the pickup rack's base tray (y <= -0.411).
     bag_slots = [[x, y, TOP] for x in (.68, .72) for y in BAG_YS]
+    # Each task starts with the head turned to its work area (head_joint1, + = left): looking straight
+    # ahead the head camera saw only the gum rack, not the pickup rack or the hot case (review sf_v3).
     layouts = {
-        "layout.yaml": ("take-out bag", {"objects": ["takeout_bag"], "slots": bag_slots, "yaw_deg": 8}),
-        "layout_hot.yaml": ("hot snack", {"states": hot_states}),
-        "layout_gum.yaml": ("gum restock", {"states": gum_states}),
+        "layout.yaml": ("take-out bag", {"objects": ["takeout_bag"], "slots": bag_slots, "yaw_deg": 8}, (-.75, .28)),
+        "layout_hot.yaml": ("hot snack", {"states": hot_states}, (.80, .22)),
+        "layout_gum.yaml": ("gum restock", {"states": gum_states}, (0., .45)),
     }
     ET.indent(scene, space="  ")
     ET.ElementTree(scene).write(HERE / "scene.xml", encoding="utf-8", xml_declaration=True)
-    for file, (what, layout) in layouts.items():
+    for file, (what, layout, (head_yaw, head_pitch)) in layouts.items():
         config = dict(
             # Standing taller than in the pharmacy (shoulders 1.16 m instead of 0.96 m): with the pharmacy
             # posture the forearm dipped into the 0.90 m counter top whenever the hand worked level above it.
-            initial_joints={"leg_joint1": .60, "leg_joint2": 1.20, "leg_joint3": .60, "head_joint1": 0., "head_joint2": .40},
+            initial_joints={"leg_joint1": .60, "leg_joint2": 1.20, "leg_joint3": .60, "head_joint1": head_yaw,
+                            "head_joint2": head_pitch},
             cameras={"head": {"mount": {"fovy": 60}}},
             layout=layout,
             objects=objects,

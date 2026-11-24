@@ -5,11 +5,17 @@
     <material name="snack_plain_print" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
       <layer role="rgb" texture="snack_plain_print_rgb" />
     </material>
+    <texture name="snack_plain_top_rgb" type="2d" file="top.png" />
+    <material name="snack_plain_top" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
+      <layer role="rgb" texture="snack_plain_top_rgb" />
+    </material>
     <mesh name="snack_plain_print" file="print.obj" />
+    <mesh name="snack_plain_top" file="top.obj" />
   </asset>
   <worldbody>
     <body name="snack_plain">
       <geom name="view_print" type="mesh" mesh="snack_plain_print" material="snack_plain_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_top" type="mesh" mesh="snack_plain_top" material="snack_plain_top" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="box" type="box" pos="0 0 0" condim="4" size="0.0275 0.05 0.06" mass="0.16" friction="0.55 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
     </body>
   </worldbody>
