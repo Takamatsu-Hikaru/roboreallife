@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="cooler_room">
+  <asset>
+    <texture name="cooler_room_tread_rgb" type="2d" file="tread-color.png" />
+    <texture name="cooler_room_tread_roughness" type="2d" file="tread-roughness.png" />
+    <texture name="cooler_room_tread_normal" type="2d" file="tread-normalgl.png" />
+    <material name="cooler_room_tread" rgba="1 1 1 1" roughness="0.45" metallic="0.8" texrepeat="5 4">
+      <layer role="rgb" texture="cooler_room_tread_rgb" />
+      <layer role="roughness" texture="cooler_room_tread_roughness" />
+      <layer role="normal" texture="cooler_room_tread_normal" />
+    </material>
+    <texture name="cooler_room_panel_rgb" type="2d" file="panel-color.png" />
+    <texture name="cooler_room_panel_roughness" type="2d" file="panel-roughness.png" />
+    <texture name="cooler_room_panel_normal" type="2d" file="panel-normalgl.png" />
+    <material name="cooler_room_panel" rgba="1 1 1 1" roughness="0.6" metallic="0.0" texrepeat="2 2">
+      <layer role="rgb" texture="cooler_room_panel_rgb" />
+      <layer role="roughness" texture="cooler_room_panel_roughness" />
+      <layer role="normal" texture="cooler_room_panel_normal" />
+    </material>
+    <texture name="cooler_room_alu_rgb" type="2d" file="alu-color.png" />
+    <texture name="cooler_room_alu_roughness" type="2d" file="alu-roughness.png" />
+    <texture name="cooler_room_alu_normal" type="2d" file="alu-normalgl.png" />
+    <material name="cooler_room_alu" rgba="1 1 1 1" roughness="0.35" metallic="0.85">
+      <layer role="rgb" texture="cooler_room_alu_rgb" />
+      <layer role="roughness" texture="cooler_room_alu_roughness" />
+      <layer role="normal" texture="cooler_room_alu_normal" />
+    </material>
+    <material name="cooler_room_seam" rgba="0.62 0.6 0.55 1" roughness="0.7" metallic="0.0" />
+    <material name="cooler_room_lamp" rgba="1 0.86 0.66 1" roughness="0.9" metallic="0.0" emission="2.2" />
+    <material name="cooler_room_vent" rgba="0.8 0.8 0.78 1" roughness="0.5" metallic="0.0" />
+    <material name="cooler_room_glass" rgba="0.8 0.88 0.92 0.14" roughness="0.03" metallic="0.0" />
+    <material name="cooler_room_led" rgba="0.92 0.96 1 1" roughness="0.9" metallic="0.0" emission="3" />
+    <material name="cooler_room_store" rgba="0.97 0.98 1 1" roughness="0.9" metallic="0.0" emission="1.3" />
+    <mesh name="cooler_room_tread" file="tread.obj" />
+    <mesh name="cooler_room_panel" file="panel.obj" />
+    <mesh name="cooler_room_alu" file="alu.obj" />
+    <mesh name="cooler_room_seam" file="seam.obj" />
+    <mesh name="cooler_room_lamp" file="lamp.obj" />
+    <mesh name="cooler_room_vent" file="vent.obj" />
+    <mesh name="cooler_room_led" file="led.obj" />
+    <mesh name="cooler_room_glass" file="glass.obj" />
+    <mesh name="cooler_room_store" file="store.obj" />
+  </asset>
+  <worldbody>
+    <body name="cooler_room">
+      <geom name="view_tread" type="mesh" mesh="cooler_room_tread" material="cooler_room_tread" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_panel" type="mesh" mesh="cooler_room_panel" material="cooler_room_panel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_alu" type="mesh" mesh="cooler_room_alu" material="cooler_room_alu" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_seam" type="mesh" mesh="cooler_room_seam" material="cooler_room_seam" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_lamp" type="mesh" mesh="cooler_room_lamp" material="cooler_room_lamp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_vent" type="mesh" mesh="cooler_room_vent" material="cooler_room_vent" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_led" type="mesh" mesh="cooler_room_led" material="cooler_room_led" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_glass" type="mesh" mesh="cooler_room_glass" material="cooler_room_glass" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_store" type="mesh" mesh="cooler_room_store" material="cooler_room_store" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="floor" type="box" pos="0 -0.205 -0.01" size="1.35 1.205 0.01" mass="4000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_stock" type="box" pos="0 0.975 1.15" size="1.35 0.025 1.15" mass="1000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_end_0" type="box" pos="-1.325 -0.205 1.15" size="0.025 1.205 1.15" mass="1000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_end_1" type="box" pos="1.325 -0.205 1.15" size="0.025 1.205 1.15" mass="1000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="ceiling" type="box" pos="0 -0.205 2.325" size="1.35 1.205 0.025" mass="1000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="doors" type="box" pos="0 -1.17 1.05" size="1.05 0.003 1" mass="1000" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

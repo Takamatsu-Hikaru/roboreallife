@@ -115,8 +115,8 @@ class Asset:
                          license="CC0-1.0", dimensions_m=list(dims), mass_kg=mass,
                          measurement_basis=basis, friction=list(friction), **meta)
 
-    def material(self, tag, rgb, *, rough=.54, metal=0., texture=None, layers=None, **attr):
-        settings = dict(name=f"{self.key}_{tag}", rgba=nums((*rgb, 1)), roughness=str(rough),
+    def material(self, tag, rgb, *, rough=.54, metal=0., texture=None, layers=None, alpha=1, **attr):
+        settings = dict(name=f"{self.key}_{tag}", rgba=nums((*rgb, alpha)), roughness=str(rough),
                         metallic=str(metal), **attr)
         maps = dict(layers or {})
         if texture:

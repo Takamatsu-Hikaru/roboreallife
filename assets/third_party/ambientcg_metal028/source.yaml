@@ -1,0 +1,17 @@
+title: Metal028
+author: ambientCG (Lennart Demes)
+page: https://ambientcg.com/view?id=Metal028
+download: https://ambientcg.com/get?file=Metal028_1K-JPG.zip
+license: CC0-1.0
+license_url: https://docs.ambientcg.com/license/
+source_files:
+  color.jpg:
+    from_zip: Metal028_1K-JPG.zip / Metal028_1K-JPG_Color.jpg
+    sha256: 940ae03c08d062d44504d117366c475d96c4633675afe888c8543457e9dfc657
+  roughness.jpg:
+    from_zip: Metal028_1K-JPG.zip / Metal028_1K-JPG_Roughness.jpg
+    sha256: 05a769caba6241704d47597921a93d242af06ef643db2cd352af1ec27e6aa636
+  normalgl.jpg:
+    from_zip: Metal028_1K-JPG.zip / Metal028_1K-JPG_NormalGL.jpg
+    sha256: e5106be836812b1acdb150c23779b34a8b31e8483837eb2881268c0d2c9a0c6e
+modifications: resized and colour-graded by assets/build/cooler.py; originals kept here unchanged.

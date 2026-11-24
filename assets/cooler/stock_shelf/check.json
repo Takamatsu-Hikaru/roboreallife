@@ -1,0 +1,36 @@
+{
+  "asset": "stock_shelf",
+  "version": "1.0.0",
+  "metadata_sha256": "b869c8a15e11d9e8f49be8189a4194c3951a0c90a0699cbdd09455ada3a496d6",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.44999997715887874,
+      0.9999999999999998,
+      1.9500000788570926
+    ],
+    "collision": [
+      0.45,
+      1.0,
+      1.95
+    ]
+  },
+  "mass_kg": 38.0,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 4.997681337314917e-10,
+  "max_angular_rad_s": 2.7047031323024957e-10,
+  "max_penetration_m": 2.9173273201177352e-05,
+  "vertical_jitter_m": 5.069553616146322e-13
+}

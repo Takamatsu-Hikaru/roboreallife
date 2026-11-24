@@ -1,0 +1,17 @@
+title: DiamondPlate001
+author: ambientCG (Lennart Demes)
+page: https://ambientcg.com/view?id=DiamondPlate001
+download: https://ambientcg.com/get?file=DiamondPlate001_1K-JPG.zip
+license: CC0-1.0
+license_url: https://docs.ambientcg.com/license/
+source_files:
+  color.jpg:
+    from_zip: DiamondPlate001_1K-JPG.zip / DiamondPlate001_1K-JPG_Color.jpg
+    sha256: 86e0363657a27baad7a5c581c198f2256b7ecd555fd9941c4f0792acfc1eda79
+  roughness.jpg:
+    from_zip: DiamondPlate001_1K-JPG.zip / DiamondPlate001_1K-JPG_Roughness.jpg
+    sha256: f46f2c009efff0e670d6136e760ae6c8c2114bb7085c496689732005c2d403c0
+  normalgl.jpg:
+    from_zip: DiamondPlate001_1K-JPG.zip / DiamondPlate001_1K-JPG_NormalGL.jpg
+    sha256: 6dc20211ffd0b037212b9677d643dc773211611857da56d68b33e2a689798752
+modifications: resized and colour-graded by assets/build/cooler.py; originals kept here unchanged.

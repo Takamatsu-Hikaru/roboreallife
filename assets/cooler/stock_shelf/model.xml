@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="stock_shelf">
+  <asset>
+    <texture name="stock_shelf_powder_rgb" type="2d" file="powder-color.png" />
+    <texture name="stock_shelf_powder_roughness" type="2d" file="powder-roughness.png" />
+    <texture name="stock_shelf_powder_normal" type="2d" file="powder-normalgl.png" />
+    <material name="stock_shelf_powder" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="stock_shelf_powder_rgb" />
+      <layer role="roughness" texture="stock_shelf_powder_roughness" />
+      <layer role="normal" texture="stock_shelf_powder_normal" />
+    </material>
+    <material name="stock_shelf_slot" rgba="0.2 0.21 0.22 1" roughness="0.7" metallic="0.0" />
+    <mesh name="stock_shelf_powder" file="powder.obj" />
+    <mesh name="stock_shelf_slot" file="slot.obj" />
+  </asset>
+  <worldbody>
+    <body name="stock_shelf">
+      <geom name="view_powder" type="mesh" mesh="stock_shelf_powder" material="stock_shelf_powder" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_slot" type="mesh" mesh="stock_shelf_slot" material="stock_shelf_slot" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="post_00" type="box" pos="0.015 -0.485 0.975" size="0.015 0.015 0.975" mass="4.653061" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_01" type="box" pos="0.015 0.485 0.975" size="0.015 0.015 0.975" mass="4.653061" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_10" type="box" pos="0.435 -0.485 0.975" size="0.015 0.015 0.975" mass="4.653061" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_11" type="box" pos="0.435 0.485 0.975" size="0.015 0.015 0.975" mass="4.653061" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_0" type="box" pos="0.225 0 0.214" condim="3" size="0.224 0.47 0.006" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_0" type="box" pos="0.004 0 0.226" size="0.003 0.47 0.006" mass="0.155102" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_1" type="box" pos="0.225 0 0.554" condim="3" size="0.224 0.47 0.006" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_1" type="box" pos="0.004 0 0.566" size="0.003 0.47 0.006" mass="0.155102" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_2" type="box" pos="0.225 0 0.894" condim="3" size="0.224 0.47 0.006" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_2" type="box" pos="0.004 0 0.906" size="0.003 0.47 0.006" mass="0.155102" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_3" type="box" pos="0.225 0 1.234" condim="3" size="0.224 0.47 0.006" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_3" type="box" pos="0.004 0 1.246" size="0.003 0.47 0.006" mass="0.155102" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_4" type="box" pos="0.225 0 1.574" condim="3" size="0.224 0.47 0.006" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_4" type="box" pos="0.004 0 1.586" size="0.003 0.47 0.006" mass="0.155102" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="back" type="box" pos="0.446 0 0.975" size="0.003 0.47 0.965" mass="3.102041" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

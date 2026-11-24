@@ -1,0 +1,17 @@
+title: Plastic010
+author: ambientCG (Lennart Demes)
+page: https://ambientcg.com/view?id=Plastic010
+download: https://ambientcg.com/get?file=Plastic010_1K-JPG.zip
+license: CC0-1.0
+license_url: https://docs.ambientcg.com/license/
+source_files:
+  color.jpg:
+    from_zip: Plastic010_1K-JPG.zip / Plastic010_1K-JPG_Color.jpg
+    sha256: 4a91d8a74184acb5e84fb9ddbfbc12c49102864157c91e2b3b5950133ef05e06
+  roughness.jpg:
+    from_zip: Plastic010_1K-JPG.zip / Plastic010_1K-JPG_Roughness.jpg
+    sha256: 02f35e8fdb8f1ba78594a3e43792683276d7f713e53d3002a8c8f53bb35a88cb
+  normalgl.jpg:
+    from_zip: Plastic010_1K-JPG.zip / Plastic010_1K-JPG_NormalGL.jpg
+    sha256: cc073c8312edd35f42e038c45861e055f511f7f627dcb04f420324e38b5ce861
+modifications: resized and colour-graded by assets/build/cooler.py; originals kept here unchanged.

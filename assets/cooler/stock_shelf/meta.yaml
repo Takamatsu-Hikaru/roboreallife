@@ -1,0 +1,33 @@
+id: stock_shelf
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.45
+- 1.0
+- 1.95
+mass_kg: 38.0
+measurement_basis: 设计标称冷藏库库存架（5 层平层板，白色喷涂钢）；质量为工程估计。
+friction:
+- 0.35
+- 0.004
+- 0.0001
+origin: centre of the corridor-side bottom edge; shelves run along Y
+shelf_heights_m:
+- 0.22
+- 0.56
+- 0.9
+- 1.24
+- 1.58
+shelf_depth_m: 0.45
+lip_height_m: 0.012
+friction_basis: 喷涂钢板的设计接触参数，未经实测。
+third_party:
+- assets/third_party/ambientcg_metal028/source.yaml
+sha256:
+  model.xml: e3188fc107eb39abd0c3b79227794db57368ddf91a4d3019b5a7cf4fa356ced2
+  powder-color.png: 934f709b37850d2716210395a4e068fe47927cd74cfd212068789a97737bbd2b
+  powder-normalgl.png: d1c9d985fd9e243206be55fb1ce9cb749f487e6cfdddace4d82b441a9254a99c
+  powder-roughness.png: 530f53601157aa73037c3666e4392e6ae4182bbdee372f22a4b15914fcd44283
+  powder.obj: fe3dc4dbd0f9fd60afd3b9403d80f23df8de17852fad12a06ecf9a88c95dbc7d
+  slot.obj: 3b30db40fd529c4cb1c38262d9e7f5b99298a30b1f148d8787037e91eaaf24f6

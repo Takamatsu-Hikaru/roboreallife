@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="gravity_bay">
+  <asset>
+    <texture name="gravity_bay_powder_rgb" type="2d" file="powder-color.png" />
+    <texture name="gravity_bay_powder_roughness" type="2d" file="powder-roughness.png" />
+    <texture name="gravity_bay_powder_normal" type="2d" file="powder-normalgl.png" />
+    <material name="gravity_bay_powder" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="gravity_bay_powder_rgb" />
+      <layer role="roughness" texture="gravity_bay_powder_roughness" />
+      <layer role="normal" texture="gravity_bay_powder_normal" />
+    </material>
+    <material name="gravity_bay_slot" rgba="0.2 0.21 0.22 1" roughness="0.7" metallic="0.0" />
+    <material name="gravity_bay_divider" rgba="0.94 0.36 0.58 1" roughness="0.45" metallic="0.0" />
+    <material name="gravity_bay_acrylic" rgba="0.86 0.92 0.96 0.28" roughness="0.05" metallic="0.0" />
+    <material name="gravity_bay_rail" rgba="0.95 0.95 0.93 1" roughness="0.35" metallic="0.0" />
+    <material name="gravity_bay_tag" rgba="0.98 0.8 0.2 1" roughness="0.5" metallic="0.0" />
+    <mesh name="gravity_bay_powder" file="powder.obj" />
+    <mesh name="gravity_bay_slot" file="slot.obj" />
+    <mesh name="gravity_bay_rail" file="rail.obj" />
+    <mesh name="gravity_bay_divider" file="divider.obj" />
+    <mesh name="gravity_bay_acrylic" file="acrylic.obj" />
+    <mesh name="gravity_bay_tag" file="tag.obj" />
+  </asset>
+  <worldbody>
+    <body name="gravity_bay">
+      <geom name="view_powder" type="mesh" mesh="gravity_bay_powder" material="gravity_bay_powder" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_slot" type="mesh" mesh="gravity_bay_slot" material="gravity_bay_slot" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_rail" type="mesh" mesh="gravity_bay_rail" material="gravity_bay_rail" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_divider" type="mesh" mesh="gravity_bay_divider" material="gravity_bay_divider" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_acrylic" type="mesh" mesh="gravity_bay_acrylic" material="gravity_bay_acrylic" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tag" type="mesh" mesh="gravity_bay_tag" material="gravity_bay_tag" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="post_00" type="box" pos="0.015 -0.335 0.975" size="0.015 0.015 0.975" mass="4.509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_01" type="box" pos="0.015 0.335 0.975" size="0.015 0.015 0.975" mass="4.509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_10" type="box" pos="0.605 -0.335 0.975" size="0.015 0.015 0.975" mass="4.509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_11" type="box" pos="0.605 0.335 0.975" size="0.015 0.015 0.975" mass="4.509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_0" type="box" pos="0.3093907 0 0.1969741" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_0" type="box" pos="0.3127421 -0.308 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_1" type="box" pos="0.3127421 -0.22 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_2" type="box" pos="0.3127421 -0.132 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_3" type="box" pos="0.3127421 -0.044 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_4" type="box" pos="0.3127421 0.044 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_5" type="box" pos="0.3127421 0.132 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_6" type="box" pos="0.3127421 0.22 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_0_7" type="box" pos="0.3127421 0.308 0.2242691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_0" type="box" pos="0.614 0 0.1953736" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_1" type="box" pos="0.3093907 0 0.4769741" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_0" type="box" pos="0.3127421 -0.308 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_1" type="box" pos="0.3127421 -0.22 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_2" type="box" pos="0.3127421 -0.132 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_3" type="box" pos="0.3127421 -0.044 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_4" type="box" pos="0.3127421 0.044 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_5" type="box" pos="0.3127421 0.132 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_6" type="box" pos="0.3127421 0.22 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_1_7" type="box" pos="0.3127421 0.308 0.5042691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_1" type="box" pos="0.614 0 0.4753736" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_2" type="box" pos="0.3093907 0 0.7569741" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_0" type="box" pos="0.3127421 -0.308 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_1" type="box" pos="0.3127421 -0.22 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_2" type="box" pos="0.3127421 -0.132 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_3" type="box" pos="0.3127421 -0.044 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_4" type="box" pos="0.3127421 0.044 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_5" type="box" pos="0.3127421 0.132 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_6" type="box" pos="0.3127421 0.22 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_2_7" type="box" pos="0.3127421 0.308 0.7842691" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_2" type="box" pos="0.614 0 0.7553736" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_3" type="box" pos="0.3093907 0 1.036974" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_0" type="box" pos="0.3127421 -0.308 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_1" type="box" pos="0.3127421 -0.22 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_2" type="box" pos="0.3127421 -0.132 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_3" type="box" pos="0.3127421 -0.044 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_4" type="box" pos="0.3127421 0.044 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_5" type="box" pos="0.3127421 0.132 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_6" type="box" pos="0.3127421 0.22 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_3_7" type="box" pos="0.3127421 0.308 1.064269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_3" type="box" pos="0.614 0 1.035374" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_4" type="box" pos="0.3093907 0 1.316974" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_0" type="box" pos="0.3127421 -0.308 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_1" type="box" pos="0.3127421 -0.22 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_2" type="box" pos="0.3127421 -0.132 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_3" type="box" pos="0.3127421 -0.044 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_4" type="box" pos="0.3127421 0.044 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_5" type="box" pos="0.3127421 0.132 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_6" type="box" pos="0.3127421 0.22 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_4_7" type="box" pos="0.3127421 0.308 1.344269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_4" type="box" pos="0.614 0 1.315374" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_5" type="box" pos="0.3093907 0 1.596974" condim="3" size="0.3107066 0.32 0.005" mass="3.006536" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_0" type="box" pos="0.3127421 -0.308 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_1" type="box" pos="0.3127421 -0.22 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_2" type="box" pos="0.3127421 -0.132 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_3" type="box" pos="0.3127421 -0.044 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_4" type="box" pos="0.3127421 0.044 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_5" type="box" pos="0.3127421 0.132 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_6" type="box" pos="0.3127421 0.22 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="divider_5_7" type="box" pos="0.3127421 0.308 1.624269" condim="3" size="0.2957066 0.0015 0.0225" mass="0.1503268" friction="0.1 0.003 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.9981348 0 0.06104854 0" priority="1" />
+      <geom name="stop_5" type="box" pos="0.614 0 1.595374" size="0.002 0.32 0.0435" mass="0.4509804" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,36 @@
+{
+  "asset": "cooler_room",
+  "version": "1.0.0",
+  "metadata_sha256": "cae7f85081a90dd33e6381efdb62156dd719ee93cd289399da0e1530698191ca",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      2.7000000476837265,
+      2.4100000858306982,
+      2.369999904185537
+    ],
+    "collision": [
+      2.7,
+      2.41,
+      2.37
+    ]
+  },
+  "mass_kg": 9000.0,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.0590880186192544e-10,
+  "max_angular_rad_s": 8.755891278905689e-11,
+  "max_penetration_m": 0.00010983056628997324,
+  "vertical_jitter_m": 4.8253068207770866e-14
+}

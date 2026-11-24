@@ -73,9 +73,15 @@ def inspect(key, library=None, thumbnail=None):
     penetration = max(0., -min(gaps))
     dimensions = {name: (b-a).tolist() for name, (a,b) in bounds.items()}
     physical = np.flatnonzero((model.geom_bodyid == item) & (model.geom_contype != 0))
+    # Geoms with contact priority carry their own declared surface friction (e.g. low-friction
+    # lane rails, meta "lane_friction"); every other geom must use the asset's friction.
+    own = physical[model.geom_priority[physical] > 0]
+    plain = physical[model.geom_priority[physical] == 0]
+    friction_ok = np.allclose(model.geom_friction[plain], meta["friction"]) and (
+        not len(own) or ("lane_friction" in meta and np.allclose(model.geom_friction[own], meta["lane_friction"])))
     criteria = dict(dimensions=all(np.allclose(v, meta["dimensions_m"], atol=.0003) for v in dimensions.values()),
                     mass=np.isclose(model.body_mass[item], meta["mass_kg"], rtol=1e-5),
-                    friction=np.allclose(model.geom_friction[physical], meta["friction"]),
+                    friction=bool(friction_ok),
                     supported=np.isfinite(gaps).all(), penetration=penetration < .0005,
                     linear_speed=vmax < .001, angular_speed=wmax < .01, jitter=np.ptp(heights) < .0001)
     if thumbnail:

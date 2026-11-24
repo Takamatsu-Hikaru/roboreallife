@@ -1,0 +1,36 @@
+{
+  "asset": "gravity_bay",
+  "version": "1.0.0",
+  "metadata_sha256": "67a4793285af480a025aedc0dbbbe4f8f1c7f4b7ba5ad1242fc497c85248829f",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.6200000024556361,
+      0.6999999880790712,
+      1.9500001181152928
+    ],
+    "collision": [
+      0.62,
+      0.7000000000000001,
+      1.95
+    ]
+  },
+  "mass_kg": 46.000000799999995,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 5.053227146722875e-10,
+  "max_angular_rad_s": 2.847300596050467e-10,
+  "max_penetration_m": 2.9050975957511938e-05,
+  "vertical_jitter_m": 6.238113968253228e-13
+}

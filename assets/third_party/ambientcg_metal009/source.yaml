@@ -1,0 +1,17 @@
+title: Metal009
+author: ambientCG (Lennart Demes)
+page: https://ambientcg.com/view?id=Metal009
+download: https://ambientcg.com/get?file=Metal009_1K-JPG.zip
+license: CC0-1.0
+license_url: https://docs.ambientcg.com/license/
+source_files:
+  color.jpg:
+    from_zip: Metal009_1K-JPG.zip / Metal009_1K-JPG_Color.jpg
+    sha256: e066e240ad0eaab6a73fb0f40fa7caa94365160770331babc91de2e8ce6a986f
+  roughness.jpg:
+    from_zip: Metal009_1K-JPG.zip / Metal009_1K-JPG_Roughness.jpg
+    sha256: 6d06dfe8c240d3b6f33030740110284245bd8aefb2e10e8eb0c563444d9c0c5b
+  normalgl.jpg:
+    from_zip: Metal009_1K-JPG.zip / Metal009_1K-JPG_NormalGL.jpg
+    sha256: 45c7c88685e6b44da7e8d25e2cf6d8645d42209793ccc4354e68c16cdae15d62
+modifications: resized and colour-graded by assets/build/cooler.py; originals kept here unchanged.

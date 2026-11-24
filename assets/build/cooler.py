@@ -1,0 +1,202 @@
+"""Walk-in cooler fixtures for the store v1 scene (docs/scene-store-spec.md, reference board
+docs/refs/store-reference.md): a gravity-flow lane bay, a stock shelf and the cooler room.
+
+    python assets/build/cooler.py          # writes assets/cooler/<id>/
+
+Local frames: X points away from the stocking corridor (into the bay / shelf / store), Y runs along
+the wall, Z is up; the origin is the centre of the corridor-side bottom edge. The room's origin is
+the corridor centre on the floor. Textures: CC0 sets from ambientCG kept in assets/third_party/.
+"""
+
+import numpy as np
+from PIL import Image, ImageOps
+
+from common import ASSETS, Asset, pitch
+
+COOLER = ASSETS / "cooler"
+THIRD = ASSETS / "third_party"
+POST = .03
+
+
+def maps(a, source, prefix, grade=None, size=512):
+    """Resize one ambientCG set into the asset folder; optionally recolour the base map."""
+    src = THIRD / f"ambientcg_{source}"
+    out = {}
+    for key, role in (("color", "rgb"), ("roughness", "roughness"), ("normalgl", "normal")):
+        img = Image.open(src / f"{key}.jpg").convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
+        if key == "color" and grade:
+            img = ImageOps.colorize(ImageOps.grayscale(img), *grade)
+        name = f"{prefix}-{key}.png"
+        img.save(a.folder / name, optimize=True)
+        out[role] = name
+    return out
+
+
+# ---------------------------------------------------------------- gravity-flow lane bay
+SLOPE = 7.0                     # down toward the store; Madix states 5 deg, Japanese stores look 5-10
+D, W, H = .62, .70, 1.95        # shelf depth along the lanes, bay width, height
+LANES, LANE_W = 7, .088
+BACK = [.24, .52, .80, 1.08, 1.36, 1.64]   # top of each shelf at its corridor (loading) end
+PLATE_T, DIV_H, STOP_H = .010, .045, .075
+# Lane surface: PE slide rails under a PET bottle. tan(7 deg) = 0.123, so mu = 0.10 lets a bottle
+# glide down slowly. Priority makes this friction govern the pair (MuJoCo otherwise takes the max).
+LANE_FRICTION = (.10, .003, .0001)
+
+
+def bay():
+    rot, quat = pitch(SLOPE)
+    tan = np.tan(np.radians(SLOPE))
+    normal = rot @ np.array([0., 0., 1.])
+    inner = W - 2 * POST
+    length = (D - .002 - PLATE_T * np.sin(np.radians(SLOPE))) / np.cos(np.radians(SLOPE))
+    a = Asset("gravity_bay", (D, W, H), 46., (.35, .004, .0001),
+              "设计标称便利店冷藏库重力货道单节（6 层斜层板、每层 7 道）；白色喷涂钢板与立柱、塑料滑轨和隔条、亚克力前挡，质量为工程估计。",
+              library=COOLER, origin="centre of the corridor-side bottom edge; lanes run along +X toward the store, sloping down",
+              slope_deg=SLOPE, lane_count=LANES, lane_width_m=LANE_W,
+              lane_centres_y_m=[round((j - (LANES - 1) / 2) * LANE_W, 4) for j in range(LANES)],
+              shelf_back_heights_m=BACK, shelf_front_heights_m=[round(float(z - D * tan), 4) for z in BACK],
+              shelf_depth_m=D, divider_height_m=DIV_H, front_stop_height_m=STOP_H, lane_friction=list(LANE_FRICTION),
+              friction_basis="立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.10，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。",
+              third_party=["assets/third_party/ambientcg_metal028/source.yaml"])
+    a.material("powder", (1, 1, 1), rough=.5, layers=maps(a, "metal028", "powder", ((168, 168, 162), (247, 247, 243))))
+    a.material("slot", (.20, .21, .22), rough=.7)
+    a.material("divider", (.94, .36, .58), rough=.45)
+    a.material("acrylic", (.86, .92, .96), rough=.05, alpha=.28)
+    a.material("rail", (.95, .95, .93), rough=.35)
+    a.material("tag", (.98, .80, .20), rough=.5)
+    for x in (POST / 2, D - POST / 2):
+        for sy in (-1, 1):
+            y = sy * (W / 2 - POST / 2)
+            a.mesh["powder"].box((x, y, H / 2), (POST, POST, H))
+            a.collision(f"post_{int(x > D / 2)}{int(sy > 0)}", (x, y, H / 2), (POST, POST, H), 3)
+    # Slotted uprights: a column of dark slots on the corridor face of the rear posts.
+    for sy in (-1, 1):
+        for z in np.arange(.10, H - .05, .025):
+            a.mesh["slot"].box((.0006, sy * (W / 2 - POST / 2), z), (.001, .008, .012))
+    for level, top in enumerate(BACK):
+        def on_plate(y, lift):
+            # Point above the plate's top surface, mid-way along the lane, lifted along its normal.
+            return np.array([D / 2, y, top - D / 2 * tan]) + lift * normal
+        centre = on_plate(0, -PLATE_T / 2)
+        a.mesh["powder"].box(centre, (length, inner, PLATE_T), rot=rot)
+        a.collision(f"shelf_{level}", centre, (length, inner, PLATE_T), 2, condim=3, quat=quat,
+                    friction=LANE_FRICTION, priority=1)
+        for y in np.arange(-inner / 2 + .006, inner / 2 - .005, .011):   # slide rails
+            a.mesh["rail"].box(on_plate(y, .001), (length - .01, .003, .002), rot=rot)
+        for j in range(LANES + 1):
+            y = (j - LANES / 2) * LANE_W
+            c = on_plate(y, DIV_H / 2)
+            a.mesh["divider"].box(c, (length - .03, .003, DIV_H), rot=rot)
+            a.collision(f"divider_{level}_{j}", c, (length - .03, .003, DIV_H), .1, condim=3, quat=quat,
+                        friction=LANE_FRICTION, priority=1)
+        front = top - D * tan
+        stop = (D - .006, 0, front + STOP_H / 2 - .006)
+        a.mesh["acrylic"].box(stop, (.004, inner, STOP_H + .012))
+        a.collision(f"stop_{level}", stop, (.004, inner, STOP_H + .012), .3)
+        a.mesh["rail"].box((D - .0015, 0, front - .03), (.002, inner, .04))
+        for j in range(LANES):
+            a.mesh["tag"].box((D - .0012, (j - (LANES - 1) / 2) * LANE_W, front - .03), (.0012, .05, .028))
+    a.save()
+
+
+# ---------------------------------------------------------------- stock shelf
+SD, SW, SH = .45, 1.0, 1.95
+STOCK_LEVELS = [.22, .56, .90, 1.24, 1.58]
+
+
+def stock_shelf():
+    a = Asset("stock_shelf", (SD, SW, SH), 38., (.35, .004, .0001),
+              "设计标称冷藏库库存架（5 层平层板，白色喷涂钢）；质量为工程估计。",
+              library=COOLER, origin="centre of the corridor-side bottom edge; shelves run along Y",
+              shelf_heights_m=STOCK_LEVELS, shelf_depth_m=SD, lip_height_m=.012,
+              friction_basis="喷涂钢板的设计接触参数，未经实测。",
+              third_party=["assets/third_party/ambientcg_metal028/source.yaml"])
+    a.material("powder", (1, 1, 1), rough=.5, layers=maps(a, "metal028", "powder", ((168, 168, 162), (247, 247, 243))))
+    a.material("slot", (.20, .21, .22), rough=.7)
+    for x in (POST / 2, SD - POST / 2):
+        for sy in (-1, 1):
+            y = sy * (SW / 2 - POST / 2)
+            a.mesh["powder"].box((x, y, SH / 2), (POST, POST, SH))
+            a.collision(f"post_{int(x > SD / 2)}{int(sy > 0)}", (x, y, SH / 2), (POST, POST, SH), 3)
+    for sy in (-1, 1):
+        for z in np.arange(.10, SH - .05, .025):
+            a.mesh["slot"].box((.0006, sy * (SW / 2 - POST / 2), z), (.001, .008, .012))
+    inner = SW - 2 * POST
+    for level, top in enumerate(STOCK_LEVELS):
+        a.mesh["powder"].box((SD / 2, 0, top - .006), (SD - .002, inner, .012))
+        a.collision(f"shelf_{level}", (SD / 2, 0, top - .006), (SD - .002, inner, .012), 2, condim=3)
+        a.mesh["powder"].box((.004, 0, top + .006), (.006, inner, .012))       # corridor-side lip
+        a.collision(f"lip_{level}", (.004, 0, top + .006), (.006, inner, .012), .1)
+    a.mesh["powder"].box((SD - .004, 0, SH / 2), (.006, inner, SH - .02))          # back panel
+    a.collision("back", (SD - .004, 0, SH / 2), (.006, inner, SH - .02), 2)
+    a.save()
+
+
+# ---------------------------------------------------------------- cooler room
+LX = 1.35                  # half length of the corridor
+Y_DOORS, Y_WALL = -1.15, .95   # store-side door line (behind the bays) and stock-side wall
+CEIL = 2.30
+GLOW = Y_DOORS - .26           # bright store interior seen through the doors
+
+
+def room():
+    dims = (2 * LX, Y_WALL + .05 - GLOW, CEIL + .07)    # floor slab 2 cm below z=0, ceiling 5 cm thick
+    a = Asset("cooler_room", dims, 9000., (.6, .005, .0001),
+              "设计标称便利店饮料冷藏库：铝花纹防滑地板、米白保温库板墙和顶、两盏暖色顶灯、卖场侧铝框玻璃门与门外卖场光；场景中固定。",
+              library=COOLER, origin="corridor centre on the floor; X along the corridor, -Y toward the store",
+              door_line_y_m=Y_DOORS, stock_wall_y_m=Y_WALL, ceiling_m=CEIL, door_pitch_m=W,
+              third_party=["assets/third_party/ambientcg_diamondplate001/source.yaml",
+                           "assets/third_party/ambientcg_plastic010/source.yaml",
+                           "assets/third_party/ambientcg_metal009/source.yaml"])
+    a.material("tread", (1, 1, 1), rough=.45, metal=.8, layers=maps(a, "diamondplate001", "tread"),
+               texrepeat="5 4")
+    a.material("panel", (1, 1, 1), rough=.6, layers=maps(a, "plastic010", "panel", ((196, 190, 172), (238, 233, 218))),
+               texrepeat="2 2")
+    a.material("alu", (1, 1, 1), rough=.35, metal=.85, layers=maps(a, "metal009", "alu"))
+    a.material("seam", (.62, .60, .55), rough=.7)
+    a.material("lamp", (1., .86, .66), rough=.9, emission="2.2")
+    a.material("vent", (.80, .80, .78), rough=.5)
+    a.material("glass", (.80, .88, .92), rough=.03, alpha=.14)
+    a.material("led", (.92, .96, 1.), rough=.9, emission="3")
+    a.material("store", (.97, .98, 1.), rough=.9, emission="1.3")
+    span_y = Y_WALL + .05 - GLOW
+    mid_y = (Y_WALL + .05 + GLOW) / 2
+    a.mesh["tread"].box((0, mid_y, -.01), (2 * LX, span_y, .02))
+    a.collision("floor", (0, mid_y, -.01), (2 * LX, span_y, .02), 4)
+    a.mesh["panel"].box((0, Y_WALL + .025, CEIL / 2), (2 * LX, .05, CEIL))
+    a.collision("wall_stock", (0, Y_WALL + .025, CEIL / 2), (2 * LX, .05, CEIL), 1)
+    for sx in (-1, 1):
+        x = sx * (LX - .025)
+        a.mesh["panel"].box((x, mid_y, CEIL / 2), (.05, span_y, CEIL))
+        a.collision(f"wall_end_{int(sx > 0)}", (x, mid_y, CEIL / 2), (.05, span_y, CEIL), 1)
+        a.mesh["alu"].box((x - sx * .027, (Y_WALL + Y_DOORS) / 2, .075), (.004, Y_WALL - Y_DOORS, .15))
+    a.mesh["panel"].box((0, mid_y, CEIL + .025), (2 * LX, span_y, .05))
+    a.collision("ceiling", (0, mid_y, CEIL + .025), (2 * LX, span_y, .05), 1)
+    for x in np.arange(-LX + 1.0, LX - .5, 1.0):               # panel seams on the stock-side wall
+        a.mesh["seam"].box((x, Y_WALL - .001, CEIL / 2), (.008, .002, CEIL))
+    a.mesh["alu"].box((0, Y_WALL - .002, .075), (2 * LX - .1, .004, .15))  # kick plate
+    for x in (-.6, .6):                                         # warm ceiling lamps over the corridor
+        a.mesh["lamp"].box((x, 0, CEIL - .012), (.62, .09, .024))
+    a.mesh["vent"].box((-.95, Y_WALL - .2, CEIL - .14), (.7, .36, .28))
+    for i in range(12):
+        a.mesh["seam"].box((-.95 - .3 + i * .055, Y_WALL - .2, CEIL - .281), (.02, .30, .002))
+    # Store side: aluminium door frames on the bay pitch, glass, LED strips, bright store beyond.
+    for i, x in enumerate(np.arange(-1.05, 1.06, W)):
+        a.mesh["alu"].box((x, Y_DOORS - .015, 1.05), (.045, .03, 2.0))
+        a.mesh["led"].box((x, Y_DOORS + .001, 1.05), (.012, .002, 1.8))
+    for z in (.03, 2.07):
+        a.mesh["alu"].box((0, Y_DOORS - .015, z), (2.15, .03, .06))
+    a.mesh["glass"].box((0, Y_DOORS - .02, 1.05), (2.1, .006, 2.0))
+    a.collision("doors", (0, Y_DOORS - .02, 1.05), (2.1, .006, 2.0), 1)
+    a.mesh["store"].box((0, GLOW + .005, CEIL / 2 + .025), (2 * LX, .01, CEIL + .05))
+    a.save()
+
+
+if __name__ == "__main__":
+    COOLER.mkdir(parents=True, exist_ok=True)
+    bay()
+    stock_shelf()
+    room()
+    (COOLER / "LICENSE").write_text(
+        "Procedural geometry in this folder: CC0-1.0. Textures derived from ambientCG CC0 sets "
+        "(see each asset's third_party entry).\n", encoding="utf-8")

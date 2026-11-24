@@ -1,0 +1,62 @@
+id: gravity_bay
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.62
+- 0.7
+- 1.95
+mass_kg: 46.0
+measurement_basis: 设计标称便利店冷藏库重力货道单节（6 层斜层板、每层 7 道）；白色喷涂钢板与立柱、塑料滑轨和隔条、亚克力前挡，质量为工程估计。
+friction:
+- 0.35
+- 0.004
+- 0.0001
+origin: centre of the corridor-side bottom edge; lanes run along +X toward the store,
+  sloping down
+slope_deg: 7.0
+lane_count: 7
+lane_width_m: 0.088
+lane_centres_y_m:
+- -0.264
+- -0.176
+- -0.088
+- 0.0
+- 0.088
+- 0.176
+- 0.264
+shelf_back_heights_m:
+- 0.24
+- 0.52
+- 0.8
+- 1.08
+- 1.36
+- 1.64
+shelf_front_heights_m:
+- 0.1639
+- 0.4439
+- 0.7239
+- 1.0039
+- 1.2839
+- 1.5639
+shelf_depth_m: 0.62
+divider_height_m: 0.045
+front_stop_height_m: 0.075
+lane_friction:
+- 0.1
+- 0.003
+- 0.0001
+friction_basis: 立柱与前挡按喷涂钢/亚克力的设计值；滑面按 PE 滑轨对 PET 的低摩擦取 0.10，小于 tan7°=0.123，瓶子能自己缓慢下滑（物理测试校验）。
+third_party:
+- assets/third_party/ambientcg_metal028/source.yaml
+sha256:
+  acrylic.obj: cdc7b24b09e9f1ce682f67fbc3c7ae2230f156efd2fb9b160cf2f87e121b8a16
+  divider.obj: 7ec0ab8ab074040d0023ff4c9b0b31e767085596bc23454f7f729adcf541e548
+  model.xml: e81f96cdad4c72a11030d3f3229d1987e9ce6f441176e5821a963c1b871519da
+  powder-color.png: 934f709b37850d2716210395a4e068fe47927cd74cfd212068789a97737bbd2b
+  powder-normalgl.png: d1c9d985fd9e243206be55fb1ce9cb749f487e6cfdddace4d82b441a9254a99c
+  powder-roughness.png: 530f53601157aa73037c3666e4392e6ae4182bbdee372f22a4b15914fcd44283
+  powder.obj: 1f0057b933508b3e8f76315d994c55e39ce1fa905dc19a9d2be0ec259870b9a4
+  rail.obj: bc0f1fc53ed33bb728137ff35cd8d196708de131c783e4dcf2692e6db3c13a95
+  slot.obj: a49913a2e93b61fa4ddf0b1abbe5882fab67c3bdb70fd17a7ceaa9c1a1a065a9
+  tag.obj: a3a5c60d586d6f2c1357709f2a22296b6b559e5693040c40e076737e8d42bc8b
