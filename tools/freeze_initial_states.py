@@ -14,9 +14,16 @@ def freeze(directory):
     source = path.read_text(encoding="utf-8")
     # Replace only this YAML node; retain card wording, comments and formatting.
     key, states = next((k, v) for k, v in yaml.compose(source).value if k.value == "init_states")
+    # Keep each state's per-state bindings (bind: {...}); only the hash is (re)written.
+    binds = {}
+    for row in yaml.safe_load(source)["init_states"]:
+        if isinstance(row, dict) and "bind" in row:
+            binds[row["id"]] = row["bind"]
     manifest = generate_manifest(directory)
-    lines = [f'  - {{id: {json.dumps(k)}, hash: "{entry["hash"]}"}}'
-             for k, entry in manifest.items()]
+    lines = []
+    for k, entry in manifest.items():
+        bind = (", bind: " + json.dumps(binds[k], ensure_ascii=False)) if k in binds else ""
+        lines.append(f'  - {{id: {json.dumps(k)}, hash: "{entry["hash"]}"{bind}}}')
     start = source.index(":", key.end_mark.index) + 1
     end = states.end_mark.index if states.flow_style else states.value[-1].end_mark.index
     path.write_text(source[:start] + "\n" + "\n".join(lines) + "\n" + source[end:].lstrip("\n"),

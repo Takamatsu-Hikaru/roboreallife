@@ -57,7 +57,11 @@ def main():
             r1, r2 = m.body_rootid[b1] == robot_root, m.body_rootid[b2] == robot_root
             # Geom names (instance_geom) say which part touches, e.g. bay1_shelf_4 vs a bottle.
             names = tuple(m.geom(g).name or m.body(b).name for g, b in zip(c.geom, (b1, b2)))
-            if r1 != r2 and target not in (b1, b2):
+            other = b2 if r1 else b1
+            # The fingers touching the task object being grasped (within 8 cm of the TCP) is expected.
+            grasping = (m.body(other).name in env.task.half_extents
+                        and np.linalg.norm(d.xpos[other] - d.xpos[tcp]) < .08)
+            if r1 != r2 and target not in (b1, b2) and not grasping:
                 found.add(("robot", *names, round(c.dist * 1000, 1)))
             elif held is not None and target in (b1, b2) and not (r1 or r2):
                 found.add(("carried", *names, round(c.dist * 1000, 1)))
@@ -109,10 +113,16 @@ def main():
             mujoco.mj_forward(m, d)
             seen |= contacts()
         if grip is not None and grip >= closure and held is None:
-            rot = d.xmat[tcp].reshape(3, 3)
-            inv = d.xquat[tcp].copy(); inv[1:] *= -1
-            rel_q = np.empty(4); mujoco.mju_mulQuat(rel_q, inv, d.xquat[target])
-            held = (rot.T @ (d.xpos[target] - d.xpos[tcp]), rel_q)
+            # Whatever task object is between the fingers (multi-item tasks carry several in turn).
+            names = list(env.task.half_extents)
+            nearest = min(names, key=lambda n: np.linalg.norm(d.xpos[m.body(n).id] - d.xpos[tcp]))
+            if np.linalg.norm(d.xpos[m.body(nearest).id] - d.xpos[tcp]) < .08:
+                target = m.body(nearest).id
+                tq = m.jnt_qposadr[m.body_jntadr[target]]
+                rot = d.xmat[tcp].reshape(3, 3)
+                inv = d.xquat[tcp].copy(); inv[1:] *= -1
+                rel_q = np.empty(4); mujoco.mju_mulQuat(rel_q, inv, d.xquat[target])
+                held = (rot.T @ (d.xpos[target] - d.xpos[tcp]), rel_q)
         elif grip is not None and grip < closure * .6 and held is not None:
             held = None
         flags = []

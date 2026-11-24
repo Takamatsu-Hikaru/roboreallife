@@ -54,6 +54,16 @@ class Reference(CartesianScript):
     def out_y(self):
         return self.env.scene["restock"]["edge_m"] - STOCK_OUT
 
+    def retract(self, grip, yaw):
+        """Pull the hand in toward the body before a rigid turn if it is still reaching toward a
+        shelf: with the arm out at a lane's standby point the turn swept a finger into a bay post
+        (path_check, fill-lane task, second bottle)."""
+        if self.tcp is None:
+            return
+        limit = self.env.scene["restock"]["edge_m"] - .12
+        if abs(self.tcp[1]) > limit:
+            yield from self.line([self.tcp[0], np.sign(self.tcp[1]) * limit, self.tcp[2]], grip, .8, yaw)
+
     def carry_z(self):
         r = self.env.scene["restock"]
         return r["lane_back_z_m"] + self.clearance + self.env.task.half_extents[self.env.task.target][2] + self.grip_up
@@ -65,6 +75,8 @@ class Reference(CartesianScript):
         # Way points stay within the reach map of tools/reach_waist: 8 cm back from a bottle is
         # reachable; closer to the body is not.
         before = grasp - [0., .08, 0.]
+        if self.tcp is not None and self.tcp[1] < 0:           # coming back from the lanes
+            yield from self.retract(0., FACE_LANES)
         yield from self.turn(WAIST, .15)
         # From the tucked arm straight-line IK steps fail (too close to the body); one joint-space
         # move unfolds the arm to the point in front of the bottle (collision-free in path_check).
@@ -141,12 +153,14 @@ class Reference(CartesianScript):
         half = self.env.task.half_extents[self.env.task.target][2]
         top = r["stock_top_m"]
         z = top + .012 + .015 + half + self.grip_up      # base over the lip
+        yield from self.retract(self.closure, FACE_LANES)
         yield from self.turn(WAIST, .15, 3.0)
         yield self.move([slot_x, self.out_y(), z], self.closure, 1.4, FACE_STOCK)
         slot_y = r["edge_m"] + .007 + .0325 + .014 - self.reach_short
         yield from self.line([slot_x, slot_y, z], self.closure, .8, FACE_STOCK)
         down = [slot_x, slot_y, top + .004 + half + self.grip_up]
         yield from self.line(down, self.closure, .6, FACE_STOCK)
-        yield self.move(down, self.preclose, .5, FACE_STOCK)
-        yield self.move(down, self.preclose, .3, FACE_STOCK)
-        yield from self.line([slot_x, self.out_y(), down[2] + .02], self.preclose, .6, FACE_STOCK)
+        # Open fully, as in the lanes: a half-open hand can drag the bottle on the way out.
+        yield self.move(down, 0., .5, FACE_STOCK)
+        yield self.move(down, 0., .3, FACE_STOCK)
+        yield from self.line([slot_x, self.out_y(), down[2] + .02], 0., .6, FACE_STOCK)
