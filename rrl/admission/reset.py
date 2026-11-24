@@ -20,7 +20,10 @@ def check(ctx):
     names = set(task.half_extents)
     if set(supports) != names:
         raise ValueError(f"support inventory differs from task objects: {sorted(set(supports) ^ names)}")
-    pairs = {(model.geom(geom).id, model.body(obj).id): obj for obj, geom in supports.items()}
+    # An object may rest on one geom or on any of a list (e.g. the rollers of a conveyor, or a tote that
+    # starts on the conveyor in some initial states and on a stand in others).
+    pairs = {(model.geom(geom).id, model.body(obj).id): obj for obj, geoms in supports.items()
+             for geom in (geoms if isinstance(geoms, list) else [geoms])}
     up = -model.opt.gravity / np.linalg.norm(model.opt.gravity)
     folder = ctx.out / "reset"
     folder.mkdir(exist_ok=True)

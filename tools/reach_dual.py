@@ -34,7 +34,10 @@ def main():
     parser.add_argument("--waist", type=float, default=0., help="leg_joint4 (waist yaw) in radians")
     parser.add_argument("--hand-yaw", type=floats, default=[0., 0.],
                         help="left,right hand yaw about world Z in degrees (180 is the same pinch, flipped)")
+    parser.add_argument("--pitch", type=float, default=90., help="hand pitch below level in degrees (90 = straight down)")
     args = parser.parse_args()
+    tip = np.deg2rad(args.pitch) / 2
+    down = np.array([np.cos(tip), 0., np.sin(tip), 0.])
     env = Env(args.task)
     env.reset(next(iter(env.task.init_states)))
     m, d = env.model, env.data
@@ -57,7 +60,7 @@ def main():
                 report, ok = [], True
                 for side, y, yaw in (("left", yc + span, args.hand_yaw[0]), ("right", yc - span, args.hand_yaw[1])):
                     half = np.deg2rad(yaw) / 2
-                    hand = np.empty(4); mujoco.mju_mulQuat(hand, np.array([np.cos(half), 0, 0, np.sin(half)]), DOWN)
+                    hand = np.empty(4); mujoco.mju_mulQuat(hand, np.array([np.cos(half), 0, 0, np.sin(half)]), down)
                     local = np.empty(4); mujoco.mju_mulQuat(local, inv, hand)
                     arm = env.robot["arms"][side]
                     world = np.array([x, y, z])

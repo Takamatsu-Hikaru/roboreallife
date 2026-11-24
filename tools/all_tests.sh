@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 # Build every generated scene the tests read, freeze their initial states, then run pytest.
 # Run from the synced repo on a Moore node: bash tools/all_tests.sh
+# The exit status is pytest's (or the first failing build step's), not the last echo's.
 set -uo pipefail
-python -m scenes.pharmacy_v0.build && python -m tools.freeze_initial_states tasks/pharmacy_pick_v0 >/dev/null
-python assets/build/warehouse.py >/dev/null && python -m scenes.warehouse_v0.build \
-  && python -m tools.freeze_initial_states tasks/warehouse_tote_v0 >/dev/null
-bash tools/store_suite.sh none none >/dev/null 2>&1
+step() { "$@" || { echo "BUILD STEP FAILED: $*"; exit 2; }; }
+step python -m scenes.pharmacy_v0.build
+step python -m scenes.pharmacy_v0.tasks
+for t in tasks/pharmacy_*_v0; do step python -m tools.freeze_initial_states "$t"; done
+step python assets/build/warehouse.py
+step python -m scenes.warehouse_v0.build
+step python -m scenes.warehouse_v0.tasks
+for t in tasks/warehouse_*_v0; do step python -m tools.freeze_initial_states "$t"; done
+bash tools/store_suite.sh none none >/dev/null 2>&1 || { echo "BUILD STEP FAILED: store_suite"; exit 2; }
 for t in store_restock_v1 store_lookalike_v1 store_empty_lane_v1 store_fill_lane_v1 store_misplaced_v1; do
-  python -m tools.freeze_initial_states "tasks/$t" >/dev/null 2>&1
+  step python -m tools.freeze_initial_states "tasks/$t"
 done
-python -m pytest -q -p no:cacheprovider 2>&1 | grep -E 'passed|failed|error|FAILED' | tail -15
-echo TESTS DONE
+python -m pytest -q -p no:cacheprovider > /tmp/rrl_pytest.log 2>&1
+status=$?
+grep -E 'passed|failed|error|FAILED' /tmp/rrl_pytest.log | tail -15
+echo "TESTS DONE (pytest exit $status)"
+exit $status

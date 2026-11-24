@@ -29,6 +29,7 @@ class Recorder:
         # Robots without "jaws" fall back to one body per jaw (the listed fingers).
         self.jaws = [[{m.body(n).id for n in jaw} for jaw in arm["jaws"]] if "jaws" in arm
                      else [{m.body(n).id} for n in arm["fingers"]] for arm in env.robot["arms"].values()]
+        self.arm_names = list(env.robot["arms"])
         self.last_step = -1
         self.last_contacts = None
         self.index = 0
@@ -50,19 +51,20 @@ class Recorder:
                 for name in (self.objects.get(body), *self.surfaces.get(other, ())):
                     if name and name != obj:
                         pairs.add(tuple(sorted((obj, name))))
-        holding = sorted(obj for obj, bodies in touches.items()
-                         if any(all(jaw & bodies for jaw in jaws) for jaws in self.jaws))
-        return sorted(pairs), holding
+        holding_by = {obj: [arm for arm, jaws in zip(self.arm_names, self.jaws) if all(jaw & bodies for jaw in jaws)]
+                      for obj, bodies in touches.items()}
+        holding_by = {obj: arms for obj, arms in sorted(holding_by.items()) if arms}
+        return sorted(pairs), sorted(holding_by), holding_by
 
     def sample(self, wall_time, force=False):
         m, d = self.env.model, self.env.data
         step = round(d.time / self.dt)
         if step == self.last_step:
             return None
-        contacts, holding = self._contacts()
-        if not force and step % self.period and (contacts, holding) == self.last_contacts:
+        contacts, holding, holding_by = self._contacts()
+        if not force and step % self.period and (contacts, holding_by) == self.last_contacts:
             return None
-        self.last_contacts = contacts, holding
+        self.last_contacts = contacts, holding_by
         self.last_step = step
         objects = {}
         velocity = np.empty(6)
@@ -71,7 +73,7 @@ class Recorder:
             objects[name] = dict(pos=d.xpos[body].tolist(), quat=d.xquat[body].tolist(),
                                  lin_vel=velocity[3:].tolist())
         frame = dict(type="frame", index=self.index, sim_time=round(step * self.dt, 12),
-                     wall_time=wall_time, objects=objects, holding=holding,
+                     wall_time=wall_time, objects=objects, holding=holding, holding_by=holding_by,
                      contacts=[list(pair) for pair in contacts])
         self.index += 1
         return frame

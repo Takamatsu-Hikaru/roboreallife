@@ -17,13 +17,36 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 AMR_X = .72                     # AMR centre; its top deck starts 0.35 m in front of the robot
 DECK = .74                      # AMR top deck and conveyor roller tops share this height
-# Tote centres on the deck. At x = 0.52 lifting the pinched tote 8 cm failed IK (warehouse_v2, amr_01).
-TOTE_SLOTS = [[x, y, DECK] for x in (.46, .48, .50) for y in (-.03, 0., .03)]
+# Tote centres on the deck. At x = 0.52 lifting the pinched tote 8 cm failed IK (warehouse_v2, amr_01);
+# at x = 0.46 a 4-degree yaw left the front edge 0.5 mm from the deck edge (Codex review C1-04).
+TOTE_SLOTS = [[x, y, DECK] for x in (.47, .485, .50) for y in (-.03, 0., .03)]
+YAWS_DEG = (-4., 0., 4.)        # stratified: each state gets its own slot and a yaw at an edge or the middle
 # The waist turns about an axis near (0.16, 0) (tools/waist_carry): a tote held 0.34 m in front of it
 # swings to (0.168, -0.340) when the waist turns to -1.55 rad. The conveyor's centre line sits on that
 # swing; its inlet legs stay 5 cm clear of the chassis wheels (tools reach / extents, 2026-11-24).
 CONVEYOR_INLET = (.168, -.24)   # inlet end of the conveyor; it runs toward -Y
-TOTE_ON_CONVEYOR = (.168, -.38) # where the reference sets the tote down (0.38 m in front of the waist axis)
+TOTE_ON_CONVEYOR = (.168, -.39) # where the reference sets the tote down (0.39 m in front of the waist axis)
+# Variants for the harder tasks (each writes scenes/warehouse_v0/<variant>/; "base" is the L1 scene).
+#   queue  (L2): a tote already waits on the conveyor; the new one goes into the free inlet before it.
+#   crowded (L3): a tote stopped half-way into the inlet, overlapping the place where the new one goes;
+#                push it down the line first, then set the new tote down. (A first L3, "tote at the far
+#                end of the AMR, too far to lift", was dropped: with the 80-degree wrist the lift is
+#                reachable there and the wrong solution "lift in place" succeeded -- warehouse v10 admit.)
+#   branch (L4): a staging stand on the left (mirror of the conveyor); in half the initial states a tote
+#                blocks the conveyor inlet and the new tote must be staged instead.
+VARIANTS = ("base", "queue", "crowded", "branch")
+QUEUE_Y = -.65                  # waiting tote centre on the conveyor (its near edge 6 cm past the new one)
+CROWDED_Y = -.45                # the stopped tote: spans y -0.35..-0.55, overlapping the place (-0.29..-0.49)
+DOWNSTREAM_Y = -.49             # after the push its near edge must be past here (a 15 cm command moved it
+                                # 13.4-13.7 cm in v12; 16 cm from -0.45 leaves it at about -0.595, edge -0.495)
+STAGE_XY = (.14, .40)           # staging stand centre; the reference stages the tote at (0.168, +0.39)
+TOTE_ON_STAGE = (.168, .39)
+STANDBY = {"left_arm_joint1": .8344, "left_arm_joint2": .845, "left_arm_joint3": -1.092, "left_arm_joint4": -2.2281,
+           "left_arm_joint5": 2.2937, "left_arm_joint6": .7354, "left_arm_joint7": -1.3619,
+           "right_arm_joint1": 2.3073, "right_arm_joint2": .8451, "right_arm_joint3": -2.0498, "right_arm_joint4": 2.2281,
+           "right_arm_joint5": -2.2937, "right_arm_joint6": -.7354, "right_arm_joint7": 1.3617}
+STATES = [f"amr_{i:02d}" for i in range(1, 11)]
+BLOCKED = STATES[0::2]          # branch variant: inlet blocked in amr_01, 03, 05, 07, 09
 
 
 def numbers(values):
@@ -40,14 +63,17 @@ def box(parent, name, pos, half, material, *, collision=False, quat=None, group=
     return geom
 
 
-def finishes(asset):
+def finishes(asset, out):
     # MuJoCo reads PNG, not JPEG: convert the ambientCG originals (kept unchanged) into the scene folder.
+    import os
     from PIL import Image
     floor = REPO / "assets/third_party/ambientcg_concrete034"
     for role, file in (("rgb", "color.jpg"), ("roughness", "roughness.jpg"), ("normal", "normalgl.jpg")):
         target = HERE / f"floor_{role}.png"
+        # Always regenerate (deterministic): a copy truncated by an interrupted pull was once committed.
         Image.open(floor / file).convert("RGB").save(target, optimize=True)
-        ET.SubElement(asset, "texture", name=f"wh_floor_{role}", type="2d", file=target.name)
+        ET.SubElement(asset, "texture", name=f"wh_floor_{role}", type="2d",
+                      file=Path(os.path.relpath(target, out)).as_posix())
     floor_mat = ET.SubElement(asset, "material", name="wh_floor", rgba=".95 .95 .93 1", roughness=".7",
                               texrepeat=".5 .5", texuniform="true")
     for role in ("rgb", "roughness", "normal"):
@@ -144,22 +170,35 @@ def camera(world, name, eye, look, fovy):
     ET.SubElement(world, "camera", name=name, pos=numbers(eye), xyaxes=numbers((*r, *u)), fovy=str(fovy))
 
 
-def build():
+def staging_stand(world):
+    """A plain steel staging table (0.36 x 0.36 m, top at deck height) with a floor placard."""
+    x, y = STAGE_XY
+    box(world, "wh_stage_top", (x, y, DECK - .01), (.18, .18, .01), "wh_upright", collision=True)
+    box(world, "wh_stage_lip", (x, y, DECK - .025), (.17, .17, .005), "wh_lamp_body")
+    for i, (dx, dy) in enumerate(((-.16, -.16), (-.16, .16), (.16, -.16), (.16, .16))):
+        box(world, f"wh_stage_leg_{i}", (x + dx, y + dy, (DECK - .02)/2), (.015, .015, (DECK - .02)/2), "wh_lamp_body",
+            collision=True)
+    box(world, "wh_stage_mark", (x, y, .0016), (.21, .21, .0012), "wh_safety", group=2)
+
+
+def build(variant="base"):
+    out = HERE if variant == "base" else HERE / variant
+    out.mkdir(exist_ok=True)
     lib = AssetLibrary(REPO / "assets/warehouse")
-    scene = ET.Element("mujoco", model="warehouse_v0")
+    scene = ET.Element("mujoco", model="warehouse_v0" if variant == "base" else f"warehouse_v0_{variant}")
     # Store contact model: with MuJoCo's defaults a pushed tote tipped where statics says it slides
     # (rrl.assets.physics, tote_a/c); with these settings tilt and push match within 1 degree.
     ET.SubElement(scene, "option", cone="elliptic", impratio="10", noslip_iterations="5")
     assets = ET.SubElement(scene, "asset")
     world = ET.SubElement(scene, "worldbody")
-    finishes(assets)
+    finishes(assets, out)
     hall(world)
     racking(world)
     lights(world)
     objects = []
 
     def place(asset, name, pos, *, dynamic=False, yaw=0):
-        body = lib.place(scene, asset, name, pos, dynamic=dynamic, yaw=yaw, file_base=HERE)
+        body = lib.place(scene, asset, name, pos, dynamic=dynamic, yaw=yaw, file_base=out)
         if dynamic:
             half = (np.array(lib.meta(asset)["dimensions_m"])/2).round(5).tolist()
             objects.append(dict(name=name, half_extents=half))
@@ -168,9 +207,30 @@ def build():
     place("amr_rack", "amr", (AMR_X, 0, 0))
     place("roller_conveyor", "conveyor", (*CONVEYOR_INLET, 0), yaw=-90)
     tote = lib.meta("tote_a")["dimensions_m"]
-    place("tote_a", "tote_a", (*TOTE_SLOTS[4][:2], DECK + tote[2]/2), dynamic=True)
+    slots = TOTE_SLOTS
+    place("tote_a", "tote_a", (*slots[4][:2], DECK + tote[2]/2), dynamic=True)
     # A second tote on the lower deck must stay where it is.
     place("tote_c", "tote_c", (AMR_X + .06, 0, .43 + tote[2]/2), dynamic=True)
+    on_rollers = DECK + tote[2]/2
+    turned = [float(np.cos(-np.pi/4)), 0., 0., float(np.sin(-np.pi/4))]     # long axis across the conveyor
+    # Explicit, stratified start poses: the 10 states cover all 9 slots and the yaw range's edges
+    # (random slot draws covered only 4 of 9; Codex review C1-04).
+    states = {}
+    for i, state in enumerate(STATES):
+        x, y, _ = slots[i % len(slots)]
+        half = np.radians(YAWS_DEG[(i + i // len(slots)) % 3]) / 2      # state 10 must not repeat state 1
+        states[state] = {"tote_a": [x, y, DECK + tote[2]/2, float(np.cos(half)), 0., 0., float(np.sin(half))]}
+    if variant == "queue":
+        place("tote_b", "tote_b", (CONVEYOR_INLET[0], QUEUE_Y, on_rollers), dynamic=True, yaw=-90)
+    if variant == "crowded":
+        place("tote_b", "tote_b", (CONVEYOR_INLET[0], CROWDED_Y, on_rollers), dynamic=True, yaw=-90)
+    if variant == "branch":
+        staging_stand(world)
+        # tote_b blocks the inlet (where the new tote would go) or waits further down the line.
+        place("tote_b", "tote_b", (CONVEYOR_INLET[0], -.95, on_rollers), dynamic=True, yaw=-90)
+        for state in STATES:
+            y = TOTE_ON_CONVEYOR[1] if state in BLOCKED else -.95
+            states[state]["tote_b"] = [CONVEYOR_INLET[0], y, on_rollers, *turned]
 
     camera(world, "overview", (-1.3, 1.2, 1.9), (.35, -.25, .8), 55)
     camera(world, "review_cell", (-1.6, -.9, 1.7), (.30, -.25, .80), 55)
@@ -182,32 +242,52 @@ def build():
     conveyor = lib.meta("roller_conveyor")
     rollers = [f"conveyor_roller_{i:02d}" for i in range(len(np.arange(.05, conveyor["dimensions_m"][0] - .02,
                                                                        conveyor["roller_pitch_m"])))]
-    inner = conveyor["inner_width_m"]/2 + .025 - .012 - .004     # guide rail inner face
+    # Half-width of the placement region: the rollers' own span minus 2 mm. The guide-rail face (239 mm)
+    # let a tote leaning on the frame count as placed (Codex review C1-01).
+    inner = conveyor["inner_width_m"]/2 - .002
     x0, y0 = CONVEYOR_INLET
     region = lambda lo, hi: {"min": np.round(lo, 5).tolist(), "max": np.round(hi, 5).tolist()}
     config = dict(
+        # Raised two-hand standby: TCPs at (0.40, +/-0.18, 0.95), pointing down tipped 10 degrees forward
+        # (direct IK). From the model's ready pose (hands low and wide, right hand 9 cm from a tote
+        # waiting on the conveyor) the first reach swept that tote off its place (warehouse v8).
         initial_joints={"leg_joint1": .30, "leg_joint2": .60, "leg_joint3": .30,
-                        "head_joint1": 0., "head_joint2": .45},
+                        "head_joint1": 0., "head_joint2": .45, **STANDBY},
         cameras={"head": {"mount": {"fovy": 60}}},
-        layout={"objects": ["tote_a"], "slots": TOTE_SLOTS, "yaw_deg": 4},
+        layout={"objects": ["tote_a"], "slots": slots, "yaw_deg": 4, "states": states},
         regions={
             # Inlet zone: the first 0.7 m of rollers between the guide rails.
-            "conveyor_inlet": region([x0 - inner, y0 - .70, DECK - .002], [x0 + inner, y0 - .03, DECK + tote[2] + .02]),
+            "conveyor_inlet": region([x0 - inner, y0 - .70, DECK - .002], [x0 + inner, y0 - .015, DECK + tote[2] + .02]),
             # Support slab just under the roller tops (supported_by needs the centre above it).
-            "conveyor_rollers": region([x0 - inner, y0 - .70, DECK - .04], [x0 + inner, y0 - .03, DECK - .001]),
+            "conveyor_rollers": region([x0 - inner, y0 - .70, DECK - .04], [x0 + inner, y0 - .015, DECK - .001]),
         },
         surfaces={"conveyor_rollers": rollers},
         objects=objects,
         handoff={"amr_deck_m": DECK, "place_xy_m": list(TOTE_ON_CONVEYOR), "place_yaw_rad": -np.pi/2,
                  "grip_rim": lib.meta("tote_a")["grip_rim_m"]},
     )
+    if variant == "queue":
+        # The free stretch of the inlet in front of the waiting tote (its near edge at QUEUE_Y + 0.10).
+        config["regions"]["inlet_free"] = region([x0 - inner, QUEUE_Y + .10, DECK - .002],
+                                                 [x0 + inner, y0 - .015, DECK + tote[2] + .02])
+    if variant == "crowded":
+        config["regions"]["conveyor_downstream"] = region([x0 - inner, y0 - 1.15, DECK - .002],
+                                                          [x0 + inner, DOWNSTREAM_Y, DECK + tote[2] + .02])
+        config["handoff"]["crowded_y_m"] = CROWDED_Y
+    if variant == "branch":
+        sx, sy = STAGE_XY
+        config["regions"]["staging_top"] = region([sx - .18, sy - .18, DECK - .002], [sx + .18, sy + .18, DECK + tote[2] + .02])
+        config["regions"]["staging_surface"] = region([sx - .18, sy - .18, DECK - .04], [sx + .18, sy + .18, DECK - .001])
+        config["surfaces"]["staging_surface"] = "wh_stage_top"
+        config["handoff"].update(stage_xy_m=list(TOTE_ON_STAGE), stage_yaw_rad=np.pi/2, blocked_states=BLOCKED)
     ET.indent(scene, space="  ")
-    ET.ElementTree(scene).write(HERE/"scene.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(scene).write(out/"scene.xml", encoding="utf-8", xml_declaration=True)
     note = ("# Tote hand-off cell (Agility Digit x GXO). Robot at the origin facing +X; AMR in front, roller\n"
-            "# conveyor inlet on the right running toward -Y. Generated by scenes/warehouse_v0/build.py.\n")
-    (HERE/"layout.yaml").write_text(note + yaml.safe_dump(config, sort_keys=False, default_flow_style=None),
-                                    encoding="utf-8")
+            f"# conveyor inlet on the right running toward -Y. Variant: {variant}. Generated by scenes/warehouse_v0/build.py.\n")
+    (out/"layout.yaml").write_text(note + yaml.safe_dump(config, sort_keys=False, default_flow_style=None),
+                                   encoding="utf-8")
 
 
 if __name__ == "__main__":
-    build()
+    for name in VARIANTS:
+        build(name)

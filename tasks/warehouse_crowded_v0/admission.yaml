@@ -1,0 +1,8 @@
+# Physical declarations for task admission (python -m rrl admit). Asset paths are repository-relative.
+trajectory_witness: witnesses.py:measure
+reset:
+  supports: {tote_a: amr_deck_1, tote_c: amr_deck_0, tote_b: [conveyor_roller_00, conveyor_roller_01, conveyor_roller_02, conveyor_roller_03, conveyor_roller_04, conveyor_roller_05, conveyor_roller_06, conveyor_roller_07, conveyor_roller_08, conveyor_roller_09, conveyor_roller_10, conveyor_roller_11, conveyor_roller_12, conveyor_roller_13, conveyor_roller_14, conveyor_roller_15]}
+assets:
+  assets/warehouse/tote_a/meta.yaml: [tote_a]
+  assets/warehouse/tote_c/meta.yaml: [tote_c]
+  assets/warehouse/tote_b/meta.yaml: [tote_b]

@@ -56,6 +56,12 @@ def _frame(row: dict) -> None:
         check(abs(math.hypot(*quat) - 1) <= 1e-6, f"{name}.quat must be a unit quaternion")
     holding = strings(row["holding"], "holding")
     check(set(holding) <= objects.keys() and len(holding) == len(set(holding)), "invalid holding")
+    # Optional (traces since judge 2.4.0): which arms hold each held object.
+    if "holding_by" in row:
+        by = mapping(row["holding_by"], "holding_by")
+        check(set(by) == set(holding), "holding_by must list exactly the held objects")
+        for name, arms in by.items():
+            check(bool(strings(arms, f"holding_by.{name}")), f"holding_by.{name}: no arm")
     check(isinstance(row["contacts"], list), "contacts must be a list")
     for pair in row["contacts"]:
         names = strings(pair, "contact pair")

@@ -16,7 +16,7 @@ case_card:
     仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。
     AMR、输送线、周转箱和库位号均为重建，辊筒不转动，没有暂存分支。夹持中至少抬高 0.03 米；
     放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。
-instruction: 请把 AMR 顶层的周转箱搬到右侧输送线的入口段，放平后松手。
+instruction: 请用双手把 AMR 顶层的周转箱搬到右侧输送线的入口段，放平后松手；AMR 下层的箱子不要动。
 scene:
   config: scenes/warehouse_v0/layout.yaml
   ref: scenes/warehouse_v0/scene.xml
@@ -28,6 +28,7 @@ scene:
   render_scale: 2
   cameras:
     head: {width: 640, height: 480}
+    left_wrist: {width: 320, height: 240}
     right_wrist: {width: 320, height: 240}
 target: tote_a
 init_states:
@@ -52,8 +53,9 @@ conditions:
   - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 下层的另一个周转箱保持原位}
   - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 双手抬起 AMR 顶层的周转箱}
   - {name: lifted, kind: was_lifted, params: {object: '$target', min_lift: 0.03}, basis: 夹持中至少抬高 0.03 米}
+  - {name: two_hands, kind: lifted_by_hands, params: {object: '$target', hands: 2, min_lift: 0.03}, basis: 双手抬起 AMR 顶层的周转箱}
 stages: [grasped, lifted, carried, inside]
-success: {all: [inside, supported, released, settled, level, carried, set_down, undisturbed], hold_s: 0.5}
+success: {all: [inside, supported, released, settled, level, carried, set_down, two_hands, undisturbed], hold_s: 0.5}
 control_modes: [ee_position, joint_position]
 # Provisional ceiling until the reference solution has been measured over these layouts.
 budget: {max_sim_s: 120, max_decisions: 120, max_cost_usd: 1}

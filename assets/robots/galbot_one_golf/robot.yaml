@@ -41,3 +41,11 @@ cameras:
     pos: [0, 0, 0.035]
     xyaxes: [-0.2331, 0.9718, -0.0365, 0.9601, 0.2360, 0.1502]
     fovy: 78
+  # Mirror image of the right mount across the robot's XZ plane, computed in the mirrored ready pose
+  # (the camera links sit at mirrored positions but their frames are not mirrored, so copying the
+  # right xyaxes rolled the left image ~35 degrees).
+  left_wrist:
+    body: left_wrist_camera_link
+    pos: [0, 0, 0.035]
+    xyaxes: [0.2332, 0.9718, 0.0365, 0.9601, -0.2360, 0.1502]
+    fovy: 78

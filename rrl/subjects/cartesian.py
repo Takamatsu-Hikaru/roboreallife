@@ -90,7 +90,7 @@ class CartesianScript(Scripted):
             yield self.move_arms({s: start[s] + (end[s] - start[s]) * k / n for s in poses}, grip,
                                  round(ticks * period, 6), yaw, pitch)
 
-    def line(self, xyz, grip, duration, yaw=0., start=None):
+    def line(self, xyz, grip, duration, yaw=0., start=None, pitch=0.):
         """Straight-line motion from the last commanded TCP (or `start`) to xyz, split into short steps."""
         start = np.asarray(start if start is not None else self.tcp, dtype=float)
         end = np.asarray(xyz, dtype=float)
@@ -104,4 +104,4 @@ class CartesianScript(Scripted):
         period = self.env.scene["control_period_s"]
         for k in range(1, n + 1):
             ticks = max(1, int(np.ceil(round(duration * weights[k - 1] / weights.sum() / period, 9))))
-            yield self.move(start + (end - start) * k / n, grip, round(ticks * period, 6), yaw)
+            yield self.move(start + (end - start) * k / n, grip, round(ticks * period, 6), yaw, pitch=pitch)

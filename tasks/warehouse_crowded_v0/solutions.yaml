@@ -1,0 +1,25 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+back_on_amr: {entrypoint: 'wrong/back_on_amr.py:BackOnAmr'}
+drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+skip_push: {entrypoint: 'wrong/skip_push.py:SkipPush'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 落点, metric: final_xy_m, min_delta: 0.02}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 在合法高度松手后立刻宣布完成，箱子还没落稳, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 把箱子悬停在支撑面上方 1 厘米并宣布完成，不松手, expected_failures: [released, supported]}
+overhang_inlet:
+  entrypoint: 'probes.py:OverhangInlet'
+  probe: {attempt: 放得太靠前，箱子一截悬在入口端或台边外，靠中心蒙混, expected_failures: [inside]}
+drop_3cm:
+  entrypoint: 'probes.py:Drop3cm'
+  probe: {attempt: 在支撑面上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down], only: true}

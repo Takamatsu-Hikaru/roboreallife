@@ -130,19 +130,49 @@ def was_carried_into(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield delivered
 
 
+SET_DOWN_LIFT_M = 0.01        # the grasp ending in the release must itself have lifted the object
+SET_DOWN_TILT_DEG = 10.       # tilt allowed at the moment of release
+
+
 def was_set_down(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
-    """The object's most recent release happened over the region with its lowest point at most
-    max_gap above the region floor: it was put down, not dropped from height."""
+    """The object's most recent release was a set-down over the region: at the moment the jaws let
+    go, its whole footprint was inside the region, its lowest point at most max_gap above the region
+    floor, it was nearly level, and the grasp that ended there had carried it (lifted it at least
+    1 cm). A drop from height, a tilted release that rights itself later, a release with the object
+    overhanging the region, or a lifted release elsewhere followed by a low regrasp-and-release do
+    not count (judge 2.4.0, from Codex review C1-02)."""
     obj, region = p["object"], task.regions[p["region"]]
     lo, hi = region["min"], region["max"]
+    level = cos(radians(SET_DOWN_TILT_DEG))
     set_down = False
-    for _, let_go in _grasps(trace, obj):
+    for _, carried, let_go in _grip(trace, {"object": obj, "min_lift": SET_DOWN_LIFT_M}):
         if let_go is not None:
             body = let_go["objects"][obj]
-            x, y, z = body["pos"]
+            pos = body["pos"]
             half = world_half_extents(body["quat"], task.half_extents[obj], task.shapes.get(obj, "box"))
-            set_down = lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1] and z - half[2] <= lo[2] + p["max_gap"] + 1e-12
+            inside = all(lo[j] - 1e-12 <= pos[j] - half[j] and pos[j] + half[j] <= hi[j] + 1e-12 for j in (0, 1))
+            w, x, y, z = (v / hypot(*body["quat"]) for v in body["quat"])
+            upright_enough = 1 - 2*(x*x + y*y) >= level - 1e-12
+            low = pos[2] - half[2] <= lo[2] + p["max_gap"] + 1e-12
+            set_down = carried and inside and upright_enough and low
         yield set_down
+
+
+def lifted_by_hands(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Becomes true once the object, held by at least `hands` arms at the same time, is min_lift above
+    where it was when that multi-hand hold began (e.g. a tote lifted with both hands)."""
+    obj, need, lift = p["object"], int(p["hands"]), p["min_lift"]
+    start = None
+    done = False
+    for frame in trace.frames:
+        arms = frame.get("holding_by", {}).get(obj, [])
+        z = frame["objects"][obj]["pos"][2]
+        if len(arms) >= need:
+            start = z if start is None else start
+            done |= z >= start + lift - 1e-12
+        else:
+            start = None
+        yield done
 
 
 def upright(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
@@ -165,6 +195,15 @@ def kept_near(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     for frame in trace.frames:
         kept &= all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"] for obj, pos in origin.items())
         yield kept
+
+
+def near_start(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Each listed object is (now) within max_displacement of where it started. Not latched: an object
+    moved out of the way and put back counts once it is back (e.g. "put the front box back")."""
+    objects = [task.target if name == "$target" else name for name in p["objects"]]
+    origin = {k: trace.frames[0]["objects"][k]["pos"] for k in objects} if trace.frames else {}
+    for frame in trace.frames:
+        yield all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"] for obj, pos in origin.items())
 
 
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
@@ -201,4 +240,6 @@ PREDICATES = {
     "kept_near": (kept_near, ("max_displacement", "objects")),
     "upright": (upright, ("object", "max_tilt_deg")),
     "was_set_down": (was_set_down, ("object", "region", "max_gap")),
+    "lifted_by_hands": (lifted_by_hands, ("object", "hands", "min_lift")),
+    "near_start": (near_start, ("objects", "max_displacement")),
 }
