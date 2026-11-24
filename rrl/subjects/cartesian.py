@@ -29,11 +29,16 @@ class CartesianScript(Scripted):
     def sequence(self):
         raise NotImplementedError
 
-    def move(self, xyz, grip, duration, yaw=0., joints=None):
+    def move(self, xyz, grip, duration, yaw=0., joints=None, pitch=0.):
         """One action: world TCP position, yaw about world Z (radians), gripper closure 0..1, and
-        optionally body joint targets (waist, head) applied in the same action."""
+        optionally body joint targets (waist, head) applied in the same action. pitch tips the
+        hand about its own Y axis after the yaw (0 keeps the gripper level)."""
         base = self.env.data.body(self.env.robot["base_body"])
         world_quat = np.array([cos(yaw/2), 0., 0., sin(yaw/2)])
+        if pitch:
+            tipped = np.empty(4)
+            mujoco.mju_mulQuat(tipped, world_quat, np.array([cos(pitch/2), 0., sin(pitch/2), 0.]))
+            world_quat = tipped
         inverse = base.xquat.copy()
         inverse[1:] *= -1
         quat = np.empty(4)

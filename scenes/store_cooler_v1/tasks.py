@@ -109,8 +109,12 @@ def main():
               "basis": "放回库存架前排的空位"},
              {"name": "returned_upright", "kind": "upright", "params": {"object": m, "max_tilt_deg": 15}, "basis": "瓶子直立"},
              {"name": "returned_released", "kind": "not_held", "params": {"object": m}, "basis": "已松手"},
+             # Lane 4's own queue compacts by up to ~25 mm once its last bottle is taken out and a new
+             # one slides in (a gravity lane at work, store_misplaced_v1_ref2), so it may move; every
+             # other lane and the stock shelf must stay put.
              {"name": "undisturbed", "kind": "undisturbed_except",
-              "params": {"max_displacement": 0.02, "movable": ["$target", m]}, "basis": UNDISTURBED["basis"]}]
+              "params": {"max_displacement": 0.02, "movable": ["$target", m] + [f"l{WORK_LEVEL}_4_{k}" for k in range(8)]},
+              "basis": UNDISTURBED["basis"]}]
     package("store_misplaced_v1", "L4", "misplaced",
             f"4 号货道最靠走道的一瓶放错了，不是这一道的饮料。请先把它取出来，直立放回库存架前排的空位，再从库存架上取一瓶{NAME}补进 4 号货道。",
             "4 号货道装满 9 瓶，最靠走道的一瓶是别的饮料；库存架前排 4 个位置里有 1 个空位（随初态变化）。异常的正确处理写在题面里。",
