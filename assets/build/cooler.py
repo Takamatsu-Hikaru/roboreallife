@@ -36,8 +36,10 @@ def maps(a, source, prefix, grade=None, size=512):
 SLOPE = 7.0                     # down toward the store; Madix states 5 deg, Japanese stores look 5-10
 D, W, H = .62, .70, 1.95        # shelf depth along the lanes, bay width, height
 LANES, LANE_W = 7, .088
-BACK = [.24, .52, .80, 1.08, 1.36, 1.64]   # top of each shelf at its corridor (loading) end
-PLATE_T, DIV_H, STOP_H = .010, .045, .075
+# Top of each shelf at its corridor (loading) end; 0.30 m apart (stores show about 0.30-0.33 m), which
+# leaves a carried bottle 3.5 cm under the shelf above while it moves in over the dividers.
+BACK = [.22, .52, .82, 1.12, 1.42, 1.72]
+PLATE_T, DIV_H, STOP_H = .010, .028, .075     # low divider strips, as in reference photos 02/19
 # Lane surface: PE slide rails under a PET bottle. tan(7 deg) = 0.123, so mu = 0.10 lets a bottle
 # glide down slowly. Priority makes this friction govern the pair (MuJoCo otherwise takes the max).
 LANE_FRICTION = (.10, .003, .0001)
@@ -60,7 +62,7 @@ def bay():
               third_party=["assets/third_party/ambientcg_metal028/source.yaml"])
     a.material("powder", (1, 1, 1), rough=.5, layers=maps(a, "metal028", "powder", ((168, 168, 162), (247, 247, 243))))
     a.material("slot", (.20, .21, .22), rough=.7)
-    a.material("divider", (.94, .36, .58), rough=.45)
+    a.material("divider", (.93, .48, .64), rough=.45)
     a.material("acrylic", (.86, .92, .96), rough=.05, alpha=.28)
     a.material("rail", (.95, .95, .93), rough=.35)
     a.material("tag", (.98, .80, .20), rough=.5)
@@ -140,7 +142,9 @@ GLOW = Y_DOORS - .26           # bright store interior seen through the doors
 
 
 def room():
-    dims = (2 * LX, Y_WALL + .05 - GLOW, CEIL + .07)    # floor slab 2 cm below z=0, ceiling 5 cm thick
+    # Floor slab from -18 mm to +2 mm (2 mm above the robot model's own ground plane, which would
+    # otherwise z-fight with it), ceiling 5 cm thick.
+    dims = (2 * LX, Y_WALL + .05 - GLOW, CEIL + .068)
     a = Asset("cooler_room", dims, 9000., (.6, .005, .0001),
               "设计标称便利店饮料冷藏库：铝花纹防滑地板、米白保温库板墙和顶、两盏暖色顶灯、卖场侧铝框玻璃门与门外卖场光；场景中固定。",
               library=COOLER, origin="corridor centre on the floor; X along the corridor, -Y toward the store",
@@ -161,8 +165,8 @@ def room():
     a.material("store", (.97, .98, 1.), rough=.9, emission="1.3")
     span_y = Y_WALL + .05 - GLOW
     mid_y = (Y_WALL + .05 + GLOW) / 2
-    a.mesh["tread"].box((0, mid_y, -.01), (2 * LX, span_y, .02))
-    a.collision("floor", (0, mid_y, -.01), (2 * LX, span_y, .02), 4)
+    a.mesh["tread"].box((0, mid_y, -.008), (2 * LX, span_y, .02))
+    a.collision("floor", (0, mid_y, -.008), (2 * LX, span_y, .02), 4)
     a.mesh["panel"].box((0, Y_WALL + .025, CEIL / 2), (2 * LX, .05, CEIL))
     a.collision("wall_stock", (0, Y_WALL + .025, CEIL / 2), (2 * LX, .05, CEIL), 1)
     for sx in (-1, 1):

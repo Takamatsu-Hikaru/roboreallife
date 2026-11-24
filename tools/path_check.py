@@ -55,7 +55,8 @@ def main():
             if c.dist > -.002:
                 continue
             r1, r2 = m.body_rootid[b1] == robot_root, m.body_rootid[b2] == robot_root
-            names = (m.body(b1).name, m.body(b2).name)
+            # Geom names (instance_geom) say which part touches, e.g. bay1_shelf_4 vs a bottle.
+            names = tuple(m.geom(g).name or m.body(b).name for g, b in zip(c.geom, (b1, b2)))
             if r1 != r2 and target not in (b1, b2):
                 found.add(("robot", *names, round(c.dist * 1000, 1)))
             elif held is not None and target in (b1, b2) and not (r1 or r2):
@@ -74,17 +75,27 @@ def main():
             print(f"[{index}] ACTION REJECTED: {exc}")
             problems += 1
             continue
+        # Body joints (waist, head) commanded in the same action move along with the arm, and the
+        # hand target is solved for their commanded angles, as in the controller.
+        body = {name: float(np.clip(v, *controller.limits[name])) for name, v in action.get("joints", {}).items()}
+        badr = np.array([m.jnt_qposadr[m.joint(n).id] for n in body], dtype=int)
+        bstart, bgoal = d.qpos[badr].copy(), np.array(list(body.values()))
         start = d.qpos[qadr].copy()
-        try:
-            goal = np.array(list(_joint_ik(env, arm, action, controller.limits).values()))
-        except ValueError as exc:
-            print(f"[{index}] IK FAILED at {np.round(subject.tcp, 3).tolist()}: {exc}")
-            problems += 1
-            continue
+        if "position" in action:
+            try:
+                goal = np.array(list(_joint_ik(env, arm, action, controller.limits, body).values()))
+            except ValueError as exc:
+                print(f"[{index}] IK FAILED at {np.round(subject.tcp, 3).tolist()}: {exc}")
+                problems += 1
+                continue
+        else:
+            goal = start.copy()        # hold, gripper or body-only action: the arm keeps its angles
         jump = np.abs(goal - start).max()
         seen = set()
         for k in range(1, SAMPLES + 1):
             d.qpos[qadr] = start + (goal - start) * k / SAMPLES
+            if len(badr):
+                d.qpos[badr] = bstart + (bgoal - bstart) * k / SAMPLES
             if held is not None:
                 mujoco.mj_kinematics(m, d)
                 d.qpos[tq:tq + 3] = d.xpos[tcp] + d.xmat[tcp].reshape(3, 3) @ held[0]

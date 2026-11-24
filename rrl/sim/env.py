@@ -88,11 +88,11 @@ class Env(Scene):
         return actual
 
 
-def _place_objects(env, rng):
+def _place_objects(env, rng, state=None):
     m, d = env.model, env.data
     if "layout" in env.scene:
         layout = env.scene["layout"]
-        objects, slots = layout["objects"], layout["slots"]
+        objects, slots = layout.get("objects", []), layout.get("slots", [])
         if len(set(objects)) != len(objects) or len(slots) < len(objects):
             raise ValueError("slot layout needs distinct objects and one slot per object")
         for obj, slot in zip(objects, rng.permutation(len(slots))):
@@ -106,6 +106,13 @@ def _place_objects(env, rng):
             angle = np.deg2rad(rng.uniform(-layout["yaw_deg"], layout["yaw_deg"])) / 2
             yaw = np.array([np.cos(angle), 0, 0, np.sin(angle)])
             mujoco.mju_mulQuat(d.qpos[start+3:start+7], yaw, m.qpos0[start+3:start+7])
+        # Explicit per-state poses (x y z qw qx qy qz), e.g. which lane is empty in each state.
+        for obj, pose in layout.get("states", {}).get(state, {}).items():
+            joint = m.body(obj).jntadr[0]
+            if joint < 0 or m.jnt_type[joint] != mujoco.mjtJoint.mjJNT_FREE:
+                raise ValueError(f"layout object must have a free joint: {obj}")
+            start = m.jnt_qposadr[joint]
+            d.qpos[start:start + 7] = pose
     else:
         jitter = env.scene["layout_jitter_xy_m"]
         for obj in env.task.half_extents:
@@ -128,7 +135,7 @@ def generate_manifest(task_dir):
         for joint, angle in env.scene.get("initial_joints", {}).items():
             d.joint(joint).qpos[0] = angle
         d.ctrl[:] = d.qpos[m.jnt_qposadr[m.actuator_trnid[:, 0]]]
-        _place_objects(env, random_stream(name, "layout"))
+        _place_objects(env, random_stream(name, "layout"), name)
         mujoco.mj_forward(m, d)
         entry = {key: env._state(mask).tolist() for key, mask in PARTS.items()}
         entry.update(seed=name, objects=env._objects())

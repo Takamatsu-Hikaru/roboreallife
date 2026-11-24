@@ -61,6 +61,8 @@ def main():
     env.reset(next(iter(env.task.init_states)))
     m, d = env.model, env.data
     args.out.mkdir(parents=True, exist_ok=True)
+    for stale in args.out.glob("*.png"):
+        stale.unlink()
     subject_cameras = list(env.scene["cameras"])
     env.scene["cameras"]["overview"] = {"width": SIZE[0], "height": SIZE[1]}
     cam = m.camera("overview").id
@@ -68,11 +70,17 @@ def main():
     objects = np.mean([d.xpos[b] for b in free], axis=0) if free else np.zeros(3)
     base = d.xpos[m.body(env.robot["base_body"]).id]
     centre = np.array([*(.4 * base[:2] + .6 * objects[:2]), .85])
+    review = [m.camera(i).name for i in range(m.ncam) if m.camera(i).name.startswith("review_")]
+    for name in review:
+        env.scene["cameras"][name] = {"width": SIZE[0], "height": SIZE[1]}
     renderer = Renderer(env)
     shots = []
     try:
         shots.append(("overview", renderer.render("overview")))
-        for name, (direction, dist) in VIEWS.items():
+        # Tight rooms define their own observer cameras; otherwise orbit the workspace centre.
+        for name in review:
+            shots.append((name.removeprefix("review_"), renderer.render(name)))
+        for name, (direction, dist) in ({} if review else VIEWS).items():
             direction = np.asarray(direction) / np.linalg.norm(direction)
             eye = inside_room(m, d, centre, centre + direction * dist)
             m.cam_pos[cam], m.cam_quat[cam], m.cam_fovy[cam] = eye, look_at(eye, centre), 62

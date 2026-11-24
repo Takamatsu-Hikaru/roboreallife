@@ -29,8 +29,9 @@ class CartesianScript(Scripted):
     def sequence(self):
         raise NotImplementedError
 
-    def move(self, xyz, grip, duration, yaw=0.):
-        """One action: world TCP position, yaw about world Z (radians), gripper closure 0..1."""
+    def move(self, xyz, grip, duration, yaw=0., joints=None):
+        """One action: world TCP position, yaw about world Z (radians), gripper closure 0..1, and
+        optionally body joint targets (waist, head) applied in the same action."""
         base = self.env.data.body(self.env.robot["base_body"])
         world_quat = np.array([cos(yaw/2), 0., 0., sin(yaw/2)])
         inverse = base.xquat.copy()
@@ -39,8 +40,11 @@ class CartesianScript(Scripted):
         mujoco.mju_mulQuat(quat, inverse, world_quat)
         position = base.xmat.reshape(3, 3).T @ (np.asarray(xyz, dtype=float) - base.xpos)
         self.tcp = np.asarray(xyz, dtype=float)
-        return {"arm": self.arm, "position": position.tolist(), "quat": quat.tolist(),
-                "grippers": {self.arm: grip}, "duration_s": duration}
+        action = {"arm": self.arm, "position": position.tolist(), "quat": quat.tolist(),
+                  "grippers": {self.arm: grip}, "duration_s": duration}
+        if joints:
+            action["joints"] = dict(joints)
+        return action
 
     def line(self, xyz, grip, duration, yaw=0., start=None):
         """Straight-line motion from the last commanded TCP (or `start`) to xyz, split into short steps."""

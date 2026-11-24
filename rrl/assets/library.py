@@ -20,8 +20,9 @@ class AssetLibrary:
     def _model(self, asset_id):
         return ET.parse(self.root / asset_id / "model.xml")
 
-    def place(self, mjcf, asset_id, instance, pos=(0, 0, 0), *, dynamic=False, yaw=0, file_base=None):
-        """Place a model. yaw is in degrees regardless of the destination compiler setting."""
+    def place(self, mjcf, asset_id, instance, pos=(0, 0, 0), *, dynamic=False, yaw=0, file_base=None, quat=None):
+        """Place a model. yaw is in degrees regardless of the destination compiler setting; quat (wxyz)
+        overrides yaw for tilted placements, e.g. a bottle standing on a sloped lane."""
         from math import cos, radians, sin
 
         model = self._model(asset_id)
@@ -42,7 +43,8 @@ class AssetLibrary:
             world = ET.SubElement(mjcf, "worldbody")
         body = deepcopy(model.find("worldbody/body"))
         half = radians(yaw) / 2
-        body.attrib.update(name=instance, pos=" ".join(map(str, pos)), quat=f"{cos(half)} 0 0 {sin(half)}")
+        orientation = " ".join(map(str, quat)) if quat is not None else f"{cos(half)} 0 0 {sin(half)}"
+        body.attrib.update(name=instance, pos=" ".join(map(str, pos)), quat=orientation)
         for geom in body.findall("geom"):
             geom.set("name", f"{instance}_{geom.get('name')}")
         if dynamic:
