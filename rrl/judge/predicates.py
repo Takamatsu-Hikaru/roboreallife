@@ -141,6 +141,17 @@ def upright(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield 1 - 2*(x*x + y*y) >= limit - 1e-12
 
 
+def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Every object except the listed ones (the work items of a multi-item task) stays put."""
+    movable = {task.target if name == "$target" else name for name in p["movable"]}
+    origin = {k: v["pos"] for k, v in trace.frames[0]["objects"].items() if k not in movable}
+    undisturbed = True
+    for frame in trace.frames:
+        undisturbed &= all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"]
+                           for obj, pos in origin.items())
+        yield undisturbed
+
+
 def others_undisturbed(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     origin = {k: v["pos"] for k, v in trace.frames[0]["objects"].items() if k != task.target}
     undisturbed = True
@@ -160,5 +171,6 @@ PREDICATES = {
     "was_lifted": (was_lifted, ("object", "min_lift")),
     "was_carried_into": (was_carried_into, ("object", "region", "min_lift")),
     "others_undisturbed": (others_undisturbed, ("max_displacement",)),
+    "undisturbed_except": (undisturbed_except, ("max_displacement", "movable")),
     "upright": (upright, ("object", "max_tilt_deg")),
 }

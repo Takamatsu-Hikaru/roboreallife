@@ -46,7 +46,7 @@ class Reference(CartesianScript):
         # end is reachable; closer to the body than that is not.
         before = grasp - [0., .08, 0.]                  # in the corridor, in front of the bottle
         # 1. Face the stock shelf, then bring the open hand in front of the bottle.
-        yield from self.turn(WAIST, .40)
+        yield from self.turn(WAIST, .15)
         # From the tucked arm the straight-line IK steps fail (too close to the body); one joint-space
         # move unfolds the arm to the point in front of the bottle (checked collision-free by path_check).
         yield self.move(before, self.preclose, 1.6, FACE_STOCK)
@@ -65,8 +65,12 @@ class Reference(CartesianScript):
         # up to carrying height, so the rigid swing keeps it inside the 0.95 m corridor.
         yield from self.line([.08, .43, out[2]], self.closure, 1.0, FACE_STOCK)
         yield from self.line([.08, .43, carry_z], self.closure, .6, FACE_STOCK)
-        yield from self.turn(-WAIST, .45, 3.0)
-        yield from self.line(standby, self.closure, 1.0, FACE_LANES)
+        yield from self.turn(-WAIST, .20, 3.0)
+        # As on the stock side: one joint-space move from wherever the rigid turn left the hand (the
+        # waist axis is neither vertical nor at the base origin) to the standby point. Straight-line
+        # steps from there sit at the edge of the IK's reach: in physics they failed, the hand later
+        # jumped and threw the bottle (store_v1_ref1, 0/10).
+        yield self.move(standby, self.closure, 1.4, FACE_LANES)
         # 3. Into the loading end, down to 1 cm above the shelf there, release, back out.
         y_in = -edge - self.insert_depth
         # Facing -Y the hand is on the corridor side of the bottle: pads 8 mm short of its axis.
@@ -74,6 +78,10 @@ class Reference(CartesianScript):
         shelf_z = back - self.insert_depth * tan
         down = np.array([lane_x, y_in + self.reach_short, shelf_z + .01 + half + self.grip_up])
         yield from self.line(down, self.closure, .8, FACE_LANES)
+        yield from self.release(down, standby)
+
+    def release(self, down, standby):
+        """Open, wait for the bottle to start sliding, back out of the lane."""
         yield self.move(down, self.preclose, .4, FACE_LANES)
         yield self.move(down, self.preclose, .4, FACE_LANES)
         yield from self.line(down + [0., .10, .03], self.preclose, .8, FACE_LANES)

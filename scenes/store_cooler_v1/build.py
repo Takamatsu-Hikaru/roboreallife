@@ -25,6 +25,9 @@ from scenes.pharmacy_v0.shopfit import numbers
 HERE = Path(__file__).resolve().parent
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
 COOLER, DRINKS = AssetLibrary(root=ASSETS / "cooler"), AssetLibrary(root=ASSETS / "drinks")
+# Static set dressing uses low-detail stand-ins (assets/build/drinks_lod.py): ~500 instead of
+# ~16,700 faces per bottle, so a thousand-bottle wall renders in reasonable CPU time.
+DRESSING = AssetLibrary(root=ASSETS / "drinks_lod")
 
 BAY = COOLER.meta("gravity_bay")
 SHELF = COOLER.meta("stock_shelf")
@@ -206,14 +209,14 @@ def build_variant(name, *, lanes, stock, layout, regions, surfaces, extra=None):
                     pos[0] += bx - BAY_X[1]
                     dyn = b == 1 and (level, lane) in lanes
                     inst = f"l{level}_{lane}_{k}" if dyn else f"s{b}_{level}_{lane}_{k}"
-                    place(DRINKS, sku, inst, pos, dynamic=dyn, quat=q)
+                    place(DRINKS if dyn else DRESSING, sku, inst, pos, dynamic=dyn, quat=q)
     # Stock shelves: full rows of each SKU behind the front row (static), front row from `stock`.
     for level in range(len(SHELF["shelf_heights_m"])):
         for unit, sx in enumerate(SHELF_X):
             for c, x in enumerate(np.arange(sx - .44, sx + .44, .08)):
                 for row in (1, 2, 3, 4):
                     sku = SKUS[(c + 2 * level + 5 * unit) % 12]
-                    place(DRINKS, sku, f"k{unit}_{level}_{c}_{row}", stock_pos(level, x, row), yaw=90 + rng.uniform(-8, 8))
+                    place(DRESSING, sku, f"k{unit}_{level}_{c}_{row}", stock_pos(level, x, row), yaw=90 + rng.uniform(-8, 8))
     for level, x, row, sku, inst in stock:
         p = stock_pos(level, x, row)
         place(DRINKS, sku, inst, (p[0], p[1], p[2] + BOTTLE_H / 2 + .0005), dynamic=True, yaw=90)
@@ -259,22 +262,121 @@ def lane_regions(level, lane, prefix="lane"):
                                 "max": [round(x + w, 4), round(-EDGE, 4), round(float(top), 4)]}}
 
 
-def restock_l1():
-    lanes = {(WORK_LEVEL, n): [SKUS[(n * 3) % 12]] * c for n, c in zip(range(1, 8), (5, 4, 6, 2, 5, 4, 6))}
-    stock_skus = ["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"]
-    stock = [(STOCK_LEVEL, x, 0, sku, f"stock_{sku[-2:]}") for x, sku in zip(STOCK_XS, stock_skus)]
+# One product per lane, as stocked; lane 4 holds the L1 target (澄棱记 乌龙 微糖) and lane 3 its
+# lookalike (无糖), so a careless subject can confuse both the bottle and the lane.
+LANE_SKUS = {1: "drink_v1_05", 2: "drink_v1_09", 3: "drink_v1_03", 4: "drink_v1_02", 5: "drink_v1_10",
+             6: "drink_v1_07", 7: "drink_v1_12"}
+L1_COUNTS = {1: 5, 2: 4, 3: 6, 4: 2, 5: 5, 6: 4, 7: 6}
+STATES = [f"shelf_{i:02d}" for i in range(1, 11)]
+
+
+def work_lanes(counts, extra=None, skus=None):
+    skus = {**LANE_SKUS, **(skus or {})}
+    lanes = {(WORK_LEVEL, n): [skus[n]] * c for n, c in counts.items()}
+    for n, skus in (extra or {}).items():
+        lanes[WORK_LEVEL, n] = lanes.get((WORK_LEVEL, n), []) + skus
+    return lanes
+
+
+def stock_row(skus, slots=STOCK_XS):
+    """Dynamic bottles for the stock shelf's front row, shuffled over `slots` per initial state."""
+    seen = {}
+    stock = []
+    for sku in skus:
+        seen[sku] = seen.get(sku, 0) + 1
+        inst = f"stock_{sku[-2:]}" + (f"_{'abc'[seen[sku] - 1]}" if skus.count(sku) > 1 else "")
+        stock.append((STOCK_LEVEL, slots[0], 0, sku, inst))
     top = SHELF["shelf_heights_m"][STOCK_LEVEL]
-    layout = {"objects": [inst for *_, inst in stock], "slots": [stock_pos(STOCK_LEVEL, x)[:2] + [top] for x in STOCK_XS],
+    layout = {"objects": [inst for *_, inst in stock], "slots": [stock_pos(STOCK_LEVEL, x)[:2] + [top] for x in slots],
               "yaw_deg": 0}
+    # Default positions differ (one per slot); the layout then shuffles them.
+    stock = [(lvl, x, row, sku, inst) for (lvl, _, row, sku, inst), x in zip(stock, slots)]
+    return stock, layout
+
+
+def restock_config(**more):
+    return {"restock": {"work_level": WORK_LEVEL, "target_lane": TARGET_LANE, "lane_x_m": lane_world_x(TARGET_LANE),
+                        "lane_xs_m": [lane_world_x(n) for n in range(1, 8)],
+                        "lane_back_z_m": BAY["shelf_back_heights_m"][WORK_LEVEL], "edge_m": EDGE,
+                        "slope_deg": BAY["slope_deg"], "stock_top_m": SHELF["shelf_heights_m"][STOCK_LEVEL],
+                        "stock_xs_m": STOCK_XS, **more}}
+
+
+def all_lane_regions():
+    regions, surfaces = {}, {}
+    for n in range(1, 8):
+        regions |= lane_regions(WORK_LEVEL, n, prefix=f"lane{n}")
+        surfaces[f"lane{n}_floor"] = f"bay1_shelf_{WORK_LEVEL}"
+    return regions, surfaces
+
+
+def restock_l1():
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"])
+    build_variant("restock", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
+                  regions=lane_regions(WORK_LEVEL, TARGET_LANE),
+                  surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
+
+
+def lookalike_l2():
+    # Two lookalike pairs share the front row: 微糖/无糖 (group A) and 黄桃/杏子 (group B).
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_03", "drink_v1_07", "drink_v1_08"])
+    build_variant("lookalike", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
+                  regions=lane_regions(WORK_LEVEL, TARGET_LANE),
+                  surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
+
+
+# Which lane is sold out in each initial state of the empty-lane task (all seven are reachable).
+EMPTY = [4, 2, 6, 1, 5, 3, 7, 4, 2, 6]
+
+
+def empty_lane_l2():
+    counts = {1: 5, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 6}
+    # Lane 4 holds another product here: when a lane is sold out its bottles stand on the stock
+    # shelf, and the requested drink must stay unique there so any bottle of it counts.
+    lanes = work_lanes(counts, skus={4: "drink_v1_11"})
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_09", "drink_v1_10"])
+    # In each state the sold-out lane's bottles stand as stock on the low shelf (0.56 m) instead.
+    low = SHELF["shelf_heights_m"][1]
+    states = {}
+    for state, lane in zip(STATES, EMPTY):
+        poses = {}
+        for k in range(counts[lane]):
+            x, y, _ = stock_pos(1, -.85 + k * .08)
+            poses[f"l{WORK_LEVEL}_{lane}_{k}"] = [x, y, round(low + BOTTLE_H / 2 + .0005, 5), *yaw_q(90)]
+        states[state] = poses
+    layout["states"] = states
+    regions, surfaces = all_lane_regions()
+    build_variant("empty_lane", lanes=lanes, stock=stock, layout=layout, regions=regions, surfaces=surfaces,
+                  extra=restock_config(empty_lane_by_state=dict(zip(STATES, EMPTY))))
+
+
+def fill_lane_l3():
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_02", "drink_v1_02", "drink_v1_10"])
+    build_variant("fill_lane", lanes=work_lanes(L1_COUNTS), stock=stock, layout=layout,
+                  regions=lane_regions(WORK_LEVEL, TARGET_LANE),
+                  surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra=restock_config())
+
+
+def misplaced_l4():
+    # Lane 4 is full (9 bottles); the one at the loading end is another product. Three bottles share
+    # the four front-row stock slots, so one slot is free for the return.
+    counts = {**L1_COUNTS, 4: 8}
+    lanes = work_lanes(counts, extra={4: ["drink_v1_09"]})
+    stock, layout = stock_row(["drink_v1_02", "drink_v1_05", "drink_v1_10"])
+    top = SHELF["shelf_heights_m"][STOCK_LEVEL]
     regions = lane_regions(WORK_LEVEL, TARGET_LANE)
-    build_variant("restock", lanes=lanes, stock=stock, layout=layout, regions=regions,
-                  surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}"}, extra={"restock": {"work_level": WORK_LEVEL, "target_lane": TARGET_LANE,
-                                                   "lane_x_m": lane_world_x(TARGET_LANE),
-                                                   "lane_xs_m": [lane_world_x(n) for n in range(1, 8)],
-                                                   "lane_back_z_m": BAY["shelf_back_heights_m"][WORK_LEVEL],
-                                                   "edge_m": EDGE, "slope_deg": BAY["slope_deg"],
-                                                   "stock_top_m": top}})
+    regions["return"] = {"min": [round(STOCK_XS[0] - .06, 4), round(EDGE + .006, 4), round(top - .005, 4)],
+                         "max": [round(STOCK_XS[-1] + .06, 4), round(EDGE + .11, 4), round(top + BOTTLE_H + .03, 4)]}
+    regions["return_floor"] = {"min": regions["return"]["min"][:2] + [round(top - .012, 4)],
+                               "max": regions["return"]["max"][:2] + [round(top, 4)]}
+    build_variant("misplaced", lanes=lanes, stock=stock, layout=layout, regions=regions,
+                  surfaces={"lane_floor": f"bay1_shelf_{WORK_LEVEL}", "return_floor": f"shelf1_shelf_{STOCK_LEVEL}"},
+                  extra=restock_config(misplaced=f"l{WORK_LEVEL}_4_8"))
 
 
 if __name__ == "__main__":
     restock_l1()
+    lookalike_l2()
+    empty_lane_l2()
+    fill_lane_l3()
+    misplaced_l4()

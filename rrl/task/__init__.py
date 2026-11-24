@@ -119,6 +119,10 @@ class Task:
                 label = f"{name}.params.{key}"
                 if isinstance(value, str) and value[1:] in placeholders:
                     continue  # checked per init state above
+                if key == "movable":
+                    check(isinstance(value, list) and value and all(v == "$target" or v in self.half_extents for v in value),
+                          f"{label}: expected a list of known objects")
+                    continue
                 if key == "object":
                     string(value, label)
                     check(value == "$target" or value in self.half_extents, f"{label}: unknown object")
