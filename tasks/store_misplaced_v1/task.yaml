@@ -188,8 +188,9 @@ wrong_solutions:
   - returned
 - path: solutions.yaml#skip_return
   expected_failures:
-  - inside
   - returned
+  - returned_on_shelf
+  - queue_kept
 - path: solutions.yaml#return_to_lane
   expected_failures:
   - returned

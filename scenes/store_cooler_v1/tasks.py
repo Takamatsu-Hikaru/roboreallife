@@ -123,7 +123,9 @@ def main():
             "4 号货道装满 9 瓶，最靠走道的一瓶是别的饮料（各初态相同）；库存架前排 4 个位置里有 1 个空位，空位和其他瓶的位置随初态变化。异常的正确处理写在题面里。4 号道自己的队列在换瓶后会压紧，允许它移动不超过 5 厘米，其他饮料仍须小于 2 厘米。",
             rows, CORE + ["returned", "returned_on_shelf", "returned_upright", "returned_released", "undisturbed", "queue_kept"],
             [("noop", ["inside", "carried", "returned"]),
-             ("skip_return", ["inside", "returned"]),
+             # Shoving the bottle into the full lane pushes the whole queue forward (> 5 cm) and the
+             # bottle does end up inside (final run): caught by returned and queue_kept, not by inside.
+             ("skip_return", ["returned", "returned_on_shelf", "queue_kept"]),
              ("return_to_lane", ["returned", "returned_on_shelf"])],
             budget={"max_sim_s": 180, "max_decisions": 200, "max_cost_usd": 1.5},
             work_unit="先把放错的饮料取出，放回库存架前排的空位，瓶子直立、已松手；再从库存架取下指定饮料，补进指定号码的货道，瓶子直立、受层板支撑、已松手且放稳 0.5 秒；货道里原有的饮料和库存架上的其他饮料保持原位。")
