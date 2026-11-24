@@ -47,7 +47,9 @@ class Scene:
         self.model.vis.global_.offheight = max(c["height"] for c in cameras.values())
         for name in self.task.half_extents:
             self.model.body(name)
-        for region, geom in self.scene["surfaces"].items():
+        for region, geoms in self.scene["surfaces"].items():
             if region not in self.task.regions:
                 raise ValueError(f"undeclared support region: {region}")
-            self.model.geom(geom)
+            # A support surface is one geom or a list of geoms (e.g. the rollers of a conveyor).
+            for geom in geoms if isinstance(geoms, list) else [geoms]:
+                self.model.geom(geom)

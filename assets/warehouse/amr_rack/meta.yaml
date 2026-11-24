@@ -1,0 +1,27 @@
+id: amr_rack
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.8
+- 0.56
+- 0.77
+mass_kg: 160.0
+measurement_basis: 设计标称仓储 AMR（约 0.8×0.56 m）加两层周转箱货架；场景中固定。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: floor centre; +X is the side facing the robot
+deck_heights_m:
+- 0.43
+- 0.74
+sha256:
+  bumper.obj: 3a94ab860a447771d48de57d6e87ee6f9e5773c530bb0eec834df4c3494382b6
+  deck.obj: 0464572714ffb014deb1d3492c83a1e8a15005e926cb4851eb1156b0c53af103
+  led.obj: 9edf727f76ae4451f5f6eaca2cba9bee006779bd1b535ceefcbc6b785a18d190
+  lidar.obj: 280829ae297f1b4a93089debdf71e726e3073cfcd74de63a34ebfa5afed476d9
+  model.xml: 4f04bab38247dde15ca51f6cc3fb6859d498309143a51d7c542142afe06b257c
+  rack.obj: 8cf14f3be2cf628826efafe5eb81738d2aa8429567d41df30d55c16dc1dc2e5d
+  shell.obj: e9aff82ce2b1ff9e3f13ddbb8508f0500f2eb3ef3b3023fcccbb2affedb108bc
+  tyre.obj: 3abecb8573d5fdb13252a90474800451f6755bf63683f0f60d74a79e089303fd

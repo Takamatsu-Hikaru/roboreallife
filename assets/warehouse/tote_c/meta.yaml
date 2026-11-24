@@ -1,0 +1,29 @@
+id: tote_c
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.2
+- 0.3
+- 0.147
+mass_kg: 2.15
+measurement_basis: 设计标称 KLT 3147 类小号周转箱（300×200×147 mm，空箱约 0.65 kg）加内件 1.5 kg 的工程估计。
+friction:
+- 0.5
+- 0.02
+- 0.0001
+friction_basis: 聚丙烯箱体的设计接触参数，接触维度 4，未经实测标定。
+origin: geometric centre; long axis along +Y, label on the -X long side
+location_code: B-11-04
+grip_rim_m:
+  y_centre: 0.13999999999999999
+  thickness: 0.02
+  height: 0.028
+  top_from_centre: 0.0735
+sha256:
+  contents.obj: c3fa9e7aa3b5a410c3a7ef43b9cbcd4f30ce315f341b5653cef979e278bdb959
+  model.xml: ba48a8069b2499beb439e0b08638281bf0e04d137d641320597c7eacb653078a
+  pp.obj: 7ea14a952d55110bb2523735ac7a95e69b8a2626a0d8c96c334661d3e5a55817
+  pp_dark.obj: 1e16793b726e5b5902ee223ada87d732d7ed8786012c3e00321477572cdda2d7
+  tag.obj: c186ef3613a534cd01e896299011d0303265db0407a68a9848fa3872f5b32704
+  tag.png: 191cc396f629478878e0a6ff9ad3184a3d963f4e81e2762c7679772f8b87b349

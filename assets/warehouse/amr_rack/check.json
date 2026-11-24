@@ -1,0 +1,36 @@
+{
+  "asset": "amr_rack",
+  "version": "1.0.0",
+  "metadata_sha256": "50fc77566c1f9c26de668ec2b9c6f7d7c2093ecca6a5aeb36af636a6c597dea1",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.8000000119209322,
+      0.560000002384188,
+      0.7699999883940697
+    ],
+    "collision": [
+      0.8,
+      0.56,
+      0.77
+    ]
+  },
+  "mass_kg": 159.99999599999995,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.6763076128060107e-10,
+  "max_angular_rad_s": 4.1262070462706066e-10,
+  "max_penetration_m": 0.0001077554259051039,
+  "vertical_jitter_m": 5.797771117366235e-17
+}

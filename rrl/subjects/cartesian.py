@@ -51,6 +51,45 @@ class CartesianScript(Scripted):
             action["joints"] = dict(joints)
         return action
 
+    def _local(self, xyz, yaw, pitch):
+        """World TCP pose -> the action's base frame (position, quaternion)."""
+        base = self.env.data.body(self.env.robot["base_body"])
+        world_quat = np.array([cos(yaw/2), 0., 0., sin(yaw/2)])
+        if pitch:
+            tipped = np.empty(4)
+            mujoco.mju_mulQuat(tipped, world_quat, np.array([cos(pitch/2), 0., sin(pitch/2), 0.]))
+            world_quat = tipped
+        inverse = base.xquat.copy()
+        inverse[1:] *= -1
+        quat = np.empty(4)
+        mujoco.mju_mulQuat(quat, inverse, world_quat)
+        position = base.xmat.reshape(3, 3).T @ (np.asarray(xyz, dtype=float) - base.xpos)
+        return position.tolist(), quat.tolist()
+
+    def move_arms(self, poses, grip, duration, yaw=0., pitch=0.):
+        """One action moving several arms together: poses = {side: world TCP xyz}; every hand gets the
+        same world yaw/pitch and gripper closure. Both chains share one interpolation clock."""
+        arms = {}
+        for side, xyz in poses.items():
+            position, quat = self._local(xyz, yaw, pitch)
+            arms[side] = {"position": position, "quat": quat}
+        self.tcps = {side: np.asarray(xyz, dtype=float) for side, xyz in poses.items()}
+        return {"arms": arms, "grippers": {side: grip for side in poses}, "duration_s": duration}
+
+    def line_arms(self, poses, grip, duration, yaw=0., pitch=0.):
+        """Both hands along straight lines from their last commanded TCPs, in short synchronous steps."""
+        start = {side: np.asarray(self.tcps[side], dtype=float) for side in poses}
+        end = {side: np.asarray(xyz, dtype=float) for side, xyz in poses.items()}
+        n = max(1, int(np.ceil(max(np.linalg.norm(end[s] - start[s]) for s in poses) / self.step_m)))
+        weights = np.ones(n)
+        if n > 2:
+            weights[[0, -1]] = 2.
+        period = self.env.scene["control_period_s"]
+        for k in range(1, n + 1):
+            ticks = max(1, int(np.ceil(round(duration * weights[k - 1] / weights.sum() / period, 9))))
+            yield self.move_arms({s: start[s] + (end[s] - start[s]) * k / n for s in poses}, grip,
+                                 round(ticks * period, 6), yaw, pitch)
+
     def line(self, xyz, grip, duration, yaw=0., start=None):
         """Straight-line motion from the last commanded TCP (or `start`) to xyz, split into short steps."""
         start = np.asarray(start if start is not None else self.tcp, dtype=float)

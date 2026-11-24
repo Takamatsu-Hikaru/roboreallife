@@ -1,0 +1,6 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+back_on_amr: {entrypoint: 'wrong/back_on_amr.py:BackOnAmr'}
+drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}

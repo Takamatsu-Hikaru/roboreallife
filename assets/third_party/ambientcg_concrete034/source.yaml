@@ -1,0 +1,17 @@
+title: Concrete034
+author: ambientCG (Lennart Demes)
+page: https://ambientcg.com/view?id=Concrete034
+download: https://ambientcg.com/get?file=Concrete034_1K-JPG.zip
+license: CC0-1.0
+license_url: https://docs.ambientcg.com/license/
+source_files:
+  color.jpg:
+    from_zip: Concrete034_1K-JPG.zip / Concrete034_1K-JPG_Color.jpg
+    sha256: 8ceb9186d990b31fce785e06fdc6974c160f1d27c43f6160266f164deba713aa
+  roughness.jpg:
+    from_zip: Concrete034_1K-JPG.zip / Concrete034_1K-JPG_Roughness.jpg
+    sha256: a4a9e39857a19afd23a778e5abf44fcdf6bd7f93918f1cf6878b41933e553511
+  normalgl.jpg:
+    from_zip: Concrete034_1K-JPG.zip / Concrete034_1K-JPG_NormalGL.jpg
+    sha256: e509eb9dfa978e780fbebfd2acacc2ce158b5b7ced722ddc0759039dd51e18ca
+modifications: none; used as the warehouse floor by scenes/warehouse_v0/build.py.

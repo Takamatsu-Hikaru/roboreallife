@@ -1,0 +1,36 @@
+{
+  "asset": "tote_b",
+  "version": "1.0.0",
+  "metadata_sha256": "005db0eff6d25eea681236ea993812deb255cf6f216d9a011a7d80bb0dd57f8b",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.20000000298023277,
+      0.30000001192092973,
+      0.1469999998807911
+    ],
+    "collision": [
+      0.2,
+      0.30000000000000004,
+      0.147
+    ]
+  },
+  "mass_kg": 1.65,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 4.3532613001719515e-11,
+  "max_angular_rad_s": 2.5453161375404643e-11,
+  "max_penetration_m": 1.4569922033150218e-05,
+  "vertical_jitter_m": 2.900180096077065e-13
+}

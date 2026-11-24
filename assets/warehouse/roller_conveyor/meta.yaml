@@ -1,0 +1,28 @@
+id: roller_conveyor
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 1.2
+- 0.56
+- 0.8
+mass_kg: 85.0
+measurement_basis: 设计标称轻型辊筒输送线入口段（辊径 50 mm、辊距 75 mm）；场景中固定，辊筒不转动。
+friction:
+- 0.35
+- 0.005
+- 0.0001
+friction_basis: 钢辊面的设计接触参数，未经实测标定。
+origin: floor under the inlet end, centred between frames; +X is the direction of
+  travel
+roller_top_m: 0.74
+inner_width_m: 0.46
+roller_pitch_m: 0.075
+sha256:
+  frame.obj: 426e2fa1e65bc33c9fcd0ebe12052b47d132a11b3e3af2c6c42627dd79319d9d
+  leg.obj: 80c63df0b27a418fd518fd442ea189ada04bf497bdbf7bbfb5707d26c81480a1
+  model.xml: 8ef7798626aac50caca70a02b801bf249eac2bc3213ce745ffb72cb742c8019b
+  rail.obj: 75749bb9c9ecd8f75fc525899d47bf424b6ae99a2a0fe65ce9a105c8ee00787a
+  reflector.obj: d8cc0c5b1623912850d09d795cadbeb409cc6b8a5921cb1255b003fd1adac559
+  roller.obj: 0156e5bf49d00e1b71f1dd6106382f11ae38ed38a062813ee9df2c3cca710cae
+  sensor.obj: bb9295dbb21b376302754abe482b6413617474d3995ede1e87c8a1d0f06fac0b

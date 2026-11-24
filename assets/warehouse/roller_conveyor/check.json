@@ -1,0 +1,36 @@
+{
+  "asset": "roller_conveyor",
+  "version": "1.0.0",
+  "metadata_sha256": "1dc8ac469a88a4e54bd9316f8bd5209cf2729960ca39ffe296fe3b96b827dd4f",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      1.2000000476837207,
+      0.560000002384188,
+      0.8000000079600609
+    ],
+    "collision": [
+      1.2000000000000002,
+      0.56,
+      0.8
+    ]
+  },
+  "mass_kg": 84.999988,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 5.65425218375492e-10,
+  "max_angular_rad_s": 4.759962790441067e-10,
+  "max_penetration_m": 2.766496383033168e-05,
+  "vertical_jitter_m": 1.807897947558694e-12
+}

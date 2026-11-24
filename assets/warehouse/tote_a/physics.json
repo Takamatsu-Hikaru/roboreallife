@@ -1,0 +1,47 @@
+{
+  "asset": "tote_a",
+  "mujoco": "4.0.1",
+  "option": {},
+  "tilt": {
+    "expected_event": "slide",
+    "expected_deg": 26.57,
+    "event": "slide",
+    "at_deg": 27.13,
+    "tip_deg_theory": 65.1,
+    "slide_deg_theory": 26.57,
+    "mu": 0.5,
+    "com_height_m": 0.0464,
+    "downhill_edge_m": 0.1,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.2,
+    "mu": 0.5,
+    "far_edge_m": 0.1,
+    "trials": [
+      {
+        "push_height_m": 0.08,
+        "expected": "slide",
+        "event": "tip"
+      },
+      {
+        "push_height_m": 0.1323,
+        "expected": "tip",
+        "event": "n/a (object too short to tip by pushing)"
+      }
+    ],
+    "passed": false
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.43,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": false
+}

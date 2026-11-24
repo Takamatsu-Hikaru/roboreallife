@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="tote_c">
+  <asset>
+    <material name="tote_c_pp" rgba="0.78 0.2 0.16 1" roughness="0.62" metallic="0.0" />
+    <material name="tote_c_pp_dark" rgba="0.429 0.11 0.088 1" roughness="0.7" metallic="0.0" />
+    <texture name="tote_c_tag_rgb" type="2d" file="tag.png" />
+    <material name="tote_c_tag" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
+      <layer role="rgb" texture="tote_c_tag_rgb" />
+    </material>
+    <material name="tote_c_contents" rgba="0.74 0.6 0.43 1" roughness="0.85" metallic="0.0" />
+    <mesh name="tote_c_pp" file="pp.obj" />
+    <mesh name="tote_c_pp_dark" file="pp_dark.obj" />
+    <mesh name="tote_c_tag" file="tag.obj" />
+    <mesh name="tote_c_contents" file="contents.obj" />
+  </asset>
+  <worldbody>
+    <body name="tote_c">
+      <geom name="view_pp" type="mesh" mesh="tote_c_pp" material="tote_c_pp" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_pp_dark" type="mesh" mesh="tote_c_pp_dark" material="tote_c_pp_dark" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tag" type="mesh" mesh="tote_c_tag" material="tote_c_tag" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_contents" type="mesh" mesh="tote_c_contents" material="tote_c_contents" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="floor" type="box" pos="0 0 -0.0715" condim="4" size="0.1 0.15 0.002" mass="0.9772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_x0" type="box" pos="-0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_y0" type="box" pos="0 -0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="grip_rim_0" type="box" pos="0 -0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.09772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_x1" type="box" pos="0.0965 0 0" condim="4" size="0.0035 0.15 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_y1" type="box" pos="0 0.1465 0" condim="4" size="0.093 0.0035 0.0735" mass="0.2443182" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="grip_rim_1" type="box" pos="0 0.14 0.0595" condim="4" size="0.1 0.01 0.014" mass="0.09772727" friction="0.5 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

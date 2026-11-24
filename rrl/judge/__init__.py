@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 # 2.1: grasp gaps < 0.1 s debounced; cylinder envelopes; upright predicate
 # 2.2: per-init-state bindings ($target, $<region>); tasks without bindings score exactly as in 2.1
-JUDGE_VERSION = "2.2.0"
+JUDGE_VERSION = "2.3.0"
 
 
 def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:

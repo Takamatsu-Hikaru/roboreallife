@@ -130,6 +130,21 @@ def was_carried_into(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield delivered
 
 
+def was_set_down(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """The object's most recent release happened over the region with its lowest point at most
+    max_gap above the region floor: it was put down, not dropped from height."""
+    obj, region = p["object"], task.regions[p["region"]]
+    lo, hi = region["min"], region["max"]
+    set_down = False
+    for _, let_go in _grasps(trace, obj):
+        if let_go is not None:
+            body = let_go["objects"][obj]
+            x, y, z = body["pos"]
+            half = world_half_extents(body["quat"], task.half_extents[obj], task.shapes.get(obj, "box"))
+            set_down = lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1] and z - half[2] <= lo[2] + p["max_gap"] + 1e-12
+        yield set_down
+
+
 def upright(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """The object's own +Z axis stays within max_tilt_deg of world +Z (bottles, cans, cups)."""
     limit = cos(radians(p["max_tilt_deg"]))
@@ -185,4 +200,5 @@ PREDICATES = {
     "undisturbed_except": (undisturbed_except, ("max_displacement", "movable")),
     "kept_near": (kept_near, ("max_displacement", "objects")),
     "upright": (upright, ("object", "max_tilt_deg")),
+    "was_set_down": (was_set_down, ("object", "region", "max_gap")),
 }

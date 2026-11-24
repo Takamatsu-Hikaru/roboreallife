@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="amr_rack">
+  <asset>
+    <material name="amr_rack_shell" rgba="0.16 0.17 0.19 1" roughness="0.45" metallic="0.1" />
+    <material name="amr_rack_bumper" rgba="0.95 0.72 0.08 1" roughness="0.5" metallic="0.0" />
+    <material name="amr_rack_rack" rgba="0.78 0.8 0.82 1" roughness="0.35" metallic="0.7" />
+    <material name="amr_rack_deck" rgba="0.3 0.32 0.35 1" roughness="0.6" metallic="0.3" />
+    <material name="amr_rack_lidar" rgba="0.04 0.05 0.06 1" roughness="0.15" metallic="0.0" />
+    <material name="amr_rack_led" rgba="0.25 0.75 1 1" roughness="0.3" metallic="0.0" emission=".8" />
+    <material name="amr_rack_tyre" rgba="0.05 0.05 0.05 1" roughness="0.9" metallic="0.0" />
+    <mesh name="amr_rack_shell" file="shell.obj" />
+    <mesh name="amr_rack_bumper" file="bumper.obj" />
+    <mesh name="amr_rack_led" file="led.obj" />
+    <mesh name="amr_rack_lidar" file="lidar.obj" />
+    <mesh name="amr_rack_tyre" file="tyre.obj" />
+    <mesh name="amr_rack_rack" file="rack.obj" />
+    <mesh name="amr_rack_deck" file="deck.obj" />
+  </asset>
+  <worldbody>
+    <body name="amr_rack">
+      <geom name="view_shell" type="mesh" mesh="amr_rack_shell" material="amr_rack_shell" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_bumper" type="mesh" mesh="amr_rack_bumper" material="amr_rack_bumper" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_led" type="mesh" mesh="amr_rack_led" material="amr_rack_led" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_lidar" type="mesh" mesh="amr_rack_lidar" material="amr_rack_lidar" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tyre" type="mesh" mesh="amr_rack_tyre" material="amr_rack_tyre" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_rack" type="mesh" mesh="amr_rack_rack" material="amr_rack_rack" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_deck" type="mesh" mesh="amr_rack_deck" material="amr_rack_deck" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="body" type="box" pos="0 0 0.165" size="0.4 0.28 0.165" mass="109.0909" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_0" type="box" pos="0 0 0.42" size="0.37 0.27 0.01" mass="18.18182" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_0_0" type="box" pos="0 -0.265 0.445" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_0_1" type="box" pos="0 0.265 0.445" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_1" type="box" pos="0 0 0.73" size="0.37 0.27 0.01" mass="18.18182" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_1_0" type="box" pos="0 -0.265 0.755" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_1_1" type="box" pos="0 0.265 0.755" size="0.37 0.006 0.015" mass="3.636364" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>
