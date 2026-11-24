@@ -317,7 +317,8 @@ async function comparePage(sceneId) {
     view.querySelectorAll(`.strip img[data-side=${side}]`).forEach((img) => img.classList.toggle("on", +img.dataset.k === k));
   };
   view.querySelectorAll(".strip img").forEach((img) => (img.onclick = () => pick(img.dataset.side, +img.dataset.k)));
-  pick("real", 0); pick("sim", 0);
+  pick("real", 0);
+  pick("sim", Math.max(0, scene.sim.findIndex((src) => /\/overview\.\w+$/.test(src))));
 }
 
 // ---------- assets ----------
