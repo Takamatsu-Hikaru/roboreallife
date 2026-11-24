@@ -16,6 +16,13 @@ def nums(values):
     return " ".join(f"{v:.7g}" for v in values)
 
 
+def pitch(deg):
+    """Rotation about +Y by deg (positive lowers the +X end): (3x3 matrix, MuJoCo wxyz quat)."""
+    a = np.radians(deg)
+    matrix = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+    return matrix, (np.cos(a/2), 0., np.sin(a/2), 0.)
+
+
 class Mesh:
     def __init__(self):
         self.vertices = []
@@ -34,8 +41,9 @@ class Mesh:
         self.uvs.extend(uv)
         self.faces.append((i, i+1, i+2))
 
-    def box(self, center, size, face_uv=None):
+    def box(self, center, size, face_uv=None, rot=None):
         # Outward CCW order. The first quad is the shopper-facing (-X) face, right = -Y.
+        # rot: optional 3x3 rotation about the box centre (e.g. pitch(7)[0] for a sloped shelf).
         x, y, z = np.asarray(size) / 2
         corners = [
             [(-x,y,-z), (-x,-y,-z), (-x,-y,z), (-x,y,z)],
@@ -46,7 +54,8 @@ class Mesh:
             [(x,y,-z), (x,-y,-z), (-x,-y,-z), (-x,y,-z)],
         ]
         for i, corners_i in enumerate(corners):
-            points = np.asarray(corners_i) + center
+            local = np.asarray(corners_i, dtype=float)
+            points = (local @ np.asarray(rot).T if rot is not None else local) + center
             self.quad(points, face_uv[i]) if face_uv else self.quad(points)
 
     def tube(self, start, end, radius, n=12):
@@ -119,9 +128,22 @@ class Asset:
             ET.SubElement(mat, "layer", role=role, texture=name)
         self.defs.append(mat)
 
-    def collision(self, name, pos, size, mass_share, shape="box", condim=None):
-        """size is the full XYZ extent; a cylinder uses size[0] as diameter and size[2] as height."""
-        self.physical.append((name, tuple(pos), tuple(size), shape, condim, mass_share))
+    def collision(self, name, pos, size, mass_share, shape="box", condim=None, *, quat=None, friction=None,
+                  priority=None):
+        """size is the full XYZ extent; a cylinder uses size[0] as diameter and size[2] as height.
+
+        quat orients the geom (wxyz). friction + priority give this geom its own contact friction:
+        MuJoCo uses the higher-priority geom's friction for a pair (otherwise the larger of the two),
+        which is how a low-friction lane surface lets a grippy bottle slide.
+        """
+        extra = {}
+        if quat is not None:
+            extra["quat"] = nums(quat)
+        if friction is not None:
+            extra["friction"] = nums(friction)
+        if priority is not None:
+            extra["priority"] = str(priority)
+        self.physical.append((name, tuple(pos), tuple(size), shape, condim, mass_share, extra))
 
     def save(self):
         for tag, mesh in self.mesh.items():
@@ -130,14 +152,17 @@ class Asset:
             ET.SubElement(self.defs, "mesh", name=label, file=f"{tag}.obj")
             ET.SubElement(self.body, "geom", name=f"view_{tag}", type="mesh", mesh=label,
                           material=label, contype="0", conaffinity="0", group="2", mass="0")
-        total = sum(row[-1] for row in self.physical)
-        for name, pos, size, shape, condim, share in self.physical:
+        total = sum(row[5] for row in self.physical)
+        for name, pos, size, shape, condim, share, own in self.physical:
             half = np.asarray(size)/2
             extra = {"condim": str(condim)} if condim else {}
+            # Attribute order is part of the asset hash: keep the original order and append new ones.
+            own = dict(own)
+            friction = own.pop("friction", nums(self.meta["friction"]))
             ET.SubElement(self.body, "geom", name=name, type=shape, pos=nums(pos), **extra,
                           size=nums(half if shape == "box" else (half[0], half[2])),
-                          mass=nums([self.meta["mass_kg"]*share/total]), friction=nums(self.meta["friction"]),
-                          contype="1", conaffinity="1", group="3", rgba="0 0 0 0")
+                          mass=nums([self.meta["mass_kg"]*share/total]), friction=friction,
+                          contype="1", conaffinity="1", group="3", rgba="0 0 0 0", **own)
         ET.indent(self.xml, space="  ")
         ET.ElementTree(self.xml).write(self.folder/"model.xml", encoding="utf-8", xml_declaration=True)
         files = {self.folder/"model.xml", *(self.folder/group.get("file") for group in self.defs if "file" in group.attrib)}

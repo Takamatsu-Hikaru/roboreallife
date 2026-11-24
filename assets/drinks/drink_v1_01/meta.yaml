@@ -1,0 +1,36 @@
+id: drink_v1_01
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: 500 mL 聚酯瓶装饮料，尺寸和质量采用设计标称值。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身和标签膜采用与 v0 相同的设计摩擦参数和 4 维接触。
+brand: 杉屿笺
+product: 茉莉绿茶
+pack: 清香绿茶 500mL
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+lookalike_group: null
+bottle_shape: round
+sha256:
+  cap.obj: 29eba95759a6e3569d7aaaee97c77bbabe39ade814c1dda663d5ceeb98424c09
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: 8dea594dfc3761042f7a1ea541684b9a94a06bec21655c38ccbe63094e4f18e0
+  liquid.obj: f1c87159601389d04e28ee39061d00fd9a48dae779f1b6c5c9d93bc32639e3ff
+  model.xml: 3bca27521d94a43178416afdfb0405ed96cb4ebda334b92e69322d8a742d10e4
+  pet.obj: d34d12f60a2fb0636516cee719093be076357ce2d647089e7368edf6ca993d87

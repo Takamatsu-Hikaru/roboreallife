@@ -1,0 +1,36 @@
+id: drink_v1_12
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: 500 mL 聚酯瓶装饮料，尺寸和质量采用设计标称值。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身和标签膜采用与 v0 相同的设计摩擦参数和 4 维接触。
+brand: 焙时岬
+product: 冷萃黑咖啡
+pack: 黑咖啡 500mL
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+lookalike_group: null
+bottle_shape: square_shoulder
+sha256:
+  cap.obj: 29eba95759a6e3569d7aaaee97c77bbabe39ade814c1dda663d5ceeb98424c09
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: faf66285c97dec537f13e01b8d21cb346e35d224c8e1da013487d4d13a02fc5b
+  liquid.obj: 12e08da35f0a060bc8ebe6f39ebd4779614d0dab47a80ae11175c1cebfb80461
+  model.xml: b4a8ffe6816241acd1c859ac8352296bde8b3042e4e5186fe7bd46a131f4e223
+  pet.obj: ee48e62d264fd5ebe2a3fc2cb5fcc19043cc5d6fd81412cfd5bb6094acfa2a7c

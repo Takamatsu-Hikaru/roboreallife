@@ -1,0 +1,36 @@
+id: drink_v1_05
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: 500 mL 聚酯瓶装饮料，尺寸和质量采用设计标称值。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身和标签膜采用与 v0 相同的设计摩擦参数和 4 维接触。
+brand: 砾汀序
+product: 饮用矿泉水
+pack: 静水 500mL
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+lookalike_group: null
+bottle_shape: round
+sha256:
+  cap.obj: 29eba95759a6e3569d7aaaee97c77bbabe39ade814c1dda663d5ceeb98424c09
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: a365a2f00742616ddf1eda247ae43be9d18c70eb796946a62d48a6c3e2e7ac6a
+  liquid.obj: f1c87159601389d04e28ee39061d00fd9a48dae779f1b6c5c9d93bc32639e3ff
+  model.xml: c9cd318130f15b4eb1fc427f188cc4f5d3c15e7f899f1c8ca51a9dc8fbdb0e45
+  pet.obj: d34d12f60a2fb0636516cee719093be076357ce2d647089e7368edf6ca993d87

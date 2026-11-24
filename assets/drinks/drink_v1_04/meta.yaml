@@ -1,0 +1,36 @@
+id: drink_v1_04
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: 500 mL 聚酯瓶装饮料，尺寸和质量采用设计标称值。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身和标签膜采用与 v0 相同的设计摩擦参数和 4 维接触。
+brand: 禾岬集
+product: 烘焙麦茶
+pack: 焙麦原味 500mL
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+lookalike_group: null
+bottle_shape: round
+sha256:
+  cap.obj: 29eba95759a6e3569d7aaaee97c77bbabe39ade814c1dda663d5ceeb98424c09
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: dd9609d7d5aac065e1a3fde41a859548cfc1bd4940480d291b16652fb3e4601e
+  liquid.obj: f1c87159601389d04e28ee39061d00fd9a48dae779f1b6c5c9d93bc32639e3ff
+  model.xml: eb9cffd5f12c50b0210d2acc3bbd599bcc23b491b812d39793c8bc4a671599bc
+  pet.obj: d34d12f60a2fb0636516cee719093be076357ce2d647089e7368edf6ca993d87

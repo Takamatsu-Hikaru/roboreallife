@@ -1,0 +1,36 @@
+id: drink_v1_11
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.52
+measurement_basis: 500 mL 聚酯瓶装饮料，尺寸和质量采用设计标称值。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身和标签膜采用与 v0 相同的设计摩擦参数和 4 维接触。
+brand: 霁阶集
+product: 电解质饮料
+pack: 海盐西柚味 500mL
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+lookalike_group: null
+bottle_shape: square_shoulder
+sha256:
+  cap.obj: 29eba95759a6e3569d7aaaee97c77bbabe39ade814c1dda663d5ceeb98424c09
+  label.obj: 6982cf05a9096bf48e09186793f2cc9baa68bacb665451903cf23c71b8837cbf
+  label.png: 7dfb3b91c456387fb4617fd28903a9e00f6d690e5481e0c49885c3883fde434d
+  liquid.obj: 12e08da35f0a060bc8ebe6f39ebd4779614d0dab47a80ae11175c1cebfb80461
+  model.xml: 88ef02f0af2b17acc519b091176a78030a112ee47cd96c7aaf5697f064946f37
+  pet.obj: ee48e62d264fd5ebe2a3fc2cb5fcc19043cc5d6fd81412cfd5bb6094acfa2a7c
