@@ -1,5 +1,5 @@
 """Convenience-store counter library (FamilyMart / 7-Eleven style front counter): a take-out paper bag
-with a twisted handle, two look-alike fried-snack boxes, three gum bottles and their supply carton.
+with a folded grip tab, two look-alike fried-snack boxes, three gum bottles and their supply carton.
 
 Run on a node with Pillow, PyYAML, NumPy and a CJK font (RRL_FONT / RRL_FONT_BOLD):
     python assets/build/store_front.py
@@ -55,7 +55,6 @@ def bag():
         d.text((w*.22, h*.78), "单号 0417  · 2 件", font=font(36, True), fill="#202020", anchor="lm")
     print_png(a.folder, (512, 600), "#b98a57", art)
     a.material("kraft", (1, 1, 1), rough=.85, texture="print.png")
-    a.material("rope", (.62, .44, .25), rough=.9)
     a.mesh["kraft"].box((0, 0, c), (x, y, z), face_uv=faces())
     # Order sticker on the +Y end (the narrow face the clerk sees when the bag stands sideways).
     sticker = Image.new("RGB", (240, 300), "#ffffff")
@@ -66,17 +65,24 @@ def bag():
     d.text((120, 250), "2 件 · 已付", font=font(28), fill="#444444", anchor="mm")
     sticker.save(a.folder / "sticker.png", optimize=True)
     a.material("sticker", (1, 1, 1), rough=.5, texture="sticker.png")
-    a.mesh["sticker"].box((0, y/2 - .0004, c + .02), (.075, .0008, .095),
+    # A 0.2 mm offset keeps the order number clear of the coincident kraft surface.
+    a.mesh["sticker"].box((0, y/2 - .0002, c + .02), (.075, .0008, .095),
                           face_uv=[FLAT, FLAT, FLAT, [(0, 0), (1, 0), (1, 1), (0, 1)], FLAT, FLAT])
-    # Twisted paper-rope handles: two arches (front and back) leaning together, 4 mm rope. Their envelope
-    # equals the handle's contact box, so the rendered and contact sizes stay identical.
-    r = .004
-    for sx in (-1, 1):
-        x0 = sx * (hx/2 - r)
-        top = c + z/2 + hz - r
-        for sy in (-1, 1):
-            a.mesh["rope"].tube((x0, sy*(hy/2 - r), c + z/2), (x0, sy*(hy/2 - r), top), r, 8)
-        a.mesh["rope"].tube((x0, -(hy/2 - r), top), (x0, hy/2 - r, top), r, 8)
+    # Folded kraft grip tab: the former rope arch showed an opening through the solid grasp volume.
+    handle = Image.new("RGB", (240, 180), "#b88a58")
+    hd = ImageDraw.Draw(handle)
+    for row in range(180):
+        shade = round(4 * ((row % 17) / 16 - .5))
+        hd.line((0, row, 239, row), fill=(184 + shade, 138 + shade, 88 + shade))
+    hd.rectangle((0, 0, 239, 23), fill="#c99d6b")
+    hd.line((0, 24, 239, 24), fill="#976d43", width=2)
+    hd.rectangle((12, 141, 227, 179), fill="#ae814f")
+    for column in (19, 220):
+        hd.line((column, 24, column, 163), fill="#997044", width=3)
+    handle.save(a.folder / "handle.png", optimize=True)
+    a.material("rope", (1, 1, 1), rough=.9, texture="handle.png")
+    full = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    a.mesh["rope"].box((0, 0, c + z/2 + hz/2), (hx, hy, hz), face_uv=[full, full, FLAT, FLAT, FLAT, FLAT])
     a.collision("body", (0, 0, c), (x, y, z), 9, condim=4)
     a.collision("handle", (0, 0, c + z/2 + hz/2), (hx, hy, hz), 1, condim=4)
     a.save()
@@ -113,7 +119,8 @@ def snack(key, flavour, band, mark):
     a.material("top", (1, 1, 1), rough=.6, texture="top.png")
     a.mesh["print"].box((0, 0, 0), SNACK, face_uv=faces())
     full = [(0, 0), (1, 0), (1, 1), (0, 1)]
-    a.mesh["top"].box((0, 0, z/2 + .0004), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
+    # Keep the print above the base mesh by 0.2 mm and inside the 0.3 mm asset dimension tolerance.
+    a.mesh["top"].box((0, 0, z/2 - .0002), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
     a.collision("box", (0, 0, 0), SNACK, 1, condim=4)
     a.save()
 
@@ -149,7 +156,7 @@ def gum(key, flavour, colour):
     a.mesh["print"].box((0, 0, -.006), (x, y, z - .012), face_uv=faces())
     a.mesh["cap"].box((0, 0, z/2 - .006), (x, y, .012))
     full = [(0, 0), (1, 0), (1, 1), (0, 1)]
-    a.mesh["cap_print"].box((0, 0, z/2 + .0004), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
+    a.mesh["cap_print"].box((0, 0, z/2 - .0002), (x * .96, y * .96, .0008), face_uv=[FLAT, FLAT, FLAT, FLAT, full, FLAT])
     a.collision("bottle", (0, 0, 0), GUM, 1, condim=4)
     a.save()
 

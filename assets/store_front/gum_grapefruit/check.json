@@ -1,7 +1,7 @@
 {
   "asset": "gum_grapefruit",
   "version": "1.0.0",
-  "metadata_sha256": "b90a0a8f76e8d09ba88816ea8ed695d9b15fee7d97ef74a0b0c37dd3462de6c6",
+  "metadata_sha256": "d8c383d24c6cf0ca63b425fee71c41e684d7865c58858495885667a756946e57",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       0.04800000041723264,
       0.04800000041723264,
-      0.09199999831616881
+      0.09219999797642231
     ],
     "collision": [
       0.048,

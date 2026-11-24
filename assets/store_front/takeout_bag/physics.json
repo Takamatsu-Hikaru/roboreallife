@@ -8,28 +8,28 @@
   },
   "tilt": {
     "expected_event": "tip",
-    "expected_deg": 22.24,
+    "expected_deg": 17.94,
     "event": "tip",
-    "at_deg": 23.27,
-    "tip_deg_theory": 22.24,
+    "at_deg": 18.93,
+    "tip_deg_theory": 17.94,
     "slide_deg_theory": 28.81,
     "mu": 0.55,
     "com_height_m": 0.1468,
-    "downhill_edge_m": 0.06,
+    "downhill_edge_m": 0.0475,
     "passed": true
   },
   "push": {
-    "threshold_height_m": 0.1091,
+    "threshold_height_m": 0.0864,
     "mu": 0.55,
-    "far_edge_m": 0.06,
+    "far_edge_m": 0.0475,
     "trials": [
       {
-        "push_height_m": 0.0436,
+        "push_height_m": 0.0345,
         "expected": "slide",
         "event": "slide"
       },
       {
-        "push_height_m": 0.1964,
+        "push_height_m": 0.1555,
         "expected": "tip",
         "event": "tip"
       }

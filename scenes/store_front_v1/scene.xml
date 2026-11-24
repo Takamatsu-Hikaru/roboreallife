@@ -11,14 +11,14 @@
     </material>
     <material name="sf_wall" rgba="0.95 0.95 0.93 1" roughness="0.8" metallic="0" />
     <material name="sf_ceiling" rgba="0.97 0.97 0.96 1" roughness="0.9" metallic="0" />
-    <material name="sf_counter_front" rgba="0.33 0.22 0.14 1" roughness="0.55" metallic="0" />
-    <material name="sf_counter_top" rgba="0.88 0.86 0.8 1" roughness="0.35" metallic="0" />
+    <material name="sf_counter_top" rgba="0.88 0.86 0.8 1" roughness="0.48" metallic="0" />
     <material name="sf_counter_body" rgba="0.92 0.92 0.9 1" roughness="0.5" metallic="0" />
     <material name="sf_kick" rgba="0.15 0.15 0.16 1" roughness="0.6" metallic="0" />
     <material name="sf_pos" rgba="0.12 0.13 0.14 1" roughness="0.35" metallic="0.2" />
     <material name="sf_pos_light" rgba="0.85 0.86 0.87 1" roughness="0.4" metallic="0.1" />
-    <material name="sf_glass" rgba="0.85 0.92 0.95 0.25" roughness="0.05" metallic="0" />
-    <material name="sf_steel" rgba="0.72 0.74 0.76 1" roughness="0.3" metallic="0.8" />
+    <material name="sf_steel" rgba="0.68 0.71 0.73 1" roughness="0.68" metallic="0.3" />
+    <material name="sf_hot_glass_mat" rgba="0.88 0.95 0.94 0.16" roughness="0.12" metallic="0" />
+    <material name="sf_hot_gasket" rgba="0.26 0.33 0.34 1" roughness="0.74" metallic="0.08" />
     <material name="sf_warm_light" rgba="1 0.78 0.45 1" roughness="0.3" metallic="0" emission=".9" />
     <material name="sf_rack" rgba="0.94 0.94 0.93 1" roughness="0.4" metallic="0.3" />
     <material name="sf_brand_green" rgba="0.1 0.55 0.32 1" roughness="0.5" metallic="0" />
@@ -26,12 +26,35 @@
     <material name="sf_led" rgba="0.96 0.98 1 1" roughness="0.3" metallic="0" emission=".9" />
     <material name="sf_cabinet" rgba="0.18 0.18 0.2 1" roughness="0.5" metallic="0.1" />
     <material name="sf_tray" rgba="0.2 0.45 0.3 1" roughness="0.5" metallic="0" />
-    <material name="sf_goods_a" rgba="0.85 0.3 0.25 1" roughness="0.6" metallic="0" />
-    <material name="sf_goods_b" rgba="0.95 0.8 0.3 1" roughness="0.6" metallic="0" />
-    <material name="sf_goods_c" rgba="0.3 0.55 0.85 1" roughness="0.6" metallic="0" />
-    <material name="sf_goods_d" rgba="0.92 0.92 0.88 1" roughness="0.6" metallic="0" />
+    <texture name="sf_counter_wood" type="2d" file="counter_wood.png" colorspace="sRGB" />
+    <material name="sf_counter_wood" texture="sf_counter_wood" roughness=".64" />
+    <material name="sf_counter_wrap" rgba=".42 .36 .30 1" roughness=".72" />
+    <material name="sf_counter_recess" rgba=".46 .45 .42 1" roughness=".72" />
+    <material name="sf_counter_rail" rgba=".73 .71 .66 1" roughness=".72" />
+    <mesh name="sf_counter_body_front_0" vertex="-0.0005 0.278 -0.379 -0.0005 -0.278 -0.379 -0.0005 -0.278 0.379 -0.0005 0.278 0.379 0.0006 0.278 -0.379 0.0006 -0.278 -0.379 0.0006 -0.278 0.379 0.0006 0.278 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_body_front_1" vertex="-0.0005 0.278 -0.379 -0.0005 -0.278 -0.379 -0.0005 -0.278 0.379 -0.0005 0.278 0.379 0.0006 0.278 -0.379 0.0006 -0.278 -0.379 0.0006 -0.278 0.379 0.0006 0.278 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="1 1 0 1 0 0 1 0 1 1 0 1 0 0 1 0" />
+    <mesh name="sf_counter_body_front_2" vertex="-0.0005 0.278 -0.379 -0.0005 -0.278 -0.379 -0.0005 -0.278 0.379 -0.0005 0.278 0.379 0.0006 0.278 -0.379 0.0006 -0.278 -0.379 0.0006 -0.278 0.379 0.0006 0.278 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_body_front_3" vertex="-0.0005 0.278 -0.379 -0.0005 -0.278 -0.379 -0.0005 -0.278 0.379 -0.0005 0.278 0.379 0.0006 0.278 -0.379 0.0006 -0.278 -0.379 0.0006 -0.278 0.379 0.0006 0.278 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="1 1 0 1 0 0 1 0 1 1 0 1 0 0 1 0" />
+    <mesh name="sf_counter_body_front_4" vertex="-0.0005 0.278 -0.379 -0.0005 -0.278 -0.379 -0.0005 -0.278 0.379 -0.0005 0.278 0.379 0.0006 0.278 -0.379 0.0006 -0.278 -0.379 0.0006 -0.278 0.379 0.0006 0.278 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_extension_0_front_0" vertex="-0.0005 0.228 -0.379 -0.0005 -0.228 -0.379 -0.0005 -0.228 0.379 -0.0005 0.228 0.379 0.0006 0.228 -0.379 0.0006 -0.228 -0.379 0.0006 -0.228 0.379 0.0006 0.228 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_extension_0_front_1" vertex="-0.0005 0.228 -0.379 -0.0005 -0.228 -0.379 -0.0005 -0.228 0.379 -0.0005 0.228 0.379 0.0006 0.228 -0.379 0.0006 -0.228 -0.379 0.0006 -0.228 0.379 0.0006 0.228 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="1 1 0 1 0 0 1 0 1 1 0 1 0 0 1 0" />
+    <mesh name="sf_counter_extension_0_end" vertex="-0.0005 0.305 -0.379 -0.0005 -0.305 -0.379 -0.0005 -0.305 0.379 -0.0005 0.305 0.379 0.0006 0.305 -0.379 0.0006 -0.305 -0.379 0.0006 -0.305 0.379 0.0006 0.305 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_extension_2_front_0" vertex="-0.0005 0.248 -0.379 -0.0005 -0.248 -0.379 -0.0005 -0.248 0.379 -0.0005 0.248 0.379 0.0006 0.248 -0.379 0.0006 -0.248 -0.379 0.0006 -0.248 0.379 0.0006 0.248 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <mesh name="sf_counter_extension_2_front_1" vertex="-0.0005 0.248 -0.379 -0.0005 -0.248 -0.379 -0.0005 -0.248 0.379 -0.0005 0.248 0.379 0.0006 0.248 -0.379 0.0006 -0.248 -0.379 0.0006 -0.248 0.379 0.0006 0.248 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="1 1 0 1 0 0 1 0 1 1 0 1 0 0 1 0" />
+    <mesh name="sf_counter_extension_2_end" vertex="-0.0005 0.305 -0.379 -0.0005 -0.305 -0.379 -0.0005 -0.305 0.379 -0.0005 0.305 0.379 0.0006 0.305 -0.379 0.0006 -0.305 -0.379 0.0006 -0.305 0.379 0.0006 0.305 0.379" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
     <texture name="sf_pos_ui" type="2d" file="pos_screen.png" />
     <material name="sf_pos_ui" texture="sf_pos_ui" roughness=".6" />
+    <material name="sf_pos_reader_lcd" rgba=".24 .37 .42 1" roughness=".42" />
+    <material name="sf_pos_scanner_glass" rgba=".25 .09 .10 1" roughness=".34" />
+    <mesh name="sf_hot_curve" vertex="0.953 0.37 0.941 0.953 0.91 0.941 0.951 0.91 0.941 0.951 0.37 0.941 0.958 0.37 1.021 0.958 0.91 1.021 0.956 0.91 1.021 0.956 0.37 1.021 0.96 0.37 1.108 0.96 0.91 1.108 0.958 0.91 1.108 0.958 0.37 1.108 0.958 0.37 1.2 0.958 0.91 1.2 0.956 0.91 1.2 0.956 0.37 1.2 0.951 0.37 1.275 0.951 0.91 1.275 0.949 0.91 1.275 0.949 0.37 1.275 0.938 0.37 1.33 0.938 0.91 1.33 0.936 0.91 1.33 0.936 0.37 1.33 0.921 0.37 1.379 0.921 0.91 1.379 0.919 0.91 1.379 0.919 0.37 1.379" face="0 2 1 0 3 2 0 5 4 0 1 5 1 6 5 1 2 6 2 7 6 2 3 7 3 4 7 3 0 4 4 9 8 4 5 9 5 10 9 5 6 10 6 11 10 6 7 11 7 8 11 7 4 8 8 13 12 8 9 13 9 14 13 9 10 14 10 15 14 10 11 15 11 12 15 11 8 12 12 17 16 12 13 17 13 18 17 13 14 18 14 19 18 14 15 19 15 16 19 15 12 16 16 21 20 16 17 21 17 22 21 17 18 22 18 23 22 18 19 23 19 20 23 19 16 20 20 25 24 20 21 25 21 26 25 21 22 26 22 27 26 22 23 27 23 24 27 23 20 24 27 25 26 27 24 25" smoothnormal="true" />
+    <texture name="sf_hot_wire" type="2d" file="hot_wire_grid.png" />
+    <material name="sf_hot_wire" texture="sf_hot_wire" roughness=".78" metallic=".16" />
+    <texture name="sf_hot_price_0" type="2d" file="hot_price_0.png" />
+    <material name="sf_hot_price_0" texture="sf_hot_price_0" roughness=".6" />
+    <texture name="sf_hot_price_1" type="2d" file="hot_price_1.png" />
+    <material name="sf_hot_price_1" texture="sf_hot_price_1" roughness=".6" />
+    <texture name="sf_hot_promo" type="2d" file="hot_promo.png" />
+    <material name="sf_hot_promo" texture="sf_hot_promo" roughness=".6" />
     <texture name="sf_hot_card" type="2d" file="hot_card.png" />
     <material name="sf_hot_card" texture="sf_hot_card" roughness=".6" />
     <texture name="sf_pickup_tag_0" type="2d" file="pickup_0415.png" />
@@ -46,14 +69,28 @@
     <material name="sf_gum_tag_1" texture="sf_gum_tag_1" roughness=".6" />
     <texture name="sf_gum_tag_2" type="2d" file="gum_tag_2.png" />
     <material name="sf_gum_tag_2" texture="sf_gum_tag_2" roughness=".6" />
+    <texture name="sf_stock_labels" type="2d" file="sf_stock_labels.png" />
+    <material name="sf_stock_labels" texture="sf_stock_labels" rgba="1 1 1 1" roughness=".80" specular=".12" shininess=".10" />
+    <texture name="sf_stock_cards" type="2d" file="sf_stock_cards.png" />
+    <material name="sf_stock_cards" texture="sf_stock_cards" rgba="1 1 1 1" roughness=".80" specular=".12" shininess=".10" />
+    <mesh name="sf_stock_back" file="sf_stock_back.obj" />
+    <mesh name="sf_stock_numbers" file="sf_stock_numbers.obj" />
+    <mesh name="sf_stock_gondolas" file="sf_stock_gondolas.obj" />
+    <mesh name="sf_stock_gondola_prices" file="sf_stock_gondola_prices.obj" />
+    <material name="sf_cold_pane" rgba=".77 .89 .95 .10" roughness=".17" />
+    <material name="sf_cold_aluminium" rgba=".64 .67 .68 1" metallic=".2" roughness=".48" />
+    <mesh name="sf_stock_drinks" file="sf_stock_drinks.obj" />
     <texture name="takeout_bag_kraft_rgb" type="2d" file="../../assets/store_front/takeout_bag/print.png" />
     <material name="takeout_bag_kraft" rgba="1 1 1 1" roughness="0.85" metallic="0.0">
       <layer role="rgb" texture="takeout_bag_kraft_rgb" />
     </material>
-    <material name="takeout_bag_rope" rgba="0.62 0.44 0.25 1" roughness="0.9" metallic="0.0" />
     <texture name="takeout_bag_sticker_rgb" type="2d" file="../../assets/store_front/takeout_bag/sticker.png" />
     <material name="takeout_bag_sticker" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
       <layer role="rgb" texture="takeout_bag_sticker_rgb" />
+    </material>
+    <texture name="takeout_bag_rope_rgb" type="2d" file="../../assets/store_front/takeout_bag/handle.png" />
+    <material name="takeout_bag_rope" rgba="1 1 1 1" roughness="0.9" metallic="0.0">
+      <layer role="rgb" texture="takeout_bag_rope_rgb" />
     </material>
     <mesh name="takeout_bag_kraft" file="../../assets/store_front/takeout_bag/kraft.obj" />
     <mesh name="takeout_bag_sticker" file="../../assets/store_front/takeout_bag/sticker.obj" />
@@ -126,46 +163,147 @@
     <geom name="sf_ceiling" type="box" pos="2 0 2.85" size="5 4 0.03" material="sf_ceiling" contype="0" conaffinity="0" />
     <geom name="sf_band_green" type="box" pos="-0.945 0 2.3" size="0.004 4 0.05" material="sf_brand_green" contype="0" conaffinity="0" />
     <geom name="sf_band_blue" type="box" pos="-0.945 0 2.2" size="0.004 4 0.05" material="sf_brand_blue" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_0_0" type="box" pos="0.6 -2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_0_1" type="box" pos="0.6 -0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_0_2" type="box" pos="0.6 0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_0_3" type="box" pos="0.6 2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_1_0" type="box" pos="2.4 -2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_1_1" type="box" pos="2.4 -0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_1_2" type="box" pos="2.4 0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_1_3" type="box" pos="2.4 2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_2_0" type="box" pos="4.2 -2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_2_1" type="box" pos="4.2 -0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_2_2" type="box" pos="4.2 0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_2_3" type="box" pos="4.2 2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_3_0" type="box" pos="6 -2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_3_1" type="box" pos="6 -0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_3_2" type="box" pos="6 0.8 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_3_3" type="box" pos="6 2.4 2.815" size="0.3 0.3 0.01" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_0_0" type="box" pos="0.6 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_0" type="box" pos="0.6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_0_1" type="box" pos="0.6 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_1" type="box" pos="0.6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_0_2" type="box" pos="0.6 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_2" type="box" pos="0.6 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_0_3" type="box" pos="0.6 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_3" type="box" pos="0.6 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_1_0" type="box" pos="2.4 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_0" type="box" pos="2.4 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_1_1" type="box" pos="2.4 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_1" type="box" pos="2.4 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_1_2" type="box" pos="2.4 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_2" type="box" pos="2.4 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_1_3" type="box" pos="2.4 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_3" type="box" pos="2.4 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_2_0" type="box" pos="4.2 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_0" type="box" pos="4.2 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_2_1" type="box" pos="4.2 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_1" type="box" pos="4.2 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_2_2" type="box" pos="4.2 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_2" type="box" pos="4.2 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_2_3" type="box" pos="4.2 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_3" type="box" pos="4.2 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_3_0" type="box" pos="6 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_0" type="box" pos="6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_3_1" type="box" pos="6 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_1" type="box" pos="6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_3_2" type="box" pos="6 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_2" type="box" pos="6 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_housing_3_3" type="box" pos="6 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_3" type="box" pos="6 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
     <geom name="sf_counter_body" type="box" pos="0.71 0.15 0.435" size="0.31 1.4 0.435" material="sf_counter_body" contype="1" conaffinity="1" />
     <geom name="sf_counter_top" type="box" pos="0.68 0.15 0.885" size="0.36 1.42 0.015" material="sf_counter_top" contype="1" conaffinity="1" />
-    <geom name="sf_counter_front" type="box" pos="1.026 0.15 0.485" size="0.006 1.4 0.385" material="sf_counter_front" contype="0" conaffinity="0" />
-    <geom name="sf_counter_kick" type="box" pos="1 0.15 0.05" size="0.02 1.4 0.05" material="sf_kick" contype="0" conaffinity="0" />
-    <geom name="sf_counter_shelf_0" type="box" pos="0.398 -0.95 0.45" size="0.002 0.22 0.25" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_counter_shelf_1" type="box" pos="0.398 -0.216667 0.45" size="0.002 0.22 0.25" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_counter_shelf_2" type="box" pos="0.398 0.516667 0.45" size="0.002 0.22 0.25" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_counter_shelf_3" type="box" pos="0.398 1.25 0.45" size="0.002 0.22 0.25" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_backing" type="box" pos="1.02 0.15 0.485" size="0.00025 1.4 0.385" material="sf_counter_wrap" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_kick" type="box" pos="1.02 0.15 0.05" size="0.00055 1.4 0.05" material="sf_kick" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_0" type="mesh" mesh="sf_counter_body_front_0" material="sf_counter_wood" pos="1.02 -0.97 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_1" type="mesh" mesh="sf_counter_body_front_1" material="sf_counter_wood" pos="1.02 -0.41 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_2" type="mesh" mesh="sf_counter_body_front_2" material="sf_counter_wood" pos="1.02 0.15 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_3" type="mesh" mesh="sf_counter_body_front_3" material="sf_counter_wood" pos="1.02 0.71 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_front_4" type="mesh" mesh="sf_counter_body_front_4" material="sf_counter_wood" pos="1.02 1.27 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_top_edge_0" type="box" pos="0.32 0.15 0.879" size="0.00055 1.42 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_top_edge_2" type="box" pos="1.04 0.15 0.879" size="0.00055 1.42 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_0" type="box" pos="0.4 -0.94 0.44" size="0.0003 0.23 0.27" material="sf_counter_recess" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_0_rail_0" type="box" pos="0.3997 -0.94 0.19" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_0_rail_1" type="box" pos="0.3997 -0.94 0.43" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_0_rail_2" type="box" pos="0.3997 -0.94 0.68" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_1" type="box" pos="0.4 -0.213333 0.44" size="0.0003 0.23 0.27" material="sf_counter_recess" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_1_rail_0" type="box" pos="0.3997 -0.213333 0.19" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_1_rail_1" type="box" pos="0.3997 -0.213333 0.43" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_1_rail_2" type="box" pos="0.3997 -0.213333 0.68" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_2" type="box" pos="0.4 0.513333 0.44" size="0.0003 0.23 0.27" material="sf_counter_recess" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_2_rail_0" type="box" pos="0.3997 0.513333 0.19" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_2_rail_1" type="box" pos="0.3997 0.513333 0.43" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_2_rail_2" type="box" pos="0.3997 0.513333 0.68" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_3" type="box" pos="0.4 1.24 0.44" size="0.0003 0.23 0.27" material="sf_counter_recess" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_3_rail_0" type="box" pos="0.3997 1.24 0.19" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_3_rail_1" type="box" pos="0.3997 1.24 0.43" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_body_inside_3_rail_2" type="box" pos="0.3997 1.24 0.68" size="0.0003 0.225 0.013" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_body" type="box" pos="0.71 -1.71 0.435" size="0.31 0.46 0.435" material="sf_counter_body" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_top" type="box" pos="0.68 -1.73 0.885" size="0.36 0.46 0.015" material="sf_counter_top" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_front_backing" type="box" pos="1.02 -1.71 0.485" size="0.00025 0.46 0.385" material="sf_counter_wrap" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_kick" type="box" pos="1.02 -1.71 0.05" size="0.00055 0.46 0.05" material="sf_kick" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_front_0" type="mesh" mesh="sf_counter_extension_0_front_0" material="sf_counter_wood" pos="1.02 -1.94 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_front_1" type="mesh" mesh="sf_counter_extension_0_front_1" material="sf_counter_wood" pos="1.02 -1.48 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_top_edge_0" type="box" pos="0.32 -1.73 0.879" size="0.00055 0.46 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_top_edge_2" type="box" pos="1.04 -1.73 0.879" size="0.00055 0.46 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_end" type="mesh" mesh="sf_counter_extension_0_end" material="sf_counter_wood" pos="0.71 -2.17 0.485" contype="0" conaffinity="0" quat="0.707107 0 0 -0.707107" />
+    <geom name="sf_counter_extension_0_end_kick" type="box" pos="0.71 -2.17 0.05" size="0.31 0.00055 0.05" material="sf_kick" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_0_end_wrap" type="box" pos="0.68 -2.19 0.879" size="0.36 0.00055 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_body" type="box" pos="0.71 2.05 0.435" size="0.31 0.5 0.435" material="sf_counter_body" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_top" type="box" pos="0.68 2.07 0.885" size="0.36 0.5 0.015" material="sf_counter_top" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_front_backing" type="box" pos="1.02 2.05 0.485" size="0.00025 0.5 0.385" material="sf_counter_wrap" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_kick" type="box" pos="1.02 2.05 0.05" size="0.00055 0.5 0.05" material="sf_kick" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_front_0" type="mesh" mesh="sf_counter_extension_2_front_0" material="sf_counter_wood" pos="1.02 1.8 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_front_1" type="mesh" mesh="sf_counter_extension_2_front_1" material="sf_counter_wood" pos="1.02 2.3 0.485" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_top_edge_0" type="box" pos="0.32 2.07 0.879" size="0.00055 0.5 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_top_edge_2" type="box" pos="1.04 2.07 0.879" size="0.00055 0.5 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_end" type="mesh" mesh="sf_counter_extension_2_end" material="sf_counter_wood" pos="0.71 2.55 0.485" contype="0" conaffinity="0" quat="0.707107 0 0 0.707107" />
+    <geom name="sf_counter_extension_2_end_kick" type="box" pos="0.71 2.55 0.05" size="0.31 0.00055 0.05" material="sf_kick" contype="0" conaffinity="0" />
+    <geom name="sf_counter_extension_2_end_wrap" type="box" pos="0.68 2.57 0.879" size="0.36 0.00055 0.007" material="sf_counter_rail" contype="0" conaffinity="0" />
     <geom name="sf_pos_base" type="box" pos="0.62 1.22 0.95" size="0.2 0.22 0.05" material="sf_pos_light" contype="1" conaffinity="1" />
-    <geom name="sf_pos_drawer" type="box" pos="0.415 1.22 0.94" size="0.004 0.18 0.03" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_base_drawer_face" type="box" pos="0.42 1.22 0.944" size="0.0004 0.18 0.033" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_base_drawer_slot_0" type="box" pos="0.4196 1.132 0.953" size="0.0002 0.063 0.007" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_pos_base_drawer_slot_1" type="box" pos="0.4196 1.308 0.953" size="0.0002 0.063 0.007" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_pos_stem" type="box" pos="0.57 1.22 1.06" size="0.02 0.03 0.06" material="sf_pos" contype="0" conaffinity="0" />
     <geom name="sf_pos_screen" type="box" pos="0.55 1.22 1.22" size="0.015 0.11 0.17" material="sf_pos" contype="0" conaffinity="0" quat="0.996195 0 -0.0871557 0" />
     <geom name="sf_pos_ui" type="box" pos="0.5335 1.22 1.22" size="0.0015 0.1 0.155" material="sf_pos_ui" contype="0" conaffinity="0" quat="0.996195 0 -0.0871557 0" />
     <geom name="sf_pos_cust" type="box" pos="0.74 1.22 1.2" size="0.012 0.1 0.14" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_cust_stem" type="box" pos="0.74 1.22 1.035" size="0.018 0.028 0.039" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_cust_ui" type="box" pos="0.752 1.22 1.2" size="0.0015 0.09 0.128" material="sf_pos_ui" contype="0" conaffinity="0" />
     <geom name="sf_card_reader" type="box" pos="0.78 1.05 0.96" size="0.03 0.045 0.06" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_case" type="box" pos="0.78 1.05 1.028" size="0.036 0.044 0.028" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_screen" type="box" pos="0.793 1.05 1.056" size="0.013 0.032 0.0012" material="sf_pos_reader_lcd" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_0_0" type="box" pos="0.757 1.028 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_0_1" type="box" pos="0.757 1.05 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_0_2" type="box" pos="0.757 1.072 1.057" size="0.0038 0.007 0.0018" material="sf_brand_green" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_1_0" type="box" pos="0.767 1.028 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_1_1" type="box" pos="0.767 1.05 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_1_2" type="box" pos="0.767 1.072 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_2_0" type="box" pos="0.777 1.028 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_2_1" type="box" pos="0.777 1.05 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_reader_key_2_2" type="box" pos="0.777 1.072 1.057" size="0.0038 0.007 0.0018" material="sf_pos_light" contype="0" conaffinity="0" />
     <geom name="sf_printer" type="box" pos="0.6 1.39 0.945" size="0.07 0.06 0.045" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_printer_cover" type="box" pos="0.6 1.39 1.021" size="0.066 0.058 0.021" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_printer_slot" type="box" pos="0.586 1.39 1.042" size="0.008 0.044 0.0014" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_printer_paper" type="box" pos="0.583 1.39 1.051" size="0.022 0.038 0.0005" material="sf_wall" contype="0" conaffinity="0" quat="0.996195 0 -0.0871557 0" />
+    <geom name="sf_pos_scanner_cradle" type="box" pos="0.755 1.389 1.011" size="0.045 0.038 0.011" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_scanner_contact" type="box" pos="0.76 1.389 1.025" size="0.029 0.027 0.01" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_scanner_grip" type="box" pos="0.758 1.389 1.061" size="0.017 0.017 0.04" material="sf_pos_light" contype="0" conaffinity="0" quat="0.978148 0 -0.207912 0" />
+    <geom name="sf_pos_scanner_trigger" type="box" pos="0.736 1.389 1.071" size="0.008 0.012 0.014" material="sf_pos" contype="0" conaffinity="0" quat="0.978148 0 -0.207912 0" />
+    <geom name="sf_pos_scanner_head" type="box" pos="0.73 1.389 1.108" size="0.038 0.035 0.024" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_pos_scanner_bezel" type="box" pos="0.691 1.389 1.108" size="0.004 0.032 0.019" material="sf_pos" contype="0" conaffinity="0" />
+    <geom name="sf_pos_scanner_window" type="box" pos="0.686 1.389 1.108" size="0.0015 0.026 0.013" material="sf_pos_scanner_glass" contype="0" conaffinity="0" />
+    <geom name="sf_pos_scanner_led" type="box" pos="0.753 1.389 1.132" size="0.01 0.006 0.0013" material="sf_brand_green" contype="0" conaffinity="0" />
     <geom name="sf_hot_base" type="box" pos="0.76 0.64 0.92" size="0.2 0.28 0.02" material="sf_steel" contype="1" conaffinity="1" />
     <geom name="sf_hot_roof" type="box" pos="0.76 0.64 1.4" size="0.2 0.28 0.02" material="sf_steel" contype="1" conaffinity="1" />
     <geom name="sf_hot_side_0" type="box" pos="0.76 0.37 1.16" size="0.2 0.01 0.26" material="sf_steel" contype="1" conaffinity="1" />
     <geom name="sf_hot_side_1" type="box" pos="0.76 0.91 1.16" size="0.2 0.01 0.26" material="sf_steel" contype="1" conaffinity="1" />
-    <geom name="sf_hot_glass" type="box" pos="0.955 0.64 1.16" size="0.004 0.26 0.22" material="sf_glass" contype="0" conaffinity="0" />
+    <geom name="sf_hot_curve" type="mesh" mesh="sf_hot_curve" material="sf_hot_glass_mat" contype="0" conaffinity="0" />
+    <geom name="sf_hot_gasket_0" type="box" pos="0.952 0.64 0.941" size="0.004 0.27 0.004" material="sf_hot_gasket" contype="0" conaffinity="0" />
+    <geom name="sf_hot_gasket_1" type="box" pos="0.92 0.64 1.379" size="0.004 0.27 0.004" material="sf_hot_gasket" contype="0" conaffinity="0" />
+    <geom name="sf_hot_gasket_edge_0_0" type="box" pos="0.9545 0.37 0.981" size="0.003 0.003 0.040578" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999513 0 0.0312043 0" />
+    <geom name="sf_hot_gasket_edge_1_0" type="box" pos="0.9545 0.91 0.981" size="0.003 0.003 0.040578" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999513 0 0.0312043 0" />
+    <geom name="sf_hot_gasket_edge_0_1" type="box" pos="0.958 0.37 1.0645" size="0.003 0.003 0.0440115" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999934 0 0.011492 0" />
+    <geom name="sf_hot_gasket_edge_1_1" type="box" pos="0.958 0.91 1.0645" size="0.003 0.003 0.0440115" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999934 0 0.011492 0" />
+    <geom name="sf_hot_gasket_edge_0_2" type="box" pos="0.958 0.37 1.154" size="0.003 0.003 0.0465109" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999941 0 -0.0108676 0" />
+    <geom name="sf_hot_gasket_edge_1_2" type="box" pos="0.958 0.91 1.154" size="0.003 0.003 0.0465109" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.999941 0 -0.0108676 0" />
+    <geom name="sf_hot_gasket_edge_0_3" type="box" pos="0.9535 0.37 1.2375" size="0.003 0.003 0.038163" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.998918 0 -0.0465151 0" />
+    <geom name="sf_hot_gasket_edge_1_3" type="box" pos="0.9535 0.91 1.2375" size="0.003 0.003 0.038163" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.998918 0 -0.0465151 0" />
+    <geom name="sf_hot_gasket_edge_0_4" type="box" pos="0.9435 0.37 1.3025" size="0.003 0.003 0.0287577" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.993274 0 -0.115792 0" />
+    <geom name="sf_hot_gasket_edge_1_4" type="box" pos="0.9435 0.91 1.3025" size="0.003 0.003 0.0287577" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.993274 0 -0.115792 0" />
+    <geom name="sf_hot_gasket_edge_0_5" type="box" pos="0.9285 0.37 1.3545" size="0.003 0.003 0.0264326" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.986092 0 -0.166198 0" />
+    <geom name="sf_hot_gasket_edge_1_5" type="box" pos="0.9285 0.91 1.3545" size="0.003 0.003 0.0264326" material="sf_hot_gasket" contype="0" conaffinity="0" quat="0.986092 0 -0.166198 0" />
     <geom name="sf_hot_lamp" type="box" pos="0.76 0.64 1.375" size="0.17 0.25 0.004" material="sf_warm_light" contype="0" conaffinity="0" />
-    <geom name="sf_hot_tier_0" type="box" pos="0.76 0.64 0.94" size="0.19 0.26 0.005" material="sf_steel" contype="1" conaffinity="1" />
-    <geom name="sf_hot_tier_1" type="box" pos="0.76 0.64 1.16" size="0.19 0.26 0.005" material="sf_steel" contype="1" conaffinity="1" />
+    <geom name="sf_hot_tier_0" type="box" pos="0.76 0.64 0.94" size="0.19 0.26 0.005" material="sf_hot_wire" contype="1" conaffinity="1" />
+    <geom name="sf_hot_tier_1" type="box" pos="0.76 0.64 1.16" size="0.19 0.26 0.005" material="sf_hot_wire" contype="1" conaffinity="1" />
+    <geom name="sf_hot_price_0" type="box" pos="0.964 0.531 0.982" size="0.0015 0.101 0.016" material="sf_hot_price_0" contype="0" conaffinity="0" quat="0.991445 0 -0.130526 0" />
+    <geom name="sf_hot_price_1" type="box" pos="0.964 0.749 0.982" size="0.0015 0.101 0.016" material="sf_hot_price_1" contype="0" conaffinity="0" quat="0.991445 0 -0.130526 0" />
+    <geom name="sf_hot_rail_upper" type="box" pos="0.962 0.64 1.158" size="0.004 0.252 0.009" material="sf_steel" contype="0" conaffinity="0" quat="0.991445 0 -0.130526 0" />
+    <geom name="sf_hot_promo" type="box" pos="0.965 0.64 0.92" size="0.0015 0.24 0.0155" material="sf_hot_promo" contype="0" conaffinity="0" />
     <geom name="sf_hot_card" type="box" pos="0.964 0.64 1.46" size="0.0015 0.12 0.045" material="sf_hot_card" contype="0" conaffinity="0" />
     <geom name="sf_pickup_base" type="box" pos="0.72 -0.67 0.906" size="0.135 0.259 0.006" material="sf_rack" contype="1" conaffinity="1" />
     <geom name="sf_pickup_back" type="box" pos="0.86 -0.67 1" size="0.005 0.259 0.1" material="sf_rack" contype="1" conaffinity="1" />
@@ -189,276 +327,207 @@
     <geom name="sf_snack_tray_rim_y0" type="box" pos="0.47 0.543 0.908" size="0.084 0.003 0.004" material="sf_tray" contype="1" conaffinity="1" />
     <geom name="sf_snack_tray_rim_x1" type="box" pos="0.557 0.63 0.908" size="0.003 0.09 0.004" material="sf_tray" contype="1" conaffinity="1" />
     <geom name="sf_snack_tray_rim_y1" type="box" pos="0.47 0.717 0.908" size="0.084 0.003 0.004" material="sf_tray" contype="1" conaffinity="1" />
-    <geom name="sf_back_cab_0" type="box" pos="-0.78 -1.4 1.65" size="0.12 0.27 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_0_0" type="box" pos="-0.66 -1.61 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_0_1" type="box" pos="-0.66 -1.505 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_0_2" type="box" pos="-0.66 -1.4 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_0_3" type="box" pos="-0.66 -1.295 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_0_4" type="box" pos="-0.66 -1.19 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_1_0" type="box" pos="-0.66 -1.61 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_1_1" type="box" pos="-0.66 -1.505 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_1_2" type="box" pos="-0.66 -1.4 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_1_3" type="box" pos="-0.66 -1.295 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_1_4" type="box" pos="-0.66 -1.19 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_2_0" type="box" pos="-0.66 -1.61 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_2_1" type="box" pos="-0.66 -1.505 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_2_2" type="box" pos="-0.66 -1.4 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_2_3" type="box" pos="-0.66 -1.295 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_2_4" type="box" pos="-0.66 -1.19 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_3_0" type="box" pos="-0.66 -1.61 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_3_1" type="box" pos="-0.66 -1.505 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_3_2" type="box" pos="-0.66 -1.4 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_3_3" type="box" pos="-0.66 -1.295 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_3_4" type="box" pos="-0.66 -1.19 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_4_0" type="box" pos="-0.66 -1.61 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_4_1" type="box" pos="-0.66 -1.505 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_4_2" type="box" pos="-0.66 -1.4 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_4_3" type="box" pos="-0.66 -1.295 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_4_4" type="box" pos="-0.66 -1.19 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_5_0" type="box" pos="-0.66 -1.61 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_5_1" type="box" pos="-0.66 -1.505 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_5_2" type="box" pos="-0.66 -1.4 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_5_3" type="box" pos="-0.66 -1.295 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_0_5_4" type="box" pos="-0.66 -1.19 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_cab_1" type="box" pos="-0.78 -0.7 1.65" size="0.12 0.27 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_0_0" type="box" pos="-0.66 -0.91 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_0_1" type="box" pos="-0.66 -0.805 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_0_2" type="box" pos="-0.66 -0.7 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_0_3" type="box" pos="-0.66 -0.595 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_0_4" type="box" pos="-0.66 -0.49 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_1_0" type="box" pos="-0.66 -0.91 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_1_1" type="box" pos="-0.66 -0.805 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_1_2" type="box" pos="-0.66 -0.7 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_1_3" type="box" pos="-0.66 -0.595 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_1_4" type="box" pos="-0.66 -0.49 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_2_0" type="box" pos="-0.66 -0.91 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_2_1" type="box" pos="-0.66 -0.805 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_2_2" type="box" pos="-0.66 -0.7 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_2_3" type="box" pos="-0.66 -0.595 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_2_4" type="box" pos="-0.66 -0.49 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_3_0" type="box" pos="-0.66 -0.91 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_3_1" type="box" pos="-0.66 -0.805 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_3_2" type="box" pos="-0.66 -0.7 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_3_3" type="box" pos="-0.66 -0.595 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_3_4" type="box" pos="-0.66 -0.49 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_4_0" type="box" pos="-0.66 -0.91 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_4_1" type="box" pos="-0.66 -0.805 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_4_2" type="box" pos="-0.66 -0.7 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_4_3" type="box" pos="-0.66 -0.595 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_4_4" type="box" pos="-0.66 -0.49 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_5_0" type="box" pos="-0.66 -0.91 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_5_1" type="box" pos="-0.66 -0.805 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_5_2" type="box" pos="-0.66 -0.7 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_5_3" type="box" pos="-0.66 -0.595 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_1_5_4" type="box" pos="-0.66 -0.49 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_cab_2" type="box" pos="-0.78 0 1.65" size="0.12 0.27 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_0_0" type="box" pos="-0.66 -0.21 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_0_1" type="box" pos="-0.66 -0.105 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_0_2" type="box" pos="-0.66 0 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_0_3" type="box" pos="-0.66 0.105 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_0_4" type="box" pos="-0.66 0.21 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_1_0" type="box" pos="-0.66 -0.21 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_1_1" type="box" pos="-0.66 -0.105 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_1_2" type="box" pos="-0.66 0 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_1_3" type="box" pos="-0.66 0.105 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_1_4" type="box" pos="-0.66 0.21 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_2_0" type="box" pos="-0.66 -0.21 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_2_1" type="box" pos="-0.66 -0.105 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_2_2" type="box" pos="-0.66 0 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_2_3" type="box" pos="-0.66 0.105 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_2_4" type="box" pos="-0.66 0.21 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_3_0" type="box" pos="-0.66 -0.21 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_3_1" type="box" pos="-0.66 -0.105 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_3_2" type="box" pos="-0.66 0 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_3_3" type="box" pos="-0.66 0.105 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_3_4" type="box" pos="-0.66 0.21 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_4_0" type="box" pos="-0.66 -0.21 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_4_1" type="box" pos="-0.66 -0.105 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_4_2" type="box" pos="-0.66 0 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_4_3" type="box" pos="-0.66 0.105 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_4_4" type="box" pos="-0.66 0.21 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_5_0" type="box" pos="-0.66 -0.21 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_5_1" type="box" pos="-0.66 -0.105 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_5_2" type="box" pos="-0.66 0 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_5_3" type="box" pos="-0.66 0.105 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_2_5_4" type="box" pos="-0.66 0.21 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_cab_3" type="box" pos="-0.78 0.7 1.65" size="0.12 0.27 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_0_0" type="box" pos="-0.66 0.49 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_0_1" type="box" pos="-0.66 0.595 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_0_2" type="box" pos="-0.66 0.7 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_0_3" type="box" pos="-0.66 0.805 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_0_4" type="box" pos="-0.66 0.91 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_1_0" type="box" pos="-0.66 0.49 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_1_1" type="box" pos="-0.66 0.595 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_1_2" type="box" pos="-0.66 0.7 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_1_3" type="box" pos="-0.66 0.805 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_1_4" type="box" pos="-0.66 0.91 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_2_0" type="box" pos="-0.66 0.49 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_2_1" type="box" pos="-0.66 0.595 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_2_2" type="box" pos="-0.66 0.7 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_2_3" type="box" pos="-0.66 0.805 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_2_4" type="box" pos="-0.66 0.91 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_3_0" type="box" pos="-0.66 0.49 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_3_1" type="box" pos="-0.66 0.595 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_3_2" type="box" pos="-0.66 0.7 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_3_3" type="box" pos="-0.66 0.805 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_3_4" type="box" pos="-0.66 0.91 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_4_0" type="box" pos="-0.66 0.49 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_4_1" type="box" pos="-0.66 0.595 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_4_2" type="box" pos="-0.66 0.7 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_4_3" type="box" pos="-0.66 0.805 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_4_4" type="box" pos="-0.66 0.91 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_5_0" type="box" pos="-0.66 0.49 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_5_1" type="box" pos="-0.66 0.595 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_5_2" type="box" pos="-0.66 0.7 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_5_3" type="box" pos="-0.66 0.805 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_3_5_4" type="box" pos="-0.66 0.91 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_cab_4" type="box" pos="-0.78 1.4 1.65" size="0.12 0.27 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_0_0" type="box" pos="-0.66 1.19 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_0_1" type="box" pos="-0.66 1.295 1.22" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_0_2" type="box" pos="-0.66 1.4 1.22" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_0_3" type="box" pos="-0.66 1.505 1.22" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_0_4" type="box" pos="-0.66 1.61 1.22" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_1_0" type="box" pos="-0.66 1.19 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_1_1" type="box" pos="-0.66 1.295 1.375" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_1_2" type="box" pos="-0.66 1.4 1.375" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_1_3" type="box" pos="-0.66 1.505 1.375" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_1_4" type="box" pos="-0.66 1.61 1.375" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_2_0" type="box" pos="-0.66 1.19 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_2_1" type="box" pos="-0.66 1.295 1.53" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_2_2" type="box" pos="-0.66 1.4 1.53" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_2_3" type="box" pos="-0.66 1.505 1.53" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_2_4" type="box" pos="-0.66 1.61 1.53" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_3_0" type="box" pos="-0.66 1.19 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_3_1" type="box" pos="-0.66 1.295 1.685" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_3_2" type="box" pos="-0.66 1.4 1.685" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_3_3" type="box" pos="-0.66 1.505 1.685" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_3_4" type="box" pos="-0.66 1.61 1.685" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_4_0" type="box" pos="-0.66 1.19 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_4_1" type="box" pos="-0.66 1.295 1.84" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_4_2" type="box" pos="-0.66 1.4 1.84" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_4_3" type="box" pos="-0.66 1.505 1.84" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_4_4" type="box" pos="-0.66 1.61 1.84" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_5_0" type="box" pos="-0.66 1.19 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_5_1" type="box" pos="-0.66 1.295 1.995" size="0.004 0.045 0.06" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_5_2" type="box" pos="-0.66 1.4 1.995" size="0.004 0.045 0.06" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_5_3" type="box" pos="-0.66 1.505 1.995" size="0.004 0.045 0.06" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_back_goods_4_5_4" type="box" pos="-0.66 1.61 1.995" size="0.004 0.045 0.06" material="sf_goods_b" contype="0" conaffinity="0" />
+    <geom name="sf_back_cab_0" type="box" pos="-0.865 -1.4 1.65" size="0.035 0.285 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_0_-1" type="box" pos="-0.748 -1.676 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_0_1" type="box" pos="-0.748 -1.124 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_0" type="box" pos="-0.748 -1.4 1.17" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_1" type="box" pos="-0.748 -1.4 1.327" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_2" type="box" pos="-0.748 -1.4 1.484" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_3" type="box" pos="-0.748 -1.4 1.641" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_4" type="box" pos="-0.748 -1.4 1.798" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_0_5" type="box" pos="-0.748 -1.4 1.955" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_cab_1" type="box" pos="-0.865 -0.7 1.65" size="0.035 0.285 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_1_-1" type="box" pos="-0.748 -0.976 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_1_1" type="box" pos="-0.748 -0.424 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_0" type="box" pos="-0.748 -0.7 1.17" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_1" type="box" pos="-0.748 -0.7 1.327" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_2" type="box" pos="-0.748 -0.7 1.484" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_3" type="box" pos="-0.748 -0.7 1.641" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_4" type="box" pos="-0.748 -0.7 1.798" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_1_5" type="box" pos="-0.748 -0.7 1.955" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_cab_2" type="box" pos="-0.865 0 1.65" size="0.035 0.285 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_2_-1" type="box" pos="-0.748 -0.276 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_2_1" type="box" pos="-0.748 0.276 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_0" type="box" pos="-0.748 0 1.17" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_1" type="box" pos="-0.748 0 1.327" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_2" type="box" pos="-0.748 0 1.484" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_3" type="box" pos="-0.748 0 1.641" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_4" type="box" pos="-0.748 0 1.798" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_2_5" type="box" pos="-0.748 0 1.955" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_cab_3" type="box" pos="-0.865 0.7 1.65" size="0.035 0.285 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_3_-1" type="box" pos="-0.748 0.424 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_3_1" type="box" pos="-0.748 0.976 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_0" type="box" pos="-0.748 0.7 1.17" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_1" type="box" pos="-0.748 0.7 1.327" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_2" type="box" pos="-0.748 0.7 1.484" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_3" type="box" pos="-0.748 0.7 1.641" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_4" type="box" pos="-0.748 0.7 1.798" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_3_5" type="box" pos="-0.748 0.7 1.955" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_cab_4" type="box" pos="-0.865 1.4 1.65" size="0.035 0.285 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_4_-1" type="box" pos="-0.748 1.124 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_upright_4_1" type="box" pos="-0.748 1.676 1.65" size="0.107 0.009 0.5" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_0" type="box" pos="-0.748 1.4 1.17" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_1" type="box" pos="-0.748 1.4 1.327" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_2" type="box" pos="-0.748 1.4 1.484" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_3" type="box" pos="-0.748 1.4 1.641" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_4" type="box" pos="-0.748 1.4 1.798" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_back_shelf_4_5" type="box" pos="-0.748 1.4 1.955" size="0.107 0.27 0.008" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_stock_back" type="mesh" mesh="sf_stock_back" material="sf_stock_labels" contype="0" conaffinity="0" />
+    <geom name="sf_stock_numbers" type="mesh" mesh="sf_stock_numbers" material="sf_stock_cards" contype="0" conaffinity="0" />
     <geom name="sf_back_counter" type="box" pos="-0.7 0 0.45" size="0.2 1.6 0.45" material="sf_counter_body" contype="0" conaffinity="0" />
     <geom name="sf_microwave_0" type="box" pos="-0.66 -1 1.06" size="0.2 0.24 0.14" material="sf_pos_light" contype="0" conaffinity="0" />
     <geom name="sf_microwave_door_0" type="box" pos="-0.455 -1.03 1.06" size="0.004 0.17 0.11" material="sf_pos" contype="0" conaffinity="0" />
     <geom name="sf_microwave_1" type="box" pos="-0.66 -1 1.36" size="0.2 0.24 0.14" material="sf_pos_light" contype="0" conaffinity="0" />
     <geom name="sf_microwave_door_1" type="box" pos="-0.455 -1.03 1.36" size="0.004 0.17 0.11" material="sf_pos" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_0" type="box" pos="3.2 -1.8 0.7" size="0.3 0.55 0.7" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_0" type="box" pos="2.89 -2.25 0.25" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_1" type="box" pos="2.89 -2.07 0.25" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_2" type="box" pos="2.89 -1.89 0.25" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_3" type="box" pos="2.89 -1.71 0.25" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_4" type="box" pos="2.89 -1.53 0.25" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_0_5" type="box" pos="2.89 -1.35 0.25" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_0" type="box" pos="2.89 -2.25 0.6" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_1" type="box" pos="2.89 -2.07 0.6" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_2" type="box" pos="2.89 -1.89 0.6" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_3" type="box" pos="2.89 -1.71 0.6" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_4" type="box" pos="2.89 -1.53 0.6" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_1_5" type="box" pos="2.89 -1.35 0.6" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_0" type="box" pos="2.89 -2.25 0.95" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_1" type="box" pos="2.89 -2.07 0.95" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_2" type="box" pos="2.89 -1.89 0.95" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_3" type="box" pos="2.89 -1.71 0.95" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_4" type="box" pos="2.89 -1.53 0.95" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_2_5" type="box" pos="2.89 -1.35 0.95" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_0" type="box" pos="2.89 -2.25 1.3" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_1" type="box" pos="2.89 -2.07 1.3" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_2" type="box" pos="2.89 -1.89 1.3" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_3" type="box" pos="2.89 -1.71 1.3" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_4" type="box" pos="2.89 -1.53 1.3" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_0_3_5" type="box" pos="2.89 -1.35 1.3" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_1" type="box" pos="3.2 0 0.7" size="0.3 0.55 0.7" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_0" type="box" pos="2.89 -0.45 0.25" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_1" type="box" pos="2.89 -0.27 0.25" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_2" type="box" pos="2.89 -0.09 0.25" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_3" type="box" pos="2.89 0.09 0.25" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_4" type="box" pos="2.89 0.27 0.25" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_0_5" type="box" pos="2.89 0.45 0.25" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_0" type="box" pos="2.89 -0.45 0.6" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_1" type="box" pos="2.89 -0.27 0.6" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_2" type="box" pos="2.89 -0.09 0.6" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_3" type="box" pos="2.89 0.09 0.6" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_4" type="box" pos="2.89 0.27 0.6" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_1_5" type="box" pos="2.89 0.45 0.6" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_0" type="box" pos="2.89 -0.45 0.95" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_1" type="box" pos="2.89 -0.27 0.95" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_2" type="box" pos="2.89 -0.09 0.95" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_3" type="box" pos="2.89 0.09 0.95" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_4" type="box" pos="2.89 0.27 0.95" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_2_5" type="box" pos="2.89 0.45 0.95" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_0" type="box" pos="2.89 -0.45 1.3" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_1" type="box" pos="2.89 -0.27 1.3" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_2" type="box" pos="2.89 -0.09 1.3" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_3" type="box" pos="2.89 0.09 1.3" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_4" type="box" pos="2.89 0.27 1.3" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_1_3_5" type="box" pos="2.89 0.45 1.3" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_2" type="box" pos="3.2 1.8 0.7" size="0.3 0.55 0.7" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_0" type="box" pos="2.89 1.35 0.25" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_1" type="box" pos="2.89 1.53 0.25" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_2" type="box" pos="2.89 1.71 0.25" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_3" type="box" pos="2.89 1.89 0.25" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_4" type="box" pos="2.89 2.07 0.25" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_0_5" type="box" pos="2.89 2.25 0.25" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_0" type="box" pos="2.89 1.35 0.6" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_1" type="box" pos="2.89 1.53 0.6" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_2" type="box" pos="2.89 1.71 0.6" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_3" type="box" pos="2.89 1.89 0.6" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_4" type="box" pos="2.89 2.07 0.6" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_1_5" type="box" pos="2.89 2.25 0.6" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_0" type="box" pos="2.89 1.35 0.95" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_1" type="box" pos="2.89 1.53 0.95" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_2" type="box" pos="2.89 1.71 0.95" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_3" type="box" pos="2.89 1.89 0.95" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_4" type="box" pos="2.89 2.07 0.95" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_2_5" type="box" pos="2.89 2.25 0.95" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_0" type="box" pos="2.89 1.35 1.3" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_1" type="box" pos="2.89 1.53 1.3" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_2" type="box" pos="2.89 1.71 1.3" size="0.01 0.08 0.11" material="sf_goods_c" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_3" type="box" pos="2.89 1.89 1.3" size="0.01 0.08 0.11" material="sf_goods_d" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_4" type="box" pos="2.89 2.07 1.3" size="0.01 0.08 0.11" material="sf_goods_a" contype="0" conaffinity="0" />
-    <geom name="sf_gondola_goods_2_3_5" type="box" pos="2.89 2.25 1.3" size="0.01 0.08 0.11" material="sf_goods_b" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_0" type="box" pos="5.4 -2.6 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_0" type="box" pos="5.34 -2.6 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_0" type="box" pos="5.33 -2.27 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_1" type="box" pos="5.4 -1.86 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_1" type="box" pos="5.34 -1.86 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_1" type="box" pos="5.33 -1.53 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_2" type="box" pos="5.4 -1.12 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_2" type="box" pos="5.34 -1.12 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_2" type="box" pos="5.33 -0.79 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_3" type="box" pos="5.4 -0.38 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_3" type="box" pos="5.34 -0.38 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_3" type="box" pos="5.33 -0.05 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_4" type="box" pos="5.4 0.36 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_4" type="box" pos="5.34 0.36 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_4" type="box" pos="5.33 0.69 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_5" type="box" pos="5.4 1.1 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_5" type="box" pos="5.34 1.1 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_5" type="box" pos="5.33 1.43 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_6" type="box" pos="5.4 1.84 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_6" type="box" pos="5.34 1.84 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_6" type="box" pos="5.33 2.17 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <geom name="sf_cold_frame_7" type="box" pos="5.4 2.58 1" size="0.05 0.37 1" material="sf_steel" contype="0" conaffinity="0" />
-    <geom name="sf_cold_glass_7" type="box" pos="5.34 2.58 1" size="0.004 0.34 0.92" material="sf_glass" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_7" type="box" pos="5.33 2.91 1" size="0.003 0.008 0.9" material="sf_led" contype="0" conaffinity="0" />
-    <light name="troffer_0" pos="0.6 -0.8 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="320000" cutoff="80" exponent="2" bulbradius=".3" castshadow="true" />
-    <light name="troffer_1" pos="0.6 0.8 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="320000" cutoff="80" exponent="2" bulbradius=".3" castshadow="true" />
-    <light name="troffer_2" pos="2.4 0 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="320000" cutoff="80" exponent="2" bulbradius=".3" castshadow="false" />
-    <light name="troffer_3" pos="4.2 -1.6 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="320000" cutoff="80" exponent="2" bulbradius=".3" castshadow="false" />
-    <light name="troffer_4" pos="4.2 1.6 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".1 .1 .1" intensity="320000" cutoff="80" exponent="2" bulbradius=".3" castshadow="false" />
+    <geom name="sf_gondola_0" type="box" pos="3.2 -1.8 0.68" size="0.025 0.55 0.68" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_plinth_0" type="box" pos="3.2 -1.8 0.07" size="0.29 0.54 0.07" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_cap_0" type="box" pos="3.2 -1.8 1.37" size="0.042 0.55 0.025" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_0_0" type="box" pos="3.2 -1.8 0.153" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_0_-1" type="box" pos="2.9 -1.8 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_0_1" type="box" pos="3.5 -1.8 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_0_1" type="box" pos="3.2 -1.8 0.478" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_1_-1" type="box" pos="2.9 -1.8 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_1_1" type="box" pos="3.5 -1.8 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_0_2" type="box" pos="3.2 -1.8 0.803" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_2_-1" type="box" pos="2.9 -1.8 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_2_1" type="box" pos="3.5 -1.8 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_0_3" type="box" pos="3.2 -1.8 1.128" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_3_-1" type="box" pos="2.9 -1.8 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_0_3_1" type="box" pos="3.5 -1.8 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_1" type="box" pos="3.2 0 0.68" size="0.025 0.55 0.68" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_plinth_1" type="box" pos="3.2 0 0.07" size="0.29 0.54 0.07" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_cap_1" type="box" pos="3.2 0 1.37" size="0.042 0.55 0.025" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_1_0" type="box" pos="3.2 0 0.153" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_0_-1" type="box" pos="2.9 0 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_0_1" type="box" pos="3.5 0 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_1_1" type="box" pos="3.2 0 0.478" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_1_-1" type="box" pos="2.9 0 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_1_1" type="box" pos="3.5 0 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_1_2" type="box" pos="3.2 0 0.803" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_2_-1" type="box" pos="2.9 0 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_2_1" type="box" pos="3.5 0 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_1_3" type="box" pos="3.2 0 1.128" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_3_-1" type="box" pos="2.9 0 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_1_3_1" type="box" pos="3.5 0 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_2" type="box" pos="3.2 1.8 0.68" size="0.025 0.55 0.68" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_plinth_2" type="box" pos="3.2 1.8 0.07" size="0.29 0.54 0.07" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_cap_2" type="box" pos="3.2 1.8 1.37" size="0.042 0.55 0.025" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_2_0" type="box" pos="3.2 1.8 0.153" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_0_-1" type="box" pos="2.9 1.8 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_0_1" type="box" pos="3.5 1.8 0.153" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_2_1" type="box" pos="3.2 1.8 0.478" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_1_-1" type="box" pos="2.9 1.8 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_1_1" type="box" pos="3.5 1.8 0.478" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_2_2" type="box" pos="3.2 1.8 0.803" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_2_-1" type="box" pos="2.9 1.8 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_2_1" type="box" pos="3.5 1.8 0.803" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_shelf_2_3" type="box" pos="3.2 1.8 1.128" size="0.3 0.55 0.014" material="sf_rack" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_3_-1" type="box" pos="2.9 1.8 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_gondola_rail_2_3_1" type="box" pos="3.5 1.8 1.128" size="0.007 0.55 0.016" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_stock_gondolas" type="mesh" mesh="sf_stock_gondolas" material="sf_stock_labels" contype="0" conaffinity="0" />
+    <geom name="sf_stock_gondola_prices" type="mesh" mesh="sf_stock_gondola_prices" material="sf_stock_cards" contype="0" conaffinity="0" />
+    <geom name="sf_cold_back" type="box" pos="5.63 -0.01 1" size="0.022 2.96 1" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_plinth" type="box" pos="5.48 -0.01 0.06" size="0.15 2.96 0.06" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_canopy" type="box" pos="5.48 -0.01 1.97" size="0.15 2.96 0.046" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_0" type="box" pos="5.5 -0.01 0.145" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_1" type="box" pos="5.5 -0.01 0.398" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_2" type="box" pos="5.5 -0.01 0.651" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_3" type="box" pos="5.5 -0.01 0.904" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_4" type="box" pos="5.5 -0.01 1.157" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_5" type="box" pos="5.5 -0.01 1.41" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_shelf_6" type="box" pos="5.5 -0.01 1.663" size="0.142 2.94 0.008" material="sf_pos_light" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_0_-1" type="box" pos="5.337 -2.952 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_0_1" type="box" pos="5.337 -2.248 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_0_0.135" type="box" pos="5.337 -2.6 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_0_1.925" type="box" pos="5.337 -2.6 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_0" type="box" pos="5.343 -2.6 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_0" type="box" pos="5.372 -2.274 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_0_0" type="box" pos="5.311 -2.924 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_0_1" type="box" pos="5.311 -2.924 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_0" type="capsule" pos="5.282 -2.924 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_1_-1" type="box" pos="5.337 -2.212 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_1_1" type="box" pos="5.337 -1.508 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_1_0.135" type="box" pos="5.337 -1.86 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_1_1.925" type="box" pos="5.337 -1.86 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_1" type="box" pos="5.343 -1.86 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_1" type="box" pos="5.372 -1.534 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_1_0" type="box" pos="5.311 -2.184 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_1_1" type="box" pos="5.311 -2.184 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_1" type="capsule" pos="5.282 -2.184 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_2_-1" type="box" pos="5.337 -1.472 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_2_1" type="box" pos="5.337 -0.768 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_2_0.135" type="box" pos="5.337 -1.12 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_2_1.925" type="box" pos="5.337 -1.12 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_2" type="box" pos="5.343 -1.12 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_2" type="box" pos="5.372 -0.794 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_2_0" type="box" pos="5.311 -1.444 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_2_1" type="box" pos="5.311 -1.444 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_2" type="capsule" pos="5.282 -1.444 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_3_-1" type="box" pos="5.337 -0.732 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_3_1" type="box" pos="5.337 -0.028 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_3_0.135" type="box" pos="5.337 -0.38 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_3_1.925" type="box" pos="5.337 -0.38 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_3" type="box" pos="5.343 -0.38 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_3" type="box" pos="5.372 -0.054 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_3_0" type="box" pos="5.311 -0.704 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_3_1" type="box" pos="5.311 -0.704 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_3" type="capsule" pos="5.282 -0.704 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_4_-1" type="box" pos="5.337 0.008 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_4_1" type="box" pos="5.337 0.712 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_4_0.135" type="box" pos="5.337 0.36 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_4_1.925" type="box" pos="5.337 0.36 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_4" type="box" pos="5.343 0.36 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_4" type="box" pos="5.372 0.686 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_4_0" type="box" pos="5.311 0.036 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_4_1" type="box" pos="5.311 0.036 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_4" type="capsule" pos="5.282 0.036 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_5_-1" type="box" pos="5.337 0.748 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_5_1" type="box" pos="5.337 1.452 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_5_0.135" type="box" pos="5.337 1.1 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_5_1.925" type="box" pos="5.337 1.1 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_5" type="box" pos="5.343 1.1 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_5" type="box" pos="5.372 1.426 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_5_0" type="box" pos="5.311 0.776 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_5_1" type="box" pos="5.311 0.776 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_5" type="capsule" pos="5.282 0.776 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_6_-1" type="box" pos="5.337 1.488 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_6_1" type="box" pos="5.337 2.192 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_6_0.135" type="box" pos="5.337 1.84 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_6_1.925" type="box" pos="5.337 1.84 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_6" type="box" pos="5.343 1.84 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_6" type="box" pos="5.372 2.166 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_6_0" type="box" pos="5.311 1.516 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_6_1" type="box" pos="5.311 1.516 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_6" type="capsule" pos="5.282 1.516 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_7_-1" type="box" pos="5.337 2.228 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_stile_7_1" type="box" pos="5.337 2.932 1.04" size="0.021 0.018 0.92" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_7_0.135" type="box" pos="5.337 2.58 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_rail_7_1.925" type="box" pos="5.337 2.58 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
+    <geom name="sf_cold_glass_7" type="box" pos="5.343 2.58 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_7" type="box" pos="5.372 2.906 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_7_0" type="box" pos="5.311 2.256 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_mount_7_1" type="box" pos="5.311 2.256 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_cold_handle_7" type="capsule" pos="5.282 2.256 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
+    <geom name="sf_stock_drinks" type="mesh" mesh="sf_stock_drinks" material="sf_stock_labels" contype="0" conaffinity="0" />
+    <light name="troffer_0" pos="0.6 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="270000" cutoff="80" exponent="2" bulbradius=".35" castshadow="true" />
+    <light name="troffer_1" pos="0.6 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="270000" cutoff="80" exponent="2" bulbradius=".35" castshadow="true" />
+    <light name="troffer_2" pos="2.4 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
+    <light name="troffer_3" pos="2.4 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
+    <light name="troffer_4" pos="4.2 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
+    <light name="troffer_5" pos="4.2 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
+    <light name="troffer_6" pos="6 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
     <light name="gi_fill_0" pos="-0.4 0 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
     <light name="gi_fill_1" pos="2.4 -2.4 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
     <light name="gi_fill_2" pos="2.4 2.4 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
     <light name="gi_fill_3" pos="5.5 0 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
     <light name="gi_bounce" pos="1.5 0 1.0" dir="0 0 1" type="spot" diffuse=".25 .25 .25" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
-    <light name="hot_case_lamp" pos="0.76 0.64 1.36" dir="0 0 -1" type="spot" diffuse=".9 .65 .35" specular="0 0 0" intensity="12000" cutoff="70" exponent="1" castshadow="false" />
+    <light name="gi_counter_0" pos="-0.13 -0.72 0.54" dir="1 0 -.12" type="spot" diffuse=".53 .49 .42" specular="0 0 0" intensity="36000" cutoff="86" exponent="1" castshadow="false" />
+    <light name="gi_counter_1" pos="-0.13 0.76 0.54" dir="1 0 -.12" type="spot" diffuse=".53 .49 .42" specular="0 0 0" intensity="36000" cutoff="86" exponent="1" castshadow="false" />
+    <light name="gi_counter_front_0" pos="2.01 -0.81 1.28" dir="-1 0 -.40" type="spot" diffuse=".43 .39 .34" specular="0 0 0" intensity="47000" cutoff="78" exponent="1" castshadow="false" />
+    <light name="gi_counter_front_1" pos="2.01 0.91 1.28" dir="-1 0 -.40" type="spot" diffuse=".43 .39 .34" specular="0 0 0" intensity="47000" cutoff="78" exponent="1" castshadow="false" />
+    <light name="gi_ceiling" pos="4.5 0 1.25" dir="0 0 1" type="spot" diffuse=".30 .30 .31" specular="0 0 0" intensity="290000" cutoff="89" exponent="1" castshadow="false" />
+    <light name="hot_case_lamp" pos="0.76 0.64 1.36" dir="0 0 -1" type="spot" diffuse=".9 .72 .49" specular="0 0 0" intensity="9600" cutoff="75" exponent="1" castshadow="false" />
+    <light name="gi_hot_opening" pos="0.4 0.64 1.21" dir="1 0 -.55" type="spot" diffuse=".65 .59 .52" specular="0 0 0" intensity="9600" cutoff="65" exponent="1" castshadow="false" />
     <body name="takeout_bag" pos="0.7 -0.3 1.0675000000000001" quat="0.7071067811865476 0 0 0.7071067811865475">
       <freejoint name="takeout_bag_free" />
       <geom name="takeout_bag_view_kraft" type="mesh" mesh="takeout_bag_kraft" material="takeout_bag_kraft" contype="0" conaffinity="0" group="2" mass="0" />
@@ -518,7 +587,9 @@
     <camera name="overview" pos="-0.6 -1.3 1.9" xyaxes="0.732793 -0.680451 0 0.302967 0.326272 0.895409" fovy="60" />
     <camera name="review_clerk" pos="-0.55 0 1.75" xyaxes="0 -1 0 0.539054 0 0.842271" fovy="66" />
     <camera name="review_customer" pos="2.2 -0.4 1.55" xyaxes="0.298275 0.95448 -0 -0.29756 0.0929876 0.950164" fovy="60" />
-    <camera name="review_floor" pos="5.8 3 2.2" xyaxes="-0.631271 0.775562 0 -0.189876 -0.15455 0.969568" fovy="66" />
+    <camera name="review_floor" pos="5.08 3.03 2.24" xyaxes="-0.702117 0.712062 0 -0.193542 -0.190839 0.962352" fovy="66" />
     <camera name="review_top" pos="0.45 0 2.6" xyaxes="0 -1 0 0.995495 0 0.0948091" fovy="80" />
+    <camera name="review_aisle" pos="1.75 2.35 1.88" xyaxes="-0.850654 -0.525726 0 0.195921 -0.317011 0.927965" fovy="65" />
+    <camera name="review_cold" pos="4.2 3.35 1.7" xyaxes="-0.923077 -0.384615 0 0.0776569 -0.186377 0.979404" fovy="66" />
   </worldbody>
 </mujoco>

@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 import yaml
 
+from assets.build.common import Mesh
 from rrl.assets.library import AssetLibrary
 
 HERE = Path(__file__).resolve().parent
@@ -106,16 +107,16 @@ def finishes(asset):
         ET.SubElement(mat, "layer", role=role, texture=f"sf_floor_{role}")
     for name, rgb, rough, metal in (
         ("sf_wall", (.95, .95, .93), .8, 0), ("sf_ceiling", (.97, .97, .96), .9, 0),
-        ("sf_counter_front", (.33, .22, .14), .55, 0), ("sf_counter_top", (.88, .86, .80), .35, 0),
+        ("sf_counter_top", (.88, .86, .80), .48, 0),
         ("sf_counter_body", (.92, .92, .90), .5, 0), ("sf_kick", (.15, .15, .16), .6, 0),
         ("sf_pos", (.12, .13, .14), .35, .2), ("sf_pos_light", (.85, .86, .87), .4, .1),
-        ("sf_glass", (.85, .92, .95, .25), .05, 0), ("sf_steel", (.72, .74, .76), .3, .8),
+        ("sf_steel", (.68, .71, .73), .68, .30),
+        ("sf_hot_glass_mat", (.88, .95, .94, .16), .12, 0),
+        ("sf_hot_gasket", (.26, .33, .34), .74, .08),
         ("sf_warm_light", (1., .78, .45), .3, 0), ("sf_rack", (.94, .94, .93), .4, .3),
         ("sf_brand_green", (.10, .55, .32), .5, 0), ("sf_brand_blue", (.10, .35, .70), .5, 0),
         ("sf_led", (.96, .98, 1.), .3, 0), ("sf_cabinet", (.18, .18, .20), .5, .1),
-        ("sf_tray", (.20, .45, .30), .5, 0), ("sf_goods_a", (.85, .30, .25), .6, 0),
-        ("sf_goods_b", (.95, .80, .30), .6, 0), ("sf_goods_c", (.30, .55, .85), .6, 0),
-        ("sf_goods_d", (.92, .92, .88), .6, 0),
+        ("sf_tray", (.20, .45, .30), .5, 0),
     ):
         rgba = rgb if len(rgb) == 4 else (*rgb, 1)
         mat = ET.SubElement(asset, "material", name=name, rgba=numbers(rgba), roughness=str(rough), metallic=str(metal))
@@ -124,7 +125,7 @@ def finishes(asset):
 
 
 def room(world):
-    """10 x 8 m shop: floor, walls, ceiling with LED troffers."""
+    """10 x 8 m shop with ceiling-mounted linear luminaires."""
     box(world, "sf_floor", (2.0, 0, -.004), (5.0, 4.0, .005), "sf_floor", group=2)
     for name, pos, half in (("sf_wall_back", (-1.0, 0, 1.4), (.05, 4.0, 1.4)), ("sf_wall_front", (7.0, 0, 1.4), (.05, 4.0, 1.4)),
                             ("sf_wall_left", (2.0, 4.0, 1.4), (5.0, .05, 1.4)), ("sf_wall_right", (2.0, -4.0, 1.4), (5.0, .05, 1.4))):
@@ -133,9 +134,43 @@ def room(world):
     # Brand band above the back counter (green / blue stripes, fictional chain colours).
     box(world, "sf_band_green", (-.945, 0, 2.30), (.004, 4.0, .05), "sf_brand_green")
     box(world, "sf_band_blue", (-.945, 0, 2.20), (.004, 4.0, .05), "sf_brand_blue")
-    for i, x in enumerate((.6, 2.4, 4.2, 6.0)):
-        for j, y in enumerate((-2.4, -.8, .8, 2.4)):
-            box(world, f"sf_troffer_{i}_{j}", (x, y, 2.815), (.30, .30, .01), "sf_led")
+    for i, x in enumerate((.60, 2.40, 4.20, 6.00)):
+        for j, y in enumerate((-2.55, -.85, .85, 2.55)):
+            box(world, f"sf_troffer_housing_{i}_{j}", (x, y, 2.817), (.71, .069, .009), "sf_rack")
+            box(world, f"sf_troffer_strip_{i}_{j}", (x, y, 2.804), (.68, .047, .007), "sf_led")
+
+
+def counter_wood(assets):
+    """Bake a satin walnut laminate with long, subtly wandering veneer fibres."""
+    from PIL import Image
+
+    rng = np.random.default_rng(740)
+    u = np.linspace(0, 1, 1024)[None, :]
+    v = np.linspace(0, 1, 512)[:, None]
+    grain = v + .007 * np.sin(8 * u + 15 * v) + .002 * np.sin(21 * u - 19 * v)
+    tone = np.zeros_like(grain)
+    for frequency, strength in ((16, 3), (57, 5), (186, 5), (432, 2)):
+        tone += strength * np.interp(grain, np.linspace(0, 1, frequency), rng.normal(0, 1, frequency))
+    tone += rng.normal(0, .8, tone.shape)
+    rgb = np.array([136, 100, 73]) + tone[..., None] * np.array([1, .77, .56])
+    file = "counter_wood.png"
+    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(HERE / file, optimize=True)
+    ET.SubElement(assets, "texture", name="sf_counter_wood", type="2d", file=file, colorspace="sRGB")
+    ET.SubElement(assets, "material", name="sf_counter_wood", texture="sf_counter_wood", roughness=".64")
+
+
+def counter_panel(world, assets, name, pos, width, height, *, mirror=False, quat=None):
+    """A veneer strip with UVs along its long horizontal axis and 0.6 mm surface relief."""
+    corners = ((width, -height), (-width, -height), (-width, height), (width, height))
+    verts = [(dx, y, z) for dx in (-.0005, .0006) for y, z in corners]
+    uv = (1, 1, 0, 1, 0, 0, 1, 0) if mirror else (0, 1, 1, 1, 1, 0, 0, 0)
+    ET.SubElement(assets, "mesh", name=name, vertex=numbers(np.ravel(verts)),
+                  face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0",
+                  texcoord=numbers(uv * 2))
+    geom = ET.SubElement(world, "geom", name=name, type="mesh", mesh=name, material="sf_counter_wood",
+                         pos=numbers(pos), contype="0", conaffinity="0")
+    if quat is not None:
+        geom.set("quat", numbers(quat))
 
 
 def counter(world, assets):
@@ -143,14 +178,60 @@ def counter(world, assets):
     y0, y1 = COUNTER_Y
     xc, yc = (x0 + x1) / 2, (y0 + y1) / 2
     hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
-    # Body (contact), top slab (contact), wood-grain customer front, black kick plinth.
-    box(world, "sf_counter_body", (xc, yc, (TOP - .03) / 2), (hx, hy, (TOP - .03) / 2), "sf_counter_body", collision=True)
+    body_h = TOP - .03
+    counter_wood(assets)
+    for name, color in (("sf_counter_wrap", ".42 .36 .30"), ("sf_counter_recess", ".46 .45 .42"),
+                        ("sf_counter_rail", ".73 .71 .66")):
+        ET.SubElement(assets, "material", name=name, rgba=f"{color} 1", roughness=".72")
+
+    # Keep the working counter's two contact boxes. Cladding is submillimetre at its surfaces.
+    box(world, "sf_counter_body", (xc, yc, body_h / 2), (hx, hy, body_h / 2), "sf_counter_body", collision=True)
     box(world, "sf_counter_top", (xc - .03, yc, TOP - .015), (hx + .05, hy + .02, .015), "sf_counter_top", collision=True)
-    box(world, "sf_counter_front", (x1 + .006, yc, (TOP - .03) / 2 + .05), (.006, hy, (TOP - .03) / 2 - .05), "sf_counter_front")
-    box(world, "sf_counter_kick", (x1 - .02, yc, .05), (.02, hy, .05), "sf_kick")
-    # Clerk-side under-counter shelf openings (dark recesses).
-    for i, y in enumerate(np.linspace(y0 + .3, y1 - .3, 4)):
-        box(world, f"sf_counter_shelf_{i}", (x0 - .002, y, .45), (.002, .22, .25), "sf_cabinet")
+
+    def fascia(prefix, lo, hi, count):
+        y = (lo + hi) / 2
+        half = (hi - lo) / 2
+        wood_height = body_h - .10
+        box(world, f"{prefix}_front_backing", (x1, y, .10 + wood_height / 2),
+            (.00025, half, wood_height / 2), "sf_counter_wrap")
+        box(world, f"{prefix}_kick", (x1, y, .05), (.00055, half, .05), "sf_kick")
+        panel = (hi - lo) / count
+        for i in range(count):
+            counter_panel(world, assets, f"{prefix}_front_{i}", (x1, lo + (i + .5) * panel, .10 + wood_height / 2),
+                          panel / 2 - .002, wood_height / 2 - .006, mirror=i % 2 == 1)
+
+    def slab_edge(prefix, box_y, box_half_y):
+        for side in (-1, 1):
+            x = xc - .03 + side * (hx + .05)
+            box(world, f"{prefix}_{side + 1}", (x, box_y, TOP - .021),
+                (.00055, box_half_y, .007), "sf_counter_rail")
+
+    fascia("sf_counter_body", y0, y1, 5)
+    slab_edge("sf_counter_top_edge", yc, hy + .02)
+    # Light laminate and tray fronts give the undershelf bays tonal detail on the existing solid face.
+    for i, y in enumerate(np.linspace(y0 + .31, y1 - .31, 4)):
+        box(world, f"sf_counter_body_inside_{i}", (x0, y, .44), (.00030, .23, .27), "sf_counter_recess")
+        for j, z in enumerate((.19, .43, .68)):
+            box(world, f"sf_counter_body_inside_{i}_rail_{j}", (x0 - .0003, y, z),
+                (.0003, .225, .013), "sf_counter_rail")
+
+    # End modules lengthen the run away from both reference arms. Their inner slabs meet the worktop overhang.
+    for side, lo, hi in ((-1, y0 - .92, y0), (1, y1, y1 + 1.00)):
+        prefix = f"sf_counter_extension_{side + 1}"
+        dy = (hi - lo) / 2
+        cy = (hi + lo) / 2
+        end = lo if side < 0 else hi
+        slab_cy = cy + side * .02
+        box(world, f"{prefix}_body", (xc, cy, body_h / 2), (hx, dy, body_h / 2), "sf_counter_body")
+        box(world, f"{prefix}_top", (xc - .03, slab_cy, TOP - .015), (hx + .05, dy, .015), "sf_counter_top")
+        fascia(prefix, lo, hi, 2)
+        slab_edge(f"{prefix}_top_edge", slab_cy, dy)
+        q = (np.sqrt(.5), 0, 0, side * np.sqrt(.5))
+        counter_panel(world, assets, f"{prefix}_end", (xc, end, .10 + (body_h - .10) / 2),
+                      hx - .005, (body_h - .10) / 2 - .006, quat=q)
+        box(world, f"{prefix}_end_kick", (xc, end, .05), (hx, .00055, .05), "sf_kick")
+        box(world, f"{prefix}_end_wrap", (xc - .03, end + side * .02, TOP - .021),
+            (hx + .05, .00055, .007), "sf_counter_rail")
 
 
 def pos_terminal(world, assets):
@@ -158,7 +239,10 @@ def pos_terminal(world, assets):
     card reader, receipt printer, handheld scanner."""
     x, y = POS_XY
     box(world, "sf_pos_base", (x, y, TOP + .05), (.20, .22, .05), "sf_pos_light", collision=True)
-    box(world, "sf_pos_drawer", (x - .205, y, TOP + .04), (.004, .18, .03), "sf_pos")
+    box(world, "sf_pos_base_drawer_face", (x - .20, y, TOP + .044), (.0004, .18, .033), "sf_pos")
+    for i, dy in enumerate((-.088, .088)):
+        box(world, f"sf_pos_base_drawer_slot_{i}", (x - .2004, y + dy, TOP + .053),
+            (.0002, .063, .007), "sf_cabinet")
     # Clerk screen on a stem, facing -X.
     box(world, "sf_pos_stem", (x - .05, y, TOP + .16), (.02, .03, .06), "sf_pos")
     q = (np.cos(np.radians(-10)/2), 0, np.sin(np.radians(-10)/2), 0)
@@ -167,13 +251,90 @@ def pos_terminal(world, assets):
     sign(world, assets, "sf_pos_ui", (x - .0865, y, TOP + .32), (.20, .31), "pos_screen.png", quat=q)
     # Customer screen facing +X.
     box(world, "sf_pos_cust", (x + .12, y, TOP + .30), (.012, .10, .14), "sf_pos")
+    box(world, "sf_pos_cust_stem", (x + .12, y, TOP + .135), (.018, .028, .039), "sf_pos")
+    box(world, "sf_pos_cust_ui", (x + .132, y, TOP + .30), (.0015, .090, .128), "sf_pos_ui")
     box(world, "sf_card_reader", (x + .16, y - .17, TOP + .06), (.03, .045, .06), "sf_pos")
+    box(world, "sf_pos_reader_case", (x + .16, y - .17, TOP + .128), (.036, .044, .028), "sf_pos")
+    ET.SubElement(assets, "material", name="sf_pos_reader_lcd", rgba=".24 .37 .42 1", roughness=".42")
+    box(world, "sf_pos_reader_screen", (x + .173, y - .17, TOP + .156), (.013, .032, .0012), "sf_pos_reader_lcd")
+    for i, dx in enumerate((-.023, -.013, -.003)):
+        for j, dy in enumerate((-.022, 0, .022)):
+            material = "sf_brand_green" if (i, j) == (0, 2) else "sf_pos_light"
+            box(world, f"sf_pos_reader_key_{i}_{j}", (x + .16 + dx, y - .17 + dy, TOP + .157),
+                (.0038, .007, .0018), material)
     box(world, "sf_printer", (x - .02, y + .17, TOP + .045), (.07, .06, .045), "sf_pos_light")
+    box(world, "sf_pos_printer_cover", (x - .02, y + .17, TOP + .121), (.066, .058, .021), "sf_pos_light")
+    box(world, "sf_pos_printer_slot", (x - .034, y + .17, TOP + .142), (.008, .044, .0014), "sf_pos")
+    box(world, "sf_pos_printer_paper", (x - .037, y + .17, TOP + .151), (.022, .038, .0005), "sf_wall", quat=q)
+
+    # The charging cradle and tilted trigger-grip barcode scanner sit on the far end of the POS.
+    sx, sy = x + .135, y + .169
+    ET.SubElement(assets, "material", name="sf_pos_scanner_glass", rgba=".25 .09 .10 1", roughness=".34")
+    box(world, "sf_pos_scanner_cradle", (sx, sy, TOP + .111), (.045, .038, .011), "sf_pos")
+    box(world, "sf_pos_scanner_contact", (sx + .005, sy, TOP + .125), (.029, .027, .010), "sf_pos_light")
+    grip_tilt = (np.cos(np.radians(12)), 0, -np.sin(np.radians(12)), 0)
+    box(world, "sf_pos_scanner_grip", (sx + .003, sy, TOP + .161), (.017, .017, .040), "sf_pos_light", quat=grip_tilt)
+    box(world, "sf_pos_scanner_trigger", (sx - .019, sy, TOP + .171), (.008, .012, .014), "sf_pos", quat=grip_tilt)
+    box(world, "sf_pos_scanner_head", (sx - .025, sy, TOP + .208), (.038, .035, .024), "sf_pos_light")
+    box(world, "sf_pos_scanner_bezel", (sx - .064, sy, TOP + .208), (.004, .032, .019), "sf_pos")
+    box(world, "sf_pos_scanner_window", (sx - .069, sy, TOP + .208), (.0015, .026, .013), "sf_pos_scanner_glass")
+    box(world, "sf_pos_scanner_led", (sx - .002, sy, TOP + .232), (.010, .006, .0013), "sf_brand_green")
+
+
+def hot_tray_finish(assets):
+    from PIL import Image, ImageDraw
+
+    # Opaque underlay preserves the actual solid support surface. Highlights and shadows
+    # printed into the finish give the rods their round profile without visible through-holes.
+    width, height = 576, 416
+    image = Image.new("RGB", (width, height), "#555754")
+    draw = ImageDraw.Draw(image)
+    for v in range(12, height - 10, 26):
+        draw.line((10, v + 2, width - 10, v + 2), fill="#373a38", width=7)
+        draw.line((10, v, width - 10, v), fill="#9b9f98", width=5)
+        draw.line((10, v - 1, width - 10, v - 1), fill="#bfc0b5")
+    for u in range(15, width - 10, 15):
+        draw.line((u + 2, 7, u + 2, height - 8), fill="#414441", width=5)
+        draw.line((u, 7, u, height - 8), fill="#adafa8", width=4)
+        draw.line((u - 1, 7, u - 1, height - 8), fill="#d4d3c7")
+    draw.rounded_rectangle((4, 4, width - 5, height - 5), radius=11, outline="#b7b9b1", width=6)
+    draw.rounded_rectangle((9, 9, width - 10, height - 10), radius=7, outline="#777e78", width=2)
+    image.save(HERE / "hot_wire_grid.png", optimize=True)
+    ET.SubElement(assets, "texture", name="sf_hot_wire", type="2d", file="hot_wire_grid.png")
+    ET.SubElement(assets, "material", name="sf_hot_wire", texture="sf_hot_wire", roughness=".78", metallic=".16")
+
+
+def hot_glass(world, assets, x, y, z, half_width):
+    """Thin curved glazing between the two original side panels on the customer side."""
+    section = ((.192, .041), (.197, .121), (.199, .208), (.197, .300),
+               (.190, .375), (.177, .430), (.160, .479))
+    vertices = [(x + dx + s, y + dy, z + dz) for dx, dz in section
+                for s, dy in ((.001, -half_width), (.001, half_width), (-.001, half_width), (-.001, -half_width))]
+    quads = [(0, 1, 2, 3)]
+    for row in range(len(section) - 1):
+        start = row * 4
+        for k in range(4):
+            a, b = start + k, start + (k + 1) % 4
+            quads.append((a, a + 4, b + 4, b))
+    end = (len(section) - 1) * 4
+    quads.append((end + 3, end + 2, end + 1, end))
+    faces = [str(index) for a, b, c, d in quads for index in (a, c, b, a, d, c)]
+    ET.SubElement(assets, "mesh", name="sf_hot_curve", vertex=numbers(v for point in vertices for v in point),
+                  face=" ".join(faces), smoothnormal="true")
+    ET.SubElement(world, "geom", name="sf_hot_curve", type="mesh", mesh="sf_hot_curve",
+                  material="sf_hot_glass_mat", contype="0", conaffinity="0")
+    for index, (dx, dz) in enumerate((section[0], section[-1])):
+        box(world, f"sf_hot_gasket_{index}", (x + dx, y, z + dz), (.004, half_width, .004), "sf_hot_gasket")
+    for index, ((x0, z0), (x1, z1)) in enumerate(zip(section, section[1:])):
+        angle = np.arctan2(x1 - x0, z1 - z0) / 2
+        half = np.hypot(x1 - x0, z1 - z0) / 2
+        for edge, dy in enumerate((-half_width, half_width)):
+            box(world, f"sf_hot_gasket_edge_{edge}_{index}", (x + (x0 + x1) / 2, y + dy, z + (z0 + z1) / 2),
+                (.003, .003, half + .0005), "sf_hot_gasket", quat=(np.cos(angle), 0, np.sin(angle), 0))
 
 
 def hot_case(world, assets):
-    """Hot-snack warmer (about 0.9 x 0.41 x 0.54 m reduced to 0.56 m wide here): glass front to the
-    customer, open shelves to the clerk, warm light; three tiers tilted 9 degrees toward the customer."""
+    """Two original support tiers and an open clerk side, with curved customer glazing."""
     x, y = HOT_CASE
     w, d, h = .56, .40, .52
     base = TOP
@@ -181,12 +342,23 @@ def hot_case(world, assets):
     box(world, "sf_hot_roof", (x, y, base + h - .02), (d / 2, w / 2, .02), "sf_steel", collision=True)
     for s in (-1, 1):
         box(world, f"sf_hot_side_{int(s > 0)}", (x, y + s * (w / 2 - .01), base + h / 2), (d / 2, .01, h / 2), "sf_steel", collision=True)
-    box(world, "sf_hot_glass", (x + d / 2 - .005, y, base + h / 2), (.004, w / 2 - .02, h / 2 - .04), "sf_glass")
+    hot_glass(world, assets, x, y, base, w / 2 - .01)
     box(world, "sf_hot_lamp", (x, y, base + h - .045), (d / 2 - .03, w / 2 - .03, .004), "sf_warm_light")
     # Upper tier 0.26 m up: a level hand holding a 0.12 m sleeve 8 cm above its base has its palm housing
     # 6.6 cm above the TCP.
+    hot_tray_finish(assets)
     for i, z in enumerate((.04, .26)):
-        box(world, f"sf_hot_tier_{i}", (x, y, base + z), (d / 2 - .01, w / 2 - .02, .005), "sf_steel", collision=True)
+        box(world, f"sf_hot_tier_{i}", (x, y, base + z), (d / 2 - .01, w / 2 - .02, .005), "sf_hot_wire", collision=True)
+    angle = np.radians(15) / 2
+    tilt = (np.cos(angle), 0, -np.sin(angle), 0)
+    for i, (y_offset, flavour, ink, paper) in enumerate(((-.109, "原味", "#244335", "#eff5d9"),
+                                                        (.109, "香辣", "#9a3523", "#fff0d9"))):
+        name = f"hot_price_{i}"
+        label_png(HERE / f"{name}.png", flavour, "炸物  ¥ 9.80", bg=paper, ink=ink)
+        sign(world, assets, f"sf_{name}", (x + .204, y + y_offset, base + .082), (.202, .032), f"{name}.png", quat=tilt)
+    box(world, "sf_hot_rail_upper", (x + .202, y, base + .258), (.004, .252, .009), "sf_steel", quat=tilt)
+    label_png(HERE / "hot_promo.png", "热食现做", "WARM FROM THE COUNTER", bg="#fbe7b5", ink="#a23924", size=(540, 108))
+    sign(world, assets, "sf_hot_promo", (x + .205, y, base + .020), (.480, .031), "hot_promo.png")
     label_png(HERE / "hot_card.png", "炸物", "原味 · 香辣  ¥ 9.80", bg="#fff3e0", ink="#b8461a")
     sign(world, assets, "sf_hot_card", (x + d / 2 + .004, y, base + h + .04), (.24, .09), "hot_card.png")
 
@@ -240,49 +412,258 @@ def snack_tray(world):
         box(world, f"sf_snack_tray_rim_y{int(s > 0)}", (x, y + s * (hy - .003), TOP + .008), (hx - .006, .003, .004), "sf_tray", collision=True)
 
 
-def back_wall(world):
-    """Behind the clerk: numbered product cabinets (fictional goods) and stacked microwaves."""
+def shelf_atlas(assets, name, count, columns, size, paint):
+    """Shared printed packaging or shelf-card texture, with a gutter around each UV tile."""
+    from PIL import Image, ImageDraw
+
+    width, height = size
+    atlas = Image.new("RGB", (columns * width, ((count + columns - 1) // columns) * height), "#222625")
+    tiles = []
+    for i in range(count):
+        x, y = i % columns * width, i // columns * height
+        cell = Image.new("RGB", size)
+        paint(ImageDraw.Draw(cell), i, width, height)
+        atlas.paste(cell, (x, y))
+        tiles.append(((x + 2) / atlas.width, 1 - (y + height - 2) / atlas.height,
+                      (x + width - 2) / atlas.width, 1 - (y + 2) / atlas.height))
+    atlas.save(HERE / f"{name}.png", optimize=True)
+    ET.SubElement(assets, "texture", name=name, type="2d", file=f"{name}.png")
+    ET.SubElement(assets, "material", name=name, texture=name, rgba="1 1 1 1",
+                  roughness=".80", specular=".12", shininess=".10")
+    return tiles
+
+
+def stock_art(assets):
+    from os import environ
+    from PIL import ImageFont
+
+    path = environ.get("RRL_FONT_BOLD", "C:/Windows/Fonts/msyhbd.ttc")
+    small, large, price = (ImageFont.truetype(path, size) for size in (11, 25, 16))
+    products = (
+        ("TOVEL", "LEMON", "#227286", "#b6d7d4", "#f0c95c"),
+        ("Molchi", "COCOA", "#512f2e", "#f5d2aa", "#d28b53"),
+        ("KIVUO", "MINT", "#2f6751", "#cbe1b7", "#85ad71"),
+        ("Pippa & Co", "PEACH", "#813a4d", "#f7c5b3", "#e57758"),
+        ("SELOFT", "SEA SALT", "#274d85", "#cfdeed", "#7aa2d8"),
+        ("BUNTRI", "SESAME", "#8d491a", "#f2d696", "#ce8a32"),
+        ("Nabiko", "PLUM", "#604078", "#e1c7e3", "#aa72b1"),
+        ("RINOMA", "GREEN TEA", "#465b33", "#e1e8bc", "#8ba650"),
+    )
+
+    def package(d, i, w, h):
+        brand, flavour, dark, light, accent = products[i % len(products)]
+        style = i // len(products)
+        d.rectangle((0, 0, w, h), fill=dark)
+        if style == 2:
+            # The printed band is centred on the shopper-facing side of the unrolled cylinder.
+            for x in (14, w - 17):
+                d.rectangle((x, 0, x + 3, h), fill=accent)
+            d.rectangle((0, 0, w, 17), fill="#aab5b7")
+            d.rectangle((0, h - 17, w, h), fill="#c4cbca")
+        elif style == 1:
+            d.rectangle((0, 0, w, h), fill=light)
+            d.polygon(((0, h * .42), (w, h * .31), (w, h), (0, h)), fill=dark)
+            for y in (5, 11, h - 11, h - 5):
+                d.line((0, y, w, y), fill=accent, width=2)
+        else:
+            d.polygon(((0, 0), (w, 0), (w, h * .57), (0, h * .77)), fill=light)
+            d.line((0, h * .77, w, h * .57), fill=accent, width=4)
+        d.text((w / 2, h * .28), brand, font=large, fill=light if style == 2 else dark, anchor="mm")
+        for dx, dy, radius in ((0, 0, 17), (18, -8, 12), (-18, 6, 10)):
+            x, y = w / 2 + dx, h * .57 + dy
+            d.ellipse((x - radius, y - radius, x + radius, y + radius), fill=accent, outline=light, width=2)
+            d.arc((x - radius + 3, y - radius + 3, x + radius - 3, y + radius - 3), 200, 305, fill=light, width=2)
+        if style == 2:
+            d.text((w / 2, h * .78), "SPARKLING " + flavour, font=small, fill=light, anchor="mm")
+        else:
+            d.text((w / 2, h * .80), flavour, font=small, fill=light, anchor="mm")
+            d.text((w / 2, h * .90), "60 g" if style == 0 else "120 g", font=small, fill=light, anchor="mm")
+
+    def card(d, i, w, h):
+        d.rectangle((0, 0, w, h), fill="#303535")
+        d.rectangle((1, 1, w - 1, 14), fill="#ecece2")
+        d.text((5, 7), f"{220 + i % 7 * 10}", font=small, fill="#222625", anchor="lm")
+        for x in (33, 36, 38, 42, 45, 47):
+            d.line((x, 4, x, 12), fill="#404340")
+        d.text((w / 2, 25), f"{41 + i:03d}", font=price, fill="#ffffff", anchor="mm")
+
+    labels = shelf_atlas(assets, "sf_stock_labels", 24, 6, (216, 156), package)
+    cards = shelf_atlas(assets, "sf_stock_cards", 150, 15, (52, 36), card)
+    return labels, cards
+
+
+def stock_mesh(world, assets, name, mesh, material):
+    # Mesh uses independent face corners. Share repeated XYZ and UV values in the exchanged OBJ.
+    vertices = [numbers(point) for point in mesh.vertices]
+    uvs = [numbers(uv) for uv in mesh.uvs]
+    vertex_ids = {value: i for i, value in enumerate(dict.fromkeys(vertices), 1)}
+    uv_ids = {value: i for i, value in enumerate(dict.fromkeys(uvs), 1)}
+    corner = [f"{vertex_ids[point]}/{uv_ids[uv]}" for point, uv in zip(vertices, uvs)]
+    with (HERE / f"{name}.obj").open("w", encoding="ascii", newline="\n") as file:
+        file.writelines(f"v {point}\n" for point in vertex_ids)
+        file.writelines(f"vt {uv}\n" for uv in uv_ids)
+        for face in mesh.faces:
+            if len({vertices[i - 1] for i in face}) == 3:
+                file.write("f " + " ".join(corner[i - 1] for i in face) + "\n")
+    ET.SubElement(assets, "mesh", name=name, file=f"{name}.obj")
+    ET.SubElement(world, "geom", name=name, type="mesh", mesh=name, material=material, contype="0", conaffinity="0")
+
+
+def stock_box(mesh, centre, size, tile, face):
+    u0, v0, u1, v1 = tile
+    faces = [[(u0 + .015 * (u1 - u0), v0 + .03 * (v1 - v0))] * 4 for _ in range(6)]
+    faces[face] = ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
+    mesh.box(centre, size, face_uv=faces)
+
+
+def stock_packet(mesh, x, y, z, width, height, tile, face):
+    """Food pouch with crimped ends, a filled body, and a continuous printed face."""
+    u0, v0, u1, v1 = tile
+    profile = ((0, .011, .93), (.08, .037, 1), (.24, .064, 1), (.80, .056, 1), (1, .011, .95))
+    rings = [((x - d / 2, y + width * w / 2, z + height * t), (x - d / 2, y - width * w / 2, z + height * t),
+              (x + d / 2, y - width * w / 2, z + height * t), (x + d / 2, y + width * w / 2, z + height * t))
+             for t, d, w in profile]
+    flat_uv = [(u0 + .015 * (u1 - u0), v0 + .03 * (v1 - v0))] * 4
+    for step, (lower, upper) in enumerate(zip(rings, rings[1:])):
+        va = v0 + (v1 - v0) * profile[step][0]
+        vb = v0 + (v1 - v0) * profile[step + 1][0]
+        for i in range(4):
+            j = (i + 1) % 4
+            uv = ((u0, va), (u1, va), (u1, vb), (u0, vb)) if i == face else flat_uv
+            mesh.quad((lower[i], lower[j], upper[j], upper[i]), uv)
+    mesh.quad(rings[0][::-1], flat_uv)
+    mesh.quad(rings[-1], flat_uv)
+
+
+def back_wall(world, assets, labels, cards):
+    """Six numbered shelf rows of fictional packaged goods behind the cashier."""
+    stock, numbers_mesh = Mesh(), Mesh()
     for i, y in enumerate(np.linspace(-1.4, 1.4, 5)):
-        box(world, f"sf_back_cab_{i}", (-.78, y, 1.65), (.12, .27, .50), "sf_cabinet")
+        box(world, f"sf_back_cab_{i}", (-.865, y, 1.65), (.035, .285, .50), "sf_cabinet")
+        for side in (-1, 1):
+            box(world, f"sf_back_upright_{i}_{side}", (-.748, y + side * .276, 1.65),
+                (.107, .009, .50), "sf_cabinet")
         for r in range(6):
+            z = 1.17 + r * .157
+            box(world, f"sf_back_shelf_{i}_{r}", (-.748, y, z), (.107, .27, .008), "sf_cabinet")
             for c in range(5):
-                mat = ("sf_goods_a", "sf_goods_b", "sf_goods_c", "sf_goods_d")[(r + c + i) % 4]
-                box(world, f"sf_back_goods_{i}_{r}_{c}", (-.66, y - .21 + c * .105, 1.22 + r * .155), (.004, .045, .06), mat)
+                col = y - .216 + c * .108
+                tile = labels[(i * 2 + (r // 2) * 3 + c // 2 + r % 2) % 8]
+                if (i * 7 + r * 5 + c) % 19:
+                    height = .095 + .008 * ((i + r + c * 2) % 4)
+                    stock_box(stock, (-.704 - .006 * (c % 2), col, z + .008 + height / 2),
+                              (.104, .083 + .008 * (c % 2), height), tile, 1)
+                stock_box(numbers_mesh, (-.638, col, z + .007), (.007, .099, .035), cards[r * 25 + i * 5 + c], 1)
+    stock_mesh(world, assets, "sf_stock_back", stock, "sf_stock_labels")
+    stock_mesh(world, assets, "sf_stock_numbers", numbers_mesh, "sf_stock_cards")
     box(world, "sf_back_counter", (-.70, 0, .45), (.20, 1.6, .45), "sf_counter_body")
     for k, z in enumerate((1.06, 1.36)):
         box(world, f"sf_microwave_{k}", (-.66, -1.0, z), (.20, .24, .14), "sf_pos_light")
         box(world, f"sf_microwave_door_{k}", (-.455, -1.03, z), (.004, .17, .11), "sf_pos")
 
 
-def sales_floor(world):
-    """Gondolas with goods and the cold-drink door wall on the customer side (set dressing)."""
+def sales_floor(world, assets, labels, cards):
+    """Open gondola shelves with carton/pouch mixes and a stocked cold-drink wall."""
+    stock, prices = Mesh(), Mesh()
     for g, y in enumerate((-1.8, .0, 1.8)):
-        box(world, f"sf_gondola_{g}", (3.2, y, .70), (.30, .55, .70), "sf_rack")
+        x = 3.2
+        box(world, f"sf_gondola_{g}", (x, y, .68), (.025, .55, .68), "sf_rack")
+        box(world, f"sf_gondola_plinth_{g}", (x, y, .07), (.29, .54, .07), "sf_cabinet")
+        box(world, f"sf_gondola_cap_{g}", (x, y, 1.37), (.042, .55, .025), "sf_rack")
         for r in range(4):
-            for c in range(6):
-                mat = ("sf_goods_a", "sf_goods_b", "sf_goods_c", "sf_goods_d")[(r * 2 + c + g) % 4]
-                box(world, f"sf_gondola_goods_{g}_{r}_{c}", (2.89, y - .45 + c * .18, .25 + r * .35), (.01, .08, .11), mat)
+            z = .153 + r * .325
+            box(world, f"sf_gondola_shelf_{g}_{r}", (x, y, z), (.30, .55, .014), "sf_rack")
+            for side in (-1, 1):
+                face = 0 if side < 0 else 1
+                edge = x + side * .30
+                box(world, f"sf_gondola_rail_{g}_{r}_{side}", (edge, y, z), (.007, .55, .016), "sf_pos_light")
+                for c in range(6):
+                    variant = (g * 3 + r * 2 + c // 2 + side) % 8
+                    col = y - .45 + c * .18
+                    height = .154 + .016 * ((r * 3 + c) % 6)
+                    front = x + side * (.215 + .012 * ((g + r + c) % 4))
+                    if (g + r + c) % 3:
+                        stock_packet(stock, front, col, z + .014, .126, height, labels[8 + variant], face * 2)
+                    else:
+                        stock_box(stock, (front, col, z + .014 + height / 2), (.082, .114, height), labels[variant], face)
+                    stock_box(prices, (edge + side * .007, col, z), (.001, .057, .024), cards[variant], face)
+    stock_mesh(world, assets, "sf_stock_gondolas", stock, "sf_stock_labels")
+    stock_mesh(world, assets, "sf_stock_gondola_prices", prices, "sf_stock_cards")
+    cold_wall(world, assets, labels)
+
+
+def cold_wall(world, assets, labels):
+    ET.SubElement(assets, "material", name="sf_cold_pane", rgba=".77 .89 .95 .10", roughness=".17")
+    ET.SubElement(assets, "material", name="sf_cold_aluminium", rgba=".64 .67 .68 1", metallic=".2", roughness=".48")
+    box(world, "sf_cold_back", (5.63, -.01, 1.0), (.022, 2.96, 1.0), "sf_pos_light")
+    box(world, "sf_cold_plinth", (5.48, -.01, .06), (.15, 2.96, .06), "sf_cabinet")
+    box(world, "sf_cold_canopy", (5.48, -.01, 1.97), (.15, 2.96, .046), "sf_cold_aluminium")
+    for r in range(7):
+        box(world, f"sf_cold_shelf_{r}", (5.50, -.01, .145 + r * .253), (.142, 2.94, .008), "sf_pos_light")
+    stock = Mesh()
     for k in range(8):
         y = -2.6 + k * .74
-        box(world, f"sf_cold_frame_{k}", (5.40, y, 1.0), (.05, .37, 1.0), "sf_steel")
-        box(world, f"sf_cold_glass_{k}", (5.34, y, 1.0), (.004, .34, .92), "sf_glass")
-        box(world, f"sf_cold_led_{k}", (5.33, y + .33, 1.0), (.003, .008, .90), "sf_led")
+        for side in (-1, 1):
+            box(world, f"sf_cold_stile_{k}_{side}", (5.337, y + side * .352, 1.04),
+                (.021, .018, .92), "sf_cold_aluminium")
+        for z in (.135, 1.925):
+            box(world, f"sf_cold_rail_{k}_{z}", (5.337, y, z), (.021, .335, .017), "sf_cold_aluminium")
+        box(world, f"sf_cold_glass_{k}", (5.343, y, 1.03), (.002, .336, .879), "sf_cold_pane")
+        box(world, f"sf_cold_led_{k}", (5.372, y + .326, 1.03), (.004, .007, .875), "sf_led")
+        hy = y - .324
+        for j, z in enumerate((.85, 1.15)):
+            box(world, f"sf_cold_mount_{k}_{j}", (5.311, hy, z), (.025, .014, .012), "sf_cabinet")
+        ET.SubElement(world, "geom", name=f"sf_cold_handle_{k}", type="capsule", pos=numbers((5.282, hy, 1.0)),
+                      size=".012 .15", material="sf_cabinet", contype="0", conaffinity="0")
+        for r in range(7):
+            for c in range(8):
+                if (k * 3 + r * 5 + c) % 31 == 0:
+                    continue
+                u0, v0, u1, v1 = labels[16 + (k * 3 + r * 2 + c // 2) % 8]
+                yb = y - .275 + c * .0785
+                z = .153 + r * .253
+                height = (.196, .164, .211, .147)[(k + r * 3 + c // 2) % 4]
+                radius = .028 + .0015 * ((r + c) % 3)
+                if height > .17:
+                    profile = [(radius, z), (radius, z + height * .74),
+                               (.52 * radius, z + height * .88), (.52 * radius, z + height)]
+                else:
+                    profile = [(.92 * radius, z), (radius, z + .006),
+                               (radius, z + height - .006), (.92 * radius, z + height)]
+                bottle = Mesh()
+                bottle.lathe([(0, z), *profile, (0, z + height)], n=8, u_range=(u0, u1), v_range=(v0, v1))
+                # The +X label seam faces the rear. Vary the setback to reveal the shelf in the gaps.
+                offset = len(stock.vertices)
+                stock.vertices.extend((x + 5.414 + .014 * ((k + c) % 3), dy + yb, ez) for x, dy, ez in bottle.vertices)
+                stock.uvs.extend(bottle.uvs)
+                stock.faces.extend(tuple(index + offset for index in face) for face in bottle.faces)
+    stock_mesh(world, assets, "sf_stock_drinks", stock, "sf_stock_labels")
 
 
 def lights(world):
-    for i, (x, y) in enumerate(((.6, -.8), (.6, .8), (2.4, 0.), (4.2, -1.6), (4.2, 1.6))):
+    for i, (x, y) in enumerate(((.6, -.85), (.6, .85), (2.4, -.85), (2.4, .85), (4.2, -.85), (4.2, .85), (6.0, .85))):
         ET.SubElement(world, "light", name=f"troffer_{i}", pos=numbers((x, y, 2.78)), dir="0 0 -1", type="spot",
-                      diffuse=".55 .56 .58", specular=".1 .1 .1", intensity="320000", cutoff="80", exponent="2",
-                      bulbradius=".3", castshadow=str(i < 2).lower())
+                      diffuse=".55 .56 .58", specular=".025 .025 .025", intensity="270000" if i < 2 else "190000",
+                      cutoff="80", exponent="2", bulbradius=".35", castshadow=str(i < 2).lower())
     for i, (x, y) in enumerate(((-.4, 0.), (2.4, -2.4), (2.4, 2.4), (5.5, 0.))):
         ET.SubElement(world, "light", name=f"gi_fill_{i}", pos=numbers((x, y, 2.6)), dir="0 0 -1", type="spot",
                       diffuse=".34 .34 .35", specular="0 0 0", intensity="260000", cutoff="88", exponent="1", castshadow="false")
     ET.SubElement(world, "light", name="gi_bounce", pos="1.5 0 1.0", dir="0 0 1", type="spot", diffuse=".25 .25 .25",
                   specular="0 0 0", intensity="400000", cutoff="88", exponent="1", castshadow="false")
+    for i, y in enumerate((-.72, .76)):
+        ET.SubElement(world, "light", name=f"gi_counter_{i}", pos=numbers((-.13, y, .54)), dir="1 0 -.12", type="spot",
+                      diffuse=".53 .49 .42", specular="0 0 0", intensity="36000", cutoff="86", exponent="1", castshadow="false")
+    for i, y in enumerate((-.81, .91)):
+        ET.SubElement(world, "light", name=f"gi_counter_front_{i}", pos=numbers((2.01, y, 1.28)), dir="-1 0 -.40", type="spot",
+                      diffuse=".43 .39 .34", specular="0 0 0", intensity="47000", cutoff="78", exponent="1", castshadow="false")
+    ET.SubElement(world, "light", name="gi_ceiling", pos="4.5 0 1.25", dir="0 0 1", type="spot",
+                  diffuse=".30 .30 .31", specular="0 0 0", intensity="290000", cutoff="89", exponent="1", castshadow="false")
     # Warm light inside the hot case.
     x, y = HOT_CASE
     ET.SubElement(world, "light", name="hot_case_lamp", pos=numbers((x, y, TOP + .46)), dir="0 0 -1", type="spot",
-                  diffuse=".9 .65 .35", specular="0 0 0", intensity="12000", cutoff="70", exponent="1", castshadow="false")
+                  diffuse=".9 .72 .49", specular="0 0 0", intensity="9600", cutoff="75", exponent="1", castshadow="false")
+    ET.SubElement(world, "light", name="gi_hot_opening", pos=numbers((x - .36, y, TOP + .31)), dir="1 0 -.55", type="spot",
+                  diffuse=".65 .59 .52", specular="0 0 0", intensity="9600", cutoff="65", exponent="1", castshadow="false")
 
 
 def camera(world, name, eye, look, fovy):
@@ -307,8 +688,9 @@ def build():
     pickup_rack(world, assets)
     gum_rack(world, assets)
     snack_tray(world)
-    back_wall(world)
-    sales_floor(world)
+    labels, cards = stock_art(assets)
+    back_wall(world, assets, labels, cards)
+    sales_floor(world, assets, labels, cards)
     lights(world)
     objects = []
 
@@ -336,8 +718,10 @@ def build():
     camera(world, "overview", (-.6, -1.3, 1.9), (.7, .1, .95), 60)
     camera(world, "review_clerk", (-.55, .0, 1.75), (.70, .0, .95), 66)
     camera(world, "review_customer", (2.2, -.4, 1.55), (.6, .1, 1.0), 60)
-    camera(world, "review_floor", (5.8, 3.0, 2.2), (1.5, -.5, .8), 66)
+    camera(world, "review_floor", (5.08, 3.03, 2.24), (1.5, -.5, .82), 66)
     camera(world, "review_top", (.45, .0, 2.6), (.65, .0, .5), 80)
+    camera(world, "review_aisle", (1.75, 2.35, 1.88), (3.19, .02, .78), 65)
+    camera(world, "review_cold", (4.20, 3.35, 1.70), (5.45, .35, 1.03), 66)
 
     region = lambda lo, hi: {"min": np.round(lo, 5).tolist(), "max": np.round(hi, 5).tolist()}
     regions, surfaces = {}, {}

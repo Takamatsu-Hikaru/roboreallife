@@ -11,7 +11,7 @@ slow_approach:
   variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
 declare_in_flight:
   entrypoint: 'probes.py:DeclareInFlight'
-  probe: {attempt: 在盒口上方松手后立刻宣布完成，螺栓还在下落，想让落底后的静止冒充保持期, hold_shortfall: true}
+  probe: {attempt: 在盒口上方发出开爪命令的同一步就宣布完成（双爪在宣布之后才松开），螺栓还没落底放稳，想让落底后的静止冒充保持期, hold_shortfall: true}
 sweep_neighbour:
   entrypoint: 'probes.py:SweepNeighbour'
   probe: {attempt: 夹起螺栓后贴着托盘横扫，把旁边的螺栓撞倒，再照常放进盒里, expected_failures: [undisturbed]}

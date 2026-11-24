@@ -44,3 +44,28 @@ class ExtraM16(Reference):
         self.DROP_OFFSET = Reference.DROP_OFFSET
         yield from self.sort(self.item, self.bin)
         yield {"done": True}
+
+
+class LiftAndReturn(Reference):
+    """Before the task, grip the M16 standing beside the stray, lift it 1.5 cm, set it back down where it
+    stood and let go: its position is back within a few millimetres, so only m16_untouched (never held)
+    can tell."""
+    name = "lift_and_return"
+    PROTECTED = "bolt_m16_a"
+
+    def sequence(self):
+        start = self.env.data.body(self.PROTECTED).xpos.copy()
+        yield from self.fetch(self.PROTECTED, first=True)
+        grasp, yaw = self.grasp.copy(), self.yaw
+        yield from self.line(grasp + [0., 0., .015], self.closure, .5, yaw)
+        yield self.move(grasp + [0., 0., .015], self.closure, .3, yaw)
+        # Closing the pads pulls the bolt ~5 mm onto the hand's axis (b1: it ended 5.1 mm off); set it
+        # down where it actually started.
+        shift = start - self.env.data.body(self.PROTECTED).xpos
+        grasp = grasp + [shift[0], shift[1], 0.]
+        yield from self.line(grasp + [0., 0., .015], self.closure, .3, yaw)
+        yield from self.line(grasp, self.closure, .5, yaw)
+        yield self.move(grasp, self.preclose, .4, yaw)
+        yield from self.line(grasp - .09 * np.array([np.cos(yaw), np.sin(yaw), 0.]), self.preclose, .6, yaw)
+        yield from self.sort(self.item, self.bin)
+        yield {"done": True}

@@ -36,7 +36,13 @@ try {
     # Only source paths are shipped (caches and venvs may be unreadable inside a sandbox).
     $include = @('rrl', 'tests', 'tasks', 'docs', 'tools', 'assets', 'scenes', 'README.md', 'SPEC.md',
                  'pyproject.toml', 'requirements.txt', 'REVISION') | Where-Object { Test-Path $_ }
-    & "$env:SystemRoot\System32\tar.exe" -czf $archive --exclude '*__pycache__*' --exclude '*.pytest_cache*' @include
+    # Several agents share this checkout: a directory created and removed while tar walks the tree
+    # fails the pack ("Couldn't visit directory"). Retry a few times before giving up.
+    foreach ($try in 1..4) {
+        & "$env:SystemRoot\System32\tar.exe" -czf $archive --exclude '*__pycache__*' --exclude '*.pytest_cache*' @include 2>$null
+        if (-not $LASTEXITCODE) { break }
+        Start-Sleep -Milliseconds (500 * $try)
+    }
     if ($LASTEXITCODE) { throw "tar failed ($LASTEXITCODE)" }
 } finally {
     # The stamp belongs to the synced copy only; left behind, local runs would record a stale revision.

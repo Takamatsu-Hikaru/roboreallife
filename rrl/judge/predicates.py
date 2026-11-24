@@ -206,6 +206,17 @@ def near_start(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"] for obj, pos in origin.items())
 
 
+def never_held(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """None of the listed objects has been held (both jaws of one hand) at any time so far. Latched
+    false: lifting a protected item and putting it back within the displacement tolerance must not
+    count as leaving it alone (judge 2.5.0, Codex review C5-2)."""
+    objects = [task.target if name == "$target" else name for name in p["objects"]]
+    ok = True
+    for frame in trace.frames:
+        ok &= not any(obj in frame["holding"] for obj in objects)
+        yield ok
+
+
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Every object except the listed ones (the work items of a multi-item task) stays put."""
     movable = {task.target if name == "$target" else name for name in p["movable"]}
@@ -242,4 +253,5 @@ PREDICATES = {
     "was_set_down": (was_set_down, ("object", "region", "max_gap")),
     "lifted_by_hands": (lifted_by_hands, ("object", "hands", "min_lift")),
     "near_start": (near_start, ("objects", "max_displacement")),
+    "never_held": (never_held, ("objects",)),
 }

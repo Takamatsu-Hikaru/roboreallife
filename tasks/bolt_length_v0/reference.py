@@ -9,3 +9,8 @@ class Reference(_L1):
     name = "reference"
     item = "bolt_m20x60"
     bin = "bin_m20x60"
+
+    def carry_height(self):
+        # 3 cm higher than L1: the short bolt slides up to 2.3 cm down in the grip on the way and in a3
+        # scraped the walls of both M20 bins (tray_02/04, 0.9 mm deep; Codex review C5-4).
+        return super().carry_height() + .03

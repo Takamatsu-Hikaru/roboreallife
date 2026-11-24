@@ -5,10 +5,13 @@
     <material name="takeout_bag_kraft" rgba="1 1 1 1" roughness="0.85" metallic="0.0">
       <layer role="rgb" texture="takeout_bag_kraft_rgb" />
     </material>
-    <material name="takeout_bag_rope" rgba="0.62 0.44 0.25 1" roughness="0.9" metallic="0.0" />
     <texture name="takeout_bag_sticker_rgb" type="2d" file="sticker.png" />
     <material name="takeout_bag_sticker" rgba="1 1 1 1" roughness="0.5" metallic="0.0">
       <layer role="rgb" texture="takeout_bag_sticker_rgb" />
+    </material>
+    <texture name="takeout_bag_rope_rgb" type="2d" file="handle.png" />
+    <material name="takeout_bag_rope" rgba="1 1 1 1" roughness="0.9" metallic="0.0">
+      <layer role="rgb" texture="takeout_bag_rope_rgb" />
     </material>
     <mesh name="takeout_bag_kraft" file="kraft.obj" />
     <mesh name="takeout_bag_sticker" file="sticker.obj" />

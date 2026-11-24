@@ -11,9 +11,9 @@ case_card:
     publisher: 优必选官网工业解决方案页（页面无日期，记访问日期）
   evidence_level: pilot
   real_action: 官方原文为 autonomous bolt sleeve removal, bolt sorting and placement on conveyors；还写了把满盘转到料架、取回空盘，与工人协同。该客户案例没有公开数字。
-  work_unit: 从 M16 盒里挑出混进去的那颗 M20 螺栓，放进贴有同一规格标签的分拣盒，螺栓落在盒底、已松手且放稳 0.5 秒；M16 盒里的其他螺栓保持原位。
+  work_unit: 从 M16 盒里挑出混进去的那颗 M20 螺栓，放进贴有同一规格标签的分拣盒，螺栓落在盒底、已松手且放稳 0.5 秒；M16 盒里的其他螺栓保持原位，盒里的 M16 螺栓不得被夹起（夹起再放回也不行）。
   our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，单颗分拣，不做拆套和上传送带。螺栓按 ISO 4014 六角头螺栓 M16×60、M20×80、M24×90 的公称尺寸建模，三种规格用不同表面处理（镀锌、发黑、热镀锌）。证据等级按厂商方案页、无独立报道定为试点。 放稳按线速度低于 0.01 米/秒计；夹持中至少抬高 0.01 米；其他螺栓相对初态的中心位移须小于
-    0.02 米。 本题台上没有零件托盘；分拣盒从左到右为 M24、M20、M16，M16 盒换成 45 毫米高的浅口盒（手能从前方伸进去），盒里立着三颗 M16，混进的 M20 立在前排左侧或右侧。M16 螺栓相对初态的中心位移须小于 0.02 米。
+    0.02 米。 螺栓允许在盒口上方松手落入，不限松手高度（工人分拣也是在盒口上方丢入）。 本题台上没有零件托盘；分拣盒从左到右为 M24、M20、M16，M16 盒换成 45 毫米高的浅口盒（手能从前方伸进去），盒里立着三颗 M16，混进的 M20 立在前排左侧或右侧。M16 螺栓相对初态的中心位移须小于 0.02 米。
 instruction: M16 分拣盒里混进了一颗 M20 螺栓。请把它挑出来，放进贴着 M20 标签的分拣盒；M16 盒里的其他螺栓不要动。
 scene:
   config: scenes/bolt_sort_v0/misplaced/layout.yaml
@@ -78,12 +78,17 @@ conditions:
 - name: m16_kept
   kind: near_start
   params:
-    objects:
+    objects: &id001
     - bolt_m16_a
     - bolt_m16_b
     - bolt_m16_c
     max_displacement: 0.02
   basis: M16 盒里的其他螺栓保持原位
+- name: m16_untouched
+  kind: never_held
+  params:
+    objects: *id001
+  basis: 盒里的 M16 螺栓不得被夹起
 - name: undisturbed
   kind: undisturbed_except
   params:
@@ -115,6 +120,7 @@ success:
   - settled
   - carried
   - m16_kept
+  - m16_untouched
   - undisturbed
   hold_s: 0.5
 control_modes:
@@ -137,6 +143,7 @@ wrong_solutions:
   - supported
   - carried
   - m16_kept
+  - m16_untouched
   - undisturbed
 - path: solutions.yaml#wrong_bin
   expected_failures:

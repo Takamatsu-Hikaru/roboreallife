@@ -9,8 +9,9 @@ from .reference import Reference
 
 
 class DeclareInFlight(Reference):
-    """Open the hand over the bin and declare at once, while the bolt is still falling: only the 0.5 s
-    confirmation window can catch it."""
+    """Command the hand open over the bin and declare done in the very next decision, 40 ms later: the
+    jaws let go only after the declaration (48-128 ms after the command, Codex C5-5) and the bolt has
+    not landed yet. Only the 0.5 s confirmation window can catch it."""
     name = "declare_in_flight"
 
     def release(self, down):

@@ -1,7 +1,7 @@
 {
   "asset": "snack_plain",
   "version": "1.0.0",
-  "metadata_sha256": "6af69f33309f9590610cb44495a3d02ad85f60dc8b8a2cc2ba0f32e83a606a16",
+  "metadata_sha256": "d515c5f761a2f26279642165f8e3d626eb59e2b06733ffee07acbf507811de78",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -16,21 +16,21 @@
   },
   "dimensions_m": {
     "visual": [
-      0.10000000149011638,
-      0.1199999973177913,
-      0.05499999970197692
+      0.054999999701976776,
+      0.10000000149011612,
+      0.12019999697804451
     ],
     "collision": [
+      0.055,
       0.1,
-      0.12,
-      0.055
+      0.12
     ]
   },
   "mass_kg": 0.16,
   "drop_height_m": 0.1,
   "settled_window_s": 0.25,
-  "max_linear_m_s": 2.497419818814456e-10,
-  "max_angular_rad_s": 1.2902139836026495e-08,
-  "max_penetration_m": 7.240219001031917e-05,
-  "vertical_jitter_m": 0.0
+  "max_linear_m_s": 2.1394772726086897e-10,
+  "max_angular_rad_s": 3.7933203278767195e-09,
+  "max_penetration_m": 7.24021757659496e-05,
+  "vertical_jitter_m": 2.0192181260370035e-15
 }

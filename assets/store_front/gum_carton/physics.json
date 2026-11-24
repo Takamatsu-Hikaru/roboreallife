@@ -10,26 +10,26 @@
     "expected_event": "slide",
     "expected_deg": 30.96,
     "event": "slide",
-    "at_deg": 31.7,
-    "tip_deg_theory": 75.56,
+    "at_deg": 31.64,
+    "tip_deg_theory": 82.17,
     "slide_deg_theory": 30.96,
     "mu": 0.6,
-    "com_height_m": 0.0258,
-    "downhill_edge_m": 0.1,
+    "com_height_m": 0.0083,
+    "downhill_edge_m": 0.06,
     "passed": true
   },
   "push": {
-    "threshold_height_m": 0.1667,
+    "threshold_height_m": 0.1,
     "mu": 0.6,
-    "far_edge_m": 0.1,
+    "far_edge_m": 0.06,
     "trials": [
       {
-        "push_height_m": 0.0667,
+        "push_height_m": 0.015,
         "expected": "slide",
         "event": "slide"
       },
       {
-        "push_height_m": 0.09,
+        "push_height_m": 0.027,
         "expected": "tip",
         "event": "n/a (object too short to tip by pushing)"
       }

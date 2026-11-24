@@ -66,6 +66,29 @@ def stray_layout(state_index, cx, cy):
             for k, (x, y) in nominal.items()}
 
 
+# Length variant: which slot (0..2 = y -0.49, -0.59, -0.69) holds (M20x60, M20x80, M16) in each state.
+# All six orders once, then four repeats picked so that knowing where the (silver) M16 stands says
+# nothing about where the M20x60 is: with the M16 in slot 2 or 1 the M20x60 is in either other slot
+# twice, with the M16 in slot 0 once each. A position-only rule (where is the M16, then pick a slot)
+# gets at most 5 of 10; a fixed slot at most 4 of 10. The order of the states is shuffled once (seeded)
+# and the yaw and few-millimetre shifts come from a per-state seed, independent of the order.
+# (Random slot draws gave 4 of 6 orders and let a slot rule pick 8 of 10; Codex review C5-1.)
+LENGTH_ORDERS = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0),
+                 (0, 1, 2), (1, 0, 2), (0, 2, 1), (2, 0, 1)]
+
+
+def length_layout():
+    """{state: {instance: (x, y, yaw deg)}} for the length variant."""
+    names = [name for name, _ in VARIANTS["length"]["tray"]]
+    orders = [LENGTH_ORDERS[i] for i in np.random.default_rng(2025).permutation(len(LENGTH_ORDERS))]
+    layout = {}
+    for i, (state, order) in enumerate(zip(TRAY_STATES, orders)):
+        rng = np.random.default_rng(3000 + i)
+        layout[state] = {name: (SLOT_X + rng.uniform(-.003, .003), SLOTS_Y[slot] + rng.uniform(-.003, .003),
+                                rng.uniform(-15, 15)) for name, slot in zip(names, order)}
+    return layout
+
+
 # Right arm raised and drawn in (solved by tools/arm_pose.py) so the head camera sees the bench.
 TUCKED_RIGHT = {"right_arm_joint1": .3935, "right_arm_joint2": -1.4879, "right_arm_joint3": .1439, "right_arm_joint4": 2.4436,
                 "right_arm_joint5": 2.6955, "right_arm_joint6": -.5051, "right_arm_joint7": -.2}
@@ -113,6 +136,15 @@ def build(variant="base"):
                                        float(np.cos(half)), 0., 0., float(np.sin(half))]
         for name, pose in states[BIN_STATES[0]].items():
             place(STRAY_ASSETS[name], name, tuple(pose[:3]), dynamic=True)
+    if variant == "length":
+        assets_of = dict(spec["tray"])
+        for state, poses in length_layout().items():
+            states[state] = {}
+            for name, (x, y, yaw) in poses.items():
+                z = floor + lib.meta(assets_of[name])["dimensions_m"][2] / 2 + .0005
+                half = np.radians(yaw) / 2
+                states[state][name] = [round(float(x), 5), round(float(y), 5), round(float(z), 5),
+                                       float(np.cos(half)), 0., 0., float(np.sin(half))]
     workshop.fit_out(world, assets, prefix)
     workshop.illumination(world)
     workshop.review_cameras(world)
@@ -144,6 +176,8 @@ def build(variant="base"):
     else:
         layout = {"objects": [name for name, _ in spec["tray"]], "slots": [[slot_x, y, floor] for y in SLOTS_Y],
                   "yaw_deg": 30}
+        if states:
+            layout["states"] = states      # explicit poses override the random slot draw
     sort = {"arm": "right", "bins_y_m": {k: y for k, (_, y) in spec["bins"].items()}, "bin_x_m": BIN_X,
             "bin_rim_z_m": round(top + .10, 4),
             "tray_rim_z_m": round(top + lib.meta("part_tray")["dimensions_m"][2], 4), "aisle_x_m": .50}

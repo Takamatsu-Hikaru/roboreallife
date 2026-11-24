@@ -1,7 +1,7 @@
 {
   "asset": "gum_mint",
   "version": "1.0.0",
-  "metadata_sha256": "14658635c5479b218c791ed625acbd3d9b72fc784a7d7296b09ca481cbeeed94",
+  "metadata_sha256": "968fefcb0598140969ffc6230582f285007bbfb2f30b87503e59a1184d892067",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       0.04800000041723264,
       0.04800000041723264,
-      0.09199999831616881
+      0.09219999797642231
     ],
     "collision": [
       0.048,

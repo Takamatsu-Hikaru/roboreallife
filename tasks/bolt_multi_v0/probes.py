@@ -7,7 +7,8 @@ from .reference import Reference
 
 
 class DeclareInFlight(l1.DeclareInFlight, Reference):
-    """Open the hand over the M16 bin and declare at once, while the last bolt is still falling."""
+    """Command the hand open over the M16 bin and declare in the next decision, before the jaws have let
+    go of the last bolt."""
     name = "declare_in_flight"
 
     def release(self, down):

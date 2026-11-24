@@ -1,7 +1,7 @@
 {
   "asset": "gum_carton",
   "version": "1.0.0",
-  "metadata_sha256": "76430b1cbe3603f658de9c0699cc36587fd6aff82c70a84348bcbf14a23d976c",
+  "metadata_sha256": "ad51ca4b29dcd6b97a8da1ee8824268fe3dbb283f63f147b0c584e0735a23455",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -16,21 +16,21 @@
   },
   "dimensions_m": {
     "visual": [
-      0.20000000298023277,
-      0.2599999904632575,
-      0.1000000014901164
+      0.1199999973177913,
+      0.2399999946355826,
+      0.02999999839812525
     ],
     "collision": [
-      0.2,
-      0.26,
-      0.1
+      0.12000000000000001,
+      0.24,
+      0.03
     ]
   },
-  "mass_kg": 0.17999999999999997,
+  "mass_kg": 0.09999999999999999,
   "drop_height_m": 0.1,
   "settled_window_s": 0.25,
-  "max_linear_m_s": 7.601240763314535e-11,
-  "max_angular_rad_s": 4.655088608661087e-09,
-  "max_penetration_m": 1.4569932585211613e-05,
-  "vertical_jitter_m": 4.013456234019941e-14
+  "max_linear_m_s": 2.8114786479033266e-11,
+  "max_angular_rad_s": 5.360075189482251e-09,
+  "max_penetration_m": 1.4569934068969174e-05,
+  "vertical_jitter_m": 8.085546121527898e-15
 }

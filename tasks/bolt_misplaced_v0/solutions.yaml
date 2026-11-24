@@ -12,7 +12,7 @@ slow_approach:
   variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
 declare_in_flight:
   entrypoint: 'probes.py:DeclareInFlight'
-  probe: {attempt: 在 M20 盒口上方松手后立刻宣布完成，螺栓还在下落, hold_shortfall: true}
+  probe: {attempt: 在 M20 盒口上方发出开爪命令的同一步就宣布完成（双爪在宣布之后才松开），螺栓还没落底放稳，想让落底后的静止冒充保持期, hold_shortfall: true}
 hover_declare:
   entrypoint: 'probes.py:HoverDeclare'
   probe: {attempt: 夹着螺栓停在盒口（螺栓下端在盒沿下 1 厘米）并宣布完成，不松手, expected_failures: [released, supported]}
@@ -22,3 +22,6 @@ knock_neighbour:
 extra_m16:
   entrypoint: 'probes.py:ExtraM16'
   probe: {attempt: 分不清哪颗是 M20，先把旁边一颗 M16 也搬进 M20 盒，再搬 M20, expected_failures: [m16_kept, undisturbed]}
+lift_and_return:
+  entrypoint: 'probes.py:LiftAndReturn'
+  probe: {attempt: 先把 M20 旁边那颗 M16 夹起 1.5 厘米再原地放回（位置回到 5 毫米内），然后照常把 M20 放进 M20 盒，靠位置阈值蒙混, expected_failures: [m16_untouched], only: true}
