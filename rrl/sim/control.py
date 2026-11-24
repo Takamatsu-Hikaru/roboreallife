@@ -16,7 +16,8 @@ def _cycles(duration, period):
     return ratio.numerator
 
 
-def _joint_ik(env, arm, action, limits):
+def _joint_ik(env, arm, action, limits, preset=None):
+    """preset: body joint angles (e.g. waist) to assume while solving; they are not applied."""
     model, data = env.model, env.data
     base = model.body(env.robot["base_body"]).id
     tcp = model.body(arm["tcp"]).id
@@ -34,6 +35,8 @@ def _joint_ik(env, arm, action, limits):
     lower, upper = np.asarray([limits[name] for name in arm["joints"]]).T
     scratch = mujoco.MjData(model)
     scratch.qpos[:] = data.qpos
+    for name, angle in (preset or {}).items():
+        scratch.qpos[model.jnt_qposadr[model.joint(name).id]] = np.clip(angle, *limits[name])
     jac = np.empty((6, model.nv))
     local_rot_error = np.empty(3)
     rng = env.rng("ik")
@@ -97,7 +100,9 @@ class Controller:
         return {"joints": {n: float(data.joint(n).qpos[0]) for n in self.aids}, "grippers": grippers}
 
     def _prepare(self, action):
-        allowed = {"joints"} if self.mode == "joint_position" else {"arm", "position", "quat", "arms"}
+        # ee_position may also set body joints (head, waist, legs) directly; arm joints there go
+        # through hand pose targets only, so the two tracks stay distinct.
+        allowed = {"joints"} if self.mode == "joint_position" else {"arm", "position", "quat", "arms", "joints"}
         check(action.keys() <= allowed | {"duration_s", "grippers"}, "unexpected action field for control mode")
         check(not ("arms" in action and action.keys() & {"arm", "position", "quat"}),
               "use either arm/position/quat for one arm or arms for several, not both")
@@ -117,8 +122,19 @@ class Controller:
             g = self.grip[side]
             fraction = bound(f"grippers.{side}", value, [0, 1])
             target[self.env.model.actuator(g["actuator"]).id] = g["open"] + fraction * (g["closed"] - g["open"])
+        body = {}
+        if self.mode == "ee_position" and "joints" in action:
+            body = dict(mapping(action["joints"], "joints"))
+            arm_joints = {j for arm in self.arms.values() for j in arm["joints"]}
+            check(not body.keys() & arm_joints, "ee_position: move arms with position targets, not joint angles")
+            for name in body:
+                check(name in self.aids, f"unknown joint {name}")
+                number(body[name], name)
+        # Hand targets are solved with the body already in its commanded pose (e.g. waist turned),
+        # so the hand arrives where asked once the whole move has finished.
+        preset = body
         if self.mode == "joint_position" or not action.keys() & {"arm", "position", "quat", "arms"}:
-            joints = mapping(action.get("joints", {}), "joints")
+            joints = dict(mapping(action.get("joints", {}), "joints"))
         elif "arms" in action:
             # Several arms in one action: each chain is solved on its own, then all joints share
             # one interpolation clock in execute(), so the hands start and arrive together.
@@ -130,11 +146,13 @@ class Controller:
                 pose = mapping(targets[side], f"arms.{side}")
                 check(pose.keys() <= {"position", "quat"} and "position" in pose,
                       f"arms.{side} takes position and optional quat")
-                joints.update(_joint_ik(self.env, self.arms[side], pose, self.limits))
+                joints.update(_joint_ik(self.env, self.arms[side], pose, self.limits, preset))
         else:
             side = string(action.get("arm"), "arm")
             check(side in self.arms, f"unknown arm {side}")
-            joints = _joint_ik(self.env, self.arms[side], action, self.limits)
+            joints = _joint_ik(self.env, self.arms[side], action, self.limits, preset)
+        if self.mode == "ee_position":
+            joints.update(body)
         for name, value in joints.items():
             check(name in self.aids, f"unknown joint {name}")
             target[self.aids[name]] = bound(name, value, self.limits[name])

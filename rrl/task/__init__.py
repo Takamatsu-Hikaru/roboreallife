@@ -72,8 +72,40 @@ class Task:
     shapes: dict[str, str] = field(default_factory=dict)
     # Difficulty ladder (D19): L1 single step, L2 variation, L3 dynamic or long-horizon, L4 exceptions.
     level: str = "L1"
+    # Per initial state: values for "$name" placeholders in condition params, and optionally the
+    # target ("$target"). Lets one task vary what is asked, e.g. which lane is empty.
+    bindings: dict[str, dict] = field(default_factory=dict)
+
+    def for_state(self, init_state: str) -> "Task":
+        """The task as scored for one initial state: placeholders replaced by its bindings."""
+        bind = self.bindings.get(init_state)
+        if not bind:
+            return self
+        copy = deepcopy(self)
+        copy.target = bind.get("target", copy.target)
+        for condition in copy.conditions.values():
+            for key, value in condition.params.items():
+                if isinstance(value, str) and value.startswith("$") and value != "$target":
+                    condition.params[key] = bind[value[1:]]
+        copy.bindings = {}
+        copy.validate_scoring()
+        return copy
 
     def validate_scoring(self) -> None:
+        for state, bind in self.bindings.items():
+            check(state in self.init_states, f"bindings: unknown init state {state}")
+            check("target" not in bind or bind["target"] in self.half_extents, f"bindings.{state}: unknown target")
+        placeholders = {v[1:] for c in self.conditions.values() for v in c.params.values()
+                        if isinstance(v, str) and v.startswith("$") and v != "$target"}
+        for name in placeholders:
+            check(all(name in self.bindings.get(s, {}) for s in self.init_states),
+                  f"${name}: every init state must bind it")
+            for state in self.init_states:
+                value = self.bindings[state][name]
+                check(value in self.regions or value in self.half_extents, f"bindings.{state}.{name}: unknown region or object")
+        self._validate_concrete(placeholders)
+
+    def _validate_concrete(self, placeholders) -> None:
         check(self.target in self.half_extents, "target: unknown object")
         check(number(self.hold_s, "hold_s") >= 0, "hold_s must be nonnegative")
         integer(self.budget.get("max_decisions"), "max_decisions")
@@ -85,6 +117,8 @@ class Task:
             check(set(params) == set(PREDICATES[kind][1]), f"{name}: invalid params for {kind}")
             for key, value in params.items():
                 label = f"{name}.params.{key}"
+                if isinstance(value, str) and value[1:] in placeholders:
+                    continue  # checked per init state above
                 if key == "object":
                     string(value, label)
                     check(value == "$target" or value in self.half_extents, f"{label}: unknown object")
@@ -125,15 +159,17 @@ def _rows(value: object, label: str) -> list[dict]:
     return [mapping(item, label) for item in value]
 
 
-def _init_states(value: object) -> dict[str, str | None]:
+def _init_states(value: object) -> tuple[dict[str, str | None], dict[str, dict]]:
     check(isinstance(value, list) and value, "init_states: expected a nonempty list")
-    states = {}
+    states, bindings = {}, {}
     for entry in value:
         row = {"id": entry} if isinstance(entry, str) else mapping(entry, "init_states")
         name = string(row.get("id"), "init_states.id")
         check(name not in states, "init_states: expected distinct ids")
         states[name] = string(row["hash"], "init_states.hash") if "hash" in row else None
-    return states
+        if "bind" in row:
+            bindings[name] = {string(k, "bind key"): string(v, f"bind.{k}") for k, v in mapping(row["bind"], "bind").items()}
+    return states, bindings
 
 
 def _solution(directory: Path, path: object, draft: bool) -> str:
@@ -211,11 +247,12 @@ def load_task(directory: str | Path, *, verify_basis=True) -> Task:
         _solution(directory, row.get("path"), draft)
         names = _names(row.get("expected_failures"), "expected_failures")
         check(set(names) <= set(required), "expected_failures: unknown or optional condition")
+    states, bindings = _init_states(data.get("init_states"))
     task = Task(task_id, version, draft, card, string(scene.get("ref"), "scene.ref"), regions,
-                _init_states(data.get("init_states")), instruction, sizes,
+                states, instruction, sizes,
                 string(data.get("target"), "target"), conditions, required, stages, success.get("hold_s"),
                 modes, mapping(data.get("budget"), "budget"), reference, wrong, scene, shapes,
-                string(data.get("level", "L1"), "level"))
+                string(data.get("level", "L1"), "level"), bindings)
     check(task.level in ("L1", "L2", "L3", "L4"), "level must be one of L1, L2, L3, L4")
     task.validate_scoring()
     return task

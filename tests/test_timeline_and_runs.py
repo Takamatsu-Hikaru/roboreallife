@@ -48,6 +48,38 @@ def test_level_defaults_to_l1_and_is_validated(task, tmp_path):
         load_task(package, verify_basis=False)
 
 
+def _bound_package(tmp_path, binds):
+    package = tmp_path / "bound"
+    shutil.copytree(TASK_DIR, package)
+    data = task_data()
+    data["scene"]["regions"]["decoy"] = {"min": [5, 5, 0], "max": [6, 6, 1]}
+    for row in data["conditions"]:
+        if row["name"] == "inside_region":
+            row["params"]["region"] = "$goal"
+    data["init_states"] = [{**row, "bind": binds[row["id"]]} for row in data["init_states"]]
+    (package / "task.yaml").write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    return load_task(package, verify_basis=False)
+
+
+def test_bindings_change_the_goal_per_init_state(tmp_path):
+    task = _bound_package(tmp_path, {"shelf_a": {"goal": "basket_inner"},
+                                     "shelf_b": {"goal": "decoy", "target": "box_b"}})
+    path = tmp_path / "episode.jsonl"
+    write_trace(path, records(init_state="shelf_a"))
+    assert judge(task, read_trace(path))["success"]
+    write_trace(path, records(init_state="shelf_b"))
+    verdict = judge(task, read_trace(path))
+    assert not verdict["success"] and verdict["target"] == "box_b"
+    assert timeline(task, read_trace(path))["conditions"]["inside_region"] == []
+
+
+def test_bindings_must_cover_every_state_and_name_known_regions(tmp_path):
+    with pytest.raises(ValueError, match=r"\$goal"):
+        _bound_package(tmp_path, {"shelf_a": {"goal": "basket_inner"}, "shelf_b": {}})
+    with pytest.raises(ValueError, match="unknown region"):
+        _bound_package(tmp_path / "x", {"shelf_a": {"goal": "basket_inner"}, "shelf_b": {"goal": "nowhere"}})
+
+
 def test_batch_record_writes_manifest_and_appends_index(tmp_path):
     out = tmp_path / "runs" / "demo_run"
     out.mkdir(parents=True)

@@ -11,7 +11,9 @@ from .termination import stopping_rule
 if TYPE_CHECKING:
     from rrl.task import Task
 
-JUDGE_VERSION = "2.1.0"  # 2.1: grasp gaps < 0.1 s debounced; cylinder envelopes; upright predicate
+# 2.1: grasp gaps < 0.1 s debounced; cylinder envelopes; upright predicate
+# 2.2: per-init-state bindings ($target, $<region>); tasks without bindings score exactly as in 2.1
+JUDGE_VERSION = "2.2.0"
 
 
 def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:
@@ -20,6 +22,7 @@ def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:
     check(h["init_state"] in task.init_states, "undeclared init_state")
     check(h["control_mode"] in task.control_modes, "control mode unavailable for task")
     recorded_hold = task.hold_s
+    task = task.for_state(h["init_state"])
     if overrides:
         task = task.overridden(overrides)
     expected_hash = task.init_states[h["init_state"]]

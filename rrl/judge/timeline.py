@@ -16,6 +16,7 @@ from .predicates import PREDICATES
 
 
 def timeline(task, trace):
+    task = task.for_state(trace.header["init_state"])
     streams = {}
     for name, condition in task.conditions.items():
         params = dict(condition.params)

@@ -10,6 +10,7 @@ from .predicates import PREDICATES
 
 class LiveJudge:
     def __init__(self, task, trace):
+        task = task.for_state(trace.header["init_state"])
         self.task, self.trace = task, trace
         self.conditions = {}
         self.streams = {}

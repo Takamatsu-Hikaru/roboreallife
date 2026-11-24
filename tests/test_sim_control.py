@@ -160,6 +160,40 @@ def test_two_arm_action_is_atomic_and_unambiguous(env):
     np.testing.assert_array_equal(u0, env.data.ctrl)
 
 
+def test_ee_action_can_turn_the_waist_and_still_reach_the_hand_target(env):
+    """The hand target is solved for the commanded waist angle, so it is met after the turn."""
+    ctrl = Controller(env, "ee_position")
+    model, data = env.model, env.data
+    tcp = model.body(env.robot["arms"]["right"]["tcp"]).id
+    # A reachable goal for the turned body: forward kinematics with the waist at -0.6 rad.
+    example = mujoco.MjData(model)
+    example.qpos[:] = data.qpos
+    example.joint("leg_joint4").qpos[0] = -0.6
+    mujoco.mj_kinematics(model, example)
+    goal = example.xpos[tcp] + [0., 0., 0.02]
+    result = ctrl.execute({"joints": {"leg_joint4": -0.6, "head_joint1": -0.3}, "arm": "right",
+                           "position": _base_frame(env, goal), "duration_s": 2.})
+    assert result["ok"], result
+    lag = abs(ctrl.proprioception()["joints"]["leg_joint4"] + 0.6)
+    # The waist servo (kv/kp = 0.1 s) trails a moving setpoint by speed x 0.1 s, like a real
+    # servo; it settles once the setpoint stops.
+    assert ctrl.execute({"duration_s": .4})["ok"]
+    q = ctrl.proprioception()["joints"]
+    print(f"lag at end of move {lag:.3f} rad;", end=" ")
+    print(f"waist {q['leg_joint4']:.3f}, head {q['head_joint1']:.3f}, TCP error {np.linalg.norm(data.xpos[tcp] - goal) * 1000:.2f} mm")
+    assert abs(q["leg_joint4"] + 0.6) < 0.02 and abs(q["head_joint1"] + 0.3) < 0.02
+    assert np.linalg.norm(data.xpos[tcp] - goal) < 0.006
+
+
+def test_ee_action_rejects_arm_joint_angles(env):
+    ctrl = Controller(env, "ee_position")
+    q0 = env.data.qpos.copy()
+    result = ctrl.execute({"joints": {"right_arm_joint1": 0.1}, "duration_s": .2})
+    assert not result["ok"] and "position targets" in result["error"]
+    np.testing.assert_array_equal(q0, env.data.qpos)
+    assert ctrl.execute({"joints": {"head_joint2": 0.2}, "duration_s": .4})["ok"]
+
+
 def test_ee_gripper_only_action_keeps_the_arms(env):
     ctrl = Controller(env, "ee_position")
     q0 = ctrl.proprioception()["joints"]
