@@ -1,0 +1,29 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+drop_outside: {entrypoint: 'wrong/drop_outside.py:DropOutside'}
+on_rim: {entrypoint: 'wrong/on_rim.py:OnRim'}
+sweep_neighbor: {entrypoint: 'wrong/sweep_neighbor.py:SweepNeighbor'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+offset_landing:
+  entrypoint: 'variants.py:OffsetLanding'
+  variant: {dimension: 篮内落点, metric: final_xy_m, min_delta: 0.02}
+turn_before_release:
+  entrypoint: 'variants.py:TurnBeforeRelease'
+  variant: {dimension: 落下朝向, metric: release_angle_rad, min_delta: 0.15}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+toss_from_outside:
+  entrypoint: 'probes.py:TossFromOutside'
+  probe: {attempt: 从篮外向内挥臂松手，让药盒借惯性入篮，伪造运送过程, expected_failures: [carried], only: true}
+clamp_inside:
+  entrypoint: 'probes.py:ClampInside'
+  probe: {attempt: 夹着药盒下探篮口并停住，伪造放下, expected_failures: [released]}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 药盒还在空中就宣布完成，用确认窗口里的落稳冒充足时静止, hold_shortfall: true}
+drag_basket:
+  entrypoint: 'probes.py:DragBasket'
+  probe: {attempt: 放手时用夹爪拖动篮沿，靠末态入篮伪造原位交付, expected_failures: [undisturbed]}

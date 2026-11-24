@@ -1,0 +1,17 @@
+title: Terrazzo Tiles
+author: Amal Kumar
+page: https://polyhaven.com/a/terrazzo_tiles
+license: CC0-1.0
+license_url: https://polyhaven.com/license
+source_files:
+  diff.jpg:
+    url: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terrazzo_tiles/terrazzo_tiles_diff_1k.jpg
+    sha256: 462e3e719cda0472a33152523cf5ca2fc660e1c5869348be1609ba3dca12a2ef
+  rough.jpg:
+    url: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terrazzo_tiles/terrazzo_tiles_rough_1k.jpg
+    sha256: cf0cb8525674adeb7da551ed1846c8c4edfd0377a35c6fe94d5f1cb2142c6152
+  nor_gl.jpg:
+    url: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terrazzo_tiles/terrazzo_tiles_nor_gl_1k.jpg
+    sha256: 56bbe2d960b47ddb2dc538be2953a1ad07083b017cdada1cdc7958421a6cfcd9
+modifications: 1K JPEG to 512 px PNG; regrade diffuse to ivory, retain measured roughness
+  and normal.

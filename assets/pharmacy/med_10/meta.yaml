@@ -1,0 +1,27 @@
+id: med_10
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.034
+- 0.109
+- 0.073
+mass_kg: 0.047
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 绛杉序
+product: 白棠片
+pack: 0.5g×24片
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 553831baff3dcc2d013d77f46b3791774ef5641f261d2a7785055960c66c9e98
+  print.obj: 99f3380c12cb5db688e8ddf0fec0926015ff1bc428aea634994ded0be56cb1d2
+  print.png: c475769f29408e2492cc45024cab160c74ffe7821ff6419408d5cf917ac9fe64

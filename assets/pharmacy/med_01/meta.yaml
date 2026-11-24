@@ -1,0 +1,27 @@
+id: med_01
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.036
+- 0.116
+- 0.075
+mass_kg: 0.052
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 暄栖笺
+product: 星苓胶囊
+pack: 0.25g×24粒
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 6c19ae382c584674ea964ab36b6aa1d7a3d1d717c13a1d624691989412a1d457
+  print.obj: a84b0de8e79b421a926ec1f3d01c51216d476478412bf719537ff42476929786
+  print.png: 0ba135418663924c16a8ca065d61b29bebe931d490571223bfa7aaac4a612538

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="workbench">
+  <asset>
+    <material name="workbench_frame" rgba="0.2 0.36 0.62 1" roughness="0.45" metallic="0.5" />
+    <material name="workbench_top" rgba="0.62 0.58 0.52 1" roughness="0.8" metallic="0.0" />
+    <mesh name="workbench_frame" file="frame.obj" />
+    <mesh name="workbench_top" file="top.obj" />
+  </asset>
+  <worldbody>
+    <body name="workbench">
+      <geom name="view_frame" type="mesh" mesh="workbench_frame" material="workbench_frame" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_top" type="mesh" mesh="workbench_top" material="workbench_top" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="leg_00" type="box" pos="-0.27 -0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_01" type="box" pos="-0.27 0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_10" type="box" pos="0.27 -0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_11" type="box" pos="0.27 0.42 0.365" size="0.025 0.025 0.365" mass="2.769231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf" type="box" pos="0 0 0.15" size="0.275 0.425 0.01" mass="9.230769" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="top" type="box" pos="0 0 0.745" size="0.3 0.45 0.015" mass="27.69231" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

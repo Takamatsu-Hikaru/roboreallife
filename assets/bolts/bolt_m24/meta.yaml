@@ -1,0 +1,22 @@
+id: bolt_m24
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.041569
+- 0.036
+- 0.105
+mass_kg: 0.4294
+measurement_basis: ISO 4014 六角头螺栓 M24×90 公称尺寸，质量按钢密度 7850 kg/m³ 计算（螺纹段按 93% 实心）。
+friction:
+- 0.45
+- 0.02
+- 0.0001
+friction_basis: 钢-钢设计接触参数，接触维度 4（含扭转摩擦），未经实测标定。
+origin: geometric centre; head down, shank up (+Z)
+thread: M24
+finish: 热镀锌
+grasp_z_from_bottom_m: 0.0645
+sha256:
+  model.xml: 22ab1cd80a8c07593986195e838d5be257b0d2e0aa8781c5f90a303f51038fb0
+  steel.obj: 7e39af5737cb0a6d67a4ad04b61f1e83d116d431130487df336dc3488a1577bd

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="cooler_rack">
+  <asset>
+    <material name="cooler_rack_chrome" rgba="0.8 0.82 0.84 1" roughness="0.22" metallic="0.85" />
+    <material name="cooler_rack_post" rgba="0.7 0.72 0.74 1" roughness="0.3" metallic="0.7" />
+    <material name="cooler_rack_guide" rgba="0.12 0.13 0.14 1" roughness="0.55" metallic="0.0" />
+    <material name="cooler_rack_stop" rgba="0.85 0.86 0.88 1" roughness="0.4" metallic="0.2" />
+    <mesh name="cooler_rack_post" file="post.obj" />
+    <mesh name="cooler_rack_chrome" file="chrome.obj" />
+    <mesh name="cooler_rack_guide" file="guide.obj" />
+    <mesh name="cooler_rack_stop" file="stop.obj" />
+  </asset>
+  <worldbody>
+    <body name="cooler_rack">
+      <geom name="view_post" type="mesh" mesh="cooler_rack_post" material="cooler_rack_post" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_chrome" type="mesh" mesh="cooler_rack_chrome" material="cooler_rack_chrome" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_guide" type="mesh" mesh="cooler_rack_guide" material="cooler_rack_guide" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_stop" type="mesh" mesh="cooler_rack_stop" material="cooler_rack_stop" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="post_0" type="box" pos="0.26 -0.305 0.85" size="0.26 0.015 0.85" mass="2.992126" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="post_1" type="box" pos="0.26 0.305 0.85" size="0.26 0.015 0.85" mass="2.992126" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_0" type="box" pos="0.26 0 0.294" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_0" type="box" pos="0.26 -0.285 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_1" type="box" pos="0.26 -0.19 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_2" type="box" pos="0.26 -0.095 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_3" type="box" pos="0.26 0 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_4" type="box" pos="0.26 0.095 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_5" type="box" pos="0.26 0.19 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_6" type="box" pos="0.26 0.285 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="stop_0" type="box" pos="0.512 0 0.335" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_1" type="box" pos="0.26 0 0.694" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_0" type="box" pos="0.26 -0.285 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_1" type="box" pos="0.26 -0.19 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_2" type="box" pos="0.26 -0.095 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_3" type="box" pos="0.26 0 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_4" type="box" pos="0.26 0.095 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_5" type="box" pos="0.26 0.19 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_6" type="box" pos="0.26 0.285 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="stop_1" type="box" pos="0.512 0 0.735" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_2" type="box" pos="0.26 0 1.094" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_0" type="box" pos="0.26 -0.285 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_1" type="box" pos="0.26 -0.19 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_2" type="box" pos="0.26 -0.095 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_3" type="box" pos="0.26 0 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_4" type="box" pos="0.26 0.095 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_5" type="box" pos="0.26 0.19 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_6" type="box" pos="0.26 0.285 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="stop_2" type="box" pos="0.512 0 1.135" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="deck_3" type="box" pos="0.26 0 1.494" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_0" type="box" pos="0.26 -0.285 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_1" type="box" pos="0.26 -0.19 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_2" type="box" pos="0.26 -0.095 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_3" type="box" pos="0.26 0 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_4" type="box" pos="0.26 0.095 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_5" type="box" pos="0.26 0.19 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_6" type="box" pos="0.26 0.285 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="stop_3" type="box" pos="0.512 0 1.535" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,43 @@
+source: https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description
+license: Apache-2.0
+archive_sha256: 96ffeb9c1160f8ee6deb6d356e6c0419b8c3ada511039c99c09a72c3bce6a3f8
+mjcf: galbot_one_golf_description/mjcf/galbot_one_golf_fixed_base.xml
+base_body: base_link
+# Mirror the elbows and leave the grippers level in front of the chassis.
+# Forward kinematics puts the TCPs near (0.41, ±0.47, 0.81) m in world coordinates.
+# The remaining servos hold the model's default angles.
+arms:
+  left:
+    joints: [left_arm_joint1, left_arm_joint2, left_arm_joint3, left_arm_joint4,
+             left_arm_joint5, left_arm_joint6, left_arm_joint7]
+    ready: [-0.48, 1.05, 0.74, -2.40, -1.58, 0.11, 0.16]
+    tcp: left_gripper_tcp_link
+    fingers: [left_gripper_l_finger_link, left_gripper_r_finger_link]
+    # Each jaw of the four-bar gripper: an object touched by both jaws is held, whichever link
+    # carries the load (pads pinch thin items, the inner knuckles take wide cartons).
+    jaws: [[left_gripper_l_finger_link, left_gripper_l_knuckle_link, left_gripper_l_inner_knuckle_link],
+           [left_gripper_r_finger_link, left_gripper_r_knuckle_link, left_gripper_r_inner_knuckle_link]]
+    gripper: {actuator: left_gripper_joint, open: 0.0, closed: 1.703}
+  right:
+    joints: [right_arm_joint1, right_arm_joint2, right_arm_joint3, right_arm_joint4,
+             right_arm_joint5, right_arm_joint6, right_arm_joint7]
+    ready: [0.48, -1.05, -0.74, 2.40, 1.58, -0.11, -0.16]
+    tcp: right_gripper_tcp_link
+    fingers: [right_gripper_l_finger_link, right_gripper_r_finger_link]
+    # Each jaw of the four-bar gripper: an object touched by both jaws is held, whichever link
+    # carries the load (pads pinch thin items, the inner knuckles take wide cartons).
+    jaws: [[right_gripper_l_finger_link, right_gripper_l_knuckle_link, right_gripper_l_inner_knuckle_link],
+           [right_gripper_r_finger_link, right_gripper_r_knuckle_link, right_gripper_r_inner_knuckle_link]]
+    gripper: {actuator: right_gripper_joint, open: 0.0, closed: 1.703}
+# MJCF local X is image-right, Y is image-up, and -Z is the optical axis.
+cameras:
+  head:
+    body: head_link2
+    pos: [0.12, -0.06, 0]
+    xyaxes: [0, 0, -1, 0.62, -0.785, 0]
+    fovy: 68
+  right_wrist:
+    body: right_wrist_camera_link
+    pos: [0, 0, 0.035]
+    xyaxes: [-0.2331, 0.9718, -0.0365, 0.9601, 0.2360, 0.1502]
+    fovy: 78

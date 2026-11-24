@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="stock_cart">
+  <asset>
+    <material name="stock_cart_steel" rgba="0.74 0.76 0.78 1" roughness="0.28" metallic="0.8" />
+    <material name="stock_cart_tray" rgba="0.2 0.32 0.52 1" roughness="0.7" metallic="0.0" />
+    <material name="stock_cart_wheel" rgba="0.08 0.08 0.08 1" roughness="0.8" metallic="0.0" />
+    <mesh name="stock_cart_steel" file="steel.obj" />
+    <mesh name="stock_cart_wheel" file="wheel.obj" />
+    <mesh name="stock_cart_tray" file="tray.obj" />
+  </asset>
+  <worldbody>
+    <body name="stock_cart">
+      <geom name="view_steel" type="mesh" mesh="stock_cart_steel" material="stock_cart_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_wheel" type="mesh" mesh="stock_cart_wheel" material="stock_cart_wheel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tray" type="mesh" mesh="stock_cart_tray" material="stock_cart_tray" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="leg_00" type="box" pos="-0.185 -0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="caster_00" type="box" pos="-0.185 -0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_01" type="box" pos="-0.185 0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="caster_01" type="box" pos="-0.185 0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_10" type="box" pos="0.185 -0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="caster_10" type="box" pos="0.185 -0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_11" type="box" pos="0.185 0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="caster_11" type="box" pos="0.185 0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf" type="box" pos="0 0 0.2" size="0.2 0.25 0.006" mass="3.913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="top" type="box" pos="0 0 0.69" size="0.2 0.26 0.01" mass="7.826087" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_0" type="box" pos="0 -0.255 0.705" size="0.2 0.005 0.005" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="lip_1" type="box" pos="0 0.255 0.705" size="0.2 0.005 0.005" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,36 @@
+{
+  "asset": "parcel_01",
+  "version": "1.0.0",
+  "metadata_sha256": "25e0e884234f70146bdd8b13a1ba538cd82dac9686e858fe7341a24c0fd8859f",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.15999999642372173,
+      0.09000000357627892,
+      0.11019999906420723
+    ],
+    "collision": [
+      0.16,
+      0.09,
+      0.11
+    ]
+  },
+  "mass_kg": 0.52,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.3135079376200418e-10,
+  "max_angular_rad_s": 5.524559436752465e-09,
+  "max_penetration_m": 7.2402181808838e-05,
+  "vertical_jitter_m": 0.0
+}

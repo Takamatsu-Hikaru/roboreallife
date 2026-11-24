@@ -1,0 +1,36 @@
+{
+  "asset": "part_tray",
+  "version": "1.0.0",
+  "metadata_sha256": "3790bf4fd1ee283123f69a7876c68a6144b631f9c07b753c3e6717ef424debeb",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.2599999904632575,
+      0.3600000143051157,
+      0.039999999105930426
+    ],
+    "collision": [
+      0.26,
+      0.36,
+      0.04
+    ]
+  },
+  "mass_kg": 0.8999999999999999,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.0569540000258837e-10,
+  "max_angular_rad_s": 5.732572967742254e-09,
+  "max_penetration_m": 2.1847817278763948e-05,
+  "vertical_jitter_m": 3.272870933686625e-15
+}

@@ -1,0 +1,36 @@
+{
+  "asset": "drink_06",
+  "version": "1.0.0",
+  "metadata_sha256": "1d80e18db8b8e8e631c1e8eb1240bccf9b6d5451db7819604669615b83f013e9",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.0652799978852272,
+      0.0652799978852272,
+      0.20499999942559163
+    ],
+    "collision": [
+      0.065,
+      0.065,
+      0.205
+    ]
+  },
+  "mass_kg": 0.522,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 3.5252490065673466e-11,
+  "max_angular_rad_s": 3.164703110227548e-11,
+  "max_penetration_m": 9.606431020295347e-05,
+  "vertical_jitter_m": 1.8962609260597674e-13
+}

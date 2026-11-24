@@ -1,0 +1,36 @@
+{
+  "asset": "med_07",
+  "version": "1.0.0",
+  "metadata_sha256": "c81d7b421e3c64d7bc65d26139183b64986c6ea65753f0b044a907f7979d90a5",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.04300000146031385,
+      0.13199999928474443,
+      0.0860000029206277
+    ],
+    "collision": [
+      0.043,
+      0.132,
+      0.086
+    ]
+  },
+  "mass_kg": 0.075,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.0543209725974595e-10,
+  "max_angular_rad_s": 4.888237002763389e-09,
+  "max_penetration_m": 0.00010775542992771253,
+  "vertical_jitter_m": 0.0
+}

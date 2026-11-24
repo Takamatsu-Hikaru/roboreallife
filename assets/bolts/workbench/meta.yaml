@@ -1,0 +1,20 @@
+id: workbench
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.6
+- 0.9
+- 0.76
+mass_kg: 48.0
+measurement_basis: 设计标称钳工工作台（钢架、复合板台面）。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: floor centre
+top_height_m: 0.76
+sha256:
+  frame.obj: 93360c8113cb204328d7da016fb3eb2fe918ee3c70071afbaa65fa33c6c04c07
+  model.xml: b3d27051052fb235e67bf088b60f756f9f7c24d9af5cfdd12749ad3e2f6cf0ae
+  top.obj: bf52b66c99c3abad1203f9843c40a7bf6afb51e1bce6fc1abfcfac2c42de1a51

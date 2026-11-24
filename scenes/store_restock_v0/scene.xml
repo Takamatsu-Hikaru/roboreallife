@@ -1,0 +1,856 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="store_restock_v0">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <asset>
+    <material name="panel" rgba="0.93 0.94 0.95 1" roughness="0.55" metallic="0.05" />
+    <material name="floor_epoxy" rgba="0.42 0.45 0.47 1" roughness="0.62" metallic="0.0" />
+    <material name="kick" rgba="0.62 0.65 0.67 1" roughness="0.35" metallic="0.6" />
+    <material name="door_glow" rgba="1 0.98 0.92 1" roughness="0.9" metallic="0.0" emission="1.6" />
+    <material name="door_frame" rgba="0.16 0.17 0.18 1" roughness="0.4" metallic="0.5" />
+    <material name="lamp" rgba="1 1 1 1" roughness="0.9" metallic="0.0" emission="2.5" />
+    <material name="cooler_rack_chrome" rgba="0.8 0.82 0.84 1" roughness="0.22" metallic="0.85" />
+    <material name="cooler_rack_post" rgba="0.7 0.72 0.74 1" roughness="0.3" metallic="0.7" />
+    <material name="cooler_rack_guide" rgba="0.12 0.13 0.14 1" roughness="0.55" metallic="0.0" />
+    <material name="cooler_rack_stop" rgba="0.85 0.86 0.88 1" roughness="0.4" metallic="0.2" />
+    <mesh name="cooler_rack_post" file="../../assets/store/cooler_rack/post.obj" />
+    <mesh name="cooler_rack_chrome" file="../../assets/store/cooler_rack/chrome.obj" />
+    <mesh name="cooler_rack_guide" file="../../assets/store/cooler_rack/guide.obj" />
+    <mesh name="cooler_rack_stop" file="../../assets/store/cooler_rack/stop.obj" />
+    <material name="drink_02_pet" rgba="0.6 0.37 0.13 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_02_cap" rgba="0.15 0.15 0.15 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_02_label_rgb" type="2d" file="../../assets/store/drink_02/label.png" />
+    <material name="drink_02_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_02_label_rgb" />
+    </material>
+    <mesh name="drink_02_pet" file="../../assets/store/drink_02/pet.obj" />
+    <mesh name="drink_02_label" file="../../assets/store/drink_02/label.obj" />
+    <mesh name="drink_02_cap" file="../../assets/store/drink_02/cap.obj" />
+    <material name="drink_03_pet" rgba="0.86 0.93 0.97 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_03_cap" rgba="0.16 0.42 0.78 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_03_label_rgb" type="2d" file="../../assets/store/drink_03/label.png" />
+    <material name="drink_03_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_03_label_rgb" />
+    </material>
+    <mesh name="drink_03_pet" file="../../assets/store/drink_03/pet.obj" />
+    <mesh name="drink_03_label" file="../../assets/store/drink_03/label.obj" />
+    <mesh name="drink_03_cap" file="../../assets/store/drink_03/cap.obj" />
+    <material name="drink_04_pet" rgba="0.8 0.82 0.46 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_04_cap" rgba="0.2 0.55 0.25 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_04_label_rgb" type="2d" file="../../assets/store/drink_04/label.png" />
+    <material name="drink_04_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_04_label_rgb" />
+    </material>
+    <mesh name="drink_04_pet" file="../../assets/store/drink_04/pet.obj" />
+    <mesh name="drink_04_label" file="../../assets/store/drink_04/label.obj" />
+    <mesh name="drink_04_cap" file="../../assets/store/drink_04/cap.obj" />
+    <material name="drink_05_pet" rgba="0.98 0.58 0.1 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_05_cap" rgba="0.95 0.48 0.05 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_05_label_rgb" type="2d" file="../../assets/store/drink_05/label.png" />
+    <material name="drink_05_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_05_label_rgb" />
+    </material>
+    <mesh name="drink_05_pet" file="../../assets/store/drink_05/pet.obj" />
+    <mesh name="drink_05_label" file="../../assets/store/drink_05/label.obj" />
+    <mesh name="drink_05_cap" file="../../assets/store/drink_05/cap.obj" />
+    <material name="drink_06_pet" rgba="0.82 0.92 0.98 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_06_cap" rgba="0.95 0.95 0.95 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_06_label_rgb" type="2d" file="../../assets/store/drink_06/label.png" />
+    <material name="drink_06_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_06_label_rgb" />
+    </material>
+    <mesh name="drink_06_pet" file="../../assets/store/drink_06/pet.obj" />
+    <mesh name="drink_06_label" file="../../assets/store/drink_06/label.obj" />
+    <mesh name="drink_06_cap" file="../../assets/store/drink_06/cap.obj" />
+    <material name="drink_01_pet" rgba="0.62 0.36 0.1 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_01_cap" rgba="0.36 0.2 0.1 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_01_label_rgb" type="2d" file="../../assets/store/drink_01/label.png" />
+    <material name="drink_01_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_01_label_rgb" />
+    </material>
+    <mesh name="drink_01_pet" file="../../assets/store/drink_01/pet.obj" />
+    <mesh name="drink_01_label" file="../../assets/store/drink_01/label.obj" />
+    <mesh name="drink_01_cap" file="../../assets/store/drink_01/cap.obj" />
+    <mesh name="lane_tag_1" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_1" type="2d" file="lane_1.png" />
+    <material name="lane_tag_1" texture="lane_tag_1" roughness=".75" specular=".08" />
+    <mesh name="lane_tag_2" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_2" type="2d" file="lane_2.png" />
+    <material name="lane_tag_2" texture="lane_tag_2" roughness=".75" specular=".08" />
+    <mesh name="lane_tag_3" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_3" type="2d" file="lane_3.png" />
+    <material name="lane_tag_3" texture="lane_tag_3" roughness=".75" specular=".08" />
+    <mesh name="lane_tag_4" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_4" type="2d" file="lane_4.png" />
+    <material name="lane_tag_4" texture="lane_tag_4" roughness=".75" specular=".08" />
+    <mesh name="lane_tag_5" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_5" type="2d" file="lane_5.png" />
+    <material name="lane_tag_5" texture="lane_tag_5" roughness=".75" specular=".08" />
+    <mesh name="lane_tag_6" vertex="0 0.035 -0.013 0 -0.035 -0.013 0 -0.035 0.013 0 0.035 0.013 0.002 0.035 -0.013 0.002 -0.035 -0.013 0.002 -0.035 0.013 0.002 0.035 0.013" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 0 1 1 1 1 0 0 0" />
+    <texture name="lane_tag_6" type="2d" file="lane_6.png" />
+    <material name="lane_tag_6" texture="lane_tag_6" roughness=".75" specular=".08" />
+    <material name="stock_cart_steel" rgba="0.74 0.76 0.78 1" roughness="0.28" metallic="0.8" />
+    <material name="stock_cart_tray" rgba="0.2 0.32 0.52 1" roughness="0.7" metallic="0.0" />
+    <material name="stock_cart_wheel" rgba="0.08 0.08 0.08 1" roughness="0.8" metallic="0.0" />
+    <mesh name="stock_cart_steel" file="../../assets/store/stock_cart/steel.obj" />
+    <mesh name="stock_cart_wheel" file="../../assets/store/stock_cart/wheel.obj" />
+    <mesh name="stock_cart_tray" file="../../assets/store/stock_cart/tray.obj" />
+  </asset>
+  <worldbody>
+    <geom name="room_floor" type="box" pos="0 0 -0.008" size="3.5 3.5 0.01" material="floor_epoxy" contype="1" conaffinity="1" />
+    <geom name="room_wall_left" type="box" pos="0.2 1.15 1.3" size="1.6 0.05 1.3" material="panel" contype="0" conaffinity="0" />
+    <geom name="room_wall_left_kick" type="box" pos="0.2 1.15 0.1" size="1.603 0.053 0.1" material="kick" contype="0" conaffinity="0" />
+    <geom name="room_wall_right" type="box" pos="0.2 -1.45 1.3" size="1.6 0.05 1.3" material="panel" contype="0" conaffinity="0" />
+    <geom name="room_wall_right_kick" type="box" pos="0.2 -1.45 0.1" size="1.603 0.053 0.1" material="kick" contype="0" conaffinity="0" />
+    <geom name="room_wall_back" type="box" pos="-1.3 -0.15 1.3" size="0.05 1.4 1.3" material="panel" contype="0" conaffinity="0" />
+    <geom name="room_wall_back_kick" type="box" pos="-1.3 -0.15 0.1" size="0.053 1.403 0.1" material="kick" contype="0" conaffinity="0" />
+    <geom name="room_ceiling" type="box" pos="0.2 -0.15 2.62" size="1.6 1.4 0.02" material="panel" contype="0" conaffinity="0" />
+    <geom name="room_doors_glow" type="box" pos="1.26 -0.22 1" size="0.01 0.75 0.95" material="door_glow" contype="0" conaffinity="0" />
+    <geom name="room_door_mullion_0" type="box" pos="1.24 -0.96 1" size="0.02 0.02 0.95" material="door_frame" contype="0" conaffinity="0" />
+    <geom name="room_door_mullion_1" type="box" pos="1.24 -0.4666667 1" size="0.02 0.02 0.95" material="door_frame" contype="0" conaffinity="0" />
+    <geom name="room_door_mullion_2" type="box" pos="1.24 0.02666667 1" size="0.02 0.02 0.95" material="door_frame" contype="0" conaffinity="0" />
+    <geom name="room_door_mullion_3" type="box" pos="1.24 0.52 1" size="0.02 0.02 0.95" material="door_frame" contype="0" conaffinity="0" />
+    <geom name="room_strip_lamp_0" type="box" pos="0.1 -0.75 2.59" size="0.6 0.03 0.01" material="lamp" contype="0" conaffinity="0" />
+    <geom name="room_strip_lamp_1" type="box" pos="0.1 0.35 2.59" size="0.6 0.03 0.01" material="lamp" contype="0" conaffinity="0" />
+    <body name="rack" pos="0.64 -0.22 0" quat="1.0 0 0 0.0">
+      <geom name="rack_view_post" type="mesh" mesh="cooler_rack_post" material="cooler_rack_post" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="rack_view_chrome" type="mesh" mesh="cooler_rack_chrome" material="cooler_rack_chrome" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="rack_view_guide" type="mesh" mesh="cooler_rack_guide" material="cooler_rack_guide" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="rack_view_stop" type="mesh" mesh="cooler_rack_stop" material="cooler_rack_stop" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="rack_post_0" type="box" pos="0.26 -0.305 0.85" size="0.26 0.015 0.85" mass="2.992126" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_post_1" type="box" pos="0.26 0.305 0.85" size="0.26 0.015 0.85" mass="2.992126" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_deck_0" type="box" pos="0.26 0 0.294" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_0" type="box" pos="0.26 -0.285 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_1" type="box" pos="0.26 -0.19 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_2" type="box" pos="0.26 -0.095 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_3" type="box" pos="0.26 0 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_4" type="box" pos="0.26 0.095 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_5" type="box" pos="0.26 0.19 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_0_6" type="box" pos="0.26 0.285 0.329" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_stop_0" type="box" pos="0.512 0 0.335" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_deck_1" type="box" pos="0.26 0 0.694" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_0" type="box" pos="0.26 -0.285 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_1" type="box" pos="0.26 -0.19 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_2" type="box" pos="0.26 -0.095 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_3" type="box" pos="0.26 0 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_4" type="box" pos="0.26 0.095 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_5" type="box" pos="0.26 0.19 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_1_6" type="box" pos="0.26 0.285 0.729" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_stop_1" type="box" pos="0.512 0 0.735" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_deck_2" type="box" pos="0.26 0 1.094" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_0" type="box" pos="0.26 -0.285 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_1" type="box" pos="0.26 -0.19 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_2" type="box" pos="0.26 -0.095 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_3" type="box" pos="0.26 0 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_4" type="box" pos="0.26 0.095 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_5" type="box" pos="0.26 0.19 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_2_6" type="box" pos="0.26 0.285 1.129" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_stop_2" type="box" pos="0.512 0 1.135" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_deck_3" type="box" pos="0.26 0 1.494" size="0.26 0.29 0.006" mass="5.984252" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_0" type="box" pos="0.26 -0.285 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_1" type="box" pos="0.26 -0.19 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_2" type="box" pos="0.26 -0.095 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_3" type="box" pos="0.26 0 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_4" type="box" pos="0.26 0.095 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_5" type="box" pos="0.26 0.19 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_divider_3_6" type="box" pos="0.26 0.285 1.529" size="0.25 0.002 0.029" mass="0.2244094" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="rack_stop_3" type="box" pos="0.512 0 1.535" size="0.006 0.29 0.035" mass="0.4488189" friction="0.35 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_0_0" pos="1.1135 0.0175 0.40299999999999997" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane1_0_0_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_0_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_0_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_0_1" pos="1.0465 0.0175 0.40299999999999997" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane1_0_1_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_1_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_1_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_0_2" pos="0.9795 0.0175 0.40299999999999997" quat="1.0 0 0 0.0">
+      <geom name="lane1_0_2_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_2_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_2_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_0_3" pos="0.9125 0.0175 0.40299999999999997" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane1_0_3_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_3_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_3_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_0_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_0_0" pos="1.1135 -0.0775 0.40299999999999997" quat="1.0 0 0 0.0">
+      <geom name="lane2_0_0_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_0_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_0_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_0_1" pos="1.0465 -0.0775 0.40299999999999997" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane2_0_1_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_1_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_1_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_0_2" pos="0.9795 -0.0775 0.40299999999999997" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane2_0_2_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_2_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_2_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_0_3" pos="0.9125 -0.0775 0.40299999999999997" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane2_0_3_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_3_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_3_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_0_4" pos="0.8455 -0.0775 0.40299999999999997" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane2_0_4_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_4_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_4_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_0_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_0" pos="1.1135 -0.1725 0.40299999999999997" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane3_0_0_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_0_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_0_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_1" pos="1.0465 -0.1725 0.40299999999999997" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane3_0_1_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_1_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_1_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_2" pos="0.9795 -0.1725 0.40299999999999997" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane3_0_2_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_2_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_2_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_3" pos="0.9125 -0.1725 0.40299999999999997" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane3_0_3_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_3_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_3_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_4" pos="0.8455 -0.1725 0.40299999999999997" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane3_0_4_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_4_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_4_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_0_5" pos="0.7785 -0.1725 0.40299999999999997" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane3_0_5_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_5_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_5_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_0_5_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_0_0" pos="1.1135 -0.2675 0.40299999999999997" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane4_0_0_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_0_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_0_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_0_1" pos="1.0465 -0.2675 0.40299999999999997" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane4_0_1_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_1_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_1_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_0_2" pos="0.9795 -0.2675 0.40299999999999997" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane4_0_2_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_2_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_2_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_0_0" pos="1.1135 -0.3625 0.40299999999999997" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane5_0_0_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_0_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_0_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_0_1" pos="1.0465 -0.3625 0.40299999999999997" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane5_0_1_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_1_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_1_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_0_2" pos="0.9795 -0.3625 0.40299999999999997" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane5_0_2_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_2_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_2_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_0_3" pos="0.9125 -0.3625 0.40299999999999997" quat="1.0 0 0 0.0">
+      <geom name="lane5_0_3_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_3_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_3_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_0_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_0_0" pos="1.1135 -0.4575 0.40299999999999997" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane6_0_0_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_0_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_0_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_0_1" pos="1.0465 -0.4575 0.40299999999999997" quat="1.0 0 0 0.0">
+      <geom name="lane6_0_1_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_1_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_1_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_0_2" pos="0.9795 -0.4575 0.40299999999999997" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane6_0_2_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_2_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_2_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_0_3" pos="0.9125 -0.4575 0.40299999999999997" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane6_0_3_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_3_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_3_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_0_4" pos="0.8455 -0.4575 0.40299999999999997" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane6_0_4_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_4_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_4_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_0_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_1_0" pos="1.1135 0.0175 0.8029999999999999" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="lane1_1_0_free" />
+      <geom name="lane1_1_0_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_0_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_0_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_1_1" pos="1.0465 0.0175 0.8029999999999999" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="lane1_1_1_free" />
+      <geom name="lane1_1_1_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_1_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_1_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_1_2" pos="0.9795 0.0175 0.8029999999999999" quat="1.0 0 0 0.0">
+      <freejoint name="lane1_1_2_free" />
+      <geom name="lane1_1_2_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_2_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_2_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_1_3" pos="0.9125 0.0175 0.8029999999999999" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="lane1_1_3_free" />
+      <geom name="lane1_1_3_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_3_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_3_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_1_4" pos="0.8455 0.0175 0.8029999999999999" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="lane1_1_4_free" />
+      <geom name="lane1_1_4_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_4_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_4_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_1_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_1_0" pos="1.1135 -0.0775 0.8029999999999999" quat="1.0 0 0 0.0">
+      <freejoint name="lane2_1_0_free" />
+      <geom name="lane2_1_0_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_0_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_0_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_1_1" pos="1.0465 -0.0775 0.8029999999999999" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="lane2_1_1_free" />
+      <geom name="lane2_1_1_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_1_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_1_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_1_2" pos="0.9795 -0.0775 0.8029999999999999" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="lane2_1_2_free" />
+      <geom name="lane2_1_2_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_2_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_2_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_1_3" pos="0.9125 -0.0775 0.8029999999999999" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <freejoint name="lane2_1_3_free" />
+      <geom name="lane2_1_3_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_3_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_3_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_1_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_1_0" pos="1.1135 -0.1725 0.8029999999999999" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="lane3_1_0_free" />
+      <geom name="lane3_1_0_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_0_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_0_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_1_1" pos="1.0465 -0.1725 0.8029999999999999" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <freejoint name="lane3_1_1_free" />
+      <geom name="lane3_1_1_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_1_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_1_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_1_0" pos="1.1135 -0.2675 0.8029999999999999" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <freejoint name="lane4_1_0_free" />
+      <geom name="lane4_1_0_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_0_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_0_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_1_1" pos="1.0465 -0.2675 0.8029999999999999" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <freejoint name="lane4_1_1_free" />
+      <geom name="lane4_1_1_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_1_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_1_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_1_2" pos="0.9795 -0.2675 0.8029999999999999" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <freejoint name="lane4_1_2_free" />
+      <geom name="lane4_1_2_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_2_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_2_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_1_3" pos="0.9125 -0.2675 0.8029999999999999" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="lane4_1_3_free" />
+      <geom name="lane4_1_3_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_3_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_3_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_1_4" pos="0.8455 -0.2675 0.8029999999999999" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="lane4_1_4_free" />
+      <geom name="lane4_1_4_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_4_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_4_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_1_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_1_0" pos="1.1135 -0.3625 0.8029999999999999" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <freejoint name="lane5_1_0_free" />
+      <geom name="lane5_1_0_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_0_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_0_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_1_1" pos="1.0465 -0.3625 0.8029999999999999" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="lane5_1_1_free" />
+      <geom name="lane5_1_1_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_1_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_1_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_1_2" pos="0.9795 -0.3625 0.8029999999999999" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="lane5_1_2_free" />
+      <geom name="lane5_1_2_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_2_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_2_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_1_3" pos="0.9125 -0.3625 0.8029999999999999" quat="1.0 0 0 0.0">
+      <freejoint name="lane5_1_3_free" />
+      <geom name="lane5_1_3_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_3_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_3_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_1_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_1_0" pos="1.1135 -0.4575 0.8029999999999999" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="lane6_1_0_free" />
+      <geom name="lane6_1_0_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_0_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_0_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_1_1" pos="1.0465 -0.4575 0.8029999999999999" quat="1.0 0 0 0.0">
+      <freejoint name="lane6_1_1_free" />
+      <geom name="lane6_1_1_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_1_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_1_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_1_2" pos="0.9795 -0.4575 0.8029999999999999" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="lane6_1_2_free" />
+      <geom name="lane6_1_2_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_2_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_2_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_1_3" pos="0.9125 -0.4575 0.8029999999999999" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="lane6_1_3_free" />
+      <geom name="lane6_1_3_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_3_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_3_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_1_4" pos="0.8455 -0.4575 0.8029999999999999" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <freejoint name="lane6_1_4_free" />
+      <geom name="lane6_1_4_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_4_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_4_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_1_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_0" pos="1.1135 0.0175 1.203" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane1_2_0_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_0_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_0_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_1" pos="1.0465 0.0175 1.203" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane1_2_1_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_1_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_1_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_2" pos="0.9795 0.0175 1.203" quat="1.0 0 0 0.0">
+      <geom name="lane1_2_2_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_2_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_2_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_3" pos="0.9125 0.0175 1.203" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane1_2_3_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_3_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_3_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_4" pos="0.8455 0.0175 1.203" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane1_2_4_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_4_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_4_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_2_5" pos="0.7785 0.0175 1.203" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane1_2_5_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_5_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_5_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_2_5_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_2_0" pos="1.1135 -0.0775 1.203" quat="1.0 0 0 0.0">
+      <geom name="lane2_2_0_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_0_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_0_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_2_1" pos="1.0465 -0.0775 1.203" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane2_2_1_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_1_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_1_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_2_2" pos="0.9795 -0.0775 1.203" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane2_2_2_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_2_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_2_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_2_0" pos="1.1135 -0.1725 1.203" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane3_2_0_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_0_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_0_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_2_1" pos="1.0465 -0.1725 1.203" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane3_2_1_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_1_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_1_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_2_2" pos="0.9795 -0.1725 1.203" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane3_2_2_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_2_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_2_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_2_3" pos="0.9125 -0.1725 1.203" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane3_2_3_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_3_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_3_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_2_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_2_0" pos="1.1135 -0.2675 1.203" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane4_2_0_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_0_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_0_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_2_1" pos="1.0465 -0.2675 1.203" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane4_2_1_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_1_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_1_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_2_2" pos="0.9795 -0.2675 1.203" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane4_2_2_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_2_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_2_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_2_3" pos="0.9125 -0.2675 1.203" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane4_2_3_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_3_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_3_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_2_4" pos="0.8455 -0.2675 1.203" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane4_2_4_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_4_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_4_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_2_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_0" pos="1.1135 -0.3625 1.203" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane5_2_0_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_0_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_0_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_1" pos="1.0465 -0.3625 1.203" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane5_2_1_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_1_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_1_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_2" pos="0.9795 -0.3625 1.203" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane5_2_2_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_2_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_2_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_3" pos="0.9125 -0.3625 1.203" quat="1.0 0 0 0.0">
+      <geom name="lane5_2_3_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_3_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_3_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_4" pos="0.8455 -0.3625 1.203" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane5_2_4_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_4_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_4_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_2_5" pos="0.7785 -0.3625 1.203" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane5_2_5_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_5_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_5_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_2_5_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_2_0" pos="1.1135 -0.4575 1.203" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane6_2_0_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_0_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_0_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_2_1" pos="1.0465 -0.4575 1.203" quat="1.0 0 0 0.0">
+      <geom name="lane6_2_1_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_1_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_1_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_2_2" pos="0.9795 -0.4575 1.203" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane6_2_2_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_2_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_2_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_2_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_3_0" pos="1.1135 0.0175 1.603" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane1_3_0_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_0_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_0_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_3_1" pos="1.0465 0.0175 1.603" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane1_3_1_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_1_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_1_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane1_3_2" pos="0.9795 0.0175 1.603" quat="1.0 0 0 0.0">
+      <geom name="lane1_3_2_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_2_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_2_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane1_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_3_0" pos="1.1135 -0.0775 1.603" quat="1.0 0 0 0.0">
+      <geom name="lane2_3_0_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_0_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_0_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_3_1" pos="1.0465 -0.0775 1.603" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane2_3_1_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_1_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_1_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_3_2" pos="0.9795 -0.0775 1.603" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane2_3_2_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_2_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_2_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane2_3_3" pos="0.9125 -0.0775 1.603" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane2_3_3_view_pet" type="mesh" mesh="drink_03_pet" material="drink_03_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_3_view_label" type="mesh" mesh="drink_03_label" material="drink_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_3_view_cap" type="mesh" mesh="drink_03_cap" material="drink_03_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane2_3_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_3_0" pos="1.1135 -0.1725 1.603" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane3_3_0_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_0_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_0_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_3_1" pos="1.0465 -0.1725 1.603" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="lane3_3_1_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_1_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_1_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_3_2" pos="0.9795 -0.1725 1.603" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane3_3_2_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_2_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_2_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_3_3" pos="0.9125 -0.1725 1.603" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane3_3_3_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_3_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_3_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane3_3_4" pos="0.8455 -0.1725 1.603" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane3_3_4_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_4_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_4_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane3_3_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_0" pos="1.1135 -0.2675 1.603" quat="0.9993908270190958 0 0 0.03489949670250097">
+      <geom name="lane4_3_0_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_0_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_0_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_1" pos="1.0465 -0.2675 1.603" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="lane4_3_1_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_1_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_1_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_2" pos="0.9795 -0.2675 1.603" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane4_3_2_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_2_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_2_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_3" pos="0.9125 -0.2675 1.603" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane4_3_3_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_3_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_3_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_4" pos="0.8455 -0.2675 1.603" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane4_3_4_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_4_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_4_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_4_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane4_3_5" pos="0.7785 -0.2675 1.603" quat="1.0 0 0 0.0">
+      <geom name="lane4_3_5_view_pet" type="mesh" mesh="drink_05_pet" material="drink_05_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_5_view_label" type="mesh" mesh="drink_05_label" material="drink_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_5_view_cap" type="mesh" mesh="drink_05_cap" material="drink_05_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane4_3_5_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_3_0" pos="1.1135 -0.3625 1.603" quat="0.9996573249755573 0 0 -0.026176948307873153">
+      <geom name="lane5_3_0_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_0_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_0_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_3_1" pos="1.0465 -0.3625 1.603" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="lane5_3_1_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_1_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_1_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane5_3_2" pos="0.9795 -0.3625 1.603" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane5_3_2_view_pet" type="mesh" mesh="drink_06_pet" material="drink_06_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_2_view_label" type="mesh" mesh="drink_06_label" material="drink_06_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_2_view_cap" type="mesh" mesh="drink_06_cap" material="drink_06_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane5_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_3_0" pos="1.1135 -0.4575 1.603" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="lane6_3_0_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_0_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_0_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_0_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_3_1" pos="1.0465 -0.4575 1.603" quat="1.0 0 0 0.0">
+      <geom name="lane6_3_1_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_1_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_1_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_1_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_3_2" pos="0.9795 -0.4575 1.603" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <geom name="lane6_3_2_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_2_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_2_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_2_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="lane6_3_3" pos="0.9125 -0.4575 1.603" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <geom name="lane6_3_3_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_3_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_3_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="lane6_3_3_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="lane_tag_1" type="mesh" mesh="lane_tag_1" material="lane_tag_1" pos="0.636 0.0175 0.67" conaffinity="0" contype="0" />
+    <geom name="lane_tag_2" type="mesh" mesh="lane_tag_2" material="lane_tag_2" pos="0.636 -0.0775 0.67" conaffinity="0" contype="0" />
+    <geom name="lane_tag_3" type="mesh" mesh="lane_tag_3" material="lane_tag_3" pos="0.636 -0.1725 0.67" conaffinity="0" contype="0" />
+    <geom name="lane_tag_4" type="mesh" mesh="lane_tag_4" material="lane_tag_4" pos="0.636 -0.2675 0.67" conaffinity="0" contype="0" />
+    <geom name="lane_tag_5" type="mesh" mesh="lane_tag_5" material="lane_tag_5" pos="0.636 -0.3625 0.67" conaffinity="0" contype="0" />
+    <geom name="lane_tag_6" type="mesh" mesh="lane_tag_6" material="lane_tag_6" pos="0.636 -0.4575 0.67" conaffinity="0" contype="0" />
+    <body name="cart" pos="0.38 -0.84 0" quat="1.0 0 0 0.0">
+      <geom name="cart_view_steel" type="mesh" mesh="stock_cart_steel" material="stock_cart_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="cart_view_wheel" type="mesh" mesh="stock_cart_wheel" material="stock_cart_wheel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="cart_view_tray" type="mesh" mesh="stock_cart_tray" material="stock_cart_tray" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="cart_leg_00" type="box" pos="-0.185 -0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_caster_00" type="box" pos="-0.185 -0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_leg_01" type="box" pos="-0.185 0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_caster_01" type="box" pos="-0.185 0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_leg_10" type="box" pos="0.185 -0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_caster_10" type="box" pos="0.185 -0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_leg_11" type="box" pos="0.185 0.235 0.385" size="0.011 0.011 0.315" mass="0.9782609" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_caster_11" type="box" pos="0.185 0.235 0.035" size="0.015 0.025 0.035" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_shelf" type="box" pos="0 0 0.2" size="0.2 0.25 0.006" mass="3.913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_top" type="box" pos="0 0 0.69" size="0.2 0.26 0.01" mass="7.826087" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_lip_0" type="box" pos="0 -0.255 0.705" size="0.2 0.005 0.005" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="cart_lip_1" type="box" pos="0 0.255 0.705" size="0.2 0.005 0.005" mass="0.3913043" friction="0.6 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="drink_01" pos="0.33 -0.62 0.8029999999999999" quat="0.8191520442889918 0 0 -0.573576436351046">
+      <freejoint name="drink_01_free" />
+      <geom name="drink_01_view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_01_view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_01_view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_01_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="drink_02" pos="0.43 -0.74 0.8029999999999999" quat="0.8191520442889918 0 0 -0.573576436351046">
+      <freejoint name="drink_02_free" />
+      <geom name="drink_02_view_pet" type="mesh" mesh="drink_02_pet" material="drink_02_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_02_view_label" type="mesh" mesh="drink_02_label" material="drink_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_02_view_cap" type="mesh" mesh="drink_02_cap" material="drink_02_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_02_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="drink_04" pos="0.33 -0.86 0.8029999999999999" quat="0.8191520442889918 0 0 -0.573576436351046">
+      <freejoint name="drink_04_free" />
+      <geom name="drink_04_view_pet" type="mesh" mesh="drink_04_pet" material="drink_04_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_04_view_label" type="mesh" mesh="drink_04_label" material="drink_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_04_view_cap" type="mesh" mesh="drink_04_cap" material="drink_04_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="drink_04_body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <light name="aisle_key" pos="-.6 -.5 2.5" dir=".72 .1 -.69" type="directional" diffuse=".70 .74 .80" intensity="150000" specular=".18 .18 .2" castshadow="true" />
+    <light name="aisle_fill" pos="-.3 1.0 2.4" dir=".5 -.45 -.74" type="directional" diffuse=".34 .36 .40" intensity="70000" specular=".05 .05 .06" castshadow="false" />
+    <light name="door_back" pos="1.19 -0.22 1.2" dir="-1 0 -.15" type="spot" diffuse="1 .95 .85" intensity="9000" cutoff="70" castshadow="false" />
+    <camera name="overview" pos="-0.55 -1.3 1.75" xyaxes="0.6536199 -0.756823 0 0.3984369 0.3441046 0.8502" fovy="50" />
+  </worldbody>
+</mujoco>

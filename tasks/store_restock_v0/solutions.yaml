@@ -1,0 +1,6 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
+wrong_lane: {entrypoint: 'wrong/wrong_lane.py:WrongLane'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+laid_down: {entrypoint: 'wrong/laid_down.py:LaidDown'}

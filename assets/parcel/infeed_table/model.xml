@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="infeed_table">
+  <asset>
+    <material name="infeed_table_frame" rgba="0.3 0.33 0.36 1" roughness="0.45" metallic="0.6" />
+    <material name="infeed_table_board" rgba="0.8 0.78 0.72 1" roughness="0.75" metallic="0.0" />
+    <mesh name="infeed_table_frame" file="frame.obj" />
+    <mesh name="infeed_table_board" file="board.obj" />
+  </asset>
+  <worldbody>
+    <body name="infeed_table">
+      <geom name="view_frame" type="mesh" mesh="infeed_table_frame" material="infeed_table_frame" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_board" type="mesh" mesh="infeed_table_board" material="infeed_table_board" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="leg_00" type="box" pos="-0.18 -0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_01" type="box" pos="-0.18 0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_10" type="box" pos="0.18 -0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="leg_11" type="box" pos="0.18 0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="top" type="box" pos="0 0 0.75" size="0.2 0.2 0.01" mass="9.333333" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

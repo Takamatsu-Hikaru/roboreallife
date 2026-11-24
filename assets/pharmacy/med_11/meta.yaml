@@ -1,0 +1,27 @@
+id: med_11
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.051
+- 0.12
+- 0.091
+mass_kg: 0.082
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 暄栖笺
+product: 夏蘩冲剂
+pack: 6g×8袋
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 6df587a7fbae9e1ae591f93e5f268870396296db66ab5557c28454427343ffb2
+  print.obj: 07c406e8e0197e3f68cbeb82829ac21c2cfde80a6b975675207686d4c8cb08e7
+  print.png: 8b7f9bf39ecae7ac40c822fa0781c853c2834799817de9ba49cc5ffdeb4a1404

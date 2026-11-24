@@ -1,0 +1,9 @@
+# Keep LF everywhere: asset meta files record SHA-256 of the exact bytes of meshes and MJCF,
+# and the Moore nodes are Linux. Without this, core.autocrlf=true on Windows rewrites them on checkout.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ktx binary
+*.npz binary
+*.pdf binary

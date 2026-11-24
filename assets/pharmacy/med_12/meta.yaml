@@ -1,0 +1,27 @@
+id: med_12
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.032
+- 0.108
+- 0.072
+mass_kg: 0.046
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 沚穗屿
+product: 青柚含片
+pack: 0.4g×24片
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 4badb6cae8914f535c7c022c87e9038151a3fae8cd6cb0ecab5c5d961dd80290
+  print.obj: c5dd78003de39523f6cbe9d92164dbe8a66709de726a2bba1be494f947d64099
+  print.png: 3032b4b24d557abbcd22513e8ec3133aa5105f98e8f3dc61ebb48e5b5b3dc317

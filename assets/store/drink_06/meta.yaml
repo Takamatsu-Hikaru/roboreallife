@@ -1,0 +1,33 @@
+id: drink_06
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.522
+measurement_basis: 500 ml 聚酯瓶装饮料的设计标称尺寸；质量 = 500 g 饮料 + 约 22 g 瓶身、瓶盖、标签的工程估计，非商品实测。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身与标签膜采用统一设计接触参数，未经实测标定。接触维度 4（含扭转摩擦 0.02 米），夹持时瓶子不会绕手指连线自由转动。
+brand: 动能
+product: 电解质水
+pack: 柠檬味 · 补水 500ml
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+sha256:
+  cap.obj: a5a99ff72d36af9e1cc84e1cacf5a21e4bfc7253c92302e72fa955fe45503b97
+  label.obj: 09ea972173467c667c56a3bded08dabf09ff8961bdfaa80eb1edc957b6f8af10
+  label.png: be8a413add284a05faff30bb3d6857fa227ed1729652694cc2f2bd2b3eb18164
+  model.xml: 42e9d2614b5e3c626930b448d69fd95fc47fcc8ebab16e778d9cf65902603e01
+  pet.obj: a6c29f9da9353e495b673cfe7b220fb88eff624193e3c8c48869ca838f10010a

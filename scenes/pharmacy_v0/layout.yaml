@@ -1,0 +1,417 @@
+# Settled torso origin 0.786 m, right shoulder 0.958 m. The three leg angles keep the
+# trunk upright and allow the right TCP to approach all five 0.760 m shelf slots horizontally.
+initial_joints: {leg_joint1: 0.3, leg_joint2: 0.6, leg_joint3: 0.3, head_joint1: -0.3}
+cameras:
+  head:
+    mount: {fovy: 53}
+layout:
+  objects: [med_01, med_02, med_03, med_04, med_05]
+  slots:
+  - [0.7, -0.52, 0.76]
+  - [0.7, -0.37, 0.76]
+  - [0.7, -0.22, 0.76]
+  - [0.7, -0.07, 0.76]
+  - [0.7, 0.08, 0.76]
+  yaw_deg: 5
+regions:
+  basket_floor:
+    min: [0.164, -0.721, 0.532]
+    max: [0.506, -0.489, 0.543]
+  basket_inner:
+    min: [0.164, -0.721, 0.542]
+    max: [0.506, -0.489, 0.703]
+surfaces: {basket_floor: basket_bottom}
+objects:
+- name: centre_0_0_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_0_1_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_0_1_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_0_2_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_0_2_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_0_2_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_0_3_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_0_4_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_0_4_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_0_5_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_0_5_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_0_5_2
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_0_6_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: med_01
+  half_extents: [0.018, 0.058, 0.0375]
+- name: med_02
+  half_extents: [0.018, 0.058, 0.0375]
+- name: med_03
+  half_extents: [0.018, 0.058, 0.0375]
+- name: med_04
+  half_extents: [0.018, 0.058, 0.0375]
+- name: med_05
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_back_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_back_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_back_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_back_3
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_back_4
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: centre_back_5
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: centre_back_6
+  half_extents: [0.016, 0.054, 0.036]
+- name: centre_2_0_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: centre_2_0_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: centre_2_0_2
+  half_extents: [0.016, 0.054, 0.036]
+- name: centre_2_1_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: centre_2_2_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_2_2_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_2_3_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_2_3_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_2_3_2
+  half_extents: [0.018, 0.058, 0.0375]
+- name: centre_2_4_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_2_5_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_2_5_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_2_6_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_2_6_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_2_6_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_3_0_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_3_1_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_3_1_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: centre_3_2_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_3_2_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_3_2_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_3_3_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: centre_3_4_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_3_4_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_3_5_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_3_5_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_3_5_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: centre_3_6_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_0_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_0_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_1_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_1_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_1_2
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_0_2_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_0_3_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_0_3_1
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_0_4_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_0_4_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_0_4_2
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_0_5_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_0_6_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_0_6_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_0_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_1_0_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_1_0_2
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_1_1_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_1_2_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_2_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_3_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_3_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_3_2
+  half_extents: [0.018, 0.058, 0.0375]
+- name: north_1_4_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_1_5_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_1_5_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_1_6_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_1_6_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_1_6_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_2_0_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_2_1_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_2_1_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: north_2_2_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_2_2_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_2_2_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_2_3_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: north_2_4_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_2_4_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_2_5_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_2_5_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_2_5_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_2_6_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_3_0_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_3_0_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_3_1_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_3_1_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_3_1_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: north_3_2_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_3_3_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_3_3_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: north_3_4_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_3_4_1
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_3_4_2
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_3_5_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: north_3_6_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: north_3_6_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_0_0_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_0_0_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_0_0_2
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_0_1_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_0_2_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_0_2_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_0_3_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_0_3_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_0_3_2
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_0_4_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_0_5_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_0_5_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_0_6_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_0_6_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_0_6_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_1_0_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_1_1_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_1_1_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_1_2_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_1_2_1
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_1_2_2
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_1_3_0
+  half_extents: [0.0155, 0.051, 0.0355]
+- name: south_1_4_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_1_4_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_1_5_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_1_5_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_1_5_2
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_1_6_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: south_2_0_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_2_0_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_2_1_0
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_2_1_1
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_2_1_2
+  half_extents: [0.017, 0.0545, 0.0365]
+- name: south_2_2_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: south_2_3_0
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: south_2_3_1
+  half_extents: [0.0255, 0.06, 0.0455]
+- name: south_2_4_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_2_4_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_2_4_2
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_2_5_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_2_6_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_2_6_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_0_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_3_0_1
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_3_0_2
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_3_1_0
+  half_extents: [0.016, 0.054, 0.036]
+- name: south_3_2_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_2_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_3_0
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_3_1
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_3_2
+  half_extents: [0.018, 0.058, 0.0375]
+- name: south_3_4_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_3_5_0
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_3_5_1
+  half_extents: [0.0215, 0.066, 0.043]
+- name: south_3_6_0
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_3_6_1
+  half_extents: [0.0275, 0.065, 0.05]
+- name: south_3_6_2
+  half_extents: [0.0275, 0.065, 0.05]
+- name: basket
+  half_extents: [0.18, 0.125, 0.085]
+reachability:
+  arm: right
+  pregrasp_offset_m: 0.08
+  release_world_m: [0.335, -0.605, 0.79]
+stock_supports: {centre_0_0_0: shelf_board_0, centre_0_1_0: shelf_board_0, centre_0_1_1: shelf_board_0,
+  centre_0_2_0: shelf_board_0, centre_0_2_1: shelf_board_0, centre_0_2_2: shelf_board_0,
+  centre_0_3_0: shelf_board_0, centre_0_4_0: shelf_board_0, centre_0_4_1: shelf_board_0,
+  centre_0_5_0: shelf_board_0, centre_0_5_1: shelf_board_0, centre_0_5_2: shelf_board_0,
+  centre_0_6_0: shelf_board_0, med_01: shelf_board_1, med_02: shelf_board_1, med_03: shelf_board_1,
+  med_04: shelf_board_1, med_05: shelf_board_1, centre_back_0: shelf_board_1, centre_back_1: shelf_board_1,
+  centre_back_2: shelf_board_1, centre_back_3: shelf_board_1, centre_back_4: shelf_board_1,
+  centre_back_5: shelf_board_1, centre_back_6: shelf_board_1, centre_2_0_0: shelf_board_2,
+  centre_2_0_1: shelf_board_2, centre_2_0_2: shelf_board_2, centre_2_1_0: shelf_board_2,
+  centre_2_2_0: shelf_board_2, centre_2_2_1: shelf_board_2, centre_2_3_0: shelf_board_2,
+  centre_2_3_1: shelf_board_2, centre_2_3_2: shelf_board_2, centre_2_4_0: shelf_board_2,
+  centre_2_5_0: shelf_board_2, centre_2_5_1: shelf_board_2, centre_2_6_0: shelf_board_2,
+  centre_2_6_1: shelf_board_2, centre_2_6_2: shelf_board_2, centre_3_0_0: shelf_board_3,
+  centre_3_1_0: shelf_board_3, centre_3_1_1: shelf_board_3, centre_3_2_0: shelf_board_3,
+  centre_3_2_1: shelf_board_3, centre_3_2_2: shelf_board_3, centre_3_3_0: shelf_board_3,
+  centre_3_4_0: shelf_board_3, centre_3_4_1: shelf_board_3, centre_3_5_0: shelf_board_3,
+  centre_3_5_1: shelf_board_3, centre_3_5_2: shelf_board_3, centre_3_6_0: shelf_board_3,
+  north_0_0_0: shelf_north_board_0, north_0_0_1: shelf_north_board_0, north_0_1_0: shelf_north_board_0,
+  north_0_1_1: shelf_north_board_0, north_0_1_2: shelf_north_board_0, north_0_2_0: shelf_north_board_0,
+  north_0_3_0: shelf_north_board_0, north_0_3_1: shelf_north_board_0, north_0_4_0: shelf_north_board_0,
+  north_0_4_1: shelf_north_board_0, north_0_4_2: shelf_north_board_0, north_0_5_0: shelf_north_board_0,
+  north_0_6_0: shelf_north_board_0, north_0_6_1: shelf_north_board_0, north_1_0_0: shelf_north_board_1,
+  north_1_0_1: shelf_north_board_1, north_1_0_2: shelf_north_board_1, north_1_1_0: shelf_north_board_1,
+  north_1_2_0: shelf_north_board_1, north_1_2_1: shelf_north_board_1, north_1_3_0: shelf_north_board_1,
+  north_1_3_1: shelf_north_board_1, north_1_3_2: shelf_north_board_1, north_1_4_0: shelf_north_board_1,
+  north_1_5_0: shelf_north_board_1, north_1_5_1: shelf_north_board_1, north_1_6_0: shelf_north_board_1,
+  north_1_6_1: shelf_north_board_1, north_1_6_2: shelf_north_board_1, north_2_0_0: shelf_north_board_2,
+  north_2_1_0: shelf_north_board_2, north_2_1_1: shelf_north_board_2, north_2_2_0: shelf_north_board_2,
+  north_2_2_1: shelf_north_board_2, north_2_2_2: shelf_north_board_2, north_2_3_0: shelf_north_board_2,
+  north_2_4_0: shelf_north_board_2, north_2_4_1: shelf_north_board_2, north_2_5_0: shelf_north_board_2,
+  north_2_5_1: shelf_north_board_2, north_2_5_2: shelf_north_board_2, north_2_6_0: shelf_north_board_2,
+  north_3_0_0: shelf_north_board_3, north_3_0_1: shelf_north_board_3, north_3_1_0: shelf_north_board_3,
+  north_3_1_1: shelf_north_board_3, north_3_1_2: shelf_north_board_3, north_3_2_0: shelf_north_board_3,
+  north_3_3_0: shelf_north_board_3, north_3_3_1: shelf_north_board_3, north_3_4_0: shelf_north_board_3,
+  north_3_4_1: shelf_north_board_3, north_3_4_2: shelf_north_board_3, north_3_5_0: shelf_north_board_3,
+  north_3_6_0: shelf_north_board_3, north_3_6_1: shelf_north_board_3, south_0_0_0: shelf_south_board_0,
+  south_0_0_1: shelf_south_board_0, south_0_0_2: shelf_south_board_0, south_0_1_0: shelf_south_board_0,
+  south_0_2_0: shelf_south_board_0, south_0_2_1: shelf_south_board_0, south_0_3_0: shelf_south_board_0,
+  south_0_3_1: shelf_south_board_0, south_0_3_2: shelf_south_board_0, south_0_4_0: shelf_south_board_0,
+  south_0_5_0: shelf_south_board_0, south_0_5_1: shelf_south_board_0, south_0_6_0: shelf_south_board_0,
+  south_0_6_1: shelf_south_board_0, south_0_6_2: shelf_south_board_0, south_1_0_0: shelf_south_board_1,
+  south_1_1_0: shelf_south_board_1, south_1_1_1: shelf_south_board_1, south_1_2_0: shelf_south_board_1,
+  south_1_2_1: shelf_south_board_1, south_1_2_2: shelf_south_board_1, south_1_3_0: shelf_south_board_1,
+  south_1_4_0: shelf_south_board_1, south_1_4_1: shelf_south_board_1, south_1_5_0: shelf_south_board_1,
+  south_1_5_1: shelf_south_board_1, south_1_5_2: shelf_south_board_1, south_1_6_0: shelf_south_board_1,
+  south_2_0_0: shelf_south_board_2, south_2_0_1: shelf_south_board_2, south_2_1_0: shelf_south_board_2,
+  south_2_1_1: shelf_south_board_2, south_2_1_2: shelf_south_board_2, south_2_2_0: shelf_south_board_2,
+  south_2_3_0: shelf_south_board_2, south_2_3_1: shelf_south_board_2, south_2_4_0: shelf_south_board_2,
+  south_2_4_1: shelf_south_board_2, south_2_4_2: shelf_south_board_2, south_2_5_0: shelf_south_board_2,
+  south_2_6_0: shelf_south_board_2, south_2_6_1: shelf_south_board_2, south_3_0_0: shelf_south_board_3,
+  south_3_0_1: shelf_south_board_3, south_3_0_2: shelf_south_board_3, south_3_1_0: shelf_south_board_3,
+  south_3_2_0: shelf_south_board_3, south_3_2_1: shelf_south_board_3, south_3_3_0: shelf_south_board_3,
+  south_3_3_1: shelf_south_board_3, south_3_3_2: shelf_south_board_3, south_3_4_0: shelf_south_board_3,
+  south_3_5_0: shelf_south_board_3, south_3_5_1: shelf_south_board_3, south_3_6_0: shelf_south_board_3,
+  south_3_6_1: shelf_south_board_3, south_3_6_2: shelf_south_board_3}

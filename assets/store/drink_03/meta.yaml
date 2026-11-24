@@ -1,0 +1,33 @@
+id: drink_03
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.065
+- 0.065
+- 0.205
+mass_kg: 0.522
+measurement_basis: 500 ml 聚酯瓶装饮料的设计标称尺寸；质量 = 500 g 饮料 + 约 22 g 瓶身、瓶盖、标签的工程估计，非商品实测。
+friction:
+- 0.55
+- 0.02
+- 0.0001
+friction_basis: PET 瓶身与标签膜采用统一设计接触参数，未经实测标定。接触维度 4（含扭转摩擦 0.02 米），夹持时瓶子不会绕手指连线自由转动。
+brand: 清泉山
+product: 饮用天然水
+pack: 弱碱 · 低钠 500ml
+origin: geometric centre
+front_normal:
+- -1
+- 0
+- 0
+up_axis:
+- 0
+- 0
+- 1
+sha256:
+  cap.obj: a5a99ff72d36af9e1cc84e1cacf5a21e4bfc7253c92302e72fa955fe45503b97
+  label.obj: 09ea972173467c667c56a3bded08dabf09ff8961bdfaa80eb1edc957b6f8af10
+  label.png: b15bb0546b86281663d3a37bbc338fa5e63d2b95d79ff4781ab546b35f3a2ad9
+  model.xml: af59ac7c227bdab6ea7c066461819b103810728c98a28d5743bce18b2c30d53f
+  pet.obj: a6c29f9da9353e495b673cfe7b220fb88eff624193e3c8c48869ca838f10010a

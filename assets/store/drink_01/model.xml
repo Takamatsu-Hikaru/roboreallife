@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="drink_01">
+  <asset>
+    <material name="drink_01_pet" rgba="0.62 0.36 0.1 1" roughness="0.12" metallic="0.0" specular=".8" />
+    <material name="drink_01_cap" rgba="0.36 0.2 0.1 1" roughness="0.35" metallic="0.0" />
+    <texture name="drink_01_label_rgb" type="2d" file="label.png" />
+    <material name="drink_01_label" rgba="1 1 1 1" roughness="0.42" metallic="0.0">
+      <layer role="rgb" texture="drink_01_label_rgb" />
+    </material>
+    <mesh name="drink_01_pet" file="pet.obj" />
+    <mesh name="drink_01_label" file="label.obj" />
+    <mesh name="drink_01_cap" file="cap.obj" />
+  </asset>
+  <worldbody>
+    <body name="drink_01">
+      <geom name="view_pet" type="mesh" mesh="drink_01_pet" material="drink_01_pet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_label" type="mesh" mesh="drink_01_label" material="drink_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_cap" type="mesh" mesh="drink_01_cap" material="drink_01_cap" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="body" type="cylinder" pos="0 0 0" condim="4" size="0.0325 0.1025" mass="0.522" friction="0.55 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

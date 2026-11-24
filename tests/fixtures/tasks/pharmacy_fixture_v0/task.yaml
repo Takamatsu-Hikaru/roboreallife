@@ -1,0 +1,89 @@
+id: pharmacy_pick_v0
+version: '0.1.0'
+draft: true
+case_card:
+  source:
+    company: 银河通用
+    product: Galbot（药店取药场景）
+    url: 'TODO：待复核公开来源链接'
+    date: 'TODO：待复核来源发布日期'
+  evidence_level: demo
+  real_action: 'TODO：核对公开材料中从货架取药和交付的实际动作。'
+  work_unit: 指定药盒完整在篮内，受篮底支撑，已松手，放稳 0.5 秒。
+  our_changes: >-
+    三个同尺寸长方体代表外形相近的药盒，以标签区分。篮子固定。区域、尺寸、
+    预算与阈值均为构造轨迹的测试参数。夹住目标后相对夹住前高度抬升至少 0.01 米。
+    放稳取线速度低于 0.01 米/秒，
+    未碰动取相对初始位置的位移低于 0.02 米。TODO：demo 为暂填等级，待与原始公开材料复核。
+scene:
+  ref: pharmacy_shelf_fixture_v0
+  regions:
+    basket_inner: {min: [-0.15, -0.12, 0.019], max: [0.15, 0.12, 0.18]}
+    basket_floor: {min: [-0.16, -0.13, 0.00], max: [0.16, 0.13, 0.02]}
+    shelf: {min: [0.28, -0.20, 0.18], max: [0.55, 0.20, 0.20]}
+init_states:
+  - {id: shelf_a, hash: fbe01e041e7e3c40fee7f31a95e3fe3902aed0f462634bec5e92f95a9d8fcdd1}
+  - {id: shelf_b, hash: 0f5e9e72819f26d9a7706219805c2f70e0f966049865a67f6622ab0b39e3571c}
+instruction: 从货架上夹起标有 A 的药盒，在取药篮内或上方松手，将它完整放进篮子。保持其他药盒和篮子在原位。
+objects:
+  - {name: box_a, half_extents: [0.04, 0.018, 0.02]}
+  - {name: box_b, half_extents: [0.04, 0.018, 0.02]}
+  - {name: box_c, half_extents: [0.04, 0.018, 0.02]}
+  - {name: basket, half_extents: [0.16, 0.13, 0.09]}
+target: box_a
+conditions:
+  - name: inside_region
+    kind: inside_region
+    params: {object: '$target', region: basket_inner, margin: 0}
+    basis: 指定药盒完整在篮内
+  - name: supported_by
+    kind: supported_by
+    params: {object: '$target', surface: basket_floor}
+    basis: 受篮底支撑
+  - name: not_held
+    kind: not_held
+    params: {object: '$target'}
+    basis: 已松手
+  - name: at_rest
+    kind: at_rest
+    params: {object: '$target', max_speed: 0.01}
+    basis: 放稳取线速度低于 0.01 米/秒
+  - name: was_carried_into
+    kind: was_carried_into
+    params: {object: '$target', region: basket_inner, min_lift: 0.01}
+    basis: 夹起标有 A 的药盒，在取药篮内或上方松手
+  - name: others_undisturbed
+    kind: others_undisturbed
+    params: {max_displacement: 0.02}
+    basis: 保持其他药盒和篮子在原位
+  - name: grasped_target
+    kind: was_grasped
+    params: {object: '$target'}
+    basis: 夹住目标
+  - name: lifted_target
+    kind: was_lifted
+    params: {object: '$target', min_lift: 0.01}
+    basis: 相对夹住前高度抬升至少 0.01 米
+# 从首次夹住目标，到抬起、在篮内或上方松手，再到整盒入篮。最终放稳由 success 检查。
+stages: [grasped_target, lifted_target, was_carried_into, inside_region]
+success:
+  all: [inside_region, supported_by, not_held, at_rest, was_carried_into, others_undisturbed]
+  hold_s: 0.5
+control_modes: [ee_position, joint_position, continuous]
+budget: {max_sim_s: 10, max_decisions: 20, max_cost_usd: 1}
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+  - path: solutions.yaml#idle
+    expected_failures: [inside_region, supported_by, was_carried_into]
+  - path: solutions.yaml#wrong_box
+    expected_failures: [inside_region, supported_by, was_carried_into, others_undisturbed]
+  - path: solutions.yaml#still_held
+    expected_failures: [not_held, was_carried_into]
+  - path: solutions.yaml#overhang
+    expected_failures: [inside_region]
+  - path: solutions.yaml#slide_out
+    expected_failures: [inside_region, supported_by]
+  - path: solutions.yaml#roll_in
+    expected_failures: [was_carried_into]
+  - path: solutions.yaml#knock_neighbor
+    expected_failures: [others_undisturbed]

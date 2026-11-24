@@ -1,0 +1,36 @@
+{
+  "asset": "workbench",
+  "version": "1.0.0",
+  "metadata_sha256": "d1ae0e947d40b99f0e7bb40bb9c66017ccb4f9ad494beb3e630b62a1a1ba1257",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.6000000238418595,
+      0.8999999761581445,
+      0.7599999846467442
+    ],
+    "collision": [
+      0.6,
+      0.9,
+      0.76
+    ]
+  },
+  "mass_kg": 48.000003,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 3.4727155147361333e-10,
+  "max_angular_rad_s": 3.7006044293770533e-10,
+  "max_penetration_m": 2.7300809021246764e-05,
+  "vertical_jitter_m": 4.2826053575813205e-15
+}

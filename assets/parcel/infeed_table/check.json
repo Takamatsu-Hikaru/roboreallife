@@ -1,0 +1,36 @@
+{
+  "asset": "infeed_table",
+  "version": "1.0.0",
+  "metadata_sha256": "d76031a625135a08032976e55a39bf3117dc65653387deb61b79b7dd088c22b7",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.40000000596046553,
+      0.40000000596046553,
+      0.7599999904632571
+    ],
+    "collision": [
+      0.4,
+      0.4,
+      0.76
+    ]
+  },
+  "mass_kg": 14.000001,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 6.439639930836748e-10,
+  "max_angular_rad_s": 6.924567368788421e-10,
+  "max_penetration_m": 2.7300808724206593e-05,
+  "vertical_jitter_m": 3.6942833774727957e-16
+}

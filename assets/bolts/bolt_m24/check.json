@@ -1,0 +1,36 @@
+{
+  "asset": "bolt_m24",
+  "version": "1.0.0",
+  "metadata_sha256": "9b593f2e127aa62a463f9c4443be1611547100887ff15947ea2af92f1d21a6c1",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.04156922176480293,
+      0.035999998450279236,
+      0.10499999672174454
+    ],
+    "collision": [
+      0.04156922,
+      0.036,
+      0.105
+    ]
+  },
+  "mass_kg": 0.4294,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.3529367875805575e-14,
+  "max_angular_rad_s": 4.771162498436515e-07,
+  "max_penetration_m": 7.240217009556356e-05,
+  "vertical_jitter_m": 8.604228440844963e-16
+}

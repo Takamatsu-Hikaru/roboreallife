@@ -1,0 +1,36 @@
+{
+  "asset": "conveyor",
+  "version": "1.0.0",
+  "metadata_sha256": "253e31711d8fa46e6e4dbf924d61e44162a1199bae6866db0417211720191374",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.5000000000000013,
+      1.6000000238418624,
+      0.8099999742073076
+    ],
+    "collision": [
+      0.5,
+      1.6,
+      0.81
+    ]
+  },
+  "mass_kg": 84.99999700000002,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 6.571489577130803e-10,
+  "max_angular_rad_s": 7.223408470450528e-10,
+  "max_penetration_m": 1.8733276560822798e-05,
+  "vertical_jitter_m": 4.5301825848552066e-14
+}

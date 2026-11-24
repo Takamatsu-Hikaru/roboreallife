@@ -1,0 +1,164 @@
+"""Each predicate yields one boolean per recorded frame, in simulation order."""
+
+from collections.abc import Iterator
+from decimal import Decimal
+from math import cos, dist, hypot, radians, sqrt
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rrl.task import Task
+    from rrl.trace import Trace
+
+
+def world_half_extents(quat: list[float], half: list[float], shape: str = "box") -> tuple[float, ...]:
+    """Half width of the object's envelope on each world axis.
+
+    box: an oriented box, abs(R) * half. cylinder: radius half[0], half-height half[2], axis = the
+    body's +Z; its extent on world axis i is r*sqrt(1 - a_i^2) + h*|a_i| for axis direction a, so a
+    bottle turned about its own axis keeps its true width.
+    """
+    norm = hypot(*quat)
+    w, x, y, z = (v / norm for v in quat)
+    rotation = (
+        (1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)),
+        (2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)),
+        (2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)),
+    )
+    if shape == "cylinder":
+        r, h = half[0], half[2]
+        return tuple(r*sqrt(max(0., 1 - row[2]*row[2])) + h*abs(row[2]) for row in rotation)
+    return tuple(sum(abs(a)*b for a, b in zip(row, half)) for row in rotation)
+
+
+def inside_region(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    obj, region = p["object"], task.regions[p["region"]]
+    for frame in trace.frames:
+        body = frame["objects"][obj]
+        half = world_half_extents(body["quat"], task.half_extents[obj], task.shapes.get(obj, "box"))
+        # Allow one picometre of numerical error at a closed box boundary.
+        yield all(lo + p["margin"] - 1e-12 <= c - h and c + h <= hi - p["margin"] + 1e-12
+                  for lo, hi, c, h in zip(region["min"], region["max"], body["pos"], half))
+
+
+def supported_by(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    obj, surface = p["object"], p["surface"]
+    lo, hi = (task.regions[surface][k] for k in ("min", "max"))
+    for frame in trace.frames:
+        touching = any(set(pair) == {obj, surface} for pair in frame["contacts"])
+        body = frame["objects"][obj]
+        pos = body["pos"]
+        half = world_half_extents(body["quat"], task.half_extents[obj], task.shapes.get(obj, "box"))
+        overlaps = all(pos[j] + half[j] >= lo[j] and pos[j] - half[j] <= hi[j] for j in (0, 1))
+        yield touching and pos[2] > hi[2] and overlaps
+
+
+def not_held(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    return (p["object"] not in frame["holding"] for frame in trace.frames)
+
+
+def at_rest(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    return (hypot(*f["objects"][p["object"]]["lin_vel"]) < p["max_speed"] for f in trace.frames)
+
+
+def was_grasped(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    grasped = False
+    for frame in trace.frames:
+        grasped |= p["object"] in frame["holding"]
+        yield grasped
+
+
+# Contact between the jaws and a carried object chatters for a physics step or two when it brushes
+# something. A grasp only ends once the object has been free for this long; shorter gaps are the
+# same grasp. Causal (no look-ahead), so live and offline scoring agree frame by frame.
+GRIP_GAP_S = 0.1
+
+
+def _grasps(trace: "Trace", obj: str) -> Iterator[tuple[bool, dict | None]]:
+    """Debounced grasp state per frame, and on the frame a grasp ends, the frame where the object
+    was physically let go (its position decides where it was delivered)."""
+    held = False
+    gap_start = None
+    for frame in trace.frames:
+        if obj in frame["holding"]:
+            held, gap_start = True, None
+            yield True, None
+        elif held:
+            gap_start = gap_start or frame
+            if frame["sim_time"] - gap_start["sim_time"] >= GRIP_GAP_S - 1e-9:
+                held = False
+                yield False, gap_start
+            else:
+                yield True, None
+        else:
+            yield False, None
+
+
+def _grip(trace: "Trace", p: dict) -> Iterator[tuple[bool, bool, dict | None]]:
+    """Track lift within each grasp, resetting its height reference on regrasp."""
+    obj = p["object"]
+    min_lift = Decimal(str(p["min_lift"]))
+    held = lifted = False
+    previous_z = Decimal(0)
+    for i, (frame, (holding, let_go)) in enumerate(zip(trace.frames, _grasps(trace, obj))):
+        z = Decimal(str(frame["objects"][obj]["pos"][2]))
+        if holding:
+            if not held:
+                threshold = (previous_z if i else z) + min_lift
+                lifted = False
+            lifted |= z >= threshold
+        yield holding, lifted, let_go
+        held, previous_z = holding, z
+
+
+def was_lifted(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    ever = False
+    for _, lifted, _ in _grip(trace, p):
+        ever |= lifted
+        yield ever
+
+
+def was_carried_into(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    obj, region = p["object"], task.regions[p["region"]]
+    lo, hi = region["min"], region["max"]
+    delivered = carried = False
+    for holding, lifted, let_go in _grip(trace, p):
+        carried = lifted if holding else carried
+        if let_go is not None and carried:
+            # Where the object was when the jaws let go, not where it flew to afterwards.
+            x, y, z = let_go["objects"][obj]["pos"]
+            delivered |= lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1] and z >= lo[2]
+        yield delivered
+
+
+def upright(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """The object's own +Z axis stays within max_tilt_deg of world +Z (bottles, cans, cups)."""
+    limit = cos(radians(p["max_tilt_deg"]))
+    for frame in trace.frames:
+        quat = frame["objects"][p["object"]]["quat"]
+        norm = hypot(*quat)
+        w, x, y, z = (v / norm for v in quat)
+        # World-z component of the body's local z axis: row 3, column 3 of the rotation matrix.
+        yield 1 - 2*(x*x + y*y) >= limit - 1e-12
+
+
+def others_undisturbed(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    origin = {k: v["pos"] for k, v in trace.frames[0]["objects"].items() if k != task.target}
+    undisturbed = True
+    for frame in trace.frames:
+        undisturbed &= all(dist(pos, frame["objects"][obj]["pos"]) < p["max_displacement"]
+                           for obj, pos in origin.items())
+        yield undisturbed
+
+
+# Parameter names are also used to validate YAML and offline overrides.
+PREDICATES = {
+    "inside_region": (inside_region, ("object", "region", "margin")),
+    "supported_by": (supported_by, ("object", "surface")),
+    "not_held": (not_held, ("object",)),
+    "at_rest": (at_rest, ("object", "max_speed")),
+    "was_grasped": (was_grasped, ("object",)),
+    "was_lifted": (was_lifted, ("object", "min_lift")),
+    "was_carried_into": (was_carried_into, ("object", "region", "min_lift")),
+    "others_undisturbed": (others_undisturbed, ("max_displacement",)),
+    "upright": (upright, ("object", "max_tilt_deg")),
+}

@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="parcel_induct_v0">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <asset>
+    <material name="concrete" rgba="0.55 0.56 0.55 1" roughness="0.85" metallic="0" />
+    <material name="hall_wall" rgba="0.86 0.87 0.85 1" roughness="0.7" metallic="0" />
+    <material name="safety" rgba="0.96 0.8 0.08 1" roughness="0.6" metallic="0" />
+    <material name="arch" rgba="0.22 0.45 0.8 1" roughness="0.45" metallic="0.3" />
+    <material name="arch_dark" rgba="0.12 0.13 0.14 1" roughness="0.5" metallic="0.3" />
+    <material name="beacon" rgba="0.2 1 0.3 1" roughness="0.5" metallic="0" emission="2" />
+    <material name="lamp" rgba="1 1 1 1" roughness="0.9" metallic="0.0" emission="2.5" />
+    <texture name="conveyor_belt_rgb" type="2d" file="../../assets/parcel/conveyor/belt.png" />
+    <material name="conveyor_belt" rgba="1 1 1 1" roughness="0.85" metallic="0.0" texrepeat="3 20">
+      <layer role="rgb" texture="conveyor_belt_rgb" />
+    </material>
+    <material name="conveyor_alu" rgba="0.78 0.8 0.82 1" roughness="0.35" metallic="0.75" />
+    <material name="conveyor_guard" rgba="0.95 0.78 0.1 1" roughness="0.5" metallic="0.0" />
+    <material name="conveyor_roller" rgba="0.55 0.57 0.6 1" roughness="0.3" metallic="0.8" />
+    <mesh name="conveyor_belt" file="../../assets/parcel/conveyor/belt.obj" />
+    <mesh name="conveyor_alu" file="../../assets/parcel/conveyor/alu.obj" />
+    <mesh name="conveyor_guard" file="../../assets/parcel/conveyor/guard.obj" />
+    <mesh name="conveyor_roller" file="../../assets/parcel/conveyor/roller.obj" />
+    <texture name="parcel_04_kraft_rgb" type="2d" file="../../assets/parcel/parcel_04/kraft.png" />
+    <material name="parcel_04_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_04_kraft_rgb" />
+    </material>
+    <texture name="parcel_04_label_rgb" type="2d" file="../../assets/parcel/parcel_04/label.png" />
+    <material name="parcel_04_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_04_label_rgb" />
+    </material>
+    <mesh name="parcel_04_kraft" file="../../assets/parcel/parcel_04/kraft.obj" />
+    <mesh name="parcel_04_label" file="../../assets/parcel/parcel_04/label.obj" />
+    <texture name="parcel_05_kraft_rgb" type="2d" file="../../assets/parcel/parcel_05/kraft.png" />
+    <material name="parcel_05_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_05_kraft_rgb" />
+    </material>
+    <texture name="parcel_05_label_rgb" type="2d" file="../../assets/parcel/parcel_05/label.png" />
+    <material name="parcel_05_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_05_label_rgb" />
+    </material>
+    <mesh name="parcel_05_kraft" file="../../assets/parcel/parcel_05/kraft.obj" />
+    <mesh name="parcel_05_label" file="../../assets/parcel/parcel_05/label.obj" />
+    <texture name="parcel_03_kraft_rgb" type="2d" file="../../assets/parcel/parcel_03/kraft.png" />
+    <material name="parcel_03_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_03_kraft_rgb" />
+    </material>
+    <texture name="parcel_03_label_rgb" type="2d" file="../../assets/parcel/parcel_03/label.png" />
+    <material name="parcel_03_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_03_label_rgb" />
+    </material>
+    <mesh name="parcel_03_kraft" file="../../assets/parcel/parcel_03/kraft.obj" />
+    <mesh name="parcel_03_label" file="../../assets/parcel/parcel_03/label.obj" />
+    <material name="infeed_table_frame" rgba="0.3 0.33 0.36 1" roughness="0.45" metallic="0.6" />
+    <material name="infeed_table_board" rgba="0.8 0.78 0.72 1" roughness="0.75" metallic="0.0" />
+    <mesh name="infeed_table_frame" file="../../assets/parcel/infeed_table/frame.obj" />
+    <mesh name="infeed_table_board" file="../../assets/parcel/infeed_table/board.obj" />
+    <texture name="parcel_01_kraft_rgb" type="2d" file="../../assets/parcel/parcel_01/kraft.png" />
+    <material name="parcel_01_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_01_kraft_rgb" />
+    </material>
+    <texture name="parcel_01_label_rgb" type="2d" file="../../assets/parcel/parcel_01/label.png" />
+    <material name="parcel_01_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_01_label_rgb" />
+    </material>
+    <mesh name="parcel_01_kraft" file="../../assets/parcel/parcel_01/kraft.obj" />
+    <mesh name="parcel_01_label" file="../../assets/parcel/parcel_01/label.obj" />
+    <texture name="parcel_02_kraft_rgb" type="2d" file="../../assets/parcel/parcel_02/kraft.png" />
+    <material name="parcel_02_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_02_kraft_rgb" />
+    </material>
+    <texture name="parcel_02_label_rgb" type="2d" file="../../assets/parcel/parcel_02/label.png" />
+    <material name="parcel_02_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_02_label_rgb" />
+    </material>
+    <mesh name="parcel_02_kraft" file="../../assets/parcel/parcel_02/kraft.obj" />
+    <mesh name="parcel_02_label" file="../../assets/parcel/parcel_02/label.obj" />
+  </asset>
+  <worldbody>
+    <geom name="hall_floor" type="box" pos="0 0 -0.008" size="4 4 0.01" material="concrete" contype="1" conaffinity="1" />
+    <geom name="hall_floor_line_0" type="box" pos="0.5 -0.17 0.0025" size="0.025 1.6 0.0005" material="safety" contype="0" conaffinity="0" />
+    <geom name="hall_floor_line_1" type="box" pos="1.04 -0.17 0.0025" size="0.025 1.6 0.0005" material="safety" contype="0" conaffinity="0" />
+    <geom name="hall_wall_back" type="box" pos="-1.6 0 1.6" size="0.05 3 1.6" material="hall_wall" contype="0" conaffinity="0" />
+    <geom name="hall_wall_far" type="box" pos="2.6 0 1.6" size="0.05 3 1.6" material="hall_wall" contype="0" conaffinity="0" />
+    <geom name="hall_wall_right" type="box" pos="0.5 -2.2 1.6" size="2.1 0.05 1.6" material="hall_wall" contype="0" conaffinity="0" />
+    <geom name="hall_wall_left" type="box" pos="0.5 1.7 1.6" size="2.1 0.05 1.6" material="hall_wall" contype="0" conaffinity="0" />
+    <geom name="hall_arch_post_0" type="box" pos="0.5 0.38 0.62" size="0.03 0.05 0.62" material="arch" contype="0" conaffinity="0" />
+    <geom name="hall_arch_post_1" type="box" pos="1.04 0.38 0.62" size="0.03 0.05 0.62" material="arch" contype="0" conaffinity="0" />
+    <geom name="hall_arch_beam" type="box" pos="0.77 0.38 1.24" size="0.3 0.06 0.05" material="arch" contype="0" conaffinity="0" />
+    <geom name="hall_arch_scanner" type="box" pos="0.77 0.38 1.17" size="0.2 0.04 0.02" material="arch_dark" contype="0" conaffinity="0" />
+    <geom name="hall_arch_beacon" type="box" pos="1.02 0.38 1.31" size="0.02 0.02 0.02" material="beacon" contype="0" conaffinity="0" />
+    <geom name="hall_lamp_0" type="box" pos="0.6 -1 3" size="0.8 0.05 0.01" material="lamp" contype="0" conaffinity="0" />
+    <geom name="hall_lamp_1" type="box" pos="0.6 0.4 3" size="0.8 0.05 0.01" material="lamp" contype="0" conaffinity="0" />
+    <body name="conveyor" pos="0.77 -0.17 0" quat="1.0 0 0 0.0">
+      <geom name="conveyor_view_belt" type="mesh" mesh="conveyor_belt" material="conveyor_belt" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_alu" type="mesh" mesh="conveyor_alu" material="conveyor_alu" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_guard" type="mesh" mesh="conveyor_guard" material="conveyor_guard" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_view_roller" type="mesh" mesh="conveyor_roller" material="conveyor_roller" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="conveyor_belt" type="box" pos="0 0 0.73" size="0.21 0.8 0.01" mass="28.33333" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_side_0" type="box" pos="-0.23 0 0.68" size="0.02 0.8 0.06" mass="17" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_0_-72" type="box" pos="-0.23 -0.72 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_0_0" type="box" pos="-0.23 0 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_0_72" type="box" pos="-0.23 0.72 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_side_1" type="box" pos="0.23 0 0.68" size="0.02 0.8 0.06" mass="17" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_guard_far" type="box" pos="0.23 0 0.775" size="0.01 0.8 0.035" mass="2.266667" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_1_-72" type="box" pos="0.23 -0.72 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_1_0" type="box" pos="0.23 0 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="conveyor_leg_1_72" type="box" pos="0.23 0.72 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="zone_n" type="box" pos="0.8 -0.01 0.7406" size="0.16 0.012 0.0005" material="safety" contype="0" conaffinity="0" />
+    <geom name="zone_s" type="box" pos="0.8 -0.33 0.7406" size="0.16 0.012 0.0005" material="safety" contype="0" conaffinity="0" />
+    <geom name="zone_w" type="box" pos="0.64 -0.17 0.7406" size="0.012 0.16 0.0005" material="safety" contype="0" conaffinity="0" />
+    <geom name="zone_e" type="box" pos="0.96 -0.17 0.7406" size="0.012 0.16 0.0005" material="safety" contype="0" conaffinity="0" />
+    <body name="belt_0" pos="0.8 0.23 0.7905" quat="0.9961946980917455 0 0 0.08715574274765817">
+      <freejoint name="belt_0_free" />
+      <geom name="belt_0_view_kraft" type="mesh" mesh="parcel_04_kraft" material="parcel_04_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_0_view_label" type="mesh" mesh="parcel_04_label" material="parcel_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_0_box" type="box" pos="0 0 0" condim="4" size="0.11 0.0575 0.05" mass="0.8" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="belt_1" pos="0.74 -0.6900000000000001 0.7829999999999999" quat="0.9914448613738104 0 0 -0.13052619222005157">
+      <freejoint name="belt_1_free" />
+      <geom name="belt_1_view_kraft" type="mesh" mesh="parcel_05_kraft" material="parcel_05_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_1_view_label" type="mesh" mesh="parcel_05_label" material="parcel_05_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_1_box" type="box" pos="0 0 0" condim="4" size="0.09 0.05 0.0425" mass="0.47" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="belt_2" pos="0.8 0.5499999999999999 0.7805" quat="0.9396926207859084 0 0 -0.3420201433256687">
+      <freejoint name="belt_2_free" />
+      <geom name="belt_2_view_kraft" type="mesh" mesh="parcel_03_kraft" material="parcel_03_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_2_view_label" type="mesh" mesh="parcel_03_label" material="parcel_03_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="belt_2_box" type="box" pos="0 0 0" condim="4" size="0.08 0.0425 0.04" mass="0.38" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="table" pos="0.31 -0.7 0" quat="1.0 0 0 0.0">
+      <geom name="table_view_frame" type="mesh" mesh="infeed_table_frame" material="infeed_table_frame" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="table_view_board" type="mesh" mesh="infeed_table_board" material="infeed_table_board" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="table_leg_00" type="box" pos="-0.18 -0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="table_leg_01" type="box" pos="-0.18 0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="table_leg_10" type="box" pos="0.18 -0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="table_leg_11" type="box" pos="0.18 0.18 0.37" size="0.02 0.02 0.37" mass="1.166667" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="table_top" type="box" pos="0 0 0.75" size="0.2 0.2 0.01" mass="9.333333" friction="0.55 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="parcel_01" pos="0.33999999999999997 -0.61 0.8155" quat="1.0 0 0 0.0">
+      <freejoint name="parcel_01_free" />
+      <geom name="parcel_01_view_kraft" type="mesh" mesh="parcel_01_kraft" material="parcel_01_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="parcel_01_view_label" type="mesh" mesh="parcel_01_label" material="parcel_01_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="parcel_01_box" type="box" pos="0 0 0" condim="4" size="0.08 0.045 0.055" mass="0.52" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="parcel_02" pos="0.33999999999999997 -0.77 0.8155" quat="1.0 0 0 0.0">
+      <freejoint name="parcel_02_free" />
+      <geom name="parcel_02_view_kraft" type="mesh" mesh="parcel_02_kraft" material="parcel_02_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="parcel_02_view_label" type="mesh" mesh="parcel_02_label" material="parcel_02_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="parcel_02_box" type="box" pos="0 0 0" condim="4" size="0.08 0.045 0.055" mass="0.5" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <light name="hall_key" pos="-.5 -.8 2.8" dir=".55 .25 -.8" type="directional" diffuse=".78 .78 .76" intensity="160000" specular=".2 .2 .2" castshadow="true" />
+    <light name="hall_fill" pos="-.3 1.2 2.6" dir=".45 -.5 -.74" type="directional" diffuse=".36 .37 .40" intensity="80000" specular=".05 .05 .06" castshadow="false" />
+    <camera name="overview" pos="-0.55 -1.35 1.8" xyaxes="0.6382408 -0.7698368 0 0.4290061 0.3556717 0.8303321" fovy="52" />
+  </worldbody>
+</mujoco>

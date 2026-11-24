@@ -1,0 +1,25 @@
+id: bin_m20
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.14
+- 0.16
+- 0.1
+mass_kg: 0.35
+measurement_basis: 设计标称零件分拣盒（聚丙烯）。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: centre of the outer bottom
+thread: M20
+cavity_m:
+- 0.12
+- 0.14
+- 0.092
+sha256:
+  label.obj: 30155260a17ff52ba060f03d238d3185df94f45ed787141f99d48e5a12845eb9
+  label.png: 153e396adf23600dfc5fcccc17b2181ff73b0c7232a928a02dbaf08b97e47944
+  model.xml: 75e47a3bb3b7e8e2c52f860bf82d01598827c2777474f928c05d272aa153a69d
+  pp.obj: 7f9e61d8c017575b476c906ddf62b4cc1a850fb25e2ab721e17e623c155d24dc

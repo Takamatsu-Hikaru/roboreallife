@@ -1,0 +1,5 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
+outside_frame: {entrypoint: 'wrong/outside_frame.py:OutsideFrame'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}

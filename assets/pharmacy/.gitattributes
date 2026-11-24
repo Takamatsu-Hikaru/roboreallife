@@ -1,0 +1,4 @@
+# These files are distributed byte-for-byte and identified by SHA-256 in the asset and check manifests.
+*.obj -text
+*.xml -text
+meta.yaml -text

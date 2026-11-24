@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="room">
+  <asset>
+    <texture name="room_terrazzo_rgb" type="2d" file="floor-diff.png" />
+    <texture name="room_terrazzo_roughness" type="2d" file="floor-rough.png" />
+    <texture name="room_terrazzo_normal" type="2d" file="floor-nor_gl.png" />
+    <material name="room_terrazzo" rgba="1 1 1 1" roughness="0.8" metallic="0.0" texrepeat="3.5 4">
+      <layer role="rgb" texture="room_terrazzo_rgb" />
+      <layer role="roughness" texture="room_terrazzo_roughness" />
+      <layer role="normal" texture="room_terrazzo_normal" />
+    </material>
+    <material name="room_paint" rgba="0.84 0.86 0.83 1" roughness="0.91" metallic="0.0" />
+    <material name="room_baseboard" rgba="0.59 0.63 0.6 1" roughness="0.5" metallic="0.0" />
+    <mesh name="room_terrazzo" file="terrazzo.obj" />
+    <mesh name="room_paint" file="paint.obj" />
+    <mesh name="room_baseboard" file="baseboard.obj" />
+  </asset>
+  <worldbody>
+    <body name="room">
+      <geom name="view_terrazzo" type="mesh" mesh="room_terrazzo" material="room_terrazzo" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_paint" type="mesh" mesh="room_paint" material="room_paint" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_baseboard" type="mesh" mesh="room_baseboard" material="room_baseboard" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="floor" type="box" pos="0 0 -0.035" size="3.5 4 0.035" mass="8866" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_0" type="box" pos="3.46 0 1.465" size="0.04 4 1.465" mass="2717" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_1" type="box" pos="0 3.96 1.465" size="3.5 0.04 1.465" mass="2717" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

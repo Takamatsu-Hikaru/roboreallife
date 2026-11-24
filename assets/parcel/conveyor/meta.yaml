@@ -1,0 +1,26 @@
+id: conveyor
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.5
+- 1.6
+- 0.81
+mass_kg: 85.0
+measurement_basis: 设计标称皮带输送机（铝型材机架、黑色 PVC 皮带、两侧低挡板）。
+friction:
+- 0.8
+- 0.005
+- 0.0001
+origin: floor under the belt centre; belt runs along +Y
+belt_top_m: 0.74
+belt_width_m: 0.42
+belt_length_m: 1.6
+friction_basis: PVC 皮带的设计接触参数，未经实测标定。
+sha256:
+  alu.obj: 3a14fe73b060f362e15fd5c3c7f173205af8e15b4f5528ad883b07e403c3494b
+  belt.obj: b74dff2feaf2d6e509fefca0c53152a1fdd4acc6686c76cc53c952ebd199240f
+  belt.png: 6c7cda03fb8e7f943ac1ea9f8bc98f25bff59bde72bd3546b621fd9191c3e550
+  guard.obj: f6faf648a3bebca47f58e7dd868ec79d05868c0f144c0e5134d100854555e047
+  model.xml: e36abc2ac6899cc38a326eabb84802e5f3ee4d58c4b945eac66491eb51480f34
+  roller.obj: 309d5507df81e095f902e94e570050b1c1a16c88f935d95a889a5e430085bf59

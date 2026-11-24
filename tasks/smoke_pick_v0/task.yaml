@@ -1,0 +1,54 @@
+id: smoke_pick_v0
+version: '0.1.0'
+draft: true
+case_card:
+  source:
+    company: RoboRealLife
+    product: 内部仿真测试场景
+    url: 'TODO：内部测试题，无对应的公司演示'
+    date: '2026-11-23'
+  evidence_level: demo
+  real_action: 在桌板上取一个盒子并放进敞口篮子。
+  work_unit: A 盒完整入篮、由篮底支撑、已松手、保持静止。
+  our_changes: 两只 45 g 盒子和固定篮子。夹持后抬升至少 0.01 米，在篮内或上方松手。静止阈值为 0.01 米/秒。
+instruction: 把 A 盒放进篮子
+scene:
+  ref: scenes/smoke_table.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  layout_jitter_xy_m: 0.012
+  control_period_s: 0.02
+  render_mode: fast
+  cameras:
+    head: {width: 640, height: 480}
+    right_wrist: {width: 320, height: 240}
+  regions:
+    table: {min: [0.26, -0.45, 0.57], max: [0.86, 0.27, 0.60]}
+    basket_floor: {min: [0.605, -0.215, 0.60], max: [0.795, 0.015, 0.61]}
+    basket_inner: {min: [0.615, -0.205, 0.609], max: [0.785, 0.005, 0.70]}
+  surfaces: {table: table_top, basket_floor: basket_bottom}
+init_states:
+  - {id: table_a, hash: 67df0df867418c8106844423b2c01c9cf2cd3485392ee44c91c2d90783551cfb}
+  - {id: table_b, hash: 97ac4983d339b42116fbe2cbb1b6ccebd822aa2299d5abb07d18526461b5628b}
+objects:
+  - {name: box_a, half_extents: [0.04, 0.018, 0.03]}
+  - {name: box_b, half_extents: [0.04, 0.018, 0.03]}
+  - {name: basket, half_extents: [0.095, 0.115, 0.05]}
+target: box_a
+conditions:
+  - {name: inside, kind: inside_region, params: {object: '$target', region: basket_inner, margin: 0}, basis: A 盒完整入篮}
+  - {name: supported, kind: supported_by, params: {object: '$target', surface: basket_floor}, basis: 由篮底支撑}
+  - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
+  - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 保持静止}
+  - {name: carried, kind: was_carried_into, params: {object: '$target', region: basket_inner, min_lift: 0.01}, basis: 在篮内或上方松手}
+  - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 夹持后抬升}
+stages: [grasped, carried, inside]
+success: {all: [inside, supported, released, settled, carried], hold_s: 0.5}
+control_modes: [joint_position, ee_position]
+budget: {max_sim_s: 2.0, max_decisions: 6, max_cost_usd: 1}
+reference_solution: 'TODO: S1c'
+wrong_solutions:
+  - {path: 'solutions.yaml#noop', expected_failures: [inside, supported, carried]}
+  - {path: 'solutions.yaml#declare_done', expected_failures: [inside, supported, carried]}
+  - {path: 'solutions.yaml#joint_wave', expected_failures: [inside, supported, carried]}

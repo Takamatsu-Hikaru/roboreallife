@@ -1,0 +1,28 @@
+id: parcel_04
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.22
+- 0.115
+- 0.1
+mass_kg: 0.8
+measurement_basis: 设计标称瓦楞纸快递盒；质量为纸箱加内件的工程估计，非实测。
+friction:
+- 0.62
+- 0.02
+- 0.0001
+friction_basis: 瓦楞纸箱与胶带的设计接触参数，接触维度 4（含扭转摩擦 0.02 米），未经实测标定。
+origin: geometric centre
+tracking_number: FC2611 6612 9038
+sort_code: C2
+label_face:
+- 0
+- 0
+- 1
+sha256:
+  kraft.obj: d8d8ff73f19dd63066c7b04718526d1487895a76d2cbfc29e360d7f755b445fb
+  kraft.png: b339f1b86421d129644d4ac2522341f7bf5de67a90a7290f0b81775aa7f3426b
+  label.obj: 550490d612c69d929829a45d6b93ff78019fa35c647d7575bbdeaa4c2118b1ac
+  label.png: f123ba6048a5cbbdebd3a8af30ccae4d69db92ba7b7b807bfbba4f1a3e7cd43c
+  model.xml: e0d95407c5ce09c15ebbb59e6989099a98bda8b928eeec4436b18ce3b699fe59

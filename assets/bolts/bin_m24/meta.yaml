@@ -1,0 +1,25 @@
+id: bin_m24
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.14
+- 0.16
+- 0.1
+mass_kg: 0.35
+measurement_basis: 设计标称零件分拣盒（聚丙烯）。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: centre of the outer bottom
+thread: M24
+cavity_m:
+- 0.12
+- 0.14
+- 0.092
+sha256:
+  label.obj: 30155260a17ff52ba060f03d238d3185df94f45ed787141f99d48e5a12845eb9
+  label.png: f038e39478a0cdc7f542d34b97b3ac9f63a5e098f6d028335eb7e067d74ea647
+  model.xml: ae7246fec0199aaf4b274344ada961e10e9b1fa59f473aa1139cfc483319234a
+  pp.obj: 7f9e61d8c017575b476c906ddf62b4cc1a850fb25e2ab721e17e623c155d24dc

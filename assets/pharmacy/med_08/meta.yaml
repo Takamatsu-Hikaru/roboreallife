@@ -1,0 +1,27 @@
+id: med_08
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.055
+- 0.13
+- 0.1
+mass_kg: 0.119
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 栈羽岑
+product: 温萼口服液
+pack: 10mL×6支
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 13c7a48ac4d1cc6e0bc1e516b74817676e9863e31868bc3c38aeca28bc707b37
+  print.obj: 9d9aacbf97768e43f5dbce638cef1daee9cc7094baaa9098f09fb9ef3bb31357
+  print.png: fa0f517f0685357101f49f33f48f905a22bd2f54e5a11e0f08e807a08eaaa4c2

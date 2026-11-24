@@ -1,0 +1,20 @@
+id: infeed_table
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.4
+- 0.4
+- 0.76
+mass_kg: 14.0
+measurement_basis: 设计标称快递收件台（钢架 + 复合板台面）。
+friction:
+- 0.55
+- 0.005
+- 0.0001
+origin: floor centre
+top_height_m: 0.76
+sha256:
+  board.obj: 611d211b826655a54c9f24d4039ae264aa58247bd6ed24ee3e2e6279aa69399b
+  frame.obj: 5421a012daaf96b3b09840c6250dcb59867b662361fa66a2db395d0614303d81
+  model.xml: b56013d6a3f0090ca6e6efc551280cc2bc7fe5240c76078ebf099400a7a9937f

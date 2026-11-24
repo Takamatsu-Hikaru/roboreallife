@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="shelf">
+  <asset>
+    <material name="shelf_enamel" rgba="0.82 0.84 0.81 1" roughness="0.48" metallic="0.18" />
+    <material name="shelf_trim" rgba="0.48 0.55 0.55 1" roughness="0.38" metallic="0.46" />
+    <material name="shelf_divider" rgba="0.77 0.79 0.76 1" roughness="0.36" metallic="0.3" />
+    <texture name="shelf_perforated_rgb" type="2d" file="perforations.png" />
+    <material name="shelf_perforated" rgba="0.94 0.95 0.93 1" roughness="0.6" metallic="0.12" texrepeat="14 17">
+      <layer role="rgb" texture="shelf_perforated_rgb" />
+    </material>
+    <texture name="shelf_tickets_rgb" type="2d" file="price-strip.png" />
+    <material name="shelf_tickets" rgba="1 1 1 1" roughness="0.54" metallic="0.0">
+      <layer role="rgb" texture="shelf_tickets_rgb" />
+    </material>
+    <mesh name="shelf_perforated" file="perforated.obj" />
+    <mesh name="shelf_enamel" file="enamel.obj" />
+    <mesh name="shelf_trim" file="trim.obj" />
+    <mesh name="shelf_tickets" file="tickets.obj" />
+    <mesh name="shelf_divider" file="divider.obj" />
+  </asset>
+  <worldbody>
+    <body name="shelf">
+      <geom name="view_perforated" type="mesh" mesh="shelf_perforated" material="shelf_perforated" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_enamel" type="mesh" mesh="shelf_enamel" material="shelf_enamel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_trim" type="mesh" mesh="shelf_trim" material="shelf_trim" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tickets" type="mesh" mesh="shelf_tickets" material="shelf_tickets" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_divider" type="mesh" mesh="shelf_divider" material="shelf_divider" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="back" type="box" pos="0.329 0 0.778" size="0.008 0.569 0.741" mass="8.442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="upright_0" type="box" pos="0.322 -0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="foot_0" type="box" pos="0.17 -0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="upright_1" type="box" pos="0.322 0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="foot_1" type="box" pos="0.17 0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="plinth" type="box" pos="0.162 0 0.17" size="0.1585 0.578 0.166" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="board_0" type="box" pos="0.163 0 0.449" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_0" type="box" pos="0.175 -0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_0_1" type="box" pos="0.175 0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="board_1" type="box" pos="0.163 0 0.749" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_0" type="box" pos="0.175 -0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_1_1" type="box" pos="0.175 0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="board_2" type="box" pos="0.163 0 1.049" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_0" type="box" pos="0.175 -0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_2_1" type="box" pos="0.175 0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="board_3" type="box" pos="0.163 0 1.349" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_0" type="box" pos="0.175 -0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="divider_3_1" type="box" pos="0.175 0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

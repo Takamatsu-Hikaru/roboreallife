@@ -1,0 +1,59 @@
+"""Shared helper for scripted reference solutions that speak the ordinary ee_position action.
+
+The ee_position controller interpolates in joint space, so one action between two distant poses
+sweeps the TCP along an arc that can bulge into shelves or stock. `line` splits a move into short
+segments so the hand follows the straight line between waypoints.
+"""
+
+from math import cos, sin
+
+import mujoco
+import numpy as np
+
+from .scripted import Scripted
+
+
+class CartesianScript(Scripted):
+    control_mode = "ee_position"
+    arm = "right"
+    step_m = .05          # longest straight segment per action
+
+    def reset(self, rng):
+        super().reset(rng)
+        self.motion = self.sequence()
+        self.tcp = None   # last commanded world TCP position
+
+    def act(self, observation):
+        return next(self.motion, {"done": True})
+
+    def sequence(self):
+        raise NotImplementedError
+
+    def move(self, xyz, grip, duration, yaw=0.):
+        """One action: world TCP position, yaw about world Z (radians), gripper closure 0..1."""
+        base = self.env.data.body(self.env.robot["base_body"])
+        world_quat = np.array([cos(yaw/2), 0., 0., sin(yaw/2)])
+        inverse = base.xquat.copy()
+        inverse[1:] *= -1
+        quat = np.empty(4)
+        mujoco.mju_mulQuat(quat, inverse, world_quat)
+        position = base.xmat.reshape(3, 3).T @ (np.asarray(xyz, dtype=float) - base.xpos)
+        self.tcp = np.asarray(xyz, dtype=float)
+        return {"arm": self.arm, "position": position.tolist(), "quat": quat.tolist(),
+                "grippers": {self.arm: grip}, "duration_s": duration}
+
+    def line(self, xyz, grip, duration, yaw=0., start=None):
+        """Straight-line motion from the last commanded TCP (or `start`) to xyz, split into short steps."""
+        start = np.asarray(start if start is not None else self.tcp, dtype=float)
+        end = np.asarray(xyz, dtype=float)
+        n = max(1, int(np.ceil(np.linalg.norm(end - start) / self.step_m)))
+        # Ease in and out: the first and last segments take twice as long, so a held object does not
+        # see a velocity jump at every corner of the path.
+        weights = np.ones(n)
+        if n > 2:
+            weights[[0, -1]] = 2.
+        # The controller only accepts whole control periods; round each segment up to one.
+        period = self.env.scene["control_period_s"]
+        for k in range(1, n + 1):
+            ticks = max(1, int(np.ceil(round(duration * weights[k - 1] / weights.sum() / period, 9))))
+            yield self.move(start + (end - start) * k / n, grip, round(ticks * period, 6), yaw)

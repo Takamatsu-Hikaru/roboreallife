@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="bolt_m16">
+  <asset>
+    <material name="bolt_m16_steel" rgba="0.8 0.82 0.84 1" roughness="0.3" metallic="0.85" />
+    <mesh name="bolt_m16_steel" file="steel.obj" />
+  </asset>
+  <worldbody>
+    <body name="bolt_m16">
+      <geom name="view_steel" type="mesh" mesh="bolt_m16_steel" material="bolt_m16_steel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="head" type="box" pos="0 0 -0.03" condim="4" size="0.01385641 0.012 0.005" mass="0.04452" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shank" type="cylinder" pos="0 0 0.005" condim="4" size="0.008 0.03" mass="0.08268" friction="0.45 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

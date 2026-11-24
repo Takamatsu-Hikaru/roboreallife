@@ -1,0 +1,89 @@
+"""Privileged poses in, ordinary right-arm end-effector actions out."""
+
+from math import atan2, cos, sin
+
+import mujoco
+import numpy as np
+
+from rrl.subjects.scripted import Scripted
+
+
+class Reference(Scripted):
+    name = "reference"
+    control_mode = "ee_position"
+    item = "med_01"
+    # The 116 mm carton reaches bilateral contact near 16% closure. This
+    # little surplus holds its weight without squeezing it out of the pads.
+    closure = .19
+
+    def reset(self, rng):
+        super().reset(rng)
+        self.motion = self.sequence()
+
+    def act(self, observation):
+        return next(self.motion, {"done": True})
+
+    def move(self, xyz, yaw, grip, duration, roll=0.):
+        # Convert privileged world coordinates to the action's declared base frame.
+        base = self.env.data.body(self.env.robot["base_body"])
+        world_quat = np.array([cos(yaw/2), 0., 0., sin(yaw/2)])
+        if roll:
+            mujoco.mju_mulQuat(world_quat, world_quat.copy(), [cos(roll/2), sin(roll/2), 0., 0.])
+        inverse = base.xquat.copy()
+        inverse[1:] *= -1
+        quat = np.empty(4)
+        mujoco.mju_mulQuat(quat, inverse, world_quat)
+        position = base.xmat.reshape(3, 3).T @ (xyz - base.xpos)
+        return {"arm": "right", "position": position.tolist(), "quat": quat.tolist(),
+                "grippers": {"right": grip}, "duration_s": duration}
+
+    def sequence(self):
+        body = self.env.data.body(self.item)
+        centre = body.xpos.copy()
+        yaw = atan2(body.xmat[3], body.xmat[0])
+        normal = np.array([cos(yaw), sin(yaw), 0.])
+        grasp = centre + .010 * normal
+        pre = centre - .080 * normal
+        # Cross slots in front of all the boxes. A single joint-interpolated
+        # move from ready to the far pregrasp would arc through the stock.
+        aisle = np.array([.62, -.42, .80])
+        yield self.move(aisle, 0., 0, 1.)
+        for lateral in np.linspace(aisle[1], pre[1], 4)[1:]:
+            yield self.move(np.array([.62, lateral, .80]), yaw, 0, .56)
+        yield self.move(pre, yaw, 0, 1.2)
+        yield self.move(pre, yaw, 0, .3)
+        yield self.move(grasp, yaw, 0, .5)
+        yield self.move(grasp, yaw, 0, .2)
+        yield self.move(grasp, yaw, self.closure, .6)
+        lifted = grasp + [0., 0., .045]
+        yield self.move(lifted, yaw, self.closure, .42)
+        yield from self.withdraw(lifted, pre, yaw)
+        yield from self.deliver()
+        yield {"done": True}
+
+    def deliver(self):
+        destination = self.destination()
+        yield self.move(destination + [0., 0., .06], 0., self.closure, 1.2)
+        yield self.move(destination, 0., self.closure, .4)
+        yield from self.release(destination)
+
+    def withdraw(self, lifted, pre, yaw):
+        clear = pre + [0., 0., .045]
+        yield self.move(clear, yaw, self.closure, .7)
+        yield self.move(pre, yaw, self.closure, .5)
+        # On the two far slots the right elbow crosses the cart's inner wall.
+        # Roll about the approach axis only once the carton has cleared the shelf.
+        roll = 0.
+        if pre[1] > 0.:
+            roll = 1.25
+        elif pre[1] > -.14:
+            roll = 1.75
+        for lateral in np.linspace(clear[1], -.42, 4)[1:]:
+            yield self.move(np.array([.62, lateral, .80]), yaw, self.closure, .56, roll)
+
+    def destination(self):
+        return np.asarray(self.env.scene["reachability"]["release_world_m"])
+
+    def release(self, destination):
+        yield self.move(destination, 0., 0, .20)
+        yield self.move(destination + [-.06, 0., .045], 0., 0, .34)

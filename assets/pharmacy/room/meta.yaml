@@ -1,0 +1,24 @@
+id: room
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 7.0
+- 8.0
+- 3.0
+mass_kg: 14300.0
+measurement_basis: 设计标称一间店铺的楼板饰面与两面围护墙。板墙质量按 70 mm 等效厚度与混合建材密度工程估计；场景中固定。
+friction:
+- 0.86
+- 0.008
+- 0.0002
+origin: floor centre at walking surface
+third_party: assets/third_party/terrazzo_tiles/source.yaml
+sha256:
+  baseboard.obj: 1552b3c2752c968dca886bbc3f8cca1616334537a26ef037ba0555ba4562a93b
+  floor-diff.png: b95047e91af2b45fa233071e0741b049e4899e2a2b184703fe687d56899da0a6
+  floor-nor_gl.png: 95e4b916f180efd4d9d8da3898b6d28647600002532f306754726cb86de458d5
+  floor-rough.png: 44e2388e37eaa7ae5396d0062905dec030955d65cb431c268b2c24ac558258b9
+  model.xml: f33da97cfc76eed1656aa7a6f0d7d45624ad233bb03b62e08c522b87f5a6275b
+  paint.obj: bea650fc173a30bcae12b50b66fd416447062797fcda8be172223a35446c79db
+  terrazzo.obj: c3e0fb67d7ee4ac395e63eac83c44126baf5d70c1a8ec16ac5fdc0d692a791ae

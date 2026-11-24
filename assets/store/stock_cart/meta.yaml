@@ -1,0 +1,24 @@
+id: stock_cart
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.4
+- 0.52
+- 0.71
+mass_kg: 18.0
+measurement_basis: 设计标称不锈钢补货推车（单层托盘 + 底层搁板），上层为防滑托盘。
+friction:
+- 0.6
+- 0.005
+- 0.0001
+origin: floor centre
+top_height_m: 0.7
+tray_inner_m:
+- 0.38
+- 0.48
+sha256:
+  model.xml: 5b98debc11b6859f5af0f05482b599777276b677e23bba4905c7ebcd43d61b78
+  steel.obj: 57fc60d98e90bb1da2040003e711ef12fabe8323e70188918b743b8e5db7ccef
+  tray.obj: f52aad92dc1949f65e47644ba584c3bd6a0be796a4dbd897a3b4a4d8f46d7be2
+  wheel.obj: c42c7dbf508dcedd213f3f8a7547664a0463d61164257bab210e61634907d61b

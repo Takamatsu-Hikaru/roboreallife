@@ -1,0 +1,30 @@
+id: basket
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.36
+- 0.25
+- 0.17
+mass_kg: 0.465
+measurement_basis: 设计标称便携小型周转篮；质量按开孔篮壁、实底、折叠双柄的聚丙烯用量工程估计。
+friction:
+- 0.67
+- 0.006
+- 0.0001
+friction_basis: 聚丙烯篮壁与篮底采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+origin: geometric centre
+cavity_min_m:
+- -0.171
+- -0.116
+- -0.075
+cavity_max_m:
+- 0.171
+- 0.116
+- 0.085
+sha256:
+  blue.obj: d1eb1631f8e79fbd9e35c37900cd2c54bfd9286709ba70e20d1a853ed9e89fa1
+  handle.obj: d9891a73ddb9d895e72dc6eb54b17974a497e017b64e6fa58d5af3b605c61247
+  lip.obj: 3c215c8292b4affb832c3a0b3a052529dd9477e38d93b80c9a620db6f30af977
+  model.xml: 6628ec6c51d2ed68a83e67d3613a57bcbc73e786f3a740abf8c5c63522b3a577
+  rivet.obj: 56dcf6ab3bb770801094109def72f12afe20731306d2cd62991331c4f75a7080

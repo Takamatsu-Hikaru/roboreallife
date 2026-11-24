@@ -1,0 +1,29 @@
+id: shelf
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.34
+- 1.18
+- 1.53
+mass_kg: 43.0
+measurement_basis: 设计标称单节货架。薄钢层板、背板、立柱和踢脚板折边焊接总成估重。
+friction:
+- 0.7
+- 0.005
+- 0.0001
+origin: centre of front bottom edge
+shelf_surface_heights_m:
+- 0.46
+- 0.76
+- 1.06
+- 1.36
+sha256:
+  divider.obj: 2ce957a437d534b38d1b1bf4754a48efc6099825924272b5d0a1534074984fcd
+  enamel.obj: 5351433f4d8b9e7694627770b8e4e314588272852407c557a926e2ac42d6a81b
+  model.xml: a33d5eeb1e44599fc900ca592db2994667c661bb153d8f85ca7ea1c758f71979
+  perforated.obj: 0a3b9f3a3be75a73474f57e9712095693aa5d6df195fcb4f368ae7de38282203
+  perforations.png: b2ce99f0847be339e22ff90035ad7e14ba57131fc0dfb47afa31aa558670db11
+  price-strip.png: a89521a2c78585841d06354c084cda97d53647aac8934a8618be3180c682e19f
+  tickets.obj: dc39bf7dace0d34985276585c7e4c26a7dd45898f1716de8ad042b3e7c7e5b95
+  trim.obj: 26de65f50e74865b6ddcd179310ee2299989785dd2a0acbcbffeb85117e605a3

@@ -1,0 +1,36 @@
+{
+  "asset": "basket",
+  "version": "1.0.0",
+  "metadata_sha256": "6d46c4a3cca8762c4d1aaa1e51610513ed3d02b804eeeedf6f7f9982c5a7bb88",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.3600000143051162,
+      0.250000000000001,
+      0.17000000095333656
+    ],
+    "collision": [
+      0.36,
+      0.25,
+      0.17
+    ]
+  },
+  "mass_kg": 0.46499998,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.0033146980222599e-10,
+  "max_angular_rad_s": 1.3606520219722657e-09,
+  "max_penetration_m": 0.00010775542941409647,
+  "vertical_jitter_m": 1.3877787807814457e-17
+}

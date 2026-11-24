@@ -1,0 +1,36 @@
+{
+  "asset": "cooler_rack",
+  "version": "1.0.0",
+  "metadata_sha256": "6c7e7ff1d1ce454af655f7c1db7a50b6c3f38eb2c3f6026667b059b088f57094",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.5199999809265137,
+      0.6399999856948853,
+      1.7000000476837158
+    ],
+    "collision": [
+      0.52,
+      0.64,
+      1.7
+    ]
+  },
+  "mass_kg": 37.99999879999998,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 5.570837585842451e-10,
+  "max_angular_rad_s": 3.170768763971497e-10,
+  "max_penetration_m": 5.6929445487630126e-05,
+  "vertical_jitter_m": 6.180211371961328e-13
+}

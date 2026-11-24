@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="parcel_04">
+  <asset>
+    <texture name="parcel_04_kraft_rgb" type="2d" file="kraft.png" />
+    <material name="parcel_04_kraft" rgba="1 1 1 1" roughness="0.86" metallic="0.0">
+      <layer role="rgb" texture="parcel_04_kraft_rgb" />
+    </material>
+    <texture name="parcel_04_label_rgb" type="2d" file="label.png" />
+    <material name="parcel_04_label" rgba="1 1 1 1" roughness="0.55" metallic="0.0">
+      <layer role="rgb" texture="parcel_04_label_rgb" />
+    </material>
+    <mesh name="parcel_04_kraft" file="kraft.obj" />
+    <mesh name="parcel_04_label" file="label.obj" />
+  </asset>
+  <worldbody>
+    <body name="parcel_04">
+      <geom name="view_kraft" type="mesh" mesh="parcel_04_kraft" material="parcel_04_kraft" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_label" type="mesh" mesh="parcel_04_label" material="parcel_04_label" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="box" type="box" pos="0 0 0" condim="4" size="0.11 0.0575 0.05" mass="0.8" friction="0.62 0.02 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

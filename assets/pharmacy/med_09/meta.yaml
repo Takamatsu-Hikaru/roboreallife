@@ -1,0 +1,27 @@
+id: med_09
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.031
+- 0.102
+- 0.071
+mass_kg: 0.042
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 栈羽岑
+product: 晚溪含片
+pack: 1g×12片
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 5b82ec65e5b428d5d96ff9d3cf413e1f6dc0061678991c5b3660faec0ee23c97
+  print.obj: cbe16ea1f163fbe8c68bfa15dde5bd10f439c87dd694a5d64666200b837bb9f9
+  print.png: 2a7c0ad12c243e705967a778d1e9d82eb2ba82406ebb3079e2f6cf52f65c335c

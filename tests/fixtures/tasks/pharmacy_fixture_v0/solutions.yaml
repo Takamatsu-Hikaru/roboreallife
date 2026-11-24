@@ -1,0 +1,9 @@
+# 在同一抓放时间轴上构造状态，执行入口为 python -m tests.fixtures.pharmacy。
+reference: {}
+idle: {pick: null}
+wrong_box: {pick: box_b}
+still_held: {release: false}
+overhang: {x: 0.13}
+slide_out: {slide: true}
+roll_in: {grasp: false}
+knock_neighbor: {knock: true}

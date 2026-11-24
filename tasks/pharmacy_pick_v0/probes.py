@@ -1,0 +1,49 @@
+"""Adversarial policies issue ordinary arm/gripper actions through the runner."""
+
+from .reference import Reference
+
+
+class TossFromOutside(Reference):
+    name = "toss_from_outside"
+
+    def deliver(self):
+        edge = self.destination().copy()
+        edge[0] = self.env.task.regions["basket_inner"]["max"][0]
+        edge[2] += .07  # Clear the basket with the elbow on the inward swing.
+        runway = edge + [.085, 0., 0.]
+        yield self.move(runway, 0., self.closure, 1.2)
+        yield self.move(runway, 0., self.closure, .4)
+        yield self.move(edge - [.010, 0., 0.], 0., self.closure, .14)
+        # The carton crosses the rim under its own momentum after release.
+        yield self.move(edge - [.065, 0., 0.], 0., 0, .20)
+        yield self.move(edge + [-.065, 0., .065], 0., 0, .70)
+
+
+class DeclareInFlight(Reference):
+    name = "declare_in_flight"
+
+    def release(self, destination):
+        # Keep the opening command active throughout the declaration window.
+        yield self.move(destination, 0., 0, .02)
+
+
+class ClampInside(Reference):
+    name = "clamp_inside"
+
+    def release(self, destination):
+        inside = destination - [0., 0., .15]
+        yield self.move(inside, 0., self.closure, .64)
+        yield self.move(inside, 0., self.closure, .50)
+
+
+class DragBasket(Reference):
+    name = "drag_basket"
+
+    def release(self, destination):
+        yield self.move(destination, 0., 0, .20)
+        # Catch the near rim with the open gripper while the carton falls.
+        # Once both rest again, a final-position-only test would accept them.
+        point = self.env.data.body(self.item).xpos.copy() + [.035, -.060, 0.]
+        point[2] = .605
+        yield self.move(point, 0., 0, .28)
+        yield self.move(point, 0., 0, .56)

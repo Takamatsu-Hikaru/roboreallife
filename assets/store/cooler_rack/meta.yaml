@@ -1,0 +1,37 @@
+id: cooler_rack
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.52
+- 0.64
+- 1.7
+mass_kg: 38.0
+measurement_basis: 设计标称冷库补货货架（单节，六货道四层）；镀铬钢丝层架与塑料货道隔板总成估重。
+friction:
+- 0.35
+- 0.004
+- 0.0001
+origin: centre of the stocking-side bottom edge; lanes run along +X toward the doors
+shelf_surface_heights_m:
+- 0.3
+- 0.7
+- 1.1
+- 1.5
+lane_width_m: 0.095
+lane_count: 6
+divider_height_m: 0.058
+lane_centres_y_m:
+- -0.2375
+- -0.1425
+- -0.0475
+- 0.0475
+- 0.1425
+- 0.2375
+friction_basis: 镀铬钢丝层板与塑料隔板的设计接触参数（低摩擦以便瓶子顺滑推入），未经实测。
+sha256:
+  chrome.obj: 9fa74ec8821d3a71c4ba802f101e6d17452609ee8c13b7fbf6f348bb1d17f064
+  guide.obj: 99602dfd0186d0972d10c824a8d29fba25b830f1c2f353c3f368a50211c84899
+  model.xml: 4bc78a1e713769bb34b1c724e329b13bce52a23fd466a90475c1c48d2ae9a713
+  post.obj: 65c8019c9a834d1cc8616b29883e06fda3f0f96aab702c88b5ee0f375cc34793
+  stop.obj: c480782ea208b01efb7b2c7f8a980d2f5774ea7161d0802970ad6667cd7bdac5

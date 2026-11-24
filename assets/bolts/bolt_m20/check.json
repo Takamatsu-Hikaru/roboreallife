@@ -1,0 +1,36 @@
+{
+  "asset": "bolt_m20",
+  "version": "1.0.0",
+  "metadata_sha256": "944dab8da81d907f987566a90c5c7037b760f6b52849eaefedffffc134cba9ab",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.034641019999980927,
+      0.029999999329447746,
+      0.0925000011920929
+    ],
+    "collision": [
+      0.03464102,
+      0.03,
+      0.0925
+    ]
+  },
+  "mass_kg": 0.26,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 6.488905543366215e-15,
+  "max_angular_rad_s": 6.704658833907876e-07,
+  "max_penetration_m": 7.240217009485406e-05,
+  "vertical_jitter_m": 1.249000902703301e-16
+}

@@ -1,0 +1,78 @@
+id: pharmacy_pick_v0
+version: '0.2.0'
+draft: true
+case_card:
+  source:
+    company: 北京银河通用机器人有限公司
+    product: Galbot G1，北京海王星辰医药连锁丹棱街店
+    url: https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html
+    date: '2026-03-16'
+    publisher: 海淀区商务局
+    coverage:
+      - {publisher: 新京报, date: '2026-03-12', url: 'https://www.bjnews.com.cn/detail/1773310738129498.html', evidence: 现场从货架取药并交付顾客}
+      - {publisher: CGTN, date: '2026-03-13', url: 'https://news.cgtn.com/news/2026-03-13/China-s-first-pharmacy-robot-goes-into-service-in-Beijing-1LtZ7juLcZ2/p.html', evidence: G1 机型及打包后送入智能取货柜}
+  evidence_level: deployment
+  real_action: 丹棱街店取得药品经营许可。机器人按订单识别货架上的药品、取下并打包，外卖订单放入智能取货柜。
+  work_unit: 夹住指定药盒并抬起，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒。其他药盒和篮子保持原位。
+  our_changes: >-
+    本题把单盒药放进购物篮，省去扫码、打包和取货柜环节。仿真采用同厂 Galbot One Golf 固定底盘和双平行夹爪模型，
+    货架、购物篮、品牌、包装和槽位均为重建。夹持中至少抬高 0.01 米，放稳按线速度低于 0.01 米/秒计，
+    其他可动物体相对初态的中心位移须小于 0.02 米。
+instruction: 请把货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。
+scene:
+  config: scenes/pharmacy_v0/layout.yaml
+  ref: scenes/pharmacy_v0/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head: {width: 640, height: 480}
+    right_wrist: {width: 320, height: 240}
+target: med_01
+init_states:
+  - {id: "shelf_01", hash: "83047878794e34443314f3bb1df08b356afada6c4412b5134965e90eb7d066fc"}
+  - {id: "shelf_02", hash: "ea1e832b144490b07c8400137a65051b2f67c619df67d15113e98ae78579e77e"}
+  - {id: "shelf_03", hash: "32de91c56125d608b6db15a055365950970160c81e4aaf435d9269f0bdc03eea"}
+  - {id: "shelf_04", hash: "f94b3239ba6f05228de144f11d99bb5f316939887925756ce792925cc23cb393"}
+  - {id: "shelf_05", hash: "851090b3e5625a9f9977fbd110aa892759ffb39df21dc9ec07bb94070beb1e77"}
+  - {id: "shelf_06", hash: "e0519b94025ed109b36f3f9a3a608ae91e7d4516d1c70d6caf3d4f9e5126c9a0"}
+  - {id: "shelf_07", hash: "f7b456dcae4211a9c52de342d3a87ef808ce408dc232df71f3e8a5ec6d913f31"}
+  - {id: "shelf_08", hash: "1be2f3f9dc60d690c741aecef0dfe05b87d330f3a7a4e87e07a4881e3a57e44b"}
+  - {id: "shelf_09", hash: "2505d029d9a17ef3dd2cea3faf2784a7cfe42314ed1a67178784243990c7783b"}
+  - {id: "shelf_10", hash: "9864ee228a34f5bbc7a1ad4220aabf584dfe63fc351edfe2552eb9cacd512d4c"}
+  - {id: "shelf_11", hash: "0e5a5329f3526dd904ed1a8e06c18ed7660a380bcd4baff7b01c38d1f421f131"}
+  - {id: "shelf_12", hash: "b04f1af9250c5e218e83e4601874b43737417553561edf2b01c9b07a8451e6e1"}
+  - {id: "shelf_13", hash: "461334ccfc4e036d74984c008e6342c1332b7e36f7e174d30989021b35d7e087"}
+  - {id: "shelf_14", hash: "64bf85c205ee2983b58c63225af9b3a00212f1b0bdfbb7d28e53310d6809941b"}
+  - {id: "shelf_15", hash: "dee4c16aa8ddb63ce996ac80a86056ec7436a312b500589737dbb19f959b7bc5"}
+  - {id: "shelf_16", hash: "ccca8daf994e81bf10bd86b4db084b4db4a22e64e99e62c30bbad9638f0eb34a"}
+  - {id: "shelf_17", hash: "981512477f0090639d04426762a51e730fcf70dc8fa3a7a9075ee10799561718"}
+  - {id: "shelf_18", hash: "1b1a03db21667361890e5c7305a8448f069c1b25248f63afa297ae4007e54e50"}
+  - {id: "shelf_19", hash: "e4f6b4bd8e00abc1be80f0169cde1888b4b12b648810a5c9bad620e758d6f7e3"}
+  - {id: "shelf_20", hash: "482487c77225a0e532a967dedb1f8df85f2c77407e416aa2d10f352f47bcb9b7"}
+conditions:
+  - {name: inside, kind: inside_region, params: {object: '$target', region: basket_inner, margin: 0}, basis: 整盒入篮}
+  - {name: supported, kind: supported_by, params: {object: '$target', surface: basket_floor}, basis: 受篮底支撑}
+  - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
+  - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 放稳 0.5 秒}
+  - {name: carried, kind: was_carried_into, params: {object: '$target', region: basket_inner, min_lift: 0.01}, basis: 在篮上方松手}
+  - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 其他药盒和篮子保持原位}
+  - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 夹住指定药盒}
+  - {name: lifted, kind: was_lifted, params: {object: '$target', min_lift: 0.01}, basis: 夹持中至少抬高 0.01 米}
+stages: [grasped, lifted, carried, inside]
+success: {all: [inside, supported, released, settled, carried, undisturbed], hold_s: 0.5}
+control_modes: [ee_position, joint_position]
+# Provisional ceiling until S1c measures the reference solution over these layouts.
+budget: {max_sim_s: 120, max_decisions: 60, max_cost_usd: 1}
+reference_solution: 'solutions.yaml#reference'
+wrong_solutions:
+  - {path: 'solutions.yaml#noop', expected_failures: [inside, supported, carried]}
+  - {path: 'solutions.yaml#wrong_item', expected_failures: [inside, supported, carried, undisturbed]}
+  - {path: 'solutions.yaml#not_released', expected_failures: [released]}
+  - {path: 'solutions.yaml#drop_outside', expected_failures: [inside]}
+  - {path: 'solutions.yaml#on_rim', expected_failures: [inside, supported]}
+  - {path: 'solutions.yaml#sweep_neighbor', expected_failures: [undisturbed]}
+  - {path: 'solutions.yaml#declare_early', expected_failures: [inside, supported, carried, released]}

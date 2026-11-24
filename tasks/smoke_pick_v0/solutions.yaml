@@ -1,0 +1,4 @@
+# The subject names can be passed directly to python -m rrl run --subject.
+noop: {subject: noop}
+declare_done: {subject: declare_done}
+joint_wave: {subject: joint_wave}

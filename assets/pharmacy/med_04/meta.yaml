@@ -1,0 +1,27 @@
+id: med_04
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.036
+- 0.116
+- 0.075
+mass_kg: 0.08
+measurement_basis: 设计标称整盒尺寸；纸板盒、内托及独立药板/袋/小瓶合计的装箱工程估重，非商品实测。
+friction:
+- 0.72
+- 0.004
+- 0.0001
+friction_basis: 纸板外盒采用统一的设计接触参数。滑动、扭转、滚动三项均为仿真假设，未经实测标定。
+brand: 灯砚汀
+product: 晴露颗粒
+pack: 5g×10袋
+front_normal:
+- -1
+- 0
+- 0
+origin: geometric centre
+sha256:
+  model.xml: 0631383c490d8a298ab4f4c75497584ace12b902b8e286c707334378bc37838f
+  print.obj: a84b0de8e79b421a926ec1f3d01c51216d476478412bf719537ff42476929786
+  print.png: f7054dd9b49da041148b586805419816786064da8222b9d5eef4bd2676bd0269

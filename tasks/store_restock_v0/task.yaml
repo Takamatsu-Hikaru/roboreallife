@@ -1,0 +1,68 @@
+id: store_restock_v0
+version: '0.1.0'
+draft: true
+level: L1
+case_card:
+  source:
+    company: Telexistence Inc.
+    product: TX SCARA 冷柜补货机器人，FamilyMart 便利店后场
+    url: https://tx-inc.com/en/blog/2021/11/02/11451/
+    date: '2021-11-02'
+    publisher: Telexistence（官方新闻稿）
+    coverage:
+      - {publisher: The Robot Report, date: '2022-08-12', url: 'https://www.therobotreport.com/restocking-robots-deployed-in-300-japanese-convenience-stores/', evidence: 2022 年 8 月起推广到 300 家 FamilyMart，在冷藏区内补货}
+  evidence_level: scaled
+  real_action: 机器人在店铺后场冷藏区给冷柜补瓶装、罐装饮料，用相机判断哪一道缺货，补货失败时转远程遥操作接管。厂商自报每台每天最多约 1,000 瓶。
+  work_unit: 从补货车上取下指定饮料，竖直放进指定货道里已有饮料的后面，瓶子直立、受层板支撑、已松手且放稳 0.5 秒；其他饮料保持原位。
+  our_changes: >-
+    补货机器人换成 Galbot One Golf 固定底盘双臂模型，单瓶补货，不做缺货判断和遥操作接管。
+    冷柜货架为平层六货道（真机多为带坡度的重力货道，原文未写细节），饮料、品牌和包装均为虚构重建。
+    放稳按线速度低于 0.01 米/秒计；直立按瓶身轴线与竖直方向夹角不超过 15° 计；夹持中至少抬高 0.01 米；
+    其他饮料相对初态的中心位移须小于 0.02 米。
+instruction: 请把补货车上的「岩茶坊乌龙茶 炭焙·微糖」补进第 3 号货道，放在这一道现有饮料的后面。
+scene:
+  config: scenes/store_restock_v0/layout.yaml
+  ref: scenes/store_restock_v0/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head: {width: 640, height: 480}
+    right_wrist: {width: 320, height: 240}
+target: drink_01
+# Frozen by tools/freeze_initial_states.py on the simulation node.
+init_states:
+  - {id: "tray_01", hash: "8fcef4b0ad3f9fbb74cadb2c255a6bcfa487b13dfc0b78ee0722895dce6712cd"}
+  - {id: "tray_02", hash: "2a206ea4c57bb5ee9c7abcf87d8115db86e594a7bda081134acdb7b60353ac15"}
+  - {id: "tray_03", hash: "5c48924c2ea54f1c554428ed1937dc8a25974673cbe17e603d7327d221095764"}
+  - {id: "tray_04", hash: "fda4bab113c7aca1187972e93bea7df390806aa025f7b4f05f0d878d4151b04d"}
+  - {id: "tray_05", hash: "0bc97f83689466c3b2ca552a9d1171e2b6c65bb0ee8701ef7e6ec3a72008c082"}
+  - {id: "tray_06", hash: "519f76c32046d5fd15411b2433a36955bb33ac6aeb0208fc1d0d61dc96f5c1a3"}
+  - {id: "tray_07", hash: "f45cda2e64cd77bae890b39d023ef1d7230222e5ae41bbe79cf19cf9aed840d8"}
+  - {id: "tray_08", hash: "3dc209cc8b7950fefa7cc9705adeb3ec4bfe22ef9886e910071031364ba52ecf"}
+  - {id: "tray_09", hash: "ace2c84caae1edc72c7f981c51d6a2867adaee8792a6ca3359d8760c665e2a98"}
+  - {id: "tray_10", hash: "04b83322db55703d852cb22320ce98adb6560e639aca918e19b81730bcfaaf04"}
+conditions:
+  - {name: inside, kind: inside_region, params: {object: '$target', region: lane_slot, margin: 0}, basis: 放在这一道现有饮料的后面}
+  - {name: supported, kind: supported_by, params: {object: '$target', surface: lane_floor}, basis: 受层板支撑}
+  - {name: upright, kind: upright, params: {object: '$target', max_tilt_deg: 15}, basis: 瓶子直立}
+  - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
+  - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 放稳 0.5 秒}
+  - {name: carried, kind: was_carried_into, params: {object: '$target', region: lane_slot, min_lift: 0.01}, basis: 从补货车上取下指定饮料}
+  - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 其他饮料保持原位}
+  - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 取下指定饮料}
+  - {name: lifted, kind: was_lifted, params: {object: '$target', min_lift: 0.01}, basis: 夹持中至少抬高 0.01 米}
+stages: [grasped, lifted, carried, inside]
+success: {all: [inside, supported, upright, released, settled, carried, undisturbed], hold_s: 0.5}
+control_modes: [ee_position, joint_position]
+budget: {max_sim_s: 120, max_decisions: 120, max_cost_usd: 1}
+reference_solution: 'solutions.yaml#reference'
+wrong_solutions:
+  - {path: 'solutions.yaml#noop', expected_failures: [inside, supported, carried]}
+  - {path: 'solutions.yaml#wrong_item', expected_failures: [inside, supported, carried, undisturbed]}
+  - {path: 'solutions.yaml#wrong_lane', expected_failures: [inside, supported, carried]}
+  - {path: 'solutions.yaml#not_released', expected_failures: [released]}
+  - {path: 'solutions.yaml#laid_down', expected_failures: [upright]}

@@ -1,0 +1,20 @@
+id: part_tray
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.26
+- 0.36
+- 0.04
+mass_kg: 0.9
+measurement_basis: 设计标称零件托盘（ABS 壳 + EVA 泡沫衬）。
+friction:
+- 0.7
+- 0.005
+- 0.0001
+origin: centre of the outer bottom
+floor_height_m: 0.012
+sha256:
+  foam.obj: 70dffbe171cb28b67f3c2f30f29f2aa2969abfe92e5c4b497c5538545ced374b
+  model.xml: 94b8aa79cf73422300116455f8dac5485dd4a52b583f546649cbc3f8621759be
+  shell.obj: 629ea7f5c03caa4266be54edd25512f2cf60377a3c7aa3ef42e003d8a5fc85aa

@@ -1,0 +1,36 @@
+{
+  "asset": "room",
+  "version": "1.0.0",
+  "metadata_sha256": "afc6bc2a71be937bbb67026c4f6fe55f6aa43556e34effb43e1c8fc617907ef9",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      7.000000006918029,
+      8.000000070386847,
+      3.000000067055229
+    ],
+    "collision": [
+      7.0,
+      8.0,
+      3.0
+    ]
+  },
+  "mass_kg": 14300.0,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.4058859611465483e-10,
+  "max_angular_rad_s": 7.052519121958195e-11,
+  "max_penetration_m": 0.00014676098809305455,
+  "vertical_jitter_m": 4.830441602265978e-13
+}
