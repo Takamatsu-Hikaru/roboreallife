@@ -18,6 +18,46 @@ THIRD = ASSETS / "third_party"
 POST = .03
 
 
+def font(size, bold=False):
+    import os
+    from PIL import ImageFont
+    return ImageFont.truetype(os.environ["RRL_FONT_BOLD" if bold else "RRL_FONT"], size)
+
+
+# Shelf-edge price tags (fictional products, the v1 drinks family) and a cooler controller display.
+TAGS = [("砾汀序 矿泉水", "¥2.0"), ("橘穗屿 橙汁", "¥4.5"), ("澄棱记 乌龙 无糖", "¥5.0"), ("澄棱记 乌龙 微糖", "¥5.0"),
+        ("弧跃汀 电解质", "¥5.5"), ("茸果笺 黄桃", "¥4.0"), ("焙时岬 冷萃", "¥6.5")]
+
+
+def price_strip(path):
+    """One shelf edge: seven yellow tags, left to right as a shopper sees them (lane 7 ... 1)."""
+    from PIL import ImageDraw
+    w, h = 1792, 120
+    img = Image.new("RGB", (w, h), "#f4f2ec")
+    d = ImageDraw.Draw(img)
+    cell = w // len(TAGS)
+    for i, (name, price) in enumerate(reversed(TAGS)):
+        x0 = i * cell + 10
+        d.rectangle((x0, 10, x0 + cell - 20, h - 10), fill="#f6c84a", outline="#7a6a3a", width=3)
+        d.text((x0 + 12, 22), name, font=font(30), fill="#1e1e1e")
+        d.text((x0 + cell - 32, h - 20), price, font=font(40, True), fill="#b3261e", anchor="rb")
+    img.save(path)
+
+
+def controller_panel(path):
+    from PIL import ImageDraw
+    img = Image.new("RGB", (512, 384), "#c9cbc7")
+    d = ImageDraw.Draw(img)
+    d.rectangle((60, 60, 452, 170), fill="#101814", outline="#555", width=4)
+    d.text((256, 116), "3.2°C", font=font(72, True), fill="#ffb347", anchor="mm")
+    d.text((256, 215), "冷却运转中", font=font(36), fill="#222", anchor="mm")
+    for k, (x, colour) in enumerate(((150, "#e0a020"), (256, "#d33")), 1):
+        d.ellipse((x - 22, 270, x + 22, 314), fill=colour, outline="#333", width=3)
+    d.text((362, 292), "电源", font=font(30), fill="#222", anchor="mm")
+    d.rectangle((330, 250, 394, 334), outline="#333", width=3)
+    img.save(path)
+
+
 def maps(a, source, prefix, grade=None, size=512):
     """Resize one ambientCG set into the asset folder; optionally recolour the base map."""
     src = THIRD / f"ambientcg_{source}"
@@ -66,7 +106,8 @@ def bay():
     a.material("divider", (.93, .48, .64), rough=.45)
     a.material("acrylic", (.86, .92, .96), rough=.05, alpha=.28)
     a.material("rail", (.95, .95, .93), rough=.35)
-    a.material("tag", (.98, .80, .20), rough=.5)
+    price_strip(a.folder / "price_strip.png")
+    a.material("tag", (1, 1, 1), rough=.5, texture="price_strip.png")
     for x in (POST / 2, D - POST / 2):
         for sy in (-1, 1):
             y = sy * (W / 2 - POST / 2)
@@ -97,8 +138,9 @@ def bay():
         a.mesh["acrylic"].box(stop, (.004, inner, STOP_H + .012))
         a.collision(f"stop_{level}", stop, (.004, inner, STOP_H + .012), .3)
         a.mesh["rail"].box((D - .0015, 0, front - .03), (.002, inner, .04))
-        for j in range(LANES):
-            a.mesh["tag"].box((D - .0012, (j - (LANES - 1) / 2) * LANE_W, front - .03), (.0012, .05, .028))
+        # One printed strip per shelf edge. The +X face is the shopper's side; seen from the store
+        # +Y is to the right, so the box's default U (along +Y) reads left to right.
+        a.mesh["tag"].box((D - .0012, 0, front - .03), (.0012, inner - .01, .03))
     a.save()
 
 
@@ -185,6 +227,23 @@ def room():
     for x in (-.6, .6):                                         # warm ceiling lamps over the corridor
         a.mesh["lamp"].box((x, 0, CEIL - .012), (.62, .09, .024))
     a.mesh["vent"].box((-.95, Y_WALL - .2, CEIL - .14), (.7, .36, .28))
+    # Cooler controller on the end wall behind the robot (reference photo 21: grey box, display,
+    # lamps, power switch) and the back-room door at the far end of the corridor.
+    controller_panel(a.folder / "controller.png")
+    a.material("controller", (1, 1, 1), rough=.6, texture="controller.png")
+    a.material("door", (.86, .85, .80), rough=.55)
+    a.material("window", (.55, .62, .66), rough=.05, alpha=.5)
+    face = ((0, 0), (1, 0), (1, 1), (0, 1))
+    # Panel faces +X (into the corridor); the box's +X face shows the printed display.
+    a.mesh["vent"].box((-LX + .05 + .02, .25, 1.55), (.04, .40, .30))
+    a.mesh["controller"].box((-LX + .05 + .0405, .25, 1.55), (.001, .38, .28), face_uv=[face] * 6)
+    a.mesh["door"].box((LX - .05 - .015, -.05, 1.0), (.03, .90, 2.0))
+    a.mesh["window"].box((LX - .05 - .031, -.05, 1.55), (.002, .30, .40))
+    a.mesh["alu"].box((LX - .05 - .045, .30, 1.0), (.03, .03, .22))          # handle
+    a.mesh["alu"].box((LX - .05 - .032, -.05, .15), (.004, .90, .30))        # kick plate
+    # Shopper-side handles on the glass doors, one per door next to its hinge-side frame.
+    for x in np.arange(-1.05 + .08, 1.06 - .5, W):
+        a.mesh["alu"].box((x, Y_DOORS - .045, 1.05), (.022, .022, .55))
     for i in range(12):
         a.mesh["seam"].box((-.95 - .3 + i * .055, Y_WALL - .2, CEIL - .281), (.02, .30, .002))
     # Store side: aluminium door frames on the bay pitch, glass, LED strips, bright store beyond.

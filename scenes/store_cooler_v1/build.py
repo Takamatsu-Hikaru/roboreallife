@@ -151,8 +151,9 @@ def lights(world):
     # doors do not shadow them; their shadows through the bottles and shelves are the light leaks
     # seen in reference photos 06/08.
     for i, x in enumerate((-.6, .6)):
+        # A 0.62 m tube lamp: bulbradius softens its shadow edges.
         ET.SubElement(world, "light", name=f"lamp_{i}", pos=f"{x} 0 2.2", dir="0 0 -1", type="spot",
-                      diffuse="1 .84 .64", intensity="26000", cutoff="80", castshadow="true")
+                      diffuse="1 .84 .64", intensity="26000", cutoff="80", castshadow="true", bulbradius=".25")
     # Store spots at 5000 (14000 left a glare spot on the customer side); a weak shadowless
     # directional light from the store gives the customer-facing bottle fronts their brightness.
     for i, x in enumerate((-.7, 0., .7)):
