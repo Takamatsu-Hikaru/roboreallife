@@ -15,7 +15,9 @@ const enc = encodeURIComponent;
 
 const REASONS = { success: "成功", budget: "超出预算", sim_time: "超时", declared_done: "宣布完成但未达成", fault: "故障", max_sim_s: "超时", max_decisions: "决策次数用完" };
 const reasonText = (r) => REASONS[r] || r || "—";
-const TASKS = { pharmacy_pick_v0: "药店取药", store_restock_v0: "便利店补货", parcel_induct_v0: "快递站供件", bolt_sort_v0: "螺栓分拣", smoke_pick_v0: "冒烟测试" };
+const TASKS = { pharmacy_pick_v0: "药店取药", store_restock_v0: "便利店补货 v0", parcel_induct_v0: "快递站供件", bolt_sort_v0: "螺栓分拣", smoke_pick_v0: "冒烟测试",
+  store_restock_v1: "便利店补货 L1", store_lookalike_v1: "便利店相似款 L2", store_empty_lane_v1: "便利店找空道 L2",
+  store_fill_lane_v1: "便利店补满一道 L3", store_misplaced_v1: "便利店放错要改 L4" };
 const taskName = (id) => TASKS[id] || id;
 const chip = (ok, yes = "成功", no = "失败") => (ok == null ? `<span class="chip muted">—</span>` : ok ? `<span class="chip pass">${yes}</span>` : `<span class="chip fail">${no}</span>`);
 const rateChip = (rate, n) => {

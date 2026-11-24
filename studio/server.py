@@ -25,7 +25,7 @@ COMPARE = Path(__file__).resolve().parent / "compare.yaml"
 SYNC = REPO / "tools" / "studio_sync.ps1"
 # Readable roots for /files/<root>/...
 ROOTS = {"runs": RUNS, "assets": REPO / "assets", "refs": REPO / "out" / "refs",
-         "panorama": REPO / "out" / "panorama", "render": REPO / "out" / "render"}
+         "panorama": REPO / "out" / "panorama", "render": REPO / "out" / "render", "quality": REPO / "out" / "quality"}
 
 
 def _json(path, default=None):
