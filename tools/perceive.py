@@ -32,9 +32,15 @@ def target_mask(renderer, env, camera, bodies):
     return np.isin(owner, bodies)
 
 
-def measure(env, init_state, cameras):
+def measure(env, init_state, cameras, pose=None):
     env.reset(init_state)
     m = env.model
+    # Optional looking pose (e.g. waist turned to the stock shelf): what a subject sees once it
+    # has turned to look, set kinematically.
+    for joint, angle in (pose or {}).items():
+        env.data.joint(joint).qpos[0] = angle
+    if pose:
+        mujoco.mj_forward(m, env.data)
     target = m.body(env.task.target).id
     row = {"init_state": init_state, "cameras": {}}
     for name in cameras:
@@ -67,14 +73,17 @@ def main():
     parser.add_argument("task", type=Path)
     parser.add_argument("-o", "--out", type=Path)
     parser.add_argument("--cameras", nargs="*", default=["head"])
+    parser.add_argument("--pose", default="", help="looking pose, e.g. leg_joint4=1.55,head_joint2=0.15")
     args = parser.parse_args()
+    pose = {k: float(v) for k, v in (item.split("=") for item in args.pose.split(",") if item)}
     env = Env(args.task)
-    rows = [measure(env, init, args.cameras) for init in env.task.init_states]
+    rows = [measure(env, init, args.cameras, pose) for init in env.task.init_states]
     summary = {name: {"min_visible_share": min(r["cameras"][name]["visible_share"] for r in rows),
                       "min_box_height_px": min(r["cameras"][name]["box_height_px"] for r in rows),
                       "states_legible": sum(bool(r["cameras"][name]["legible_name_likely"]) for r in rows),
                       "states": len(rows)} for name in args.cameras}
-    report = {"task": env.task.id, "target": env.task.target, "blocking": False, "summary": summary, "states": rows}
+    report = {"task": env.task.id, "target": env.task.target, "blocking": False, "pose": pose,
+              "summary": summary, "states": rows}
     text = json.dumps(report, ensure_ascii=False, indent=1)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
