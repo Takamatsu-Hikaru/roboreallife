@@ -56,7 +56,7 @@ def package(task_id, level, variant, states, instruction, work_unit, changes, co
 def main():
     # L2: same thread, same finish, different length.
     conds = item_conditions("$target", "", "bin_m20x60", {"inside": "放进贴有同一规格标签的分拣盒", "supported": "螺栓落在盒底",
-                                                          "carried": "从零件托盘里取出指定规格的螺栓"})
+                                                          "carried": "放进贴有同一规格标签的分拣盒"})
     conds += [
         cond("undisturbed", "others_undisturbed", "其他螺栓保持原位", max_displacement=0.02),
         cond("grasped", "was_grasped", "取出指定规格的螺栓", object="$target"),
@@ -77,7 +77,8 @@ def main():
         target="bolt_m20x60")
 
     # L3: three bolts, each into the bin with its own label.
-    basis = {"inside": "放进贴有同一规格标签的分拣盒", "supported": "每颗螺栓落在盒底", "carried": "逐颗取出"}
+    # carried = brought into the bin while held: its basis is the "into the bin" step (independent review).
+    basis = {"inside": "放进贴有同一规格标签的分拣盒", "supported": "每颗螺栓落在盒底", "carried": "放进贴有同一规格标签的分拣盒"}
     conds = []
     # The target is the M16: it goes last (its bin is the far-left one), so the adversarial probes can
     # play their trick on the last bolt with the other two already sorted.
@@ -104,7 +105,7 @@ def main():
 
     # L4: a stray M20 in the (shallow) M16 bin goes to the M20 bin; the M16 stay where they are.
     conds = item_conditions("$target", "", "bin_m20", {"inside": "放进贴有同一规格标签的分拣盒", "supported": "螺栓落在盒底",
-                                                       "carried": "挑出混进去的那颗 M20 螺栓"})
+                                                       "carried": "放进贴有同一规格标签的分拣盒"})
     m16 = ["bolt_m16_a", "bolt_m16_b", "bolt_m16_c"]
     conds += [
         cond("m16_kept", "near_start", "M16 盒里的其他螺栓保持原位", objects=m16, max_displacement=0.02),

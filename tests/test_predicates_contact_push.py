@@ -3,7 +3,10 @@
 from math import cos, sin
 from types import SimpleNamespace
 
-from rrl.judge.predicates import in_region_at_grasp, max_rise, never_touched, yaw_near_start
+import pytest
+
+from rrl.judge.predicates import (in_region_at_grasp, lifted_by_hands, max_rise, near_start, never_touched,
+                                  yaw_near_start)
 
 
 def body(x=0., y=0., z=0., yaw=0.):
@@ -30,6 +33,38 @@ def test_never_touched_by_object_and_robot():
     assert list(never_touched(robot, TASK, {"object": "b", "by": ["$target"]})) == [True, True]
 
 
+def test_never_touched_refuses_traces_without_robot_contacts():
+    old = {"objects": {"a": body(), "b": body()}, "holding": [], "contacts": []}     # no touched_by_robot
+    with pytest.raises(ValueError):
+        list(never_touched(SimpleNamespace(frames=[old]), TASK, {"object": "b", "by": ["robot"]}))
+    # Object-object contacts alone do not need the field.
+    assert list(never_touched(SimpleNamespace(frames=[old]), TASK, {"object": "b", "by": ["$target"]})) == [True]
+
+
+def two_hand_frames(z_and_arms, dt=.02):
+    return [dict(frame({"a": body(z=z)}), sim_time=i * dt, holding_by={"a": arms} if arms else {})
+            for i, (z, arms) in enumerate(z_and_arms)]
+
+
+def test_lifted_by_hands_survives_one_chattering_frame():
+    both, one = ["left", "right"], ["left"]
+    rows = [(.80, both), (.81, both), (.82, one), (.83, both), (.84, both)]     # 4 cm, one frame one-handed
+    trace = SimpleNamespace(frames=two_hand_frames(rows))
+    assert list(lifted_by_hands(trace, TASK, {"object": "a", "hands": 2, "min_lift": .03}))[-1] is True
+
+
+def test_lifted_by_hands_restarts_after_a_real_regrasp():
+    both, one = ["left", "right"], ["left"]
+    rows = [(.80, both), (.82, both)] + [(.82, one)] * 8 + [(.82, both), (.83, both)]   # 0.16 s one-handed
+    trace = SimpleNamespace(frames=two_hand_frames(rows))
+    assert not any(lifted_by_hands(trace, TASK, {"object": "a", "hands": 2, "min_lift": .03}))
+
+
+def test_near_start_is_not_latched():
+    trace = SimpleNamespace(frames=[frame({"b": body()}), frame({"b": body(x=.05)}), frame({"b": body(x=.005)})])
+    assert list(near_start(trace, TASK, {"objects": ["b"], "max_displacement": .02})) == [True, False, True]
+
+
 def test_never_touched_ignores_supports():
     trace = SimpleNamespace(frames=[frame({"a": body(), "b": body()}, contacts=[("b", "rollers")])])
     assert list(never_touched(trace, TASK, {"object": "b", "by": ["robot", "$target"]})) == [True]
@@ -43,6 +78,17 @@ def test_max_rise_latches():
 def test_yaw_near_start_wraps():
     trace = SimpleNamespace(frames=[frame({"b": body(yaw=3.1)}), frame({"b": body(yaw=-3.1)}), frame({"b": body(yaw=2.0)})])
     assert list(yaw_near_start(trace, TASK, {"object": "b", "max_deg": 10})) == [True, True, False]
+
+
+def test_moved_at_grasp():
+    from rrl.judge.predicates import moved_at_grasp
+    p = {"object": "b", "min_displacement": .03, "grasped": "$target"}
+    cleared = [frame({"a": body(), "b": body()}), frame({"a": body(), "b": body(y=.05)}),
+               frame({"a": body(), "b": body(y=.05)}, holding=["a"])]
+    reached_over = [frame({"a": body(), "b": body()}), frame({"a": body(), "b": body()}, holding=["a"]),
+                    frame({"a": body(), "b": body(y=.05)})]
+    assert list(moved_at_grasp(SimpleNamespace(frames=cleared), TASK, p)) == [False, False, True]
+    assert list(moved_at_grasp(SimpleNamespace(frames=reached_over), TASK, p)) == [False, False, False]
 
 
 def test_in_region_at_grasp():

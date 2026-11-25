@@ -20,7 +20,7 @@ case_card:
       evidence: G1 机型及打包后送入智能取货柜
   evidence_level: deployment
   real_action: 丹棱街店取得药品经营许可。机器人按订单识别货架上的药品、取下并打包，外卖订单放入智能取货柜。
-  work_unit: 先把挡在前面的药盒挪开，再夹住后排的指定药盒，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒；最后把挪开的药盒放回原位、立稳。其他药盒和篮子保持原位。
+  work_unit: 先把挡在前面的药盒挪开，再夹住后排的指定药盒，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒；最后把挪开的药盒放回原位、立稳，正面仍朝外。其他药盒和篮子保持原位。
   our_changes: 本题把单盒药放进购物篮，省去扫码、打包和取货柜环节。仿真采用同厂 Galbot One Golf 固定底盘和双平行夹爪模型， 货架、购物篮、品牌、包装和槽位均为重建。夹持中至少抬高 0.01 米，放稳按线速度低于 0.01 米/秒计， 其他可动物体相对初态的中心位移须小于 0.02 米。 目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。
 instruction: 请把货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。它在后排，被前面一盒挡住了；取完把那盒放回原位。
 scene:
@@ -122,6 +122,12 @@ conditions:
   params:
     object: med_02
   basis: 放回原位、立稳
+- name: blocker_facing
+  kind: yaw_near_start
+  params:
+    object: med_02
+    max_deg: 15
+  basis: 正面仍朝外
 - name: undisturbed
   kind: undisturbed_except
   params:
@@ -146,6 +152,7 @@ success:
   - blocker_back
   - blocker_up
   - blocker_released
+  - blocker_facing
   hold_s: 0.5
 control_modes:
 - ee_position

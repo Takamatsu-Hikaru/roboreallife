@@ -11,7 +11,7 @@ case_card:
     publisher: Agility Robotics
   evidence_level: deployment
   real_action: AMR 把装货的周转箱从拣货区送到 Digit 工位，Digit 卸下料箱、放上输送线送往打包台；下游堵塞时把料箱码在旁边暂存。官方称已全职部署满一年。
-  work_unit: 双手抬起 AMR 顶层的周转箱：输送线入口空着就放到对应位置（入口段），入口被占住就放到对应位置（左侧暂存台）。箱子放平、受辊面支撑或受台面支撑、已松手且放稳 0.5 秒。输送线上的周转箱和 AMR 下层的周转箱保持原位。
+  work_unit: 双手抬起 AMR 顶层的周转箱，转身放到去处：输送线入口空着就放到入口段，入口被占住就放到左侧暂存台。箱子放平、受辊面支撑或受台面支撑、已松手且放稳 0.5 秒。输送线上的周转箱和 AMR 下层的周转箱保持原位。
   our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。 AMR、输送线、周转箱和库位号均为重建，辊筒不转动。夹持中至少抬高 0.03 米； 放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。 一半初态里输送线入口被另一个周转箱占住，按部署原文的暂存分支码到左侧暂存台（台面与
     AMR 顶层同高）。 “双手抬起”指抬升阶段两手同时夹持、抬高至少 0.03 米，之后不再要求双手；松手时箱底倾斜不超过 10 度，最终放平不超过 5 度。
 instruction: 请用双手把 AMR 顶层的周转箱送走：输送线入口段空着就放到入口段；入口被箱子占住了，就码到左侧的暂存台上。放平后松手，其他箱子不要动。
@@ -37,15 +37,15 @@ scene:
 target: tote_a
 init_states:
   - {id: "amr_01", hash: "1b08e20f1ad1258f04c1f32363da35a7e17d3567931a96a20fd9597dae7cdee7", bind: {"dest": "staging_top", "surf": "staging_surface"}}
-  - {id: "amr_02", hash: "c825510aaa809b11d1d0e7128dc3f5fcbf9604cd1006e2166f8dc68cde3cbd02", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
-  - {id: "amr_03", hash: "d9c7f2c128850f7c813a17e563122f15a5f7f9f0e54a65494c83cf18b73a24ff", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
+  - {id: "amr_02", hash: "4d0f8e69d3225053f55c4928cb0dd481ac2f88cf43197d53ad119395858ce82c", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
+  - {id: "amr_03", hash: "4b3e34cb98daff1f79c68e9c2e45370846f1f6b2ec9069d94328b53eee3096a2", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
   - {id: "amr_04", hash: "b4c5a3fc37b9fb17f2debfd8d20c94cad71e5e3616c80e47ea785a5b4522348e", bind: {"dest": "staging_top", "surf": "staging_surface"}}
   - {id: "amr_05", hash: "e2d5400068ddc061e6ec5a1ec9961b23608dbb1ae5462c52efb8c255c9a9d8a9", bind: {"dest": "staging_top", "surf": "staging_surface"}}
-  - {id: "amr_06", hash: "553d796eb3bc3a3a76b7cf915185842e8fbdb4c37f14445a8a04b99ac170a6af", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
+  - {id: "amr_06", hash: "46b8ab7798b8c729c79afd1c41b8d5cd23274663e6d9054c157f31f14f40895e", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
   - {id: "amr_07", hash: "1f77acdde78363b6446f00d1cc0ad78a781fa1e14071bd9729ff71f1c36dd224", bind: {"dest": "staging_top", "surf": "staging_surface"}}
   - {id: "amr_08", hash: "44bae620c7f15ad35d97d6b421cd535c03e9346b13d3133ae26c5fe515d2eafa", bind: {"dest": "staging_top", "surf": "staging_surface"}}
-  - {id: "amr_09", hash: "5c84410e0496fb932479ad77fe199ed000e42e99d68c1da7e2b80dacbdd58699", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
-  - {id: "amr_10", hash: "4a78a0b8605fcf607745464cf0e1d6459aa9fef9c48941aa53268acd2de6ad8e", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
+  - {id: "amr_09", hash: "3ef7440245477ed9b6649a6572b55034953dcb5f0a322f40fecb74733837ab7e", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
+  - {id: "amr_10", hash: "04922d0309a6666507e76be27e134c0e3af07aa5744d2c9477c9e3422b0a50c4", bind: {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}}
 conditions:
 - name: inside
   kind: inside_region
@@ -53,7 +53,7 @@ conditions:
     object: $target
     region: $dest
     margin: 0
-  basis: 放到对应位置
+  basis: 放到去处
 - name: supported
   kind: supported_by
   params:
@@ -83,7 +83,7 @@ conditions:
     object: $target
     region: $dest
     min_lift: 0.03
-  basis: 双手抬起 AMR 顶层的周转箱
+  basis: 转身放到去处
 - name: set_down
   kind: was_set_down
   params:

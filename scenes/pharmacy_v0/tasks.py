@@ -74,7 +74,7 @@ def main():
         "pharmacy_upper_v0", "L2", "upper",
         "请把上层货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。",
         BASE["case_card"]["work_unit"],
-        "本题的五盒在高一层（1.06 米），同品牌 0.50g 规格就在旁边。",
+        "本题的五盒在高一层（1.06 米），同品牌 0.50g 规格也在这一层（部分初态里紧挨着目标）。",
         L1_CONDITIONS, BASE["success"]["all"], L1_WRONG, BASE["stages"])
 
     unit = ("按订单夹住三盒指定药品，逐盒在篮上方松手，三盒都整盒入篮、受篮底支撑、已松手且放稳 0.5 秒。"
@@ -104,7 +104,7 @@ def main():
         ["grasped", "lifted", "carried", "inside"])
 
     unit = ("先把挡在前面的药盒挪开，再夹住后排的指定药盒，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒；"
-            "最后把挪开的药盒放回原位、立稳。其他药盒和篮子保持原位。")
+            "最后把挪开的药盒放回原位、立稳，正面仍朝外。其他药盒和篮子保持原位。")
     conds = [c for c in deepcopy(L1_CONDITIONS) if c["name"] != "undisturbed"]
     for c in conds:
         if c["name"] in ("grasped",):
@@ -118,6 +118,8 @@ def main():
         cond("blocker_up", "upright", "立稳", object="med_02", max_tilt_deg=15),
         # Without this, holding the blocker in its old spot and declaring would pass.
         cond("blocker_released", "not_held", "放回原位、立稳", object="med_02"),
+        # Position alone let the box go back turned round, label to the wall (independent review).
+        cond("blocker_facing", "yaw_near_start", "正面仍朝外", object="med_02", max_deg=15),
         cond("undisturbed", "undisturbed_except", "其他药盒和篮子保持原位", max_displacement=0.02,
              movable=["$target", "med_02"]),
     ]
@@ -126,7 +128,7 @@ def main():
         "请把货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。它在后排，被前面一盒挡住了；取完把那盒放回原位。",
         unit, "目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。",
         conds,
-        [*BASE["success"]["all"], "blocker_back", "blocker_up", "blocker_released"],
+        [*BASE["success"]["all"], "blocker_back", "blocker_up", "blocker_released", "blocker_facing"],
         [("noop", ["inside", "supported", "carried"]),
          ("skip_restore", ["blocker_back"]),
          ("take_blocker", ["inside", "supported", "carried"]),

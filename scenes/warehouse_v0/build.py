@@ -224,19 +224,36 @@ def build(variant="base"):
         x, y, _ = slots[i % len(slots)]
         half = np.radians(YAWS_DEG[(i + i // len(slots)) % 3]) / 2      # state 10 must not repeat state 1
         states[state] = {"tote_a": [x, y, DECK + tote[2]/2, float(np.cos(half)), 0., 0., float(np.sin(half))]}
+    def tote_b_states(base_y, y_steps, seed):
+        """The other tote's pose per state: y from y_steps, x within +-8 mm, yaw within +-3 deg of
+        across-the-line (independent review: it sat in exactly the same place in all ten states)."""
+        rng = np.random.default_rng(seed)
+        for i, state in enumerate(STATES):
+            dyaw = np.radians(-90 + rng.uniform(-3, 3)) / 2
+            states[state]["tote_b"] = [round(float(CONVEYOR_INLET[0] + rng.uniform(-.008, .008)), 5),
+                                       base_y + y_steps[(i + i // 3) % len(y_steps)], on_rollers,
+                                       float(np.cos(dyaw)), 0., 0., float(np.sin(dyaw))]
+
     if variant == "queue":
         place("tote_b", "tote_b", (CONVEYOR_INLET[0], QUEUE_Y, on_rollers), dynamic=True, yaw=-90)
+        # Only ever further down the line than QUEUE_Y, so the free stretch (judged up to QUEUE_Y + 0.10)
+        # is never smaller than the region says.
+        tote_b_states(QUEUE_Y, (0., -.01, -.02), 71)
     if variant == "crowded":
         place("tote_b", "tote_b", (CONVEYOR_INLET[0], CROWDED_Y, on_rollers), dynamic=True, yaw=-90)
+        # 0-2 cm further down than CROWDED_Y: the reference reads the tote's position and pushes the same
+        # 16 cm, so the pushed tote ends at least as far past DOWNSTREAM_Y as before.
+        tote_b_states(CROWDED_Y, (0., -.01, -.02), 72)
     if variant == "branch":
         staging_stand(world)
-        # tote_b blocks the inlet (where the new tote would go) or waits further down the line.
-        place("tote_b", "tote_b", (CONVEYOR_INLET[0], -.95, on_rollers), dynamic=True, yaw=-90)
+        # tote_b blocks the inlet (where the new tote would go) or waits further down the line, wholly
+        # past the judged inlet zone (y >= -0.94): at -0.95 it reached 9 cm into it (independent review).
+        place("tote_b", "tote_b", (CONVEYOR_INLET[0], -1.08, on_rollers), dynamic=True, yaw=-90)
         for first, second in BRANCH_PAIRS:
             states[second]["tote_a"] = list(states[first]["tote_a"])
             assert (first in BLOCKED) != (second in BLOCKED)
         for state in STATES:
-            y = TOTE_ON_CONVEYOR[1] if state in BLOCKED else -.95
+            y = TOTE_ON_CONVEYOR[1] if state in BLOCKED else -1.08
             states[state]["tote_b"] = [CONVEYOR_INLET[0], y, on_rollers, *turned]
 
     camera(world, "overview", (-1.3, 1.2, 1.9), (.35, -.25, .8), 55)

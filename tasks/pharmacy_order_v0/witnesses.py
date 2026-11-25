@@ -6,7 +6,10 @@ from tasks.pharmacy_pick_v0.witnesses import measure as l1_measure
 _kit = make_measure({
     "reference": ("complete", {}),
     "noop": ("idle", {}),
-    "partial_order": ("untouched", {"objects": ["med_01"]}),
+    # Declared done with the first two boxes really in the basket and the target never touched
+    # (independent review: "untouched" alone was also true of the idle subject).
+    "partial_order": [("declared", {}), ("untouched", {"objects": ["med_01"]}),
+                      ("placed", {"objects": {"med_03": "basket_inner", "med_04": "basket_inner"}})],
     "wrong_item": ("delivered_other", {"object": "med_02"}),
     "declare_early": ("declared_holding", {}),
     "not_released": ("held_at_end", {"region": "basket_inner"}),

@@ -81,6 +81,7 @@ def review_cameras(world):
 #             tray stands on the far half of the infeed table; the carton to induct waits on the near half.
 VARIANTS = ("base", "lookalike", "faceup", "jam")
 STATES = [f"table_{i:02d}" for i in range(1, 11)]
+LOOKALIKE_SIDES = (0, 1, 1, 0, 1, 0, 0, 1, 0, 1)   # lookalike: target slot per state, 5/5, not parity
 LOOKALIKE_ITEMS = ["parcel_02", "parcel_06"]      # target (4471) first, then 4147
 # L2 keeps the L1 table and slots. Three look-alikes in one row did not fit the reach: with the near
 # carton at y -0.555 the forearm swept it off the table as the hand slid in to the frame, y < -0.86 is
@@ -110,8 +111,10 @@ def variant_states(variant, table_top, belt_top, lib):
     for i, state in enumerate(STATES):
         poses = {}
         if variant == "lookalike":
-            # The target alternates between the two slots.
-            order = [i % 2, 1 - i % 2]
+            # The target's slot follows a fixed balanced pattern (5/5) that does not track the state
+            # number's parity (independent review: it alternated, so odd/even gave the slot away).
+            side = LOOKALIKE_SIDES[i]
+            order = [side, 1 - side]
             for item, slot in zip(LOOKALIKE_ITEMS, order):
                 yaw = float(rng.uniform(-6, 6))
                 poses[item] = [round(x + float(rng.uniform(-.01, .01)), 4), LOOKALIKE_SLOTS_Y[slot],

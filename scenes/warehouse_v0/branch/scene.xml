@@ -305,7 +305,7 @@
     <geom name="wh_stage_leg_2" type="box" pos="0.3 0.24 0.36" size="0.015 0.015 0.36" material="wh_lamp_body" contype="1" conaffinity="1" />
     <geom name="wh_stage_leg_3" type="box" pos="0.3 0.56 0.36" size="0.015 0.015 0.36" material="wh_lamp_body" contype="1" conaffinity="1" />
     <geom name="wh_stage_mark" type="box" pos="0.14 0.4 0.0016" size="0.21 0.21 0.0012" material="wh_safety" contype="0" conaffinity="0" group="2" />
-    <body name="tote_b" pos="0.168 -0.95 0.8135" quat="0.7071067811865476 0 0 -0.7071067811865475">
+    <body name="tote_b" pos="0.168 -1.08 0.8135" quat="0.7071067811865476 0 0 -0.7071067811865475">
       <freejoint name="tote_b_free" />
       <geom name="tote_b_view_pp" type="mesh" mesh="tote_b_pp" material="tote_b_pp" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="tote_b_view_pp_dark" type="mesh" mesh="tote_b_pp_dark" material="tote_b_pp_dark" contype="0" conaffinity="0" group="2" mass="0" />

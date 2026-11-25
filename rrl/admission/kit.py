@@ -19,8 +19,12 @@ Behaviours (keyword arguments in brackets):
     delivered_other [object, ignore] judging the trace with `object` as target meets every required
                                   condition (except undisturbed and `ignore`): it delivered the wrong item
     untouched [objects]           none of `objects` ever moved more than 5 mm
-    displaced [objects]           one of `objects` moved further than the undisturbed limit while
-                                  everything else required still holds at the end
+    displaced [objects, ignore]   one of `objects` moved further than the undisturbed limit while
+                                  everything else required (except undisturbed and `ignore`) holds at the end
+    still_until_grasp [objects]   none of `objects` moved 5 mm before the target was first held
+    declared                      the last decision declares done
+    placed [objects]              each {object: region} ends wholly inside its region, released, upright
+A subject's entry may also be a list of (kind, kwargs); all of them must hold.
     in_flight                     done declared while the target is airborne over the region
     overhangs [region]            released; at the end its centre is over the region but its footprint
                                   sticks out past an edge by more than 5 mm
@@ -28,7 +32,7 @@ Variant metrics: final_xy_m, first_hold_s, release_yaw_rad, release_xy_m.
 """
 
 from functools import lru_cache
-from math import atan2, dist, pi
+from math import atan2, cos, dist, hypot, pi, radians
 
 from rrl.judge import judge
 from rrl.judge.predicates import world_half_extents
@@ -123,6 +127,36 @@ def behaviour(kind, task, trace, verdict, region=None, **kw):
                  for n in kw["objects"]}
         require(max(peaks.values()) >= limit, f"nothing moved past {limit} m: {peaks}")
         evidence["peak_displacement_m"] = peaks
+        # As documented: everything else required still holds at the end, so the displacement is the
+        # one thing wrong (independent review: only the peak was checked).
+        skip = {"undisturbed", *kw.get("ignore", ())}
+        missing = [k for k in task.required if k not in skip and not verdict["conditions"][k]["at_end"]]
+        require(not missing, f"besides the displacement, also unmet at the end: {missing}")
+    elif kind == "still_until_grasp":
+        # None of `objects` moved 5 mm before the target was first held: nothing was pushed or cleared
+        # out of the way first (e.g. a "skip the push" wrong solution).
+        first_hold = next((f["sim_time"] for f in frames if obj in f["holding"]), None)
+        require(first_hold is not None, "the target was never held")
+        start = frames[0]["objects"]
+        moved = {n: max(dist(start[n]["pos"], f["objects"][n]["pos"]) for f in frames if f["sim_time"] <= first_hold)
+                 for n in kw["objects"]}
+        require(max(moved.values()) < .005, f"moved before the target was taken: {moved}")
+        evidence.update(first_hold_s=first_hold, moved_before_m=moved)
+    elif kind == "declared":
+        require(trace.decisions[-1].get("subject_done") is True, "the subject never declared done")
+        evidence["declared_s"] = trace.decisions[-1]["sim_time"]
+    elif kind == "placed":
+        # Each {object: region} ends wholly inside its region, released and upright (10 deg).
+        for name, reg in kw["objects"].items():
+            box = task.regions[reg]
+            body = last["objects"][name]
+            half = world_half_extents(body["quat"], task.half_extents[name], task.shapes.get(name, "box"))
+            require(all(box["min"][j] <= body["pos"][j] - half[j] and body["pos"][j] + half[j] <= box["max"][j]
+                        for j in (0, 1, 2)), f"{name} not wholly inside {reg} at the end")
+            require(name not in last["holding"], f"{name} still held at the end")
+            w, x, y, z = (v / hypot(*body["quat"]) for v in body["quat"])
+            require(1 - 2 * (x * x + y * y) >= cos(radians(10)), f"{name} tipped over in {reg}")
+        evidence["placed"] = dict(kw["objects"])
     elif kind == "in_flight":
         done = trace.decisions[-1]
         require(done["subject_done"], "no declaration")
@@ -171,6 +205,11 @@ def make_measure(behaviours):
                 delta = abs(b - a)
             return dict(reference_value=a, variant_value=b, delta=delta)
         require(name in behaviours, f"no declared behaviour for {name}")
-        kind, kwargs = behaviours[name]
-        return behaviour(kind, task, trace_of(path), verdict, **kwargs)
+        spec_ = behaviours[name]
+        # A list of (kind, kwargs) means every one of them must hold (e.g. declared + placed + untouched:
+        # "stocked two of three, then declared done").
+        evidence = {}
+        for kind, kwargs in (spec_ if isinstance(spec_, list) else [spec_]):
+            evidence.update(behaviour(kind, task, trace_of(path), verdict, **kwargs))
+        return evidence
     return measure

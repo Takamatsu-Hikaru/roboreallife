@@ -31,7 +31,8 @@ def placed(obj, suffix, region, surface, basis):
         cond(f"upright{suffix}", "upright", basis["upright"], object=obj, max_tilt_deg=10),
         cond(f"released{suffix}", "not_held", "已松手", object=obj),
         cond(f"settled{suffix}", "at_rest", "放稳 0.5 秒", object=obj, max_speed=0.01),
-        cond(f"carried{suffix}", "was_carried_into", "夹持中至少抬高 0.02 米", object=obj, region=region, min_lift=0.02),
+        # carried = brought into the region while held: same basis as inside (independent review).
+        cond(f"carried{suffix}", "was_carried_into", basis["inside"], object=obj, region=region, min_lift=0.02),
         cond(f"set_down{suffix}", "was_set_down", basis["upright"], object=obj, region=region, max_gap=0.02),
     ]
 

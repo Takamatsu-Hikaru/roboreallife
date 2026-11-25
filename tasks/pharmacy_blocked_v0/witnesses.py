@@ -6,7 +6,7 @@ from tasks.pharmacy_pick_v0.witnesses import measure as l1_measure
 _kit = make_measure({
     "reference": ("complete", {}),
     "noop": ("idle", {}),
-    "skip_restore": ("displaced", {"objects": ["med_02"], "limit": .02}),
+    "skip_restore": ("displaced", {"objects": ["med_02"], "limit": .02, "ignore": ["blocker_back"]}),
     "take_blocker": ("delivered_other", {"object": "med_02", "ignore": ["blocker_back"]}),
     "declare_early": ("declared_holding", {}),
     "not_released": ("held_at_end", {"region": "basket_inner"}),

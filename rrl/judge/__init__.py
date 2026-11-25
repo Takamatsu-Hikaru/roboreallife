@@ -15,7 +15,9 @@ if TYPE_CHECKING:
 # 2.2: per-init-state bindings ($target, $<region>); tasks without bindings score exactly as in 2.1
 # 2.5: never_held (protected items must never be grasped); existing predicates unchanged
 # 2.6: never_touched, max_rise, yaw_near_start, in_region_at_grasp; recorder touched_by_robot
-JUDGE_VERSION = "2.6.0"
+# 2.6.1: lifted_by_hands debounced like a grasp (0.1 s); never_touched refuses traces lacking touched_by_robot
+# 2.7.0: moved_at_grasp (a blocker was moved before the target was first held)
+JUDGE_VERSION = "2.7.0"
 
 
 def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:

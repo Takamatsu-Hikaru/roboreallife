@@ -47,7 +47,7 @@ conditions:
   - {name: upright, kind: upright, params: {object: '$target', max_tilt_deg: 10}, basis: 袋子立在格内}
   - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
   - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 放稳 0.5 秒}
-  - {name: carried, kind: was_carried_into, params: {object: '$target', region: slot_0417, min_lift: 0.02}, basis: 夹持中至少抬高 0.02 米}
+  - {name: carried, kind: was_carried_into, params: {object: '$target', region: slot_0417, min_lift: 0.02}, basis: 放进取餐架上对应单号的格位}
   - {name: set_down, kind: was_set_down, params: {object: '$target', region: slot_0417, max_gap: 0.02}, basis: 袋子立在格内}
   - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 柜台上的其他物品保持原位}
   - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 把柜台上打包好的外卖袋放进取餐架}

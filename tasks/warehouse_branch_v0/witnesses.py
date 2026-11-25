@@ -15,6 +15,6 @@ measure = make_measure({
     'hover_declare': ('held_at_end', {'region': '$dest'}),
     'overhang_inlet': ('overhangs', {'region': '$dest'}),
     'drop_3cm': ('dropped', {'region': '$dest', 'min_gap': 0.025}),
-    'always_conveyor': ('released_outside', {'region': '$dest'}),
-    'always_stage': ('released_outside', {'region': '$dest'}),
+    'always_conveyor': ('released_in', {'region': 'conveyor_inlet'}),
+    'always_stage': ('released_in', {'region': 'staging_top'}),
 })

@@ -162,15 +162,19 @@ def lifted_by_hands(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Becomes true once the object, held by at least `hands` arms at the same time, is min_lift above
     where it was when that multi-hand hold began (e.g. a tote lifted with both hands)."""
     obj, need, lift = p["object"], int(p["hands"]), p["min_lift"]
-    start = None
+    start, last_full = None, None
     done = False
     for frame in trace.frames:
         arms = frame.get("holding_by", {}).get(obj, [])
         z = frame["objects"][obj]["pos"][2]
+        t = frame["sim_time"]
         if len(arms) >= need:
             start = z if start is None else start
+            last_full = t
             done |= z >= start + lift - 1e-12
-        else:
+        elif start is not None and t - last_full >= GRIP_GAP_S:
+            # Same 0.1 s debounce as a single grasp: one frame with a hand chattering off the rim must
+            # not restart the lift (judge 2.6.1, independent review).
             start = None
         yield done
 
@@ -227,8 +231,12 @@ def never_touched(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     others.discard("robot")
     ok = True
     for frame in trace.frames:
+        if robot and "touched_by_robot" not in frame:
+            # Fail loudly rather than read a trace without the field as "never touched" (independent
+            # review): such traces predate judge 2.6.0's recorder.
+            raise ValueError("never_touched(by robot) needs touched_by_robot in every frame (recorder >= judge 2.6.0)")
         hit = any(obj in pair and (set(pair) - {obj}) & others for pair in frame["contacts"])
-        hit |= robot and obj in frame.get("touched_by_robot", ())
+        hit |= robot and obj in frame["touched_by_robot"]
         ok &= not hit
         yield ok
 
@@ -275,6 +283,20 @@ def in_region_at_grasp(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield bool(decided)
 
 
+def moved_at_grasp(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """`object` was already at least min_displacement from its start at the first moment `grasped`
+    was held: it was moved out of the way first (latched at that moment; false before it and if it
+    never happens). Codex review C7-01: a hand reaching over the blocker left it in place and passed."""
+    obj = task.target if p["object"] == "$target" else p["object"]
+    grasped = task.target if p["grasped"] == "$target" else p["grasped"]
+    start = trace.frames[0]["objects"][obj]["pos"] if trace.frames else None
+    decided = None
+    for frame in trace.frames:
+        if decided is None and grasped in frame["holding"]:
+            decided = dist(start, frame["objects"][obj]["pos"]) >= p["min_displacement"]
+        yield bool(decided)
+
+
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Every object except the listed ones (the work items of a multi-item task) stays put."""
     movable = {task.target if name == "$target" else name for name in p["movable"]}
@@ -316,4 +338,5 @@ PREDICATES = {
     "max_rise": (max_rise, ("object", "limit")),
     "yaw_near_start": (yaw_near_start, ("object", "max_deg")),
     "in_region_at_grasp": (in_region_at_grasp, ("object", "region", "grasped")),
+    "moved_at_grasp": (moved_at_grasp, ("object", "min_displacement", "grasped")),
 }

@@ -52,6 +52,9 @@ BIN_STATES = [f"bin_{i:02d}" for i in range(1, 11)]
 STRAY_ASSETS = {"bolt_m20": "bolt_m20", "bolt_m16_a": "bolt_m16", "bolt_m16_b": "bolt_m16", "bolt_m16_c": "bolt_m16"}
 
 
+STRAY_LEFT = (1, 0, 0, 1, 0, 1, 1, 0, 1, 0)   # misplaced: M20 in the left front place, per state
+
+
 def stray_layout(state_index, cx, cy):
     """Misplaced variant: (x, y, yaw deg) of each bolt standing in the M16 bin. Front row: the M20 on the
     left (even states) or the right, one M16 in the other front place 75 mm away; two M16 in the back
@@ -59,7 +62,9 @@ def stray_layout(state_index, cx, cy):
     tall M20 bin next door. Small seeded jitter on every pose."""
     rng = np.random.default_rng(1000 + state_index)
     left, right = cy + .03, cy - .045
-    m20, m16 = (left, right) if state_index % 2 == 0 else (right, left)
+    # Which front place holds the M20 follows a fixed balanced pattern (5/5) that does not track the
+    # state number's parity (independent review: even = left gave it away).
+    m20, m16 = (left, right) if STRAY_LEFT[state_index] else (right, left)
     nominal = {"bolt_m20": (cx - .03, m20), "bolt_m16_a": (cx - .03, m16),
                "bolt_m16_b": (cx + .03, cy - .04), "bolt_m16_c": (cx + .03, cy + .04)}
     return {k: (x + rng.uniform(-.005, .005), y + rng.uniform(-.004, .004), rng.uniform(-15, 15))

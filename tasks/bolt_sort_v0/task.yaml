@@ -47,7 +47,7 @@ conditions:
   - {name: supported, kind: supported_by, params: {object: '$target', surface: bin_floor}, basis: 螺栓落在盒底}
   - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
   - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 放稳 0.5 秒}
-  - {name: carried, kind: was_carried_into, params: {object: '$target', region: bin_cavity, min_lift: 0.01}, basis: 从零件托盘里取出指定规格的螺栓}
+  - {name: carried, kind: was_carried_into, params: {object: '$target', region: bin_cavity, min_lift: 0.01}, basis: 放进贴有同一规格标签的分拣盒}
   - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 其他螺栓保持原位}
   - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 取出指定规格的螺栓}
   - {name: lifted, kind: was_lifted, params: {object: '$target', min_lift: 0.01}, basis: 夹持中至少抬高 0.01 米}

@@ -83,7 +83,7 @@ conditions:
     object: $target
     region: slot_gum_mint
     min_lift: 0.02
-  basis: 夹持中至少抬高 0.02 米
+  basis: 对应口味的格位
 - name: set_down
   kind: was_set_down
   params:
@@ -127,7 +127,7 @@ conditions:
     object: gum_berry
     region: slot_gum_berry
     min_lift: 0.02
-  basis: 夹持中至少抬高 0.02 米
+  basis: 对应口味的格位
 - name: set_down_2
   kind: was_set_down
   params:
@@ -171,7 +171,7 @@ conditions:
     object: gum_grapefruit
     region: slot_gum_grapefruit
     min_lift: 0.02
-  basis: 夹持中至少抬高 0.02 米
+  basis: 对应口味的格位
 - name: set_down_3
   kind: was_set_down
   params:

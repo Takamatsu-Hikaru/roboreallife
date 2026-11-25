@@ -74,7 +74,7 @@ conditions:
     object: $target
     region: bin_m20x60_cavity
     min_lift: 0.01
-  basis: 从零件托盘里取出指定规格的螺栓
+  basis: 放进贴有同一规格标签的分拣盒
 - name: undisturbed
   kind: others_undisturbed
   params:

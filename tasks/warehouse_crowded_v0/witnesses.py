@@ -15,5 +15,5 @@ measure = make_measure({
     'hover_declare': ('held_at_end', {'region': 'conveyor_inlet'}),
     'overhang_inlet': ('overhangs', {'region': 'conveyor_inlet'}),
     'drop_3cm': ('dropped', {'region': 'conveyor_inlet', 'min_gap': 0.025}),
-    'skip_push': ('released_in', {'region': 'conveyor_inlet'}),
+    'skip_push': (('still_until_grasp', {'objects': ['tote_b']}), ('released_in', {'region': 'conveyor_inlet'})),
 })

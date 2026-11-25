@@ -74,7 +74,7 @@ conditions:
     object: $target
     region: bin_m16_cavity
     min_lift: 0.01
-  basis: 逐颗取出
+  basis: 放进贴有同一规格标签的分拣盒
 - name: inside_m20
   kind: inside_region
   params:
@@ -105,7 +105,7 @@ conditions:
     object: bolt_m20
     region: bin_m20_cavity
     min_lift: 0.01
-  basis: 逐颗取出
+  basis: 放进贴有同一规格标签的分拣盒
 - name: inside_m24
   kind: inside_region
   params:
@@ -136,7 +136,7 @@ conditions:
     object: bolt_m24
     region: bin_m24_cavity
     min_lift: 0.01
-  basis: 逐颗取出
+  basis: 放进贴有同一规格标签的分拣盒
 - name: grasped
   kind: was_grasped
   params:

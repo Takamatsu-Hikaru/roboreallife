@@ -23,13 +23,16 @@ def cond(name, kind, basis, **params):
 
 def standard(region, surface, undisturbed_basis):
     t = "$target"
+    # carried = brought into the zone while held, so its basis is the "turn and put it on" step, not
+    # "lift with both hands" (independent review: the basis described a different check).
+    place_basis = "转身放到输送线入口" if region != "$dest" else "转身放到去处"
     return [
-        cond("inside", "inside_region", "放到输送线入口" if region != "$dest" else "放到对应位置", object=t, region=region, margin=0),
+        cond("inside", "inside_region", "放到输送线入口" if region != "$dest" else "放到去处", object=t, region=region, margin=0),
         cond("supported", "supported_by", "受辊面支撑" if surface == "conveyor_rollers" else "受台面支撑", object=t, surface=surface),
         cond("released", "not_held", "已松手", object=t),
         cond("settled", "at_rest", "放稳 0.5 秒", object=t, max_speed=0.01),
         cond("level", "upright", "箱子放平", object=t, max_tilt_deg=5),
-        cond("carried", "was_carried_into", "双手抬起 AMR 顶层的周转箱", object=t, region=region, min_lift=0.03),
+        cond("carried", "was_carried_into", place_basis, object=t, region=region, min_lift=0.03),
         cond("set_down", "was_set_down", "放平后松手", object=t, region=region, max_gap=0.02),
         cond("undisturbed", "others_undisturbed", undisturbed_basis, max_displacement=0.02),
         cond("grasped", "was_grasped", "双手抬起 AMR 顶层的周转箱", object=t),
@@ -122,7 +125,7 @@ def main():
     package(
         "warehouse_branch_v0", "L4", "branch",
         "请用双手把 AMR 顶层的周转箱送走：输送线入口段空着就放到入口段；入口被箱子占住了，就码到左侧的暂存台上。放平后松手，其他箱子不要动。",
-        "双手抬起 AMR 顶层的周转箱：输送线入口空着就放到对应位置（入口段），入口被占住就放到对应位置（左侧暂存台）。"
+        "双手抬起 AMR 顶层的周转箱，转身放到去处：输送线入口空着就放到入口段，入口被占住就放到左侧暂存台。"
         "箱子放平、受辊面支撑或受台面支撑、已松手且放稳 0.5 秒。输送线上的周转箱和 AMR 下层的周转箱保持原位。",
         "一半初态里输送线入口被另一个周转箱占住，按部署原文的暂存分支码到左侧暂存台（台面与 AMR 顶层同高）。",
         branch,

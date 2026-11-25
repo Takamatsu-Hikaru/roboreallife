@@ -83,7 +83,7 @@ conditions:
     object: $target
     region: snack_tray
     min_lift: 0.02
-  basis: 夹持中至少抬高 0.02 米
+  basis: 放进热柜前的托盘
 - name: set_down
   kind: was_set_down
   params:
