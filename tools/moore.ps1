@@ -31,22 +31,37 @@ try {
     $head = (& git rev-parse --short HEAD 2>$null)
     $dirty = (& git status --porcelain 2>$null)
     $stamp = if ($head) { $head + $(if ($dirty) { '+dirty' } else { '' }) } else { 'unknown' }
-    [IO.File]::WriteAllText((Join-Path $repo 'REVISION'), "$stamp`n")
     # Windows' own bsdtar: Git's msys tar crashes inside sandboxed agents (no shared-memory mapping).
     # Only source paths are shipped (caches and venvs may be unreadable inside a sandbox).
     $include = @('rrl', 'tests', 'tasks', 'docs', 'tools', 'assets', 'scenes', 'README.md', 'SPEC.md',
-                 'pyproject.toml', 'requirements.txt', 'REVISION') | Where-Object { Test-Path $_ }
-    # Several agents share this checkout: a directory created and removed while tar walks the tree
-    # fails the pack ("Couldn't visit directory"). Retry a few times before giving up.
-    foreach ($try in 1..4) {
-        & "$env:SystemRoot\System32\tar.exe" -czf $archive --exclude '*__pycache__*' --exclude '*.pytest_cache*' @include 2>$null
-        if (-not $LASTEXITCODE) { break }
-        Start-Sleep -Milliseconds (500 * $try)
+                 'pyproject.toml', 'requirements.txt') | Where-Object { Test-Path $_ }
+    # Several agents share this checkout and keep writing into it: a directory created and removed
+    # while tar walks the tree fails the pack ("Couldn't visit directory"), retried or not. Snapshot the
+    # source paths with robocopy first (it skips files that vanish mid-copy), then pack the snapshot.
+    $snap = Join-Path $env:TEMP ("rrl-sync-{0}" -f [guid]::NewGuid())
+    New-Item -ItemType Directory -Force $snap | Out-Null
+    # The revision stamp goes into this call's own snapshot only: a shared REVISION file in the checkout
+    # was deleted by one concurrent call while another was copying it.
+    [IO.File]::WriteAllText((Join-Path $snap 'REVISION'), "$stamp`n")
+    $include += 'REVISION'
+    $saved = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        foreach ($p in $include) {
+            if ($p -eq 'REVISION') { continue }
+            if (Test-Path $p -PathType Container) {
+                & robocopy.exe $p (Join-Path $snap $p) /E /XD __pycache__ .pytest_cache /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
+                if ($LASTEXITCODE -ge 8) { throw "robocopy $p failed ($LASTEXITCODE)" }
+            } else {
+                Copy-Item $p (Join-Path $snap $p)
+            }
+        }
+        & "$env:SystemRoot\System32\tar.exe" -czf $archive -C $snap @include 2>&1 | Out-Null
+        if ($LASTEXITCODE) { throw "tar failed ($LASTEXITCODE)" }
+    } finally {
+        $ErrorActionPreference = $saved
+        Remove-Item $snap -Recurse -Force -ErrorAction SilentlyContinue
     }
-    if ($LASTEXITCODE) { throw "tar failed ($LASTEXITCODE)" }
 } finally {
-    # The stamp belongs to the synced copy only; left behind, local runs would record a stale revision.
-    Remove-Item (Join-Path $repo 'REVISION') -ErrorAction SilentlyContinue
     Pop-Location
 }
 

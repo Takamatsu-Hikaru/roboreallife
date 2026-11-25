@@ -37,3 +37,28 @@ class Drop3cm(Reference):
     """Let go with the sleeve's base about 3 cm over the tray: just past the 2 cm set-down limit."""
     name = "drop_3cm"
     RELEASE_GAP = .035
+
+
+class LeanInTray(Reference):
+    """After a low release, lean the sleeve with one open jaw without regrasping it."""
+    name = "lean_in_tray"
+
+    def tray(self):
+        # Leave room for the sleeve to lean to the side within the tray.
+        return super().tray() - np.array([0., .014])
+
+    def release(self, down):
+        back = down + [-.055, .04, .028]
+        yield self.move(back, 0., .14, 0.)
+        yield self.move(back + [.08, 0., 0.], 0., .28, 0.)
+
+
+class UnsettledAtLimit(DeclareInFlight):
+    """Start late enough that the time budget ends during the sleeve's landing."""
+    name = "unsettled_at_limit"
+
+    def sequence(self):
+        # On counter_01, 8.30 s allows contact with the tray and the release to be
+        # registered, while the sleeve is still moving after its initial impact.
+        yield {"duration_s": round(self.env.task.budget["max_sim_s"] - 8.30, 2)}
+        yield from super().sequence()

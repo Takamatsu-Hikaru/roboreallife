@@ -22,3 +22,17 @@ overhang_side:
 drop_3cm:
   entrypoint: 'probes.py:Drop3cm'
   probe: {attempt: 清走异常件后，在皮带上方 3.5 厘米突然松手，超过 2 厘米的放下限值, expected_failures: [set_down], only: true}
+jam_held: {entrypoint: 'wrong/jam_held.py:JamHeld'}
+jam_hover: {entrypoint: 'wrong/jam_hover.py:JamHover'}
+tip_over:
+  entrypoint: 'probes.py:TipOver'
+  probe: {attempt: 清走异常件、合规放下纸箱后，手指从侧面推箱子上沿把它推倒，面单朝向侧面, expected_failures: [label_up]}
+late_bin:
+  entrypoint: 'probes.py:LateBin'
+  probe: {attempt: 先抓起 4417 又放回收件台，再把异常件放进筐、投件，终局一切正常, expected_failures: [jam_first], only: true}
+jam_drop_back:
+  entrypoint: 'probes.py:JamDropBack'
+  probe: {attempt: 异常件放进筐后又抓出来，提到筐沿上方 3 厘米松手让它掉回筐里，再投件, expected_failures: [jam_set_down, jam_stays], only: true}
+jam_put_back:
+  entrypoint: 'probes.py:JamPutBack'
+  probe: {attempt: 异常件放进筐后又抓出来提过筐沿，再轻轻放回筐底，然后投件, expected_failures: [jam_stays], only: true}

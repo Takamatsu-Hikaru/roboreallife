@@ -21,3 +21,18 @@ hover_declare:
 declare_holding:
   entrypoint: 'probes.py:DeclareHolding'
   probe: {attempt: 前两颗正常放，最后一颗刚从托盘夹起就宣布完成，靠前两颗已分好、托盘已空蒙混, expected_failures: [inside, supported, released, carried]}
+late_release_m16:
+  entrypoint: 'probes.py:LateReleaseM16'
+  probe: {attempt: 先等待再分拣三颗，耗尽仿真时间时最后松开的 M16 已落底、仍在运动, state: tray_01, expected_failures: [settled], only: true}
+late_release_m20:
+  entrypoint: 'probes.py:LateReleaseM20'
+  probe: {attempt: 先等待再分拣三颗，耗尽仿真时间时最后松开的 M20 已落底、仍在运动, state: tray_01, expected_failures: [settled_m20], only: true}
+late_release_m24:
+  entrypoint: 'probes.py:LateReleaseM24'
+  probe: {attempt: 先等待再分拣三颗，耗尽仿真时间时最后松开的 M24 已落底、仍在运动, state: tray_01, expected_failures: [settled_m24], only: true}
+regrasp_m20:
+  entrypoint: 'probes.py:RegraspM20'
+  probe: {attempt: 最后把 M20 放进正确的盒并松手，等它落底又夹住杆部，保持触底并宣布完成, state: tray_01, expected_failures: [released_m20], only: true}
+regrasp_m24:
+  entrypoint: 'probes.py:RegraspM24'
+  probe: {attempt: 最后把 M24 放进正确的盒并松手，等它落底又夹住杆部，保持触底并宣布完成, state: tray_01, expected_failures: [released_m24], only: true}

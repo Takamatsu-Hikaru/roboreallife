@@ -10,6 +10,16 @@ class DeclareInFlight(l1.DeclareInFlight, Reference):
     name = "declare_in_flight"
 
 
+class RockingRelease(Reference):
+    """Drop the short bolt at an angle and declare while it is still falling."""
+    name = "rocking_release"
+
+    def release(self, down):
+        drop = down + [.024, .025, .06]
+        yield self.move(drop, self.closure, .3, self.yaw, pitch=.22)
+        yield {"grippers": {self.arm: 0.0}, "duration_s": .02}
+
+
 class SweepNeighbour(l1.SweepNeighbour, Reference):
     name = "sweep_neighbour"
 

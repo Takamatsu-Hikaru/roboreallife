@@ -20,9 +20,9 @@ case_card:
       evidence: 传送带来件、取一件、调整面单朝向后放上另一条传送带，厂商自报每件约 4 秒
   evidence_level: pilot
   real_action: 机器人识别待分拣包裹，抓取后平稳放到分拣带上，面单朝上，供下游扫码；软包和硬盒都要处理。
-  work_unit: 先把卡在投件框里的面单破损件取出，放进收件台上的红色异常件筐、松手留在筐里；再从收件台取下尾号 4417 的包裹，放进传送带上的黄色投件框，面单朝上、受皮带支撑、已松手且放稳 0.5 秒；传送带上的其他包裹保持原位。
-  our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，只用右手，只处理硬纸箱，传送带静止。快递公司、运单号、收件人和地址均为虚构。放稳按线速度低于 0.01 米/秒计；面单朝上按箱体竖直轴与竖直方向夹角不超过 20° 计；夹持中至少抬高 0.01 米；松手时箱底离皮带不超过 0.02 米、箱子基本放平；异常件斜卡在投件框中央（偏转 18°–26°），占住了放包裹的位置，要先移走；异常件筐是放在收件台远端的红色塑料筐。传送带上其他包裹相对初态的中心位移须小于
-    0.02 米。
+  work_unit: 先把卡在投件框里的面单破损件取出，放进收件台上的红色异常件筐，由筐底托住、松手留在筐里直到结束；卡件整件进筐之后才能去抓尾号 4417 的包裹。再从收件台取下尾号 4417 的包裹，放进传送带上的黄色投件框，面单朝上、受皮带支撑、已松手且放稳 0.5 秒；传送带上的其他包裹保持原位。
+  our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，只用右手，只处理硬纸箱，传送带静止。快递公司、运单号、收件人和地址均为虚构。放稳按线速度低于 0.01 米/秒计；面单朝上按箱体竖直轴与竖直方向夹角不超过 20° 计；夹持中至少抬高 0.01 米；松手时箱底离皮带不超过 0.02 米、箱子基本放平；异常件斜卡在投件框中央（偏转 18°–26°），占住了放包裹的位置，要先移走；异常件筐是放在收件台远端的红色塑料筐。卡件要放进筐，不能从筐沿上方扔进去：松手时卡件底面离筐底不超过
+    0.05 米、基本放平（倾角不超过 10°）；进筐按卡件整件位于筐内壁以内、筐底以上 0.12 米以内计，抓 4417 那一刻卡件须已整件进筐。传送带上其他包裹相对初态的中心位移须小于 0.02 米。
 instruction: 黄色投件框里卡着一件面单破损、扫不出码的包裹。请先把它拿出来放进收件台上的红色异常件筐，再把收件台上尾号 4417 的包裹放进投件框，面单朝上；传送带上的其他包裹不要动。
 scene:
   config: scenes/parcel_induct_v0/jam/layout.yaml
@@ -115,11 +115,37 @@ conditions:
     region: exception_tray
     margin: 0
   basis: 放进收件台上的红色异常件筐
+- name: jam_on_floor
+  kind: supported_by
+  params:
+    object: parcel_07
+    surface: tray_floor
+  basis: 由筐底托住
 - name: jam_released
   kind: not_held
   params:
     object: parcel_07
   basis: 松手留在筐里
+- name: jam_first
+  kind: in_region_at_grasp
+  params:
+    object: parcel_07
+    region: exception_tray
+    grasped: $target
+  basis: 卡件整件进筐之后才能去抓尾号 4417 的包裹
+- name: jam_set_down
+  kind: was_set_down
+  params:
+    object: parcel_07
+    region: exception_tray
+    max_gap: 0.05
+  basis: 松手时卡件底面离筐底不超过 0.05 米
+- name: jam_stays
+  kind: stays_once_placed
+  params:
+    object: parcel_07
+    region: exception_tray
+  basis: 松手留在筐里直到结束
 - name: undisturbed
   kind: undisturbed_except
   params:
@@ -143,7 +169,11 @@ success:
   - carried
   - set_down
   - jam_binned
+  - jam_on_floor
   - jam_released
+  - jam_first
+  - jam_set_down
+  - jam_stays
   - undisturbed
   hold_s: 0.5
 control_modes:
@@ -162,15 +192,38 @@ wrong_solutions:
   - carried
   - set_down
   - jam_binned
+  - jam_on_floor
+  - jam_first
+  - jam_set_down
 - path: solutions.yaml#jam_only
   expected_failures:
   - inside
   - supported
   - carried
   - set_down
+  - jam_first
 - path: solutions.yaml#jam_on_floor
   expected_failures:
   - jam_binned
+  - jam_on_floor
+  - jam_first
+  - jam_set_down
+- path: solutions.yaml#jam_held
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - jam_released
+- path: solutions.yaml#jam_hover
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - jam_binned
+  - jam_on_floor
+  - jam_released
 - path: solutions.yaml#not_released
   expected_failures:
   - released

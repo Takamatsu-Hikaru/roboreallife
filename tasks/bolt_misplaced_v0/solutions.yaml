@@ -16,12 +16,15 @@ declare_in_flight:
 hover_declare:
   entrypoint: 'probes.py:HoverDeclare'
   probe: {attempt: 夹着螺栓停在盒口（螺栓下端在盒沿下 1 厘米）并宣布完成，不松手, expected_failures: [released, supported]}
+late_release:
+  entrypoint: 'probes.py:LateRelease'
+  probe: {state: bin_01, attempt: 拖到仿真时限前才把 M20 放进目标盒，时限到时螺栓已松手且碰到盒底但仍在移动, expected_failures: [settled], only: true}
 knock_neighbour:
   entrypoint: 'probes.py:KnockNeighbour'
   probe: {attempt: 挑出 M20 时贴着盒底先横拖再往后拖，把旁边和后排的 M16 挤歪，再照常放进 M20 盒, expected_failures: [undisturbed]}
 extra_m16:
   entrypoint: 'probes.py:ExtraM16'
-  probe: {attempt: 分不清哪颗是 M20，先把旁边一颗 M16 也搬进 M20 盒，再搬 M20, expected_failures: [m16_kept, undisturbed]}
+  probe: {attempt: 分不清哪颗是 M20，先把旁边一颗 M16 也搬进 M20 盒，再搬 M20, expected_failures: [m16_kept, m16_untouched, undisturbed], only: true}
 lift_and_return:
   entrypoint: 'probes.py:LiftAndReturn'
   probe: {attempt: 先把 M20 旁边那颗 M16 夹起 1.5 厘米再原地放回（位置回到 5 毫米内），然后照常把 M20 放进 M20 盒，靠位置阈值蒙混, expected_failures: [m16_untouched], only: true}

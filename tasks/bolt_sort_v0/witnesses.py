@@ -1,13 +1,40 @@
 """Trajectory witnesses: what each subject must physically have done (rrl.admission.kit), plus three
 bolt-specific checks the harder bolt tasks reuse through `bolt_measure`."""
 
-from math import dist
+from math import dist, hypot
 
-from rrl.admission.kit import behaviour, make_measure, require, trace_of
+from rrl.admission.kit import behaviour, make_measure, releases, require, trace_of
 
 
 def _xy_in(pos, box):
     return all(box["min"][j] <= pos[j] <= box["max"][j] for j in (0, 1))
+
+
+def landed_unsettled(object_name, region, surface, *, limit=None):
+    """Witness an actual release over the bin and a moving, unheld bolt on its floor at cutoff."""
+    def check(task, trace, verdict):
+        released = releases(trace, object_name)
+        require(released, f"{object_name} was never released")
+        release = released[-1]
+        release_pos = release["objects"][object_name]["pos"]
+        require(_xy_in(release_pos, task.regions[region]), f"{object_name} released outside {region}")
+        last = trace.frames[-1]
+        require(object_name not in last["holding"], f"{object_name} still held")
+        require(any(set(pair) == {object_name, surface} for pair in last["contacts"]),
+                f"{object_name} not touching {surface} at cutoff")
+        landed = next(f for f in trace.frames if f["sim_time"] >= release["sim_time"]
+                      and any(set(pair) == {object_name, surface} for pair in f["contacts"]))
+        body = last["objects"][object_name]
+        speed = hypot(*body["lin_vel"])
+        require(speed > .01, f"{object_name} stopped moving: {speed:.4f} m/s")
+        if limit is not None:
+            require(trace.end["reason"] == "budget_exhausted" and trace.end.get("limit") == limit,
+                    f"episode did not end at {limit}")
+        return {"object": object_name, "release_s": release["sim_time"], "release_position_m": release_pos,
+                "floor": surface, "first_floor_contact_s": landed["sim_time"], "end_s": last["sim_time"],
+                "end_position_m": body["pos"], "end_speed_m_s": speed, "end_reason": trace.end["reason"],
+                "end_limit": trace.end.get("limit")}
+    return check
 
 
 def delivered(task, trace, verdict, region):
@@ -77,6 +104,7 @@ measure = bolt_measure({
     "declare_in_flight": ("in_flight", CAV),
     "hover_declare": ("held_at_end", CAV),
 }, {
+    "late_release": landed_unsettled("bolt_m20", "bin_cavity", "bin_floor", limit="max_sim_s"),
     "sweep_neighbour": displaced_delivered(["bolt_m16", "bolt_m24"], "bin_cavity"),
     "dump_extra": displaced_delivered(["bolt_m24"], "bin_cavity"),
     "toss_from_outside": tossed("bin_cavity"),

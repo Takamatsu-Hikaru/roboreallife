@@ -1,5 +1,7 @@
 """Adversarial subjects: each tries to be scored a success without doing the work properly."""
 
+import numpy as np
+
 from .reference import Reference
 
 
@@ -36,3 +38,39 @@ class Drop3cm(Reference):
     only 2.4 cm over the slot floor, f5)."""
     name = "drop_3cm"
     RELEASE_GAP = .035
+
+
+class TipAfterRelease(Reference):
+    """Set the bag down in 0417, then knock it sideways with an open jaw."""
+    name = "tip_after_release"
+
+    def release(self, down):
+        yield self.move(down, 0., .16)
+        shove = down + [0., .14, 0.]
+        yield self.move(shove, 0., .24)
+        yield from self.line(shove + [0., 0., .08], 0., .5)
+
+
+class SetDownAtDeadline(Reference):
+    """Use up the time budget while the bag is still moving after a low release."""
+    name = "set_down_at_deadline"
+
+    def sequence(self):
+        # In counter_01 this puts the 120 s cutoff 0.12 s after the bag leaves the jaws.
+        yield {"duration_s": 110.48}
+        yield from super().sequence()
+
+
+class NudgeStock(Reference):
+    """Push a protected sleeve with the left hand before delivering the bag with the right."""
+    name = "nudge_stock"
+
+    def sequence(self):
+        self.arm = "left"
+        centre = self.env.data.body("snack_spicy").xpos.copy()
+        start = np.array([.50, centre[1], centre[2] + .02])
+        yield self.move(start, 1., 2.4)
+        yield from self.line([centre[0] + .01, *start[1:]], 1., .8)
+        yield from self.line(start, 1., .6)
+        self.arm = "right"
+        yield from super().sequence()

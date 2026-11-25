@@ -22,3 +22,9 @@ on_the_rim:
 drop_3cm:
   entrypoint: 'probes.py:Drop3cm'
   probe: {attempt: 在托盘上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down], only: true}
+lean_in_tray:
+  entrypoint: 'probes.py:LeanInTray'
+  probe: {attempt: 正常放下纸袋后用张开的单侧夹爪把它顶斜，纸袋仍在托盘内, state: counter_01, expected_failures: [upright], only: true}
+unsettled_at_limit:
+  entrypoint: 'probes.py:UnsettledAtLimit'
+  probe: {attempt: 临近超时才把纸袋放进托盘，落到托盘底后仍在动, state: counter_01, expected_failures: [settled], only: true}

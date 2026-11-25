@@ -52,3 +52,68 @@ class DeclareHolding(Reference):
             yield {"done": True}
             return None
         return (yield from super().carry(bin))
+
+
+M20_LAST = ("bolt_m24", "bolt_m16", "bolt_m20")
+M24_LAST = ("bolt_m20", "bolt_m16", "bolt_m24")
+
+
+class _LastBoltProbe(Reference):
+    def sort(self, item, bin, first=False):
+        yield from super().sort(item, bin, first)
+        if item == "bolt_m16" and not self.is_last():
+            # Retreat from the far-left bin while turned toward it. Turning the wrist back here
+            # keeps the next approach on the same IK branch as the reference route.
+            retreat = (.65, -.14, 1.00)
+            yield from self.line(retreat, 0., .6, self.yaw)
+            yield from self.line_yaw(retreat, 0., .8, 0.)
+
+
+class LateReleaseM16(l1.LateRelease, _LastBoltProbe):
+    """Time the final opening so the clock expires while the bolt rebounds on the bin floor."""
+    name = "late_release_m16"
+    WAIT_S = 91.54  # Tray_01: open after 28.16 s of work and let the bolt move for 0.30 s.
+
+    def release(self, down):
+        if self.is_last():
+            yield {"grippers": {self.arm: 0.}, "duration_s": .8}
+        else:
+            yield from super().release(down)
+
+
+class LateReleaseM20(LateReleaseM16):
+    name = "late_release_m20"
+    ORDER = M20_LAST
+    WAIT_S = 90.14  # Tray_01: open after 29.56 s of work.
+
+
+class LateReleaseM24(LateReleaseM16):
+    name = "late_release_m24"
+    ORDER = M24_LAST
+    WAIT_S = 90.10  # Tray_01: open after 29.60 s of work.
+
+
+class RegraspM20(_LastBoltProbe):
+    """Set the last bolt down, then close on its shank before the hold is confirmed."""
+    name = "regrasp_m20"
+    ORDER = M20_LAST
+    REGRASP_PITCH = 1.05
+    REGRASP_ABOVE_CENTRE = .023
+
+    def release(self, down):
+        if not self.is_last():
+            yield from super().release(down)
+            return
+        yield {"grippers": {self.arm: 0.}, "duration_s": .32}
+        grasp = self.env.data.body(self.current).xpos.copy()
+        grasp[2] += self.REGRASP_ABOVE_CENTRE
+        # Pitch the fingertips down so the palm clears the near rim while reaching the shank.
+        yield self.move(grasp, self.preclose, .24, self.yaw, pitch=self.REGRASP_PITCH)
+        yield {"grippers": {self.arm: self.closure}, "duration_s": .36}
+
+
+class RegraspM24(RegraspM20):
+    name = "regrasp_m24"
+    ORDER = M24_LAST
+    REGRASP_PITCH = .95
+    REGRASP_ABOVE_CENTRE = .033

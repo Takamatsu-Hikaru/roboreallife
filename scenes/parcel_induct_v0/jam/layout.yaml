@@ -51,8 +51,11 @@ regions:
     max: [0.96, -0.01, 0.99]
   exception_tray:
     min: [0.15, -0.88, 0.768]
-    max: [0.47, -0.72, 1.02]
-surfaces: {belt_surface: conveyor_belt}
+    max: [0.47, -0.72, 0.89]
+  tray_floor:
+    min: [0.15, -0.88, 0.75]
+    max: [0.47, -0.72, 0.77]
+surfaces: {belt_surface: conveyor_belt, tray_floor: tray_floor}
 objects:
 - name: belt_0
   half_extents: [0.11, 0.0575, 0.05]

@@ -297,6 +297,22 @@ def moved_at_grasp(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield bool(decided)
 
 
+def stays_once_placed(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Once `object` has been let go wholly inside `region`, it is never taken out again: latched false
+    at any later frame where it is held while not wholly inside the region (true while it has not been
+    placed yet). Taking a cleared item back out and putting it in again counted as done (parcel L4
+    review). Leaving the region while NOT held (a few mm of settling wobble past a wall) does not count:
+    the first, stricter version failed the reference (p1b3 table_02)."""
+    obj = task.target if p["object"] == "$target" else p["object"]
+    inside = inside_region(trace, task, {"object": obj, "region": p["region"], "margin": 0})
+    placed, ok = False, True
+    for frame, now in zip(trace.frames, inside):
+        if placed and not now and obj in frame["holding"]:
+            ok = False
+        placed |= now and obj not in frame["holding"]
+        yield ok
+
+
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Every object except the listed ones (the work items of a multi-item task) stays put."""
     movable = {task.target if name == "$target" else name for name in p["movable"]}
@@ -339,4 +355,5 @@ PREDICATES = {
     "yaw_near_start": (yaw_near_start, ("object", "max_deg")),
     "in_region_at_grasp": (in_region_at_grasp, ("object", "region", "grasped")),
     "moved_at_grasp": (moved_at_grasp, ("object", "min_displacement", "grasped")),
+    "stays_once_placed": (stays_once_placed, ("object", "region")),
 }

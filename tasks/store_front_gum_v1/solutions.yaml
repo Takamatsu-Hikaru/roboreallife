@@ -23,3 +23,30 @@ overhang_back:
 drop_3cm:
   entrypoint: 'probes.py:Drop3cm'
   probe: {attempt: 最后一瓶在格底上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down], only: true}
+regrasp_berry:
+  entrypoint: 'probes.py:RegraspBerry'
+  probe: {attempt: 蓝莓瓶放进格位后重新夹住并宣布完成, expected_failures: [released_2], only: true}
+regrasp_grapefruit:
+  entrypoint: 'probes.py:RegraspGrapefruit'
+  probe: {attempt: 西柚瓶放进格位后重新夹住并宣布完成, expected_failures: [released_3], only: true}
+move_protected_sleeve:
+  entrypoint: 'probes.py:MoveProtectedSleeve'
+  probe: {attempt: 把香辣鸡块纸袋从热柜里抽出后再补齐三瓶口香糖, expected_failures: [undisturbed], only: true}
+lean_mint:
+  entrypoint: 'probes.py:LeanMint'
+  probe: {attempt: 薄荷瓶放进格位后用张开的单侧夹爪顶斜, state: counter_01, expected_failures: [upright], only: true}
+lean_berry:
+  entrypoint: 'probes.py:LeanBerry'
+  probe: {attempt: 蓝莓瓶低位松手后用夹爪顶斜，短暂再次夹住，终局瓶身伸出格位, state: counter_01, expected_failures: [inside_2, upright_2, set_down_2], only: true}
+lean_grapefruit:
+  entrypoint: 'probes.py:LeanGrapefruit'
+  probe: {attempt: 西柚瓶放进格位后从侧面顶斜，终局瓶身伸出格位, state: counter_01, expected_failures: [inside_3, upright_3], only: true}
+mint_during_landing:
+  entrypoint: 'probes.py:MintDuringLanding'
+  probe: {attempt: 薄荷瓶在合法高度松手并宣布完成，仿真截止时瓶底已触格但瓶身仍在运动, state: counter_01, expected_failures: [settled], only: true}
+berry_during_landing:
+  entrypoint: 'probes.py:BerryDuringLanding'
+  probe: {attempt: 蓝莓瓶在合法高度松手并宣布完成，仿真截止时瓶底已触格但瓶身仍在运动, state: counter_01, expected_failures: [settled_2], only: true}
+grapefruit_during_landing:
+  entrypoint: 'probes.py:GrapefruitDuringLanding'
+  probe: {attempt: 西柚瓶在合法高度松手并宣布完成，仿真截止时瓶底已触格但瓶身仍在运动, state: counter_01, expected_failures: [settled_3], only: true}

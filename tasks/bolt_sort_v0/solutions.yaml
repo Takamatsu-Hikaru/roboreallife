@@ -9,6 +9,9 @@ offset_place:
 slow_approach:
   entrypoint: 'variants.py:SlowApproach'
   variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+late_release:
+  entrypoint: 'probes.py:LateRelease'
+  probe: {attempt: 等到时间预算快用完才抓取和放料，目标刚落到正确的盒底仍在弹动时到达时限, expected_failures: [settled], only: true}
 declare_in_flight:
   entrypoint: 'probes.py:DeclareInFlight'
   probe: {attempt: 在盒口上方发出开爪命令的同一步就宣布完成（双爪在宣布之后才松开），螺栓还没落底放稳，想让落底后的静止冒充保持期, hold_shortfall: true}

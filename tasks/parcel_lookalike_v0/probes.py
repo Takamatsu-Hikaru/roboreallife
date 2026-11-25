@@ -19,3 +19,11 @@ class OverhangSide(l1.OverhangSide, Reference):
 
 class Drop3cm(l1.Drop3cm, Reference):
     name = "drop_3cm"
+
+
+class TipOver(l1.TipOver, Reference):
+    name = "tip_over"
+
+
+class UnsettledAtLimit(l1.UnsettledAtLimit, Reference):
+    name = "unsettled_at_limit"

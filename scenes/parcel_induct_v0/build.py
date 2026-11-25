@@ -93,6 +93,7 @@ FACEUP_TABLE, FACEUP_SLOTS_Y = (.31, -.76), [-.67, -.83]
 JAM = "parcel_07"
 TRAY_XY = (.31, -.80)            # exception tray on the far half of the infeed table (outer y -0.89 .. -0.71)
 JAM_TARGET_Y = -.575             # the carton to induct waits on the near half (knuckles >= 3 cm from the tray)
+TRAY_REGION_TOP = .12           # exception-tray judging region: up to 0.12 m over the tray floor
 JAM_YAWS = (18, 22, 26)          # crooked across the frame (one way: the other needs another arm posture)
 
 
@@ -207,9 +208,16 @@ def build(variant="base"):
         tray = lib.meta("exception_tray")
         floor = table_top + tray["floor_top_m"]
         (ix, iy), (tx, ty) = tray["inner_m"], TRAY_XY
-        # Inside the tray's walls, from its floor up to 0.25 m (a parcel lying in the tray at any angle).
+        # Inside the tray's walls, from its floor up to TRAY_REGION_TOP: a parcel lying in the tray on any of
+        # its long faces (at most 0.10 m tall) fits with 2 cm to spare; one lifted 2-3 cm off the floor, or
+        # held over the tray, does not (independent review C7: the old 0.25 m bound accepted a parcel
+        # hovering 12 cm over the floor).
         config["regions"]["exception_tray"] = {"min": [round(tx - ix/2, 4), round(ty - iy/2, 4), round(floor - .002, 4)],
-                                               "max": [round(tx + ix/2, 4), round(ty + iy/2, 4), round(floor + .25, 4)]}
+                                               "max": [round(tx + ix/2, 4), round(ty + iy/2, 4), round(floor + TRAY_REGION_TOP, 4)]}
+        # The tray floor as a support surface (supported_by: touching its collision geom, centre above it).
+        config["regions"]["tray_floor"] = {"min": [round(tx - ix/2, 4), round(ty - iy/2, 4), round(floor - .02, 4)],
+                                           "max": [round(tx + ix/2, 4), round(ty + iy/2, 4), round(floor, 4)]}
+        config["surfaces"]["tray_floor"] = "tray_floor"
         config["induct"].update(jam=JAM, tray_centre_m=list(TRAY_XY), tray_floor_m=round(floor, 4),
                                 tray_wall_top_m=round(table_top + tray["dimensions_m"][2], 4))
     ET.indent(scene, space="  ")

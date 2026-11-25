@@ -22,3 +22,6 @@ overhang_side:
 drop_3cm:
   entrypoint: 'probes.py:Drop3cm'
   probe: {attempt: 在皮带上方 3.5 厘米突然松手，超过 2 厘米的放下限值, expected_failures: [set_down], only: true}
+tip_over:
+  entrypoint: 'probes.py:TipOver'
+  probe: {attempt: 合规放下纸箱后，手指从侧面推箱子上沿把它推倒，面单朝向侧面, expected_failures: [label_up]}

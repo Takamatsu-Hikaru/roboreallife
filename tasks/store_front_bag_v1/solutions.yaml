@@ -24,3 +24,12 @@ overhang_front:
 drop_3cm:
   entrypoint: 'probes.py:Drop3cm'
   probe: {attempt: 在格底上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down], only: true}
+tip_after_release:
+  entrypoint: 'probes.py:TipAfterRelease'
+  probe: {attempt: 把袋子低位放进 0417 再用张开的手爪向 0415 一侧拨倒, expected_failures: [inside, supported, upright]}
+set_down_at_deadline:
+  entrypoint: 'probes.py:SetDownAtDeadline'
+  probe: {attempt: 临近时限才搬运，袋子已低位松手并接触格底，但到时限时还在移动, expected_failures: [settled], only: true}
+nudge_stock:
+  entrypoint: 'probes.py:NudgeStock'
+  probe: {attempt: 先用左手碰移热柜里的香辣纸袋，再用右手把外卖袋放入 0417, expected_failures: [undisturbed], only: true}

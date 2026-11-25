@@ -91,6 +91,23 @@ def test_moved_at_grasp():
     assert list(moved_at_grasp(SimpleNamespace(frames=reached_over), TASK, p)) == [False, False, False]
 
 
+def test_stays_once_placed():
+    from rrl.judge.predicates import stays_once_placed
+    p = {"object": "b", "region": "down"}
+    put_in = [frame({"b": body(y=0.)}), frame({"b": body(y=-.8)}, holding=["b"]), frame({"b": body(y=-.8)}),
+              frame({"b": body(y=-.8)})]
+    taken_back_out = put_in[:3] + [frame({"b": body(y=0.)}, holding=["b"]), frame({"b": body(y=-.8)})]
+    carried_through = [frame({"b": body(y=-.8)}, holding=["b"]), frame({"b": body(y=0.)}, holding=["b"]),
+                       frame({"b": body(y=-.8)})]
+    assert list(stays_once_placed(SimpleNamespace(frames=put_in), TASK, p)) == [True] * 4
+    # Settling a few mm past the region edge without being held does not count.
+    wobble = put_in[:3] + [frame({"b": body(y=-.39)}), frame({"b": body(y=-.8)})]
+    assert list(stays_once_placed(SimpleNamespace(frames=wobble), TASK, p))[-1] is True
+    assert list(stays_once_placed(SimpleNamespace(frames=taken_back_out), TASK, p))[-1] is False
+    # Passing through the region while still held is not "placed".
+    assert list(stays_once_placed(SimpleNamespace(frames=carried_through), TASK, p)) == [True, True, True]
+
+
 def test_in_region_at_grasp():
     cleared = [frame({"a": body(), "b": body(y=-.8)}), frame({"a": body(), "b": body(y=-.8)}, holding=["a"])]
     late = [frame({"a": body(), "b": body(y=0.)}), frame({"a": body(), "b": body(y=0.)}, holding=["a"]),

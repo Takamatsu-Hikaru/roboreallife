@@ -15,6 +15,10 @@ class HoverDeclare(l1.HoverDeclare, Reference):
     name = "hover_declare"
 
 
+class LateRelease(l1.LateRelease, Reference):
+    WAIT_S = 111.50  # Bin_01: floor contact during rebound at 8.50 s in the normal transfer.
+
+
 class KnockNeighbour(Reference):
     """Lift the M20 only 1.5 cm and drag it sideways into the place of the M16 beside it, then 6 cm back
     through the back-row M16 on that side, then carry on as the reference: the M20 still ends in its bin.

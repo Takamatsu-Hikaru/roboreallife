@@ -8,6 +8,16 @@ import numpy as np
 from .reference import Reference
 
 
+class LateRelease(Reference):
+    """Use the ordinary transfer after waiting so the clock expires just after floor contact."""
+    name = "late_release"
+    WAIT_S = 111.46  # Tray_01: floor contact and remaining rebound at 8.54 s in the normal transfer.
+
+    def sequence(self):
+        yield {"duration_s": self.WAIT_S}
+        yield from super().sequence()
+
+
 class DeclareInFlight(Reference):
     """Command the hand open over the bin and declare done in the very next decision, 40 ms later: the
     jaws let go only after the declaration (48-128 ms after the command, Codex C5-5) and the bolt has
