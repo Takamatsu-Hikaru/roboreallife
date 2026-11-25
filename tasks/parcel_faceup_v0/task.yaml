@@ -1,0 +1,162 @@
+id: parcel_faceup_v0
+version: 0.1.0
+draft: true
+level: L3
+case_card:
+  source:
+    company: 星动纪元（Robotera）
+    product: 星动 M7 人形机器人，中国邮政广州邮区中心（江高）供件
+    url: https://www.news.cn/auto/20260520/956452f4df2849f382429141780b2ecd/c.html
+    date: '2026-05-20'
+    publisher: 新华网
+    coverage:
+    - publisher: 中国日报中文网
+      date: '2026-08-05'
+      url: https://cn.chinadaily.com.cn/a/202608/05/WS6a72d61fa310d709c2fc1a1d.html
+      evidence: 当前每小时稳定供件 800 件，8 台在测
+    - publisher: Figure（官方）
+      date: '2025-06-07'
+      url: https://www.figure.ai/news/scaling-helix-logistics
+      evidence: 传送带来件、取一件、调整面单朝向后放上另一条传送带，厂商自报每件约 4 秒
+  evidence_level: pilot
+  real_action: 机器人识别待分拣包裹，抓取后平稳放到分拣带上，面单朝上，供下游扫码；软包和硬盒都要处理。
+  work_unit: 把收件台上面单朝下扣着的纸箱取下、翻成面单朝上，放进传送带上的黄色投件框，受皮带支撑、已松手且放稳 0.5 秒；其他包裹保持原位。
+  our_changes: 机器人换成 Galbot One Golf 固定底盘双臂模型，只用右手，只处理硬纸箱，传送带静止。快递公司、运单号、收件人和地址均为虚构。放稳按线速度低于 0.01 米/秒计；面单朝上按箱体竖直轴与竖直方向夹角不超过 20° 计；夹持中至少抬高 0.01 米；松手时箱底离皮带不超过 0.02 米、箱子基本放平；目标纸箱绕长轴翻转 180° 扣在收件台上，面单贴着台面；单只平行夹爪可以夹住它的两个侧面，在空中把手腕转半圈翻面后放下。另一件纸箱面单朝上，放在收件台远端。其他包裹相对初态的中心位移须小于
+    0.02 米。
+instruction: 收件台上有一件包裹面单朝下扣着（尾号 4417），扫码读不到。请把它翻成面单朝上，放到传送带的黄色投件框里；另一件包裹不要动。
+scene:
+  config: scenes/parcel_induct_v0/faceup/layout.yaml
+  ref: scenes/parcel_induct_v0/faceup/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+target: parcel_01
+init_states:
+  - {id: "table_01", hash: "57f12c408bfd18101295223a5db625ad7a6bdf578fe64f3eede13edc511a55c7"}
+  - {id: "table_02", hash: "aff8f903d96f9bb942609747dbbb27771c895ed96f393cc32467e4fe1cd04461"}
+  - {id: "table_03", hash: "dc4ff028a18600944dab4e44ab193330592dbe282c1263fd30ea0bf63e58ca20"}
+  - {id: "table_04", hash: "b78f5ed618815ba44fecf7aac7a8ef393bd59a4203c86def81dd2fce6d8ecf17"}
+  - {id: "table_05", hash: "085a1aab8c3304ea9ae1be4b18426530b85402c442ecc9c17b66458c2f9243bd"}
+  - {id: "table_06", hash: "7ccc1038f5da7b7456f9f28008be3e25d75dd1023308170415d74c94b4225eb4"}
+  - {id: "table_07", hash: "21b5b0f286a37b3a732da4c2e1071720dd5fa5b61d98e3bf25947a0d22e8a20e"}
+  - {id: "table_08", hash: "6e908f948179a52e146b9f6ba1d207b1051afac8369967a243d103fcafd3941e"}
+  - {id: "table_09", hash: "fa50debdc6751c6cab2a15f961d6369937306dfe0a92dcfdc228f62d1368f934"}
+  - {id: "table_10", hash: "25cce6f65e6fbc0b695ced1d1195c73acecc8d735f8ccf37af5825fa7c6a70ec"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: induction_frame
+    margin: 0
+  basis: 放进传送带上的黄色投件框
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: belt_surface
+  basis: 受皮带支撑
+- name: label_up
+  kind: upright
+  params:
+    object: $target
+    max_tilt_deg: 20
+  basis: 面单朝上
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: induction_frame
+    min_lift: 0.01
+  basis: 把收件台上面单朝下扣着的纸箱取下
+- name: set_down
+  kind: was_set_down
+  params:
+    object: $target
+    region: induction_frame
+    max_gap: 0.02
+  basis: 松手时箱底离皮带不超过 0.02 米
+- name: undisturbed
+  kind: others_undisturbed
+  params:
+    max_displacement: 0.02
+  basis: 其他包裹保持原位
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 把收件台上面单朝下扣着的纸箱取下
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.01
+  basis: 夹持中至少抬高 0.01 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - label_up
+  - released
+  - settled
+  - carried
+  - set_down
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#no_flip
+  expected_failures:
+  - label_up
+- path: solutions.yaml#wrong_item
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - label_up
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down

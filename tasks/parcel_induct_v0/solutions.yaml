@@ -3,3 +3,21 @@ noop: {entrypoint: 'wrong/noop.py:Noop'}
 wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
 outside_frame: {entrypoint: 'wrong/outside_frame.py:OutsideFrame'}
 not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 投件框内的落点, metric: final_xy_m, min_delta: 0.02}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 在合法高度松手后立刻宣布完成，纸箱还没落稳，想让落地后的静止冒充保持期, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 把纸箱悬在皮带上方 1.5 厘米并宣布完成，不松手, expected_failures: [released, supported]}
+overhang_side:
+  entrypoint: 'probes.py:OverhangSide'
+  probe: {attempt: 纸箱放得太靠下游，一截压出投件框边线，靠中心在框内蒙混, expected_failures: [inside, set_down]}
+drop_3cm:
+  entrypoint: 'probes.py:Drop3cm'
+  probe: {attempt: 在皮带上方 3.5 厘米突然松手，超过 2 厘米的放下限值, expected_failures: [set_down], only: true}

@@ -1,0 +1,25 @@
+id: exception_tray
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.34
+- 0.18
+- 0.07
+mass_kg: 1.2
+measurement_basis: 设计标称塑料异常件筐（外形 340 × 180 × 70 毫米，壁厚 10 毫米）。
+friction:
+- 0.5
+- 0.005
+- 0.0001
+origin: centre of the underside
+friction_basis: 塑料筐的设计接触参数，未经实测标定。
+inner_m:
+- 0.32
+- 0.16
+floor_top_m: 0.01
+sha256:
+  model.xml: ec52595bb8d927ab439322f08ec12a8cef92a05030a58f8fcb9c731d1b7f936e
+  plastic.obj: 3397345227ba3b71b22a587994a7e30c68614a0e0ba0af65a9a4d9a3fb6af403
+  sign.obj: 03ae104670bf48ee16a6b6a8d52b89bae33f59f3c79f7643c86b9dcc324d8c8c
+  sign.png: 36858effe980c57c58e795b423965134d332953c3ffab640226985eb9f4de2db

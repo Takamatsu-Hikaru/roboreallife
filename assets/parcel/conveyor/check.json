@@ -1,7 +1,7 @@
 {
   "asset": "conveyor",
   "version": "1.0.0",
-  "metadata_sha256": "253e31711d8fa46e6e4dbf924d61e44162a1199bae6866db0417211720191374",
+  "metadata_sha256": "6a5c8413b6dcdaaa3eb49fbd541cbf67e6c83229289b965852c97f1287047b0f",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -17,7 +17,7 @@
   "dimensions_m": {
     "visual": [
       0.5000000000000013,
-      1.6000000238418624,
+      1.6000000238418621,
       0.8099999742073076
     ],
     "collision": [

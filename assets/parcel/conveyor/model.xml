@@ -2,23 +2,20 @@
 <mujoco model="conveyor">
   <asset>
     <texture name="conveyor_belt_rgb" type="2d" file="belt.png" />
-    <material name="conveyor_belt" rgba="1 1 1 1" roughness="0.85" metallic="0.0" texrepeat="3 20">
+    <material name="conveyor_belt" rgba="1 1 1 1" roughness="0.84" metallic="0.0">
       <layer role="rgb" texture="conveyor_belt_rgb" />
     </material>
-    <material name="conveyor_alu" rgba="0.78 0.8 0.82 1" roughness="0.35" metallic="0.75" />
-    <material name="conveyor_guard" rgba="0.95 0.78 0.1 1" roughness="0.5" metallic="0.0" />
-    <material name="conveyor_roller" rgba="0.55 0.57 0.6 1" roughness="0.3" metallic="0.8" />
+    <material name="conveyor_alu" rgba="0.86 0.305 0.058 1" roughness="0.52" metallic="0.19" />
+    <material name="conveyor_guard" rgba="0.79 0.286 0.062 1" roughness="0.51" metallic="0.24" />
     <mesh name="conveyor_belt" file="belt.obj" />
     <mesh name="conveyor_alu" file="alu.obj" />
     <mesh name="conveyor_guard" file="guard.obj" />
-    <mesh name="conveyor_roller" file="roller.obj" />
   </asset>
   <worldbody>
     <body name="conveyor">
       <geom name="view_belt" type="mesh" mesh="conveyor_belt" material="conveyor_belt" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_alu" type="mesh" mesh="conveyor_alu" material="conveyor_alu" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_guard" type="mesh" mesh="conveyor_guard" material="conveyor_guard" contype="0" conaffinity="0" group="2" mass="0" />
-      <geom name="view_roller" type="mesh" mesh="conveyor_roller" material="conveyor_roller" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="belt" type="box" pos="0 0 0.73" size="0.21 0.8 0.01" mass="28.33333" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
       <geom name="side_0" type="box" pos="-0.23 0 0.68" size="0.02 0.8 0.06" mass="17" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
       <geom name="leg_0_-72" type="box" pos="-0.23 -0.72 0.31" size="0.02 0.02 0.31" mass="3.4" friction="0.8 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />

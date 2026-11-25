@@ -1,0 +1,10 @@
+# Physical declarations for task admission (python -m rrl admit). Asset paths are repository-relative.
+trajectory_witness: witnesses.py:measure
+reset:
+  supports: {parcel_01: table_top, parcel_07: conveyor_belt, belt_0: conveyor_belt, belt_1: conveyor_belt, belt_2: conveyor_belt}
+assets:
+  assets/parcel/parcel_01/meta.yaml: [parcel_01]
+  assets/parcel/parcel_07/meta.yaml: [parcel_07]
+  assets/parcel/parcel_04/meta.yaml: [belt_0]
+  assets/parcel/parcel_05/meta.yaml: [belt_1]
+  assets/parcel/parcel_03/meta.yaml: [belt_2]

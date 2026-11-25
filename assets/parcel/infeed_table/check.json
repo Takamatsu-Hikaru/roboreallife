@@ -1,7 +1,7 @@
 {
   "asset": "infeed_table",
   "version": "1.0.0",
-  "metadata_sha256": "d76031a625135a08032976e55a39bf3117dc65653387deb61b79b7dd088c22b7",
+  "metadata_sha256": "59b4832d90ede80fc27ef2816c05efbbb0453bd576b78547ba6b7abd3097ad3b",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       0.40000000596046553,
       0.40000000596046553,
-      0.7599999904632571
+      0.7599999904632568
     ],
     "collision": [
       0.4,

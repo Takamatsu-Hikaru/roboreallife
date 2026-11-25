@@ -1,0 +1,36 @@
+{
+  "asset": "exception_tray",
+  "version": "1.0.0",
+  "metadata_sha256": "95513f67347da98970fbfa38d4679275fccde059ed86454df6fbfb61cccb485e",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.3402000069618232,
+      0.1800000071525581,
+      0.07000000216066865
+    ],
+    "collision": [
+      0.34,
+      0.18000000000000002,
+      0.07
+    ]
+  },
+  "mass_kg": 1.2,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.3798043167909345e-10,
+  "max_angular_rad_s": 4.686422550054664e-09,
+  "max_penetration_m": 2.1847811794227512e-05,
+  "vertical_jitter_m": 1.5172465470418214e-13
+}

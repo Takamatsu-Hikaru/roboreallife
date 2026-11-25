@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="exception_tray">
+  <asset>
+    <material name="exception_tray_plastic" rgba="0.8 0.16 0.12 1" roughness="0.5" metallic="0.0" />
+    <texture name="exception_tray_sign_rgb" type="2d" file="sign.png" />
+    <material name="exception_tray_sign" rgba="1 1 1 1" roughness="0.6" metallic="0.0">
+      <layer role="rgb" texture="exception_tray_sign_rgb" />
+    </material>
+    <mesh name="exception_tray_plastic" file="plastic.obj" />
+    <mesh name="exception_tray_sign" file="sign.obj" />
+  </asset>
+  <worldbody>
+    <body name="exception_tray">
+      <geom name="view_plastic" type="mesh" mesh="exception_tray_plastic" material="exception_tray_plastic" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_sign" type="mesh" mesh="exception_tray_sign" material="exception_tray_sign" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="floor" type="box" pos="0 0 0.005" size="0.17 0.09 0.005" mass="0.24" friction="0.5 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_near" type="box" pos="-0.165 0 0.035" size="0.005 0.09 0.035" mass="0.24" friction="0.5 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_far" type="box" pos="0.165 0 0.035" size="0.005 0.09 0.035" mass="0.24" friction="0.5 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_left" type="box" pos="0 0.085 0.035" size="0.16 0.005 0.035" mass="0.24" friction="0.5 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="wall_right" type="box" pos="0 -0.085 0.035" size="0.16 0.005 0.035" mass="0.24" friction="0.5 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

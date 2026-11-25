@@ -18,7 +18,7 @@ case_card:
   our_changes: >-
     机器人换成 Galbot One Golf 固定底盘双臂模型，只处理硬纸箱，传送带静止（L1），面单本来就朝上，不需要翻转。
     快递公司、运单号、收件人和地址均为虚构。放稳按线速度低于 0.01 米/秒计；面单朝上按箱体竖直轴与竖直方向夹角不超过 20° 计；
-    夹持中至少抬高 0.01 米；其他包裹相对初态的中心位移须小于 0.02 米。
+    夹持中至少抬高 0.01 米；松手时箱底离皮带不超过 0.02 米、箱子基本放平；其他包裹相对初态的中心位移须小于 0.02 米。
 instruction: 请把收件台上运单号尾号为 4417 的包裹放到传送带的黄色投件框里，面单朝上。
 scene:
   config: scenes/parcel_induct_v0/layout.yaml
@@ -51,16 +51,17 @@ conditions:
   - {name: released, kind: not_held, params: {object: '$target'}, basis: 已松手}
   - {name: settled, kind: at_rest, params: {object: '$target', max_speed: 0.01}, basis: 放稳 0.5 秒}
   - {name: carried, kind: was_carried_into, params: {object: '$target', region: induction_frame, min_lift: 0.01}, basis: 从收件台取下指定运单号的包裹}
+  - {name: set_down, kind: was_set_down, params: {object: '$target', region: induction_frame, max_gap: 0.02}, basis: 松手时箱底离皮带不超过 0.02 米}
   - {name: undisturbed, kind: others_undisturbed, params: {max_displacement: 0.02}, basis: 其他包裹保持原位}
   - {name: grasped, kind: was_grasped, params: {object: '$target'}, basis: 取下指定运单号的包裹}
   - {name: lifted, kind: was_lifted, params: {object: '$target', min_lift: 0.01}, basis: 夹持中至少抬高 0.01 米}
 stages: [grasped, lifted, carried, inside]
-success: {all: [inside, supported, label_up, released, settled, carried, undisturbed], hold_s: 0.5}
+success: {all: [inside, supported, label_up, released, settled, carried, set_down, undisturbed], hold_s: 0.5}
 control_modes: [ee_position, joint_position]
 budget: {max_sim_s: 120, max_decisions: 120, max_cost_usd: 1}
 reference_solution: 'solutions.yaml#reference'
 wrong_solutions:
-  - {path: 'solutions.yaml#noop', expected_failures: [inside, supported, carried]}
-  - {path: 'solutions.yaml#wrong_item', expected_failures: [inside, supported, carried, undisturbed]}
-  - {path: 'solutions.yaml#outside_frame', expected_failures: [inside, carried]}
+  - {path: 'solutions.yaml#noop', expected_failures: [inside, supported, carried, set_down]}
+  - {path: 'solutions.yaml#wrong_item', expected_failures: [inside, supported, carried, set_down, undisturbed]}
+  - {path: 'solutions.yaml#outside_frame', expected_failures: [inside, carried, set_down]}
   - {path: 'solutions.yaml#not_released', expected_failures: [released]}

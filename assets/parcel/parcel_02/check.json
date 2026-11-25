@@ -1,7 +1,7 @@
 {
   "asset": "parcel_02",
   "version": "1.0.0",
-  "metadata_sha256": "10929aac7f0bc698f28111b0836023613fa253841224e5119975b78dec65695e",
+  "metadata_sha256": "b518c08f47788ee7080ff3f93c5827f977a14423869a5d72248f54238ed45b98",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
