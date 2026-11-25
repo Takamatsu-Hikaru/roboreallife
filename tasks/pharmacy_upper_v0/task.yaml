@@ -1,0 +1,164 @@
+id: pharmacy_upper_v0
+version: 0.1.0
+draft: true
+level: L2
+case_card:
+  source:
+    company: 北京银河通用机器人有限公司
+    product: Galbot G1，北京海王星辰医药连锁丹棱街店
+    url: https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html
+    date: '2026-03-16'
+    publisher: 海淀区商务局
+    coverage:
+    - publisher: 新京报
+      date: '2026-03-12'
+      url: https://www.bjnews.com.cn/detail/1773310738129498.html
+      evidence: 现场从货架取药并交付顾客
+    - publisher: CGTN
+      date: '2026-03-13'
+      url: https://news.cgtn.com/news/2026-03-13/China-s-first-pharmacy-robot-goes-into-service-in-Beijing-1LtZ7juLcZ2/p.html
+      evidence: G1 机型及打包后送入智能取货柜
+  evidence_level: deployment
+  real_action: 丹棱街店取得药品经营许可。机器人按订单识别货架上的药品、取下并打包，外卖订单放入智能取货柜。
+  work_unit: 夹住指定药盒并抬起，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒。其他药盒和篮子保持原位。
+  our_changes: 本题把单盒药放进购物篮，省去扫码、打包和取货柜环节。仿真采用同厂 Galbot One Golf 固定底盘和双平行夹爪模型， 货架、购物篮、品牌、包装和槽位均为重建。夹持中至少抬高 0.01 米，放稳按线速度低于 0.01 米/秒计， 其他可动物体相对初态的中心位移须小于 0.02 米。 本题的五盒在高一层（1.06 米），同品牌 0.50g 规格就在旁边。
+instruction: 请把上层货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。
+scene:
+  config: scenes/pharmacy_v0/upper/layout.yaml
+  ref: scenes/pharmacy_v0/upper/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+target: med_01
+init_states:
+  - {id: "shelf_01", hash: "604b39e971d8c70780854e72b8dd699066160dec7e0f92c8be37033b950e9196"}
+  - {id: "shelf_02", hash: "fba777b1fbe464dec2e113539ad91d4276229de241a0fd2c1602c05a02264e6a"}
+  - {id: "shelf_03", hash: "ef373da40b571ac649e31c1c3a449c5a72d55bf57a6be7864647627e4d9afe7a"}
+  - {id: "shelf_04", hash: "d4edd17730ccd8d3d47738940362ceef3d0518a61da1b0864d3bd0051e2eb627"}
+  - {id: "shelf_05", hash: "7bfaaa796c48a5de7971a6def5c52be0c7d3750c33947cfd2d0d7b4eb4420f4e"}
+  - {id: "shelf_06", hash: "2e594c6975de6416b6c41d2adc566b7a6c37611893c6e850f3567754f2d8e654"}
+  - {id: "shelf_07", hash: "b3a2f8042b966468df44ce6dc7be0e65af31529aeaae7f10b01242cc26a1a00e"}
+  - {id: "shelf_08", hash: "4e1f7128e07b0d14fa0b00489c6d84ec1a119bdbd0ba28ba7a31b833976af122"}
+  - {id: "shelf_09", hash: "187de06f30b7de149f0b279994d85eb1345ffeabff9a26ef3ce3c82c46b293ad"}
+  - {id: "shelf_10", hash: "055449d29578028e56f344e3f6d216f5d4c32ed8cc61a388c9ce232f112c78b5"}
+  - {id: "shelf_11", hash: "b458cdb2a3fc3474937436d77fd95a81778dfe10c1e278e678ac07fb23e98848"}
+  - {id: "shelf_12", hash: "3305dc16371e8670259289003ea74ab09eedfb78819b25bb222f100c609c76fc"}
+  - {id: "shelf_13", hash: "8f1a6098d109fd6702f09ab9d20a7db2a124a23cc90da506bbafde74250e9189"}
+  - {id: "shelf_14", hash: "78f749fb1f71356d6b4d12c7e94dd5ef66064a3a195356470b4989c166015cdc"}
+  - {id: "shelf_15", hash: "5ada8f2e5fb2c19c836a8cd919f01e296c25397ef2b8473d8625d155473ece34"}
+  - {id: "shelf_16", hash: "1056686171161756017c813b0b5f5a0359f06bbce5af081b49f1ad3e59635d5b"}
+  - {id: "shelf_17", hash: "7395fcf436f35a5fdc13fea29369ed1752e577c722562088c81155500aa68576"}
+  - {id: "shelf_18", hash: "fc9ecd0e8df4b45e9a46d025c338b17680d04a57f132eaa5afb3397a0946328e"}
+  - {id: "shelf_19", hash: "df73d8850b314ca2a98214367f0c88ae5f86d1702f1c48bc852ef5f9541a28ab"}
+  - {id: "shelf_20", hash: "50317cd7df595f75e12cbd6701338682972800f7f831b9903a49b5effacff7dc"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: $target
+    region: basket_inner
+    margin: 0
+  basis: 整盒入篮
+- name: supported
+  kind: supported_by
+  params:
+    object: $target
+    surface: basket_floor
+  basis: 受篮底支撑
+- name: released
+  kind: not_held
+  params:
+    object: $target
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: $target
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: $target
+    region: basket_inner
+    min_lift: 0.01
+  basis: 在篮上方松手
+- name: undisturbed
+  kind: others_undisturbed
+  params:
+    max_displacement: 0.02
+  basis: 其他药盒和篮子保持原位
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 夹住指定药盒
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.01
+  basis: 夹持中至少抬高 0.01 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - released
+  - settled
+  - carried
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 120
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+- path: solutions.yaml#wrong_item
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - undisturbed
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+- path: solutions.yaml#drop_outside
+  expected_failures:
+  - inside
+- path: solutions.yaml#on_rim
+  expected_failures:
+  - inside
+  - supported
+- path: solutions.yaml#sweep_neighbor
+  expected_failures:
+  - undisturbed
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - released

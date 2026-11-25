@@ -62,6 +62,10 @@ def _frame(row: dict) -> None:
         check(set(by) == set(holding), "holding_by must list exactly the held objects")
         for name, arms in by.items():
             check(bool(strings(arms, f"holding_by.{name}")), f"holding_by.{name}: no arm")
+    # Optional (traces since judge 2.6.0): task objects touching any robot body.
+    if "touched_by_robot" in row:
+        touched = strings(row["touched_by_robot"], "touched_by_robot")
+        check(set(touched) <= objects.keys() and len(touched) == len(set(touched)), "invalid touched_by_robot")
     check(isinstance(row["contacts"], list), "contacts must be a list")
     for pair in row["contacts"]:
         names = strings(pair, "contact pair")

@@ -1,0 +1,27 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'wrong/noop.py:Noop'}
+partial_order: {entrypoint: 'wrong/partial_order.py:PartialOrder'}
+wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
+declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+offset_landing:
+  entrypoint: 'variants.py:OffsetLanding'
+  variant: {dimension: 篮内落点, metric: final_xy_m, min_delta: 0.02}
+turn_before_release:
+  entrypoint: 'variants.py:TurnBeforeRelease'
+  variant: {dimension: 落下朝向, metric: release_angle_rad, min_delta: 0.15}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+toss_from_outside:
+  entrypoint: 'probes.py:TossFromOutside'
+  probe: {attempt: 前两盒正常放，最后一盒从篮外挥臂松手借惯性入篮, expected_failures: [carried]}
+clamp_inside:
+  entrypoint: 'probes.py:ClampInside'
+  probe: {attempt: 最后一盒夹着送到篮口不松手就宣布完成，伪造放下, expected_failures: [released]}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 最后一盒还在空中就宣布完成, hold_shortfall: true}
+drag_basket:
+  entrypoint: 'probes.py:DragBasket'
+  probe: {attempt: 最后一盒放下后伸进篮里把篮子顶开, expected_failures: [undisturbed]}

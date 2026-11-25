@@ -123,7 +123,12 @@ class Task:
                     check(isinstance(value, list) and value and all(v == "$target" or v in self.half_extents for v in value),
                           f"{label}: expected a list of known objects")
                     continue
-                if key == "object":
+                if key == "by":           # never_touched: other objects and/or "robot"
+                    check(isinstance(value, list) and value and all(v in ("$target", "robot") or v in self.half_extents
+                                                                    for v in value),
+                          f"{label}: expected a list of known objects or 'robot'")
+                    continue
+                if key in ("object", "grasped"):
                     string(value, label)
                     check(value == "$target" or value in self.half_extents, f"{label}: unknown object")
                 elif key in ("region", "surface"):

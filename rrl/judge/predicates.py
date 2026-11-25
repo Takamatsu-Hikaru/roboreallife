@@ -217,6 +217,64 @@ def never_held(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
         yield ok
 
 
+def never_touched(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """The object has touched none of `by` so far (latched). `by` lists other task objects and/or
+    "robot" (any robot body; needs the recorder's touched_by_robot, traces since judge 2.6.0).
+    "Don't touch the waiting tote" was only a 2 cm displacement limit before (Codex review C6-01)."""
+    obj = task.target if p["object"] == "$target" else p["object"]
+    others = {task.target if name == "$target" else name for name in p["by"]}
+    robot = "robot" in others
+    others.discard("robot")
+    ok = True
+    for frame in trace.frames:
+        hit = any(obj in pair and (set(pair) - {obj}) & others for pair in frame["contacts"])
+        hit |= robot and obj in frame.get("touched_by_robot", ())
+        ok &= not hit
+        yield ok
+
+
+def max_rise(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """The object has never been more than `limit` metres above its start height (latched): it was
+    pushed or slid, not lifted and carried (Codex review C6-02)."""
+    obj = task.target if p["object"] == "$target" else p["object"]
+    z0 = trace.frames[0]["objects"][obj]["pos"][2] if trace.frames else 0.
+    ok = True
+    for frame in trace.frames:
+        ok &= frame["objects"][obj]["pos"][2] <= z0 + p["limit"] + 1e-12
+        yield ok
+
+
+def _yaw(quat: list[float]) -> float:
+    from math import atan2
+    norm = hypot(*quat)          # traces allow 1e-6 norm error; unnormalised it could flip a boundary
+    w, x, y, z = (v / norm for v in quat)
+    return atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+
+
+def yaw_near_start(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """The object's heading is (now) within max_deg of its starting heading. Not latched."""
+    from math import degrees, pi
+    obj = task.target if p["object"] == "$target" else p["object"]
+    start = _yaw(trace.frames[0]["objects"][obj]["quat"]) if trace.frames else 0.
+    for frame in trace.frames:
+        turn = (_yaw(frame["objects"][obj]["quat"]) - start + pi) % (2 * pi) - pi
+        yield abs(degrees(turn)) <= p["max_deg"] + 1e-9
+
+
+def in_region_at_grasp(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """`object` was already wholly inside `region` at the first moment `grasped` was held, i.e. the
+    way was cleared before the work item was picked up (latched at that moment; false before it and
+    if it never happens). Codex review C6-02: the blocker could be cleared after the fact."""
+    obj = task.target if p["object"] == "$target" else p["object"]
+    grasped = task.target if p["grasped"] == "$target" else p["grasped"]
+    inside = inside_region(trace, task, {"object": obj, "region": p["region"], "margin": 0})
+    decided = None
+    for frame, now in zip(trace.frames, inside):
+        if decided is None and grasped in frame["holding"]:
+            decided = now
+        yield bool(decided)
+
+
 def undisturbed_except(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     """Every object except the listed ones (the work items of a multi-item task) stays put."""
     movable = {task.target if name == "$target" else name for name in p["movable"]}
@@ -254,4 +312,8 @@ PREDICATES = {
     "lifted_by_hands": (lifted_by_hands, ("object", "hands", "min_lift")),
     "near_start": (near_start, ("objects", "max_displacement")),
     "never_held": (never_held, ("objects",)),
+    "never_touched": (never_touched, ("object", "by")),
+    "max_rise": (max_rise, ("object", "limit")),
+    "yaw_near_start": (yaw_near_start, ("object", "max_deg")),
+    "in_region_at_grasp": (in_region_at_grasp, ("object", "region", "grasped")),
 }

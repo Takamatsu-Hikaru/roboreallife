@@ -12,7 +12,8 @@ case_card:
   evidence_level: deployment
   real_action: AMR 把装货的周转箱从拣货区送到 Digit 工位，Digit 卸下料箱、放上输送线送往打包台；下游堵塞时把料箱码在旁边暂存。官方称已全职部署满一年。
   work_unit: 先把占住输送线入口的周转箱推到下游、让它仍平放在辊面上，再双手抬起 AMR 顶层的周转箱，转身放到输送线入口，箱子放平、受辊面支撑、已松手且放稳 0.5 秒。AMR 下层的周转箱保持原位。
-  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。 AMR、输送线、周转箱和库位号均为重建，辊筒不转动，没有暂存分支。夹持中至少抬高 0.03 米； 放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。 输送线上一个周转箱停在入口段中间，挡住一半放置位，需要先推开。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人和平行夹爪，不是 Digit。两手从上方夹住周转箱两端加厚的上沿。 AMR、输送线、周转箱和库位号均为重建，辊筒不转动，没有暂存分支。夹持中至少抬高 0.03 米； 放平按箱底倾斜不超过 5 度计，放稳按线速度低于 0.01 米/秒计，下层周转箱的中心位移须小于 0.02 米。 输送线上一个周转箱停在入口段中间，挡住一半放置位，需要先推开：被推的箱子须沿辊面推走，全程抬起不超过
+    1 厘米、最终转向不超过 10 度，且在夹起新箱之前已整箱进入下游段；被推的箱子最终已松开。 “双手抬起”指抬升阶段两手同时夹持、抬高至少 0.03 米，之后不再要求双手；松手时箱底倾斜不超过 10 度，最终放平不超过 5 度。
 instruction: 请用双手把 AMR 顶层的周转箱搬到右侧输送线的入口段，放平后松手。入口段被线上一个箱子占了一半，先把它沿输送线推到下游腾出位置；AMR 下层的箱子不要动。
 scene:
   config: scenes/warehouse_v0/crowded/layout.yaml
@@ -121,6 +122,30 @@ conditions:
     object: tote_b
     max_tilt_deg: 5
   basis: 仍平放在辊面上
+- name: pushed_low
+  kind: max_rise
+  params:
+    object: tote_b
+    limit: 0.01
+  basis: 全程抬起不超过 1 厘米
+- name: pushed_straight
+  kind: yaw_near_start
+  params:
+    object: tote_b
+    max_deg: 10
+  basis: 最终转向不超过 10 度
+- name: pushed_released
+  kind: not_held
+  params:
+    object: tote_b
+  basis: 被推的箱子最终已松开
+- name: cleared_first
+  kind: in_region_at_grasp
+  params:
+    object: tote_b
+    region: conveyor_downstream
+    grasped: $target
+  basis: 在夹起新箱之前已整箱进入下游段
 - name: undisturbed
   kind: undisturbed_except
   params:
@@ -147,6 +172,10 @@ success:
   - undisturbed
   - pushed_on
   - pushed_level
+  - pushed_low
+  - pushed_straight
+  - pushed_released
+  - cleared_first
   hold_s: 0.5
 control_modes:
 - ee_position

@@ -1,0 +1,1358 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="pharmacy_v0_blocked">
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <asset>
+    <material name="powder" rgba="0.77 0.8 0.78 1" roughness="0.54" metallic="0.16" />
+    <material name="steel" rgba="0.56 0.63 0.62 1" roughness="0.32" metallic="0.71" />
+    <material name="caster" rgba="0.085 0.1 0.105 1" roughness="0.8" metallic="0" />
+    <material name="worktop" rgba="0.85 0.87 0.83 1" roughness="0.49" metallic="0.08" />
+    <material name="graphite" rgba="0.085 0.097 0.101 1" roughness="0.38" metallic="0.22" />
+    <material name="keycap" rgba="0.18 0.19 0.19 1" roughness="0.62" metallic="0" />
+    <material name="mint" rgba="0.14 0.36 0.31 1" roughness="0.57" metallic="0.05" />
+    <material name="diffuser" rgba="0.98 0.98 0.94 1" roughness="0.74" metallic="0.01" emission=".9" />
+    <material name="enclosure" rgba="0.9 0.91 0.89 1" roughness="0.46" metallic="0.05" />
+    <material name="safety_yellow" rgba="0.93 0.7 0.06 1" roughness="0.42" metallic="0" />
+    <material name="stop_red" rgba="0.78 0.06 0.05 1" roughness="0.3" metallic="0" />
+    <material name="button_white" rgba="0.93 0.93 0.91 1" roughness="0.35" metallic="0" />
+    <material name="status_green" rgba="0.2 0.95 0.55 1" roughness="0.2" metallic="0" />
+    <material name="bin_black" rgba="0.035 0.037 0.04 1" roughness="0.72" metallic="0" specular=".08" shininess=".15" />
+    <material name="liner" rgba="0.03 0.032 0.035 1" roughness="0.55" metallic="0" specular=".18" shininess=".35" />
+    <material name="crate_white" rgba="0.94 0.95 0.94 1" roughness="0.52" metallic="0" />
+    <material name="ceiling_tile" rgba="0.93 0.94 0.92 1" roughness="0.9" metallic="0" specular=".02" />
+    <texture name="room_terrazzo_rgb" type="2d" file="../../../assets/pharmacy/room/floor-diff.png" />
+    <texture name="room_terrazzo_roughness" type="2d" file="../../../assets/pharmacy/room/floor-rough.png" />
+    <texture name="room_terrazzo_normal" type="2d" file="../../../assets/pharmacy/room/floor-nor_gl.png" />
+    <material name="room_terrazzo" rgba="1 1 1 1" roughness="0.8" metallic="0.0" texrepeat="3.5 4">
+      <layer role="rgb" texture="room_terrazzo_rgb" />
+      <layer role="roughness" texture="room_terrazzo_roughness" />
+      <layer role="normal" texture="room_terrazzo_normal" />
+    </material>
+    <material name="room_paint" rgba="0.84 0.86 0.83 1" roughness="0.91" metallic="0.0" />
+    <material name="room_baseboard" rgba="0.59 0.63 0.6 1" roughness="0.5" metallic="0.0" />
+    <mesh name="room_terrazzo" file="../../../assets/pharmacy/room/terrazzo.obj" />
+    <mesh name="room_paint" file="../../../assets/pharmacy/room/paint.obj" />
+    <mesh name="room_baseboard" file="../../../assets/pharmacy/room/baseboard.obj" />
+    <material name="shelf_enamel" rgba="0.82 0.84 0.81 1" roughness="0.48" metallic="0.18" />
+    <material name="shelf_trim" rgba="0.48 0.55 0.55 1" roughness="0.38" metallic="0.46" />
+    <material name="shelf_divider" rgba="0.77 0.79 0.76 1" roughness="0.36" metallic="0.3" />
+    <texture name="shelf_perforated_rgb" type="2d" file="../../../assets/pharmacy/shelf/perforations.png" />
+    <material name="shelf_perforated" rgba="0.94 0.95 0.93 1" roughness="0.6" metallic="0.12" texrepeat="14 17">
+      <layer role="rgb" texture="shelf_perforated_rgb" />
+    </material>
+    <texture name="shelf_tickets_rgb" type="2d" file="../../../assets/pharmacy/shelf/price-strip.png" />
+    <material name="shelf_tickets" rgba="1 1 1 1" roughness="0.54" metallic="0.0">
+      <layer role="rgb" texture="shelf_tickets_rgb" />
+    </material>
+    <mesh name="shelf_perforated" file="../../../assets/pharmacy/shelf/perforated.obj" />
+    <mesh name="shelf_enamel" file="../../../assets/pharmacy/shelf/enamel.obj" />
+    <mesh name="shelf_trim" file="../../../assets/pharmacy/shelf/trim.obj" />
+    <mesh name="shelf_tickets" file="../../../assets/pharmacy/shelf/tickets.obj" />
+    <mesh name="shelf_divider" file="../../../assets/pharmacy/shelf/divider.obj" />
+    <mesh name="section_centre" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="section_centre" type="2d" file="../header_centre.png" />
+    <material name="section_centre" texture="section_centre" roughness=".75" specular=".08" />
+    <texture name="med_08_print_rgb" type="2d" file="../../../assets/pharmacy/med_08/print.png" />
+    <material name="med_08_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_08_print_rgb" />
+    </material>
+    <mesh name="med_08_print" file="../../../assets/pharmacy/med_08/print.obj" />
+    <texture name="med_09_print_rgb" type="2d" file="../../../assets/pharmacy/med_09/print.png" />
+    <material name="med_09_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_09_print_rgb" />
+    </material>
+    <mesh name="med_09_print" file="../../../assets/pharmacy/med_09/print.obj" />
+    <texture name="med_10_print_rgb" type="2d" file="../../../assets/pharmacy/med_10/print.png" />
+    <material name="med_10_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_10_print_rgb" />
+    </material>
+    <mesh name="med_10_print" file="../../../assets/pharmacy/med_10/print.obj" />
+    <texture name="med_11_print_rgb" type="2d" file="../../../assets/pharmacy/med_11/print.png" />
+    <material name="med_11_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_11_print_rgb" />
+    </material>
+    <mesh name="med_11_print" file="../../../assets/pharmacy/med_11/print.obj" />
+    <texture name="med_01_print_rgb" type="2d" file="../../../assets/pharmacy/med_01/print.png" />
+    <material name="med_01_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_01_print_rgb" />
+    </material>
+    <mesh name="med_01_print" file="../../../assets/pharmacy/med_01/print.obj" />
+    <texture name="med_02_print_rgb" type="2d" file="../../../assets/pharmacy/med_02/print.png" />
+    <material name="med_02_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_02_print_rgb" />
+    </material>
+    <mesh name="med_02_print" file="../../../assets/pharmacy/med_02/print.obj" />
+    <texture name="med_03_print_rgb" type="2d" file="../../../assets/pharmacy/med_03/print.png" />
+    <material name="med_03_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_03_print_rgb" />
+    </material>
+    <mesh name="med_03_print" file="../../../assets/pharmacy/med_03/print.obj" />
+    <texture name="med_04_print_rgb" type="2d" file="../../../assets/pharmacy/med_04/print.png" />
+    <material name="med_04_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_04_print_rgb" />
+    </material>
+    <mesh name="med_04_print" file="../../../assets/pharmacy/med_04/print.obj" />
+    <texture name="med_05_print_rgb" type="2d" file="../../../assets/pharmacy/med_05/print.png" />
+    <material name="med_05_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_05_print_rgb" />
+    </material>
+    <mesh name="med_05_print" file="../../../assets/pharmacy/med_05/print.obj" />
+    <texture name="med_06_print_rgb" type="2d" file="../../../assets/pharmacy/med_06/print.png" />
+    <material name="med_06_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_06_print_rgb" />
+    </material>
+    <mesh name="med_06_print" file="../../../assets/pharmacy/med_06/print.obj" />
+    <texture name="med_07_print_rgb" type="2d" file="../../../assets/pharmacy/med_07/print.png" />
+    <material name="med_07_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_07_print_rgb" />
+    </material>
+    <mesh name="med_07_print" file="../../../assets/pharmacy/med_07/print.obj" />
+    <texture name="med_12_print_rgb" type="2d" file="../../../assets/pharmacy/med_12/print.png" />
+    <material name="med_12_print" rgba="1 1 1 1" roughness="0.72" metallic="0.0">
+      <layer role="rgb" texture="med_12_print_rgb" />
+    </material>
+    <mesh name="med_12_print" file="../../../assets/pharmacy/med_12/print.obj" />
+    <mesh name="section_north" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="section_north" type="2d" file="../header_north.png" />
+    <material name="section_north" texture="section_north" roughness=".75" specular=".08" />
+    <mesh name="section_south" vertex="0 0.5165 -0.0545 0 -0.5165 -0.0545 0 -0.5165 0.0545 0 0.5165 0.0545 0.002 0.5165 -0.0545 0.002 -0.5165 -0.0545 0.002 -0.5165 0.0545 0.002 0.5165 0.0545" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="section_south" type="2d" file="../header_south.png" />
+    <material name="section_south" texture="section_south" roughness=".75" specular=".08" />
+    <material name="basket_blue" rgba="0.045 0.187 0.72 1" roughness="0.39" metallic="0.0" />
+    <material name="basket_lip" rgba="0.075 0.235 0.77 1" roughness="0.32" metallic="0.0" />
+    <material name="basket_handle" rgba="0.068 0.128 0.3 1" roughness="0.43" metallic="0.0" />
+    <material name="basket_rivet" rgba="0.49 0.55 0.59 1" roughness="0.32" metallic="0.73" />
+    <mesh name="basket_blue" file="../../../assets/pharmacy/basket/blue.obj" />
+    <mesh name="basket_lip" file="../../../assets/pharmacy/basket/lip.obj" />
+    <mesh name="basket_handle" file="../../../assets/pharmacy/basket/handle.obj" />
+    <mesh name="basket_rivet" file="../../../assets/pharmacy/basket/rivet.obj" />
+    <mesh name="station_nameplate" vertex="0 0.044 -0.029 0 -0.044 -0.029 0 -0.044 0.029 0 0.044 0.029 0.002 0.044 -0.029 0.002 -0.044 -0.029 0.002 -0.044 0.029 0.002 0.044 0.029" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="station_nameplate" type="2d" file="../nameplate.png" />
+    <material name="station_nameplate" texture="station_nameplate" roughness=".75" specular=".08" />
+    <mesh name="station_notice" vertex="0 0.07 -0.05 0 -0.07 -0.05 0 -0.07 0.05 0 0.07 0.05 0.002 0.07 -0.05 0.002 -0.07 -0.05 0.002 -0.07 0.05 0.002 0.07 0.05" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="station_notice" type="2d" file="../notice.png" />
+    <material name="station_notice" texture="station_notice" roughness=".75" specular=".08" />
+    <mesh name="dispensary_screen" vertex="0 0.238 -0.145 0 -0.238 -0.145 0 -0.238 0.145 0 0.238 0.145 0.002 0.238 -0.145 0.002 -0.238 -0.145 0.002 -0.238 0.145 0.002 0.238 0.145" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="dispensary_screen" type="2d" file="../terminal.png" />
+    <material name="dispensary_screen" texture="dispensary_screen" roughness=".75" specular=".08" />
+    <texture name="paper_fibres" type="2d" file="../kraft.png" />
+    <material name="corrugated" rgba=".98 .95 .90 1" roughness=".93" texture="paper_fibres" />
+    <material name="corrugated_dark" rgba=".79 .74 .66 1" roughness=".96" texture="paper_fibres" />
+    <material name="fold_line" rgba=".34 .21 .10 1" roughness=".90" />
+    <material name="packing_tape" rgba=".59 .41 .21 1" roughness=".36" />
+    <mesh name="receiving_ticket" vertex="0 0.086 -0.047 0 -0.086 -0.047 0 -0.086 0.047 0 0.086 0.047 0.002 0.086 -0.047 0.002 -0.086 -0.047 0.002 -0.086 0.047 0.002 0.086 0.047" face="0 1 2 0 2 3 4 7 6 4 6 5 0 4 5 0 5 1 1 5 6 1 6 2 2 6 7 2 7 3 3 7 4 3 4 0" texcoord="0 1 1 1 1 0 0 0 .001 .999 .999 .999 .999 .001 .001 .001" />
+    <texture name="receiving_ticket" type="2d" file="../receiving-label.png" />
+    <material name="receiving_ticket" texture="receiving_ticket" roughness=".75" specular=".08" />
+  </asset>
+  <worldbody>
+    <body name="room" pos="-2.4 0 0.002" quat="1.0 0 0 0.0">
+      <geom name="room_view_terrazzo" type="mesh" mesh="room_terrazzo" material="room_terrazzo" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="room_view_paint" type="mesh" mesh="room_paint" material="room_paint" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="room_view_baseboard" type="mesh" mesh="room_baseboard" material="room_baseboard" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="room_floor" type="box" pos="0 0 -0.035" size="3.5 4 0.035" mass="8866" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="room_wall_0" type="box" pos="3.46 0 1.465" size="0.04 4 1.465" mass="2717" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="room_wall_1" type="box" pos="0 3.96 1.465" size="3.5 0.04 1.465" mass="2717" friction="0.86 0.008 0.0002" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="shelf" pos="0.642 -0.22 0" quat="1.0 0 0 0.0">
+      <geom name="shelf_view_perforated" type="mesh" mesh="shelf_perforated" material="shelf_perforated" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_view_enamel" type="mesh" mesh="shelf_enamel" material="shelf_enamel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_view_trim" type="mesh" mesh="shelf_trim" material="shelf_trim" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_view_tickets" type="mesh" mesh="shelf_tickets" material="shelf_tickets" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_view_divider" type="mesh" mesh="shelf_divider" material="shelf_divider" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_back" type="box" pos="0.329 0 0.778" size="0.008 0.569 0.741" mass="8.442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_upright_0" type="box" pos="0.322 -0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_foot_0" type="box" pos="0.17 -0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_upright_1" type="box" pos="0.322 0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_foot_1" type="box" pos="0.17 0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_plinth" type="box" pos="0.162 0 0.17" size="0.1585 0.578 0.166" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_board_0" type="box" pos="0.163 0 0.449" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_0_0" type="box" pos="0.175 -0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_0_1" type="box" pos="0.175 0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_board_1" type="box" pos="0.163 0 0.749" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_1_0" type="box" pos="0.175 -0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_1_1" type="box" pos="0.175 0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_board_2" type="box" pos="0.163 0 1.049" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_2_0" type="box" pos="0.175 -0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_2_1" type="box" pos="0.175 0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_board_3" type="box" pos="0.163 0 1.349" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_3_0" type="box" pos="0.175 -0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_divider_3_1" type="box" pos="0.175 0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="section_centre" type="mesh" mesh="section_centre" material="section_centre" pos="0.933 -0.22 1.53" conaffinity="0" contype="0" />
+    <body name="centre_0_0_0" pos="0.694 -0.673 0.51" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_0_0_0_free" />
+      <geom name="centre_0_0_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_0_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_1_0" pos="0.698 -0.522 0.51" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_0_1_0_free" />
+      <geom name="centre_0_1_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_1_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_1_1" pos="0.772 -0.522 0.51" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_0_1_1_free" />
+      <geom name="centre_0_1_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_1_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_2_0" pos="0.702 -0.371 0.4955" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_0_2_0_free" />
+      <geom name="centre_0_2_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_2_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_2_1" pos="0.776 -0.371 0.4955" quat="1.0 0 0 0.0">
+      <freejoint name="centre_0_2_1_free" />
+      <geom name="centre_0_2_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_2_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_2_2" pos="0.85 -0.371 0.4955" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_0_2_2_free" />
+      <geom name="centre_0_2_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_2_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_3_0" pos="0.694 -0.22 0.4955" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_0_3_0_free" />
+      <geom name="centre_0_3_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_3_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_4_0" pos="0.698 -0.069 0.4965" quat="1.0 0 0 0.0">
+      <freejoint name="centre_0_4_0_free" />
+      <geom name="centre_0_4_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_4_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_4_1" pos="0.772 -0.069 0.4965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_0_4_1_free" />
+      <geom name="centre_0_4_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_4_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_5_0" pos="0.702 0.082 0.4965" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_0_5_0_free" />
+      <geom name="centre_0_5_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_5_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_5_1" pos="0.776 0.082 0.4965" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_0_5_1_free" />
+      <geom name="centre_0_5_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_5_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_5_2" pos="0.85 0.082 0.4965" quat="1.0 0 0 0.0">
+      <freejoint name="centre_0_5_2_free" />
+      <geom name="centre_0_5_2_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_5_2_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_0_6_0" pos="0.694 0.233 0.5055000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_0_6_0_free" />
+      <geom name="centre_0_6_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_0_6_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="med_01" pos="0.7 -0.52 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="med_01_free" />
+      <geom name="med_01_view_print" type="mesh" mesh="med_01_print" material="med_01_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="med_01_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.052" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="med_02" pos="0.7 -0.37 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="med_02_free" />
+      <geom name="med_02_view_print" type="mesh" mesh="med_02_print" material="med_02_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="med_02_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.059" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="med_03" pos="0.7 -0.22 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="med_03_free" />
+      <geom name="med_03_view_print" type="mesh" mesh="med_03_print" material="med_03_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="med_03_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.045" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="med_04" pos="0.7 -0.07 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="med_04_free" />
+      <geom name="med_04_view_print" type="mesh" mesh="med_04_print" material="med_04_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="med_04_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.08" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="med_05" pos="0.7 0.08 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="med_05_free" />
+      <geom name="med_05_view_print" type="mesh" mesh="med_05_print" material="med_05_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="med_05_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_0" pos="0.887 -0.673 0.7975" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_back_0_free" />
+      <geom name="centre_back_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_1" pos="0.887 -0.522 0.803" quat="1.0 0 0 0.0">
+      <freejoint name="centre_back_1_free" />
+      <geom name="centre_back_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_2" pos="0.887 -0.371 0.81" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_back_2_free" />
+      <geom name="centre_back_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_3" pos="0.887 -0.22 0.7955" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_back_3_free" />
+      <geom name="centre_back_3_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_3_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_4" pos="0.887 -0.069 0.7965" quat="1.0 0 0 0.0">
+      <freejoint name="centre_back_4_free" />
+      <geom name="centre_back_4_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_4_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_5" pos="0.887 0.082 0.8055" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_back_5_free" />
+      <geom name="centre_back_5_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_5_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_back_6" pos="0.887 0.233 0.796" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_back_6_free" />
+      <geom name="centre_back_6_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_back_6_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_0_0" pos="0.702 -0.673 1.096" quat="1.0 0 0 0.0">
+      <freejoint name="centre_2_0_0_free" />
+      <geom name="centre_2_0_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_0_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_0_1" pos="0.776 -0.673 1.096" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_2_0_1_free" />
+      <geom name="centre_2_0_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_0_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_0_2" pos="0.85 -0.673 1.096" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_2_0_2_free" />
+      <geom name="centre_2_0_2_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_0_2_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_1_0" pos="0.694 -0.522 1.096" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_2_1_0_free" />
+      <geom name="centre_2_1_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_1_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_2_0" pos="0.698 -0.371 1.0975000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_2_2_0_free" />
+      <geom name="centre_2_2_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_2_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_2_1" pos="0.772 -0.371 1.0975000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_2_2_1_free" />
+      <geom name="centre_2_2_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_2_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_3_0" pos="0.702 -0.22 1.0975000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_2_3_0_free" />
+      <geom name="centre_2_3_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_3_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_3_1" pos="0.776 -0.22 1.0975000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="centre_2_3_1_free" />
+      <geom name="centre_2_3_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_3_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_3_2" pos="0.85 -0.22 1.0975000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_2_3_2_free" />
+      <geom name="centre_2_3_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_3_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_4_0" pos="0.694 -0.069 1.103" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_2_4_0_free" />
+      <geom name="centre_2_4_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_4_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_5_0" pos="0.698 0.082 1.103" quat="1.0 0 0 0.0">
+      <freejoint name="centre_2_5_0_free" />
+      <geom name="centre_2_5_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_5_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_5_1" pos="0.772 0.082 1.103" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_2_5_1_free" />
+      <geom name="centre_2_5_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_5_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_6_0" pos="0.702 0.233 1.11" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_2_6_0_free" />
+      <geom name="centre_2_6_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_6_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_6_1" pos="0.776 0.233 1.11" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_2_6_1_free" />
+      <geom name="centre_2_6_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_6_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_2_6_2" pos="0.85 0.233 1.11" quat="1.0 0 0 0.0">
+      <freejoint name="centre_2_6_2_free" />
+      <geom name="centre_2_6_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_2_6_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_0_0" pos="0.694 -0.673 1.403" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_3_0_0_free" />
+      <geom name="centre_3_0_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_0_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_1_0" pos="0.698 -0.522 1.403" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_3_1_0_free" />
+      <geom name="centre_3_1_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_1_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_1_1" pos="0.772 -0.522 1.403" quat="1.0 0 0 0.0">
+      <freejoint name="centre_3_1_1_free" />
+      <geom name="centre_3_1_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_1_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_2_0" pos="0.702 -0.371 1.4100000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_3_2_0_free" />
+      <geom name="centre_3_2_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_2_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_2_1" pos="0.776 -0.371 1.4100000000000001" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_3_2_1_free" />
+      <geom name="centre_3_2_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_2_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_2_2" pos="0.85 -0.371 1.4100000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_3_2_2_free" />
+      <geom name="centre_3_2_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_2_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_3_0" pos="0.694 -0.22 1.4100000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="centre_3_3_0_free" />
+      <geom name="centre_3_3_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_3_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_4_0" pos="0.698 -0.069 1.3955000000000002" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_3_4_0_free" />
+      <geom name="centre_3_4_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_4_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_4_1" pos="0.772 -0.069 1.3955000000000002" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_3_4_1_free" />
+      <geom name="centre_3_4_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_4_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_5_0" pos="0.702 0.082 1.3955000000000002" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="centre_3_5_0_free" />
+      <geom name="centre_3_5_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_5_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_5_1" pos="0.776 0.082 1.3955000000000002" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="centre_3_5_1_free" />
+      <geom name="centre_3_5_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_5_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_5_2" pos="0.85 0.082 1.3955000000000002" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="centre_3_5_2_free" />
+      <geom name="centre_3_5_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_5_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="centre_3_6_0" pos="0.694 0.233 1.3965" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="centre_3_6_0_free" />
+      <geom name="centre_3_6_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="centre_3_6_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="shelf_north" pos="0.642 0.96 0" quat="1.0 0 0 0.0">
+      <geom name="shelf_north_view_perforated" type="mesh" mesh="shelf_perforated" material="shelf_perforated" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_north_view_enamel" type="mesh" mesh="shelf_enamel" material="shelf_enamel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_north_view_trim" type="mesh" mesh="shelf_trim" material="shelf_trim" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_north_view_tickets" type="mesh" mesh="shelf_tickets" material="shelf_tickets" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_north_view_divider" type="mesh" mesh="shelf_divider" material="shelf_divider" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_north_back" type="box" pos="0.329 0 0.778" size="0.008 0.569 0.741" mass="8.442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_upright_0" type="box" pos="0.322 -0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_foot_0" type="box" pos="0.17 -0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_upright_1" type="box" pos="0.322 0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_foot_1" type="box" pos="0.17 0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_plinth" type="box" pos="0.162 0 0.17" size="0.1585 0.578 0.166" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_board_0" type="box" pos="0.163 0 0.449" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_0_0" type="box" pos="0.175 -0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_0_1" type="box" pos="0.175 0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_board_1" type="box" pos="0.163 0 0.749" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_1_0" type="box" pos="0.175 -0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_1_1" type="box" pos="0.175 0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_board_2" type="box" pos="0.163 0 1.049" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_2_0" type="box" pos="0.175 -0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_2_1" type="box" pos="0.175 0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_board_3" type="box" pos="0.163 0 1.349" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_3_0" type="box" pos="0.175 -0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_north_divider_3_1" type="box" pos="0.175 0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="section_north" type="mesh" mesh="section_north" material="section_north" pos="0.933 0.96 1.53" conaffinity="0" contype="0" />
+    <body name="north_0_0_0" pos="0.694 0.507 0.4965" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_0_0_0_free" />
+      <geom name="north_0_0_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_0_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_0_1" pos="0.768 0.507 0.4965" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_0_0_1_free" />
+      <geom name="north_0_0_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_0_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_1_0" pos="0.698 0.658 0.4965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_0_1_0_free" />
+      <geom name="north_0_1_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_1_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_1_1" pos="0.772 0.658 0.4965" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_0_1_1_free" />
+      <geom name="north_0_1_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_1_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_1_2" pos="0.846 0.658 0.4965" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_0_1_2_free" />
+      <geom name="north_0_1_2_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_1_2_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_2_0" pos="0.702 0.809 0.5055000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_0_2_0_free" />
+      <geom name="north_0_2_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_2_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_3_0" pos="0.694 0.96 0.5055000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_0_3_0_free" />
+      <geom name="north_0_3_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_3_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_3_1" pos="0.768 0.96 0.5055000000000001" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_0_3_1_free" />
+      <geom name="north_0_3_1_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_3_1_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_4_0" pos="0.698 1.111 0.496" quat="1.0 0 0 0.0">
+      <freejoint name="north_0_4_0_free" />
+      <geom name="north_0_4_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_4_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_4_1" pos="0.772 1.111 0.496" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_0_4_1_free" />
+      <geom name="north_0_4_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_4_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_4_2" pos="0.846 1.111 0.496" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_0_4_2_free" />
+      <geom name="north_0_4_2_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_4_2_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_5_0" pos="0.702 1.262 0.496" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_0_5_0_free" />
+      <geom name="north_0_5_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_5_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_6_0" pos="0.694 1.413 0.4975" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_0_6_0_free" />
+      <geom name="north_0_6_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_6_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_0_6_1" pos="0.768 1.413 0.4975" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_0_6_1_free" />
+      <geom name="north_0_6_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_0_6_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_0_0" pos="0.698 0.507 0.796" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_1_0_0_free" />
+      <geom name="north_1_0_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_0_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_0_1" pos="0.772 0.507 0.796" quat="1.0 0 0 0.0">
+      <freejoint name="north_1_0_1_free" />
+      <geom name="north_1_0_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_0_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_0_2" pos="0.846 0.507 0.796" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_1_0_2_free" />
+      <geom name="north_1_0_2_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_0_2_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_1_0" pos="0.702 0.658 0.796" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_1_1_0_free" />
+      <geom name="north_1_1_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_1_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_2_0" pos="0.694 0.809 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="north_1_2_0_free" />
+      <geom name="north_1_2_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_2_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_2_1" pos="0.768 0.809 0.7975" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_1_2_1_free" />
+      <geom name="north_1_2_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_2_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_3_0" pos="0.698 0.96 0.7975" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_1_3_0_free" />
+      <geom name="north_1_3_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_3_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_3_1" pos="0.772 0.96 0.7975" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_1_3_1_free" />
+      <geom name="north_1_3_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_3_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_3_2" pos="0.846 0.96 0.7975" quat="1.0 0 0 0.0">
+      <freejoint name="north_1_3_2_free" />
+      <geom name="north_1_3_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_3_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_4_0" pos="0.702 1.111 0.803" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_1_4_0_free" />
+      <geom name="north_1_4_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_4_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_5_0" pos="0.694 1.262 0.803" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_1_5_0_free" />
+      <geom name="north_1_5_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_5_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_5_1" pos="0.768 1.262 0.803" quat="1.0 0 0 0.0">
+      <freejoint name="north_1_5_1_free" />
+      <geom name="north_1_5_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_5_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_6_0" pos="0.698 1.413 0.81" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_1_6_0_free" />
+      <geom name="north_1_6_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_6_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_6_1" pos="0.772 1.413 0.81" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_1_6_1_free" />
+      <geom name="north_1_6_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_6_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_1_6_2" pos="0.846 1.413 0.81" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_1_6_2_free" />
+      <geom name="north_1_6_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_1_6_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_0_0" pos="0.702 0.507 1.103" quat="1.0 0 0 0.0">
+      <freejoint name="north_2_0_0_free" />
+      <geom name="north_2_0_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_0_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_1_0" pos="0.694 0.658 1.103" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_2_1_0_free" />
+      <geom name="north_2_1_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_1_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_1_1" pos="0.768 0.658 1.103" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_2_1_1_free" />
+      <geom name="north_2_1_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_1_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_2_0" pos="0.698 0.809 1.11" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_2_2_0_free" />
+      <geom name="north_2_2_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_2_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_2_1" pos="0.772 0.809 1.11" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_2_2_1_free" />
+      <geom name="north_2_2_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_2_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_2_2" pos="0.846 0.809 1.11" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_2_2_2_free" />
+      <geom name="north_2_2_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_2_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_3_0" pos="0.702 0.96 1.11" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_2_3_0_free" />
+      <geom name="north_2_3_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_3_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_4_0" pos="0.694 1.111 1.0955000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_2_4_0_free" />
+      <geom name="north_2_4_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_4_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_4_1" pos="0.768 1.111 1.0955000000000001" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_2_4_1_free" />
+      <geom name="north_2_4_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_4_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_5_0" pos="0.698 1.262 1.0955000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="north_2_5_0_free" />
+      <geom name="north_2_5_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_5_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_5_1" pos="0.772 1.262 1.0955000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_2_5_1_free" />
+      <geom name="north_2_5_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_5_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_5_2" pos="0.846 1.262 1.0955000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_2_5_2_free" />
+      <geom name="north_2_5_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_5_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_2_6_0" pos="0.702 1.413 1.0965" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_2_6_0_free" />
+      <geom name="north_2_6_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_2_6_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_0_0" pos="0.694 0.507 1.3955000000000002" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_3_0_0_free" />
+      <geom name="north_3_0_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_0_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_0_1" pos="0.768 0.507 1.3955000000000002" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_3_0_1_free" />
+      <geom name="north_3_0_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_0_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_1_0" pos="0.698 0.658 1.3955000000000002" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_3_1_0_free" />
+      <geom name="north_3_1_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_1_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_1_1" pos="0.772 0.658 1.3955000000000002" quat="1.0 0 0 0.0">
+      <freejoint name="north_3_1_1_free" />
+      <geom name="north_3_1_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_1_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_1_2" pos="0.846 0.658 1.3955000000000002" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_3_1_2_free" />
+      <geom name="north_3_1_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_1_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_2_0" pos="0.702 0.809 1.3965" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="north_3_2_0_free" />
+      <geom name="north_3_2_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_2_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_3_0" pos="0.694 0.96 1.3965" quat="1.0 0 0 0.0">
+      <freejoint name="north_3_3_0_free" />
+      <geom name="north_3_3_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_3_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_3_1" pos="0.768 0.96 1.3965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_3_3_1_free" />
+      <geom name="north_3_3_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_3_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_4_0" pos="0.698 1.111 1.4055000000000002" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="north_3_4_0_free" />
+      <geom name="north_3_4_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_4_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_4_1" pos="0.772 1.111 1.4055000000000002" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_3_4_1_free" />
+      <geom name="north_3_4_1_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_4_1_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_4_2" pos="0.846 1.111 1.4055000000000002" quat="1.0 0 0 0.0">
+      <freejoint name="north_3_4_2_free" />
+      <geom name="north_3_4_2_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_4_2_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_5_0" pos="0.702 1.262 1.4055000000000002" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="north_3_5_0_free" />
+      <geom name="north_3_5_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_5_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_6_0" pos="0.694 1.413 1.3960000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="north_3_6_0_free" />
+      <geom name="north_3_6_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_6_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="north_3_6_1" pos="0.768 1.413 1.3960000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="north_3_6_1_free" />
+      <geom name="north_3_6_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="north_3_6_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="shelf_south" pos="0.642 -1.4 0" quat="1.0 0 0 0.0">
+      <geom name="shelf_south_view_perforated" type="mesh" mesh="shelf_perforated" material="shelf_perforated" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_south_view_enamel" type="mesh" mesh="shelf_enamel" material="shelf_enamel" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_south_view_trim" type="mesh" mesh="shelf_trim" material="shelf_trim" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_south_view_tickets" type="mesh" mesh="shelf_tickets" material="shelf_tickets" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_south_view_divider" type="mesh" mesh="shelf_divider" material="shelf_divider" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="shelf_south_back" type="box" pos="0.329 0 0.778" size="0.008 0.569 0.741" mass="8.442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_upright_0" type="box" pos="0.322 -0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_foot_0" type="box" pos="0.17 -0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_upright_1" type="box" pos="0.322 0.579 0.765" size="0.018 0.011 0.765" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_foot_1" type="box" pos="0.17 0.579 0.041" size="0.17 0.0105 0.041" mass="0.8442408" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_plinth" type="box" pos="0.162 0 0.17" size="0.1585 0.578 0.166" mass="4.221204" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_board_0" type="box" pos="0.163 0 0.449" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_0_0" type="box" pos="0.175 -0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_0_1" type="box" pos="0.175 0.556 0.498" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_board_1" type="box" pos="0.163 0 0.749" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_1_0" type="box" pos="0.175 -0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_1_1" type="box" pos="0.175 0.556 0.798" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_board_2" type="box" pos="0.163 0 1.049" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_2_0" type="box" pos="0.175 -0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_2_1" type="box" pos="0.175 0.556 1.098" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_board_3" type="box" pos="0.163 0 1.349" size="0.162 0.579 0.011" mass="4.854385" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_3_0" type="box" pos="0.175 -0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="shelf_south_divider_3_1" type="box" pos="0.175 0.556 1.398" size="0.123 0.0025 0.038" mass="0.09849476" friction="0.7 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="section_south" type="mesh" mesh="section_south" material="section_south" pos="0.933 -1.4 1.53" conaffinity="0" contype="0" />
+    <body name="south_0_0_0" pos="0.694 -1.853 0.4975" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_0_0_0_free" />
+      <geom name="south_0_0_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_0_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_0_1" pos="0.768 -1.853 0.4975" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_0_0_1_free" />
+      <geom name="south_0_0_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_0_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_0_2" pos="0.842 -1.853 0.4975" quat="1.0 0 0 0.0">
+      <freejoint name="south_0_0_2_free" />
+      <geom name="south_0_0_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_0_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_1_0" pos="0.698 -1.702 0.4975" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_0_1_0_free" />
+      <geom name="south_0_1_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_1_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_2_0" pos="0.702 -1.551 0.503" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_0_2_0_free" />
+      <geom name="south_0_2_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_2_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_2_1" pos="0.776 -1.551 0.503" quat="1.0 0 0 0.0">
+      <freejoint name="south_0_2_1_free" />
+      <geom name="south_0_2_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_2_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_3_0" pos="0.694 -1.4 0.503" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_0_3_0_free" />
+      <geom name="south_0_3_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_3_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_3_1" pos="0.768 -1.4 0.503" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_0_3_1_free" />
+      <geom name="south_0_3_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_3_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_3_2" pos="0.842 -1.4 0.503" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_0_3_2_free" />
+      <geom name="south_0_3_2_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_3_2_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_4_0" pos="0.698 -1.249 0.51" quat="1.0 0 0 0.0">
+      <freejoint name="south_0_4_0_free" />
+      <geom name="south_0_4_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_4_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_5_0" pos="0.702 -1.098 0.51" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_0_5_0_free" />
+      <geom name="south_0_5_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_5_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_5_1" pos="0.776 -1.098 0.51" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_0_5_1_free" />
+      <geom name="south_0_5_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_5_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_6_0" pos="0.694 -0.947 0.4955" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_0_6_0_free" />
+      <geom name="south_0_6_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_6_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_6_1" pos="0.768 -0.947 0.4955" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_0_6_1_free" />
+      <geom name="south_0_6_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_6_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_0_6_2" pos="0.842 -0.947 0.4955" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_0_6_2_free" />
+      <geom name="south_0_6_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_0_6_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_0_0" pos="0.698 -1.853 0.81" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_1_0_0_free" />
+      <geom name="south_1_0_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_0_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_1_0" pos="0.702 -1.702 0.81" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_1_1_0_free" />
+      <geom name="south_1_1_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_1_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_1_1" pos="0.776 -1.702 0.81" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_1_1_1_free" />
+      <geom name="south_1_1_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_1_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_2_0" pos="0.694 -1.551 0.7955" quat="1.0 0 0 0.0">
+      <freejoint name="south_1_2_0_free" />
+      <geom name="south_1_2_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_2_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_2_1" pos="0.768 -1.551 0.7955" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_1_2_1_free" />
+      <geom name="south_1_2_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_2_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_2_2" pos="0.842 -1.551 0.7955" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_1_2_2_free" />
+      <geom name="south_1_2_2_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_2_2_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_3_0" pos="0.698 -1.4 0.7955" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_1_3_0_free" />
+      <geom name="south_1_3_0_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_3_0_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_4_0" pos="0.702 -1.249 0.7965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_1_4_0_free" />
+      <geom name="south_1_4_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_4_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_4_1" pos="0.776 -1.249 0.7965" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_1_4_1_free" />
+      <geom name="south_1_4_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_4_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_5_0" pos="0.694 -1.098 0.7965" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_1_5_0_free" />
+      <geom name="south_1_5_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_5_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_5_1" pos="0.768 -1.098 0.7965" quat="1.0 0 0 0.0">
+      <freejoint name="south_1_5_1_free" />
+      <geom name="south_1_5_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_5_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_5_2" pos="0.842 -1.098 0.7965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_1_5_2_free" />
+      <geom name="south_1_5_2_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_5_2_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_1_6_0" pos="0.698 -0.947 0.8055" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_1_6_0_free" />
+      <geom name="south_1_6_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_1_6_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_0_0" pos="0.702 -1.853 1.0965" quat="1.0 0 0 0.0">
+      <freejoint name="south_2_0_0_free" />
+      <geom name="south_2_0_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_0_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_0_1" pos="0.776 -1.853 1.0965" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_2_0_1_free" />
+      <geom name="south_2_0_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_0_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_1_0" pos="0.694 -1.702 1.0965" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_2_1_0_free" />
+      <geom name="south_2_1_0_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_1_0_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_1_1" pos="0.768 -1.702 1.0965" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_2_1_1_free" />
+      <geom name="south_2_1_1_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_1_1_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_1_2" pos="0.842 -1.702 1.0965" quat="1.0 0 0 0.0">
+      <freejoint name="south_2_1_2_free" />
+      <geom name="south_2_1_2_view_print" type="mesh" mesh="med_10_print" material="med_10_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_1_2_box" type="box" pos="0 0 0" size="0.017 0.0545 0.0365" mass="0.047" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_2_0" pos="0.698 -1.551 1.1055000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_2_2_0_free" />
+      <geom name="south_2_2_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_2_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_3_0" pos="0.702 -1.4 1.1055000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_2_3_0_free" />
+      <geom name="south_2_3_0_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_3_0_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_3_1" pos="0.776 -1.4 1.1055000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="south_2_3_1_free" />
+      <geom name="south_2_3_1_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_3_1_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_4_0" pos="0.694 -1.249 1.096" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_2_4_0_free" />
+      <geom name="south_2_4_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_4_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_4_1" pos="0.768 -1.249 1.096" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_2_4_1_free" />
+      <geom name="south_2_4_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_4_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_4_2" pos="0.842 -1.249 1.096" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_2_4_2_free" />
+      <geom name="south_2_4_2_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_4_2_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_5_0" pos="0.698 -1.098 1.096" quat="1.0 0 0 0.0">
+      <freejoint name="south_2_5_0_free" />
+      <geom name="south_2_5_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_5_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_6_0" pos="0.702 -0.947 1.0975000000000001" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_2_6_0_free" />
+      <geom name="south_2_6_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_6_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_2_6_1" pos="0.776 -0.947 1.0975000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_2_6_1_free" />
+      <geom name="south_2_6_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_2_6_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_0_0" pos="0.694 -1.853 1.3960000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_3_0_0_free" />
+      <geom name="south_3_0_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_0_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_0_1" pos="0.768 -1.853 1.3960000000000001" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_3_0_1_free" />
+      <geom name="south_3_0_1_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_0_1_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_0_2" pos="0.842 -1.853 1.3960000000000001" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_3_0_2_free" />
+      <geom name="south_3_0_2_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_0_2_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_1_0" pos="0.698 -1.702 1.3960000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_3_1_0_free" />
+      <geom name="south_3_1_0_view_print" type="mesh" mesh="med_12_print" material="med_12_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_1_0_box" type="box" pos="0 0 0" size="0.016 0.054 0.036" mass="0.046" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_2_0" pos="0.702 -1.551 1.3975000000000002" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_3_2_0_free" />
+      <geom name="south_3_2_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_2_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_2_1" pos="0.776 -1.551 1.3975000000000002" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_3_2_1_free" />
+      <geom name="south_3_2_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_2_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_3_0" pos="0.694 -1.4 1.3975000000000002" quat="1.0 0 0 0.0">
+      <freejoint name="south_3_3_0_free" />
+      <geom name="south_3_3_0_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_3_0_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_3_1" pos="0.768 -1.4 1.3975000000000002" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_3_3_1_free" />
+      <geom name="south_3_3_1_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_3_1_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_3_2" pos="0.842 -1.4 1.3975000000000002" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_3_3_2_free" />
+      <geom name="south_3_3_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_3_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_4_0" pos="0.698 -1.249 1.403" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <freejoint name="south_3_4_0_free" />
+      <geom name="south_3_4_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_4_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_5_0" pos="0.702 -1.098 1.403" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_3_5_0_free" />
+      <geom name="south_3_5_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_5_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_5_1" pos="0.776 -1.098 1.403" quat="0.9998476951563913 0 0 0.01745240643728351">
+      <freejoint name="south_3_5_1_free" />
+      <geom name="south_3_5_1_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_5_1_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_6_0" pos="0.694 -0.947 1.4100000000000001" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <freejoint name="south_3_6_0_free" />
+      <geom name="south_3_6_0_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_6_0_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_6_1" pos="0.768 -0.947 1.4100000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="south_3_6_1_free" />
+      <geom name="south_3_6_1_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_6_1_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="south_3_6_2" pos="0.842 -0.947 1.4100000000000001" quat="0.9999619230641713 0 0 0.008726535498373935">
+      <freejoint name="south_3_6_2_free" />
+      <geom name="south_3_6_2_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="south_3_6_2_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="cart_top" type="box" pos="0.335 -0.605 0.524" size="0.214 0.158 0.009" material="worktop" contype="1" conaffinity="1" />
+    <geom name="cart_apron" type="box" pos="0.335 -0.605 0.507" size="0.209 0.152 0.009" material="steel" contype="0" conaffinity="0" />
+    <geom name="cart_lower_tray" type="box" pos="0.335 -0.605 0.19" size="0.203 0.149 0.009" material="powder" contype="0" conaffinity="0" />
+    <geom name="trolley_0_0_post" type="cylinder" fromto="0.149 -0.738 0.085 0.149 -0.738 0.509" size="0.009" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_0_0_fork" type="cylinder" fromto="0.149 -0.738 0.04 0.149 -0.738 0.092" size="0.014" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_0_0_tyre" type="cylinder" fromto="0.149 -0.75 0.035 0.149 -0.726 0.035" size="0.033" material="caster" contype="0" conaffinity="0" />
+    <geom name="trolley_0_0_hub" type="cylinder" fromto="0.149 -0.752 0.035 0.149 -0.724 0.035" size="0.015" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_0_1_post" type="cylinder" fromto="0.149 -0.472 0.085 0.149 -0.472 0.509" size="0.009" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_0_1_fork" type="cylinder" fromto="0.149 -0.472 0.04 0.149 -0.472 0.092" size="0.014" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_0_1_tyre" type="cylinder" fromto="0.149 -0.484 0.035 0.149 -0.46 0.035" size="0.033" material="caster" contype="0" conaffinity="0" />
+    <geom name="trolley_0_1_hub" type="cylinder" fromto="0.149 -0.486 0.035 0.149 -0.458 0.035" size="0.015" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_0_post" type="cylinder" fromto="0.521 -0.738 0.085 0.521 -0.738 0.509" size="0.009" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_0_fork" type="cylinder" fromto="0.521 -0.738 0.04 0.521 -0.738 0.092" size="0.014" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_0_tyre" type="cylinder" fromto="0.521 -0.75 0.035 0.521 -0.726 0.035" size="0.033" material="caster" contype="0" conaffinity="0" />
+    <geom name="trolley_1_0_hub" type="cylinder" fromto="0.521 -0.752 0.035 0.521 -0.724 0.035" size="0.015" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_1_post" type="cylinder" fromto="0.521 -0.472 0.085 0.521 -0.472 0.509" size="0.009" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_1_fork" type="cylinder" fromto="0.521 -0.472 0.04 0.521 -0.472 0.092" size="0.014" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_1_1_tyre" type="cylinder" fromto="0.521 -0.484 0.035 0.521 -0.46 0.035" size="0.033" material="caster" contype="0" conaffinity="0" />
+    <geom name="trolley_1_1_hub" type="cylinder" fromto="0.521 -0.486 0.035 0.521 -0.458 0.035" size="0.015" material="steel" contype="0" conaffinity="0" />
+    <geom name="handle_arm_-0.115" type="cylinder" fromto="0.13 -0.72 0.503 0.088 -0.72 0.582" size="0.007" material="steel" contype="0" conaffinity="0" />
+    <geom name="handle_arm_0.115" type="cylinder" fromto="0.13 -0.49 0.503 0.088 -0.49 0.582" size="0.007" material="steel" contype="0" conaffinity="0" />
+    <geom name="trolley_handle" type="cylinder" fromto="0.088 -0.72 0.582 0.088 -0.49 0.582" size="0.011" material="graphite" contype="0" conaffinity="0" />
+    <body name="basket" pos="0.335 -0.605 0.618" quat="1.0 0 0 0.0">
+      <freejoint name="basket_free" />
+      <geom name="basket_view_blue" type="mesh" mesh="basket_blue" material="basket_blue" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="basket_view_lip" type="mesh" mesh="basket_lip" material="basket_lip" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="basket_view_handle" type="mesh" mesh="basket_handle" material="basket_handle" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="basket_view_rivet" type="mesh" mesh="basket_rivet" material="basket_rivet" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="basket_bottom" type="box" pos="0 0 -0.08" size="0.18 0.125 0.005" mass="0.1580097" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="basket_wall_0_0" type="box" pos="-0.1755 0 0.005" size="0.0045 0.125 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="basket_wall_0_1" type="box" pos="0.1755 0 0.005" size="0.0045 0.125 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="basket_wall_1_0" type="box" pos="0 -0.1205 0.005" size="0.171 0.0045 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="basket_wall_1_1" type="box" pos="0 0.1205 0.005" size="0.171 0.0045 0.08" mass="0.07674757" friction="0.67 0.006 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <geom name="crate_floor" type="box" pos="0.335 -0.605 0.202" size="0.185 0.135 0.003" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_0_0" type="box" pos="0.15 -0.605 0.209" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_0_0" type="box" pos="0.335 -0.74 0.209" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_0_1" type="box" pos="0.52 -0.605 0.209" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_0_1" type="box" pos="0.335 -0.47 0.209" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_1_0" type="box" pos="0.15 -0.605 0.247" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_1_0" type="box" pos="0.335 -0.74 0.247" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_1_1" type="box" pos="0.52 -0.605 0.247" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_1_1" type="box" pos="0.335 -0.47 0.247" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_2_0" type="box" pos="0.15 -0.605 0.285" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_2_0" type="box" pos="0.335 -0.74 0.285" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_2_1" type="box" pos="0.52 -0.605 0.285" size="0.004 0.135 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_2_1" type="box" pos="0.335 -0.47 0.285" size="0.185 0.004 0.004" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_3_0" type="box" pos="0.15 -0.605 0.323" size="0.004 0.135 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_3_0" type="box" pos="0.335 -0.74 0.323" size="0.185 0.004 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_x_3_1" type="box" pos="0.52 -0.605 0.323" size="0.004 0.135 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_rail_y_3_1" type="box" pos="0.335 -0.47 0.323" size="0.185 0.004 0.007" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_0" type="box" pos="0.15 -0.74 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_1" type="box" pos="0.15 -0.70625 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_2" type="box" pos="0.15 -0.6725 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_3" type="box" pos="0.15 -0.63875 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_4" type="box" pos="0.15 -0.605 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_5" type="box" pos="0.15 -0.57125 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_6" type="box" pos="0.15 -0.5375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_7" type="box" pos="0.15 -0.50375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_0_8" type="box" pos="0.15 -0.47 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_0" type="box" pos="0.15 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_1" type="box" pos="0.1836364 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_2" type="box" pos="0.2172727 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_3" type="box" pos="0.2509091 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_4" type="box" pos="0.2845455 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_5" type="box" pos="0.3181818 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_6" type="box" pos="0.3518182 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_7" type="box" pos="0.3854545 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_8" type="box" pos="0.4190909 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_9" type="box" pos="0.4527273 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_10" type="box" pos="0.4863636 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_0_11" type="box" pos="0.52 -0.74 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_0" type="box" pos="0.52 -0.74 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_1" type="box" pos="0.52 -0.70625 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_2" type="box" pos="0.52 -0.6725 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_3" type="box" pos="0.52 -0.63875 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_4" type="box" pos="0.52 -0.605 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_5" type="box" pos="0.52 -0.57125 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_6" type="box" pos="0.52 -0.5375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_7" type="box" pos="0.52 -0.50375 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_x_1_8" type="box" pos="0.52 -0.47 0.264" size="0.004 0.003 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_0" type="box" pos="0.15 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_1" type="box" pos="0.1836364 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_2" type="box" pos="0.2172727 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_3" type="box" pos="0.2509091 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_4" type="box" pos="0.2845455 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_5" type="box" pos="0.3181818 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_6" type="box" pos="0.3518182 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_7" type="box" pos="0.3854545 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_8" type="box" pos="0.4190909 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_9" type="box" pos="0.4527273 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_10" type="box" pos="0.4863636 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <geom name="crate_post_y_1_11" type="box" pos="0.52 -0.47 0.264" size="0.003 0.004 0.065" material="crate_white" contype="0" conaffinity="0" />
+    <body name="crate_pack_0" pos="0.205 -0.615 0.248" quat="0.9993908270190958 0 0 -0.03489949670250097">
+      <geom name="crate_pack_0_view_print" type="mesh" mesh="med_07_print" material="med_07_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_0_box" type="box" pos="0 0 0" size="0.0215 0.066 0.043" mass="0.075" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_1" pos="0.267 -0.593 0.24050000000000002" quat="0.9996573249755573 0 0 0.026176948307873153">
+      <geom name="crate_pack_1_view_print" type="mesh" mesh="med_09_print" material="med_09_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_1_box" type="box" pos="0 0 0" size="0.0155 0.051 0.0355" mass="0.042" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_2" pos="0.329 -0.605 0.24250000000000002" quat="0.9999619230641713 0 0 -0.008726535498373935">
+      <geom name="crate_pack_2_view_print" type="mesh" mesh="med_06_print" material="med_06_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_2_box" type="box" pos="0 0 0" size="0.018 0.058 0.0375" mass="0.05" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_3" pos="0.391 -0.62 0.2505" quat="0.9986295347545738 0 0 0.052335956242943835">
+      <geom name="crate_pack_3_view_print" type="mesh" mesh="med_11_print" material="med_11_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_3_box" type="box" pos="0 0 0" size="0.0255 0.06 0.0455" mass="0.082" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="crate_pack_4" pos="0.453 -0.597 0.255" quat="0.9998476951563913 0 0 -0.01745240643728351">
+      <geom name="crate_pack_4_view_print" type="mesh" mesh="med_08_print" material="med_08_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="crate_pack_4_box" type="box" pos="0 0 0" size="0.0275 0.065 0.05" mass="0.119" friction="0.72 0.004 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="terminal" pos=".41 1.00 0">
+      <geom name="terminal_foot" type="box" pos="0.018 0 0.055" size="0.149 0.245 0.055" material="graphite" contype="0" conaffinity="0" />
+      <geom name="cabinet" type="box" pos="0.018 0 0.419" size="0.175 0.278 0.32" material="enclosure" contype="1" conaffinity="1" />
+      <geom name="door_0" type="box" pos="-0.161 -0.139 0.43" size="0.005 0.134 0.29" material="worktop" contype="0" conaffinity="0" />
+      <geom name="pull_0" type="cylinder" fromto="-0.172 -0.024 0.56 -0.172 -0.024 0.66" size="0.006" material="steel" contype="0" conaffinity="0" />
+      <geom name="door_1" type="box" pos="-0.161 0.139 0.43" size="0.005 0.134 0.29" material="worktop" contype="0" conaffinity="0" />
+      <geom name="pull_1" type="cylinder" fromto="-0.172 0.024 0.56 -0.172 0.024 0.66" size="0.006" material="steel" contype="0" conaffinity="0" />
+      <geom name="station_nameplate" type="mesh" mesh="station_nameplate" material="station_nameplate" pos="-0.1665 0.175 0.64" conaffinity="0" contype="0" />
+      <geom name="station_notice" type="mesh" mesh="station_notice" material="station_notice" pos="-0.1665 -0.13 0.63" conaffinity="0" contype="0" />
+      <geom name="estop_guard_0" type="box" pos="-0.17 0.205 0.505" size="0.008 0.036 0.036" material="safety_yellow" contype="0" conaffinity="0" />
+      <geom name="estop_stem_0" type="cylinder" fromto="-0.178 0.205 0.505 -0.19 0.205 0.505" size="0.012" material="graphite" contype="0" conaffinity="0" />
+      <geom name="estop_head_0" type="cylinder" fromto="-0.19 0.205 0.505 -0.206 0.205 0.505" size="0.021" material="stop_red" contype="0" conaffinity="0" />
+      <geom name="estop_guard_1" type="box" pos="-0.17 0.205 0.325" size="0.008 0.036 0.036" material="safety_yellow" contype="0" conaffinity="0" />
+      <geom name="estop_stem_1" type="cylinder" fromto="-0.178 0.205 0.325 -0.19 0.205 0.325" size="0.012" material="graphite" contype="0" conaffinity="0" />
+      <geom name="estop_head_1" type="cylinder" fromto="-0.19 0.205 0.325 -0.206 0.205 0.325" size="0.021" material="stop_red" contype="0" conaffinity="0" />
+      <geom name="reset_button" type="cylinder" fromto="-0.166 0.205 0.415 -0.176 0.205 0.415" size="0.011" material="button_white" contype="0" conaffinity="0" />
+      <geom name="bench" type="box" pos="0.01 0 0.752" size="0.212 0.303 0.014" material="worktop" contype="1" conaffinity="1" />
+      <geom name="tower_back" type="box" pos="0.16 0 1.3" size="0.033 0.278 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_cheek_0" type="box" pos="0.035 -0.272 1.3" size="0.158 0.006 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_cheek_1" type="box" pos="0.035 0.272 1.3" size="0.158 0.006 0.534" material="enclosure" contype="0" conaffinity="0" />
+      <geom name="tower_hood" type="box" pos="0.035 0 1.849" size="0.17 0.286 0.015" material="worktop" contype="0" conaffinity="0" />
+      <geom name="hood_lip" type="box" pos="-0.131 0 1.822" size="0.004 0.278 0.012" material="powder" contype="0" conaffinity="0" />
+      <geom name="status_lamp" type="box" pos="-0.124 0.255 1.8" size="0.004 0.01 0.006" material="status_green" contype="0" conaffinity="0" />
+      <geom name="bracket" type="box" pos="0.118 0 1.4" size="0.01 0.05 0.06" material="steel" contype="0" conaffinity="0" />
+      <body name="terminal_panel" pos=".080 0 1.40" quat=".996195 0 .087156 0">
+        <geom name="panel" type="box" pos="0 0 0" size="0.016 0.25 0.16" material="graphite" contype="1" conaffinity="1" />
+        <geom name="dispensary_screen" type="mesh" mesh="dispensary_screen" material="dispensary_screen" pos="-0.0162 0 0.004" conaffinity="0" contype="0" />
+      </body>
+      <geom name="keyboard" type="box" pos="-0.091 0.12 0.774" size="0.06 0.14 0.008" material="graphite" contype="0" conaffinity="0" />
+      <geom name="key_0_0" type="box" pos="-0.136 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_1" type="box" pos="-0.136 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_2" type="box" pos="-0.136 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_3" type="box" pos="-0.136 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_4" type="box" pos="-0.136 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_5" type="box" pos="-0.136 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_6" type="box" pos="-0.136 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_7" type="box" pos="-0.136 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_8" type="box" pos="-0.136 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_9" type="box" pos="-0.136 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_10" type="box" pos="-0.136 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_0_11" type="box" pos="-0.136 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_0" type="box" pos="-0.11 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_1" type="box" pos="-0.11 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_2" type="box" pos="-0.11 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_3" type="box" pos="-0.11 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_4" type="box" pos="-0.11 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_5" type="box" pos="-0.11 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_6" type="box" pos="-0.11 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_7" type="box" pos="-0.11 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_8" type="box" pos="-0.11 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_9" type="box" pos="-0.11 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_10" type="box" pos="-0.11 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_1_11" type="box" pos="-0.11 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_0" type="box" pos="-0.084 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_1" type="box" pos="-0.084 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_2" type="box" pos="-0.084 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_3" type="box" pos="-0.084 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_4" type="box" pos="-0.084 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_5" type="box" pos="-0.084 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_6" type="box" pos="-0.084 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_7" type="box" pos="-0.084 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_8" type="box" pos="-0.084 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_9" type="box" pos="-0.084 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_10" type="box" pos="-0.084 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_2_11" type="box" pos="-0.084 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_0" type="box" pos="-0.058 0.008 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_1" type="box" pos="-0.058 0.0285 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_2" type="box" pos="-0.058 0.049 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_3" type="box" pos="-0.058 0.0695 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_4" type="box" pos="-0.058 0.09 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_5" type="box" pos="-0.058 0.1105 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_6" type="box" pos="-0.058 0.131 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_7" type="box" pos="-0.058 0.1515 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_8" type="box" pos="-0.058 0.172 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_9" type="box" pos="-0.058 0.1925 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_10" type="box" pos="-0.058 0.213 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="key_3_11" type="box" pos="-0.058 0.2335 0.784" size="0.01 0.0085 0.003" material="keycap" contype="0" conaffinity="0" />
+      <geom name="chute_slat_0" type="box" pos="-0.165 -0.155 0.792" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_0" type="box" pos="-0.145 -0.155 0.778" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_1" type="box" pos="-0.119 -0.155 0.822" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_1" type="box" pos="-0.099 -0.155 0.808" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_2" type="box" pos="-0.073 -0.155 0.852" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_2" type="box" pos="-0.053 -0.155 0.838" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_3" type="box" pos="-0.027 -0.155 0.882" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_3" type="box" pos="-0.007 -0.155 0.868" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_4" type="box" pos="0.019 -0.155 0.912" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_4" type="box" pos="0.039 -0.155 0.898" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_slat_5" type="box" pos="0.065 -0.155 0.942" size="0.021 0.108 0.005" material="graphite" contype="0" conaffinity="0" />
+      <geom name="chute_riser_5" type="box" pos="0.085 -0.155 0.928" size="0.003 0.108 0.014" material="powder" contype="0" conaffinity="0" />
+      <geom name="chute_side_0" type="box" pos="-0.05 -0.268 0.86" size="0.15 0.005 0.03" material="enclosure" contype="0" conaffinity="0" quat="0.9588197 0 -0.2840153 0" />
+      <geom name="chute_side_1" type="box" pos="-0.05 -0.042 0.86" size="0.15 0.005 0.03" material="enclosure" contype="0" conaffinity="0" quat="0.9588197 0 -0.2840153 0" />
+    </body>
+    <frame pos="-.24 1.23 .002" quat=".99863 0 0 -.052336">
+      <geom name="sealed_case" type="box" pos="0 0 0.11" size="0.228 0.246 0.11" material="corrugated_dark" contype="0" conaffinity="0" />
+      <geom name="taped_seam" type="box" pos="0 0 0.221" size="0.021 0.245 0.001" material="packing_tape" contype="0" conaffinity="0" />
+      <geom name="tape_return_-1" type="box" pos="0 -0.247 0.183" size="0.021 0.001 0.037" material="packing_tape" contype="0" conaffinity="0" />
+      <geom name="tape_return_1" type="box" pos="0 0.247 0.183" size="0.021 0.001 0.037" material="packing_tape" contype="0" conaffinity="0" />
+      <frame pos=".009 .003 .221" quat=".99939 0 0 .034900">
+        <geom name="open_case_floor" type="box" pos="0 0 0.004" size="0.195 0.22 0.004" material="corrugated_dark" contype="0" conaffinity="0" />
+        <geom name="short_wall_0" type="box" pos="-0.197 0 0.113" size="0.002 0.22 0.113" material="corrugated" contype="0" conaffinity="0" />
+        <geom name="long_wall_0" type="box" pos="0 -0.222 0.113" size="0.198 0.002 0.113" material="corrugated" contype="0" conaffinity="0" />
+        <geom name="corner_seam_0" type="box" pos="-0.195 -0.2243 0.118" size="0.0018 0.0006 0.105" material="fold_line" contype="0" conaffinity="0" />
+        <frame pos="-0.197 0 0.226" quat="0.9568021 0 -0.2907399 0">
+          <geom name="folded_x_0" type="box" pos="-0.0445 0 0" size="0.0445 0.217 0.0017" material="corrugated_dark" contype="0" conaffinity="0" />
+        </frame>
+        <frame pos="0 -0.222 0.226" quat="0.9689124 0.247404 0 0">
+          <geom name="folded_y_0" type="box" pos="0 -0.053 0" size="0.19 0.053 0.0017" material="corrugated" contype="0" conaffinity="0" />
+        </frame>
+        <geom name="short_wall_1" type="box" pos="0.197 0 0.113" size="0.002 0.22 0.113" material="corrugated" contype="0" conaffinity="0" />
+        <geom name="long_wall_1" type="box" pos="0 0.222 0.113" size="0.198 0.002 0.113" material="corrugated" contype="0" conaffinity="0" />
+        <geom name="corner_seam_1" type="box" pos="0.195 -0.2243 0.118" size="0.0018 0.0006 0.105" material="fold_line" contype="0" conaffinity="0" />
+        <frame pos="0.197 0 0.226" quat="0.9171208 0 -0.3986093 0">
+          <geom name="folded_x_1" type="box" pos="0.0445 0 0" size="0.0445 0.217 0.0017" material="corrugated_dark" contype="0" conaffinity="0" />
+        </frame>
+        <frame pos="0 0.222 0.226" quat="0.9393727 0.3428978 0 0">
+          <geom name="folded_y_1" type="box" pos="0 0.053 0" size="0.19 0.053 0.0017" material="corrugated" contype="0" conaffinity="0" />
+        </frame>
+      </frame>
+      <frame pos=".080 -.247 .105" quat=".707107 0 0 .707107">
+        <geom name="receiving_ticket" type="mesh" mesh="receiving_ticket" material="receiving_ticket" pos="0 0 0" conaffinity="0" contype="0" />
+      </frame>
+    </frame>
+    <frame pos="-0.32 -1.08 0.002" quat=".99619 0 0 .08716">
+      <geom name="bin_carton" type="box" pos="0 0 0.115" size="0.205 0.18 0.115" material="corrugated_dark" contype="1" conaffinity="1" />
+      <geom name="bin_carton_tape" type="box" pos="0 0 0.2305" size="0.022 0.18 0.001" material="packing_tape" contype="0" conaffinity="0" />
+      <geom name="bin_floor" type="box" pos="0 0 0.235" size="0.155 0.145 0.005" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_x_0" type="box" pos="-0.149 0 0.44" size="0.006 0.145 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_y_0" type="box" pos="0 -0.139 0.44" size="0.155 0.006 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="liner_x_0" type="box" pos="-0.157 0 0.624" size="0.002 0.148 0.03" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_y_0" type="box" pos="0 -0.147 0.618" size="0.158 0.002 0.036" material="liner" contype="0" conaffinity="0" />
+      <geom name="bin_wall_x_1" type="box" pos="0.149 0 0.44" size="0.006 0.145 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="bin_wall_y_1" type="box" pos="0 0.139 0.44" size="0.155 0.006 0.21" material="bin_black" contype="1" conaffinity="1" />
+      <geom name="liner_x_1" type="box" pos="0.157 0 0.6115" size="0.002 0.148 0.0425" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_y_1" type="box" pos="0 0.147 0.6055" size="0.158 0.002 0.0485" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_0" type="ellipsoid" pos="0 0 0.655" size="0.15 0.14 0.022" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_1" type="ellipsoid" pos="0.05 -0.03 0.655" size="0.09 0.07 0.034" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_bunch_2" type="ellipsoid" pos="-0.06 0.045 0.655" size="0.08 0.06 0.028" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_0" type="capsule" fromto="0.159 -0.07 0.58 0.159 -0.07 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_1" type="capsule" fromto="0.159 0.06 0.58 0.159 0.06 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_2" type="capsule" fromto="-0.08 0.149 0.58 -0.08 0.149 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+      <geom name="liner_fold_3" type="capsule" fromto="0.09 -0.149 0.58 0.09 -0.149 0.652" size=".008" material="liner" contype="0" conaffinity="0" />
+    </frame>
+    <geom name="wall_south" type="box" pos="-2.4 -3.96 1.48" size="3.5 0.04 1.48" material="room_paint" contype="0" conaffinity="0" />
+    <geom name="wall_west" type="box" pos="-3.2 0 1.48" size="0.04 4 1.48" material="room_paint" contype="0" conaffinity="0" />
+    <geom name="ceiling" type="box" pos="-2.4 0 2.985" size="3.5 4 0.025" material="ceiling_tile" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_0" type="box" pos="0.24 -1.55 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_0_lens" type="box" pos="0.24 -1.55 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_0" pos=".10 -1.55 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="true" />
+    <geom name="ceiling_panel_1" type="box" pos="0.24 0.06 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_1_lens" type="box" pos="0.24 0.06 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_1" pos=".10 0.06 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="true" />
+    <geom name="ceiling_panel_2" type="box" pos="0.24 1.67 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_2_lens" type="box" pos="0.24 1.67 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="panel_light_2" pos=".10 1.67 2.90" dir="0.25 0 -1" type="spot" diffuse=".50 .51 .52" specular=".10 .10 .10" intensity="260000" cutoff="80" exponent="2" bulbradius=".28" castshadow="false" />
+    <geom name="ceiling_panel_3" type="box" pos="-1 -1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_3_lens" type="box" pos="-1 -1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_4" type="box" pos="-1 0 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_4_lens" type="box" pos="-1 0 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_5" type="box" pos="-1 1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_5_lens" type="box" pos="-1 1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_6" type="box" pos="-2.4 -1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_6_lens" type="box" pos="-2.4 -1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_7" type="box" pos="-2.4 0 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_7_lens" type="box" pos="-2.4 0 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_8" type="box" pos="-2.4 1.6 2.945" size="0.15 0.56 0.015" material="powder" contype="0" conaffinity="0" />
+    <geom name="ceiling_panel_8_lens" type="box" pos="-2.4 1.6 2.928" size="0.13 0.54 0.003" material="diffuser" contype="0" conaffinity="0" />
+    <light name="gi_fill_0" pos="-1.0 -1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_1" pos="-1.0 0.0 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_2" pos="-1.0 1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_3" pos="-2.4 -1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_4" pos="-2.4 0.0 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_fill_5" pos="-2.4 1.6 2.85" dir="0 0 -1" type="spot" diffuse=".40 .40 .41" specular="0 0 0" intensity="150000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_bounce_0" pos="-1.0 -1.2 1.2" dir="0 0 1" type="spot" diffuse=".22 .22 .22" specular="0 0 0" intensity="300000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_bounce_1" pos="-1.0 1.2 1.2" dir="0 0 1" type="spot" diffuse=".22 .22 .22" specular="0 0 0" intensity="300000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="gi_aisle" pos="-1.30 -.30 2.30" dir=".86 .08 -.50" type="spot" diffuse=".34 .34 .34" specular=".04 .04 .04" intensity="200000" cutoff="70" exponent="1" castshadow="false" />
+    <camera name="overview" pos="-0.58 -1.46 1.86" xyaxes="0.8103504 -0.5859456 0 0.3077175 0.4255667 0.8510011" fovy="48" />
+    <camera name="review_photo" pos="-0.8 0.72 1.62" xyaxes="-0.5244774 -0.8514244 0 0.3534886 -0.217749 0.9097424" fovy="68" />
+    <camera name="review_south" pos="-0.15 -1.95 1.55" xyaxes="0.9647638 -0.2631174 0 0.06695198 0.2454906 0.9670842" fovy="66" />
+    <camera name="review_north" pos="-0.2 2.05 1.6" xyaxes="-0.9652264 -0.2614155 0 0.06611625 -0.2441216 0.9674881" fovy="66" />
+    <camera name="review_shelf" pos="-1.3 -0.22 1.45" xyaxes="0 -1 0 0.2483754 0 0.9686639" fovy="58" />
+    <camera name="review_top" pos="0.05 -0.2 2.7" xyaxes="-0.2747211 -0.9615239 0 0.9610819 -0.2745948 0.03031985" fovy="84" />
+  </worldbody>
+</mujoco>

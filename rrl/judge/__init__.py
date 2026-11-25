@@ -14,7 +14,8 @@ if TYPE_CHECKING:
 # 2.1: grasp gaps < 0.1 s debounced; cylinder envelopes; upright predicate
 # 2.2: per-init-state bindings ($target, $<region>); tasks without bindings score exactly as in 2.1
 # 2.5: never_held (protected items must never be grasped); existing predicates unchanged
-JUDGE_VERSION = "2.5.0"
+# 2.6: never_touched, max_rise, yaw_near_start, in_region_at_grasp; recorder touched_by_robot
+JUDGE_VERSION = "2.6.0"
 
 
 def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:

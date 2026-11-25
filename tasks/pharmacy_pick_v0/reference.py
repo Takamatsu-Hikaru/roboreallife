@@ -40,19 +40,34 @@ class Reference(Scripted):
         return {"arm": "right", "position": position.tolist(), "quat": quat.tolist(),
                 "grippers": {"right": grip}, "duration_s": duration}
 
+    AISLE_Z = .80           # height of the lane the hand travels along in front of the shelf
+    ROLL_ON_WITHDRAW = True # the 0.76 m level needs the wrist roll on the far slots (cart wall)
+
     def sequence(self):
-        body = self.env.data.body(self.item)
+        yield from self.fetch(self.item)
+        yield from self.deliver()
+        if self.SETTLE_S:
+            yield {"duration_s": self.SETTLE_S}
+        yield {"done": True}
+
+    def pose_of(self, item):
+        body = self.env.data.body(item)
         centre = body.xpos.copy()
         yaw = atan2(body.xmat[3], body.xmat[0])
         normal = np.array([cos(yaw), sin(yaw), 0.])
+        return centre, yaw, normal
+
+    def fetch(self, item):
+        """From the aisle point: across in front of the slots, in, grasp, lift, back out to the aisle."""
+        centre, yaw, normal = self.pose_of(item)
         grasp = centre + .010 * normal
         pre = centre - .080 * normal
         # Cross slots in front of all the boxes. A single joint-interpolated
         # move from ready to the far pregrasp would arc through the stock.
-        aisle = np.array([.62, -.42, .80])
+        aisle = np.array([.62, -.42, self.AISLE_Z])
         yield self.move(aisle, 0., 0, 1.)
         for lateral in np.linspace(aisle[1], pre[1], 4)[1:]:
-            yield self.move(np.array([.62, lateral, .80]), yaw, 0, .56)
+            yield self.move(np.array([.62, lateral, self.AISLE_Z]), yaw, 0, .56)
         yield self.move(pre, yaw, 0, 1.2)
         yield self.move(pre, yaw, 0, .3)
         yield self.move(grasp, yaw, 0, .5)
@@ -61,10 +76,6 @@ class Reference(Scripted):
         lifted = grasp + [0., 0., .045]
         yield self.move(lifted, yaw, self.closure, .42)
         yield from self.withdraw(lifted, pre, yaw)
-        yield from self.deliver()
-        if self.SETTLE_S:
-            yield {"duration_s": self.SETTLE_S}
-        yield {"done": True}
 
     def deliver(self):
         destination = self.destination()
@@ -79,12 +90,14 @@ class Reference(Scripted):
         # On the two far slots the right elbow crosses the cart's inner wall.
         # Roll about the approach axis only once the carton has cleared the shelf.
         roll = 0.
-        if pre[1] > 0.:
+        if not self.ROLL_ON_WITHDRAW:
+            pass
+        elif pre[1] > 0.:
             roll = 1.25
         elif pre[1] > -.14:
             roll = 1.75
         for lateral in np.linspace(clear[1], -.42, 4)[1:]:
-            yield self.move(np.array([.62, lateral, .80]), yaw, self.closure, .56, roll)
+            yield self.move(np.array([.62, lateral, self.AISLE_Z]), yaw, self.closure, .56, roll)
 
     def destination(self):
         return np.asarray(self.env.scene["reachability"]["release_world_m"])

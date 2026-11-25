@@ -46,7 +46,11 @@ STANDBY = {"left_arm_joint1": .8344, "left_arm_joint2": .845, "left_arm_joint3":
            "right_arm_joint1": 2.3073, "right_arm_joint2": .8451, "right_arm_joint3": -2.0498, "right_arm_joint4": 2.2281,
            "right_arm_joint5": -2.2937, "right_arm_joint6": -.7354, "right_arm_joint7": 1.3617}
 STATES = [f"amr_{i:02d}" for i in range(1, 11)]
-BLOCKED = STATES[0::2]          # branch variant: inlet blocked in amr_01, 03, 05, 07, 09
+# Branch variant: states k and k+5 share the AMR tote's pose and exactly one of each pair has the
+# inlet blocked, so neither the pose nor the state number's parity tells blocked from free (Codex
+# review C6-03: odd = blocked, and the pose identified the state).
+BRANCH_PAIRS = [(STATES[k], STATES[k + 5]) for k in range(5)]
+BLOCKED = ["amr_01", "amr_04", "amr_05", "amr_07", "amr_08"]
 
 
 def numbers(values):
@@ -228,6 +232,9 @@ def build(variant="base"):
         staging_stand(world)
         # tote_b blocks the inlet (where the new tote would go) or waits further down the line.
         place("tote_b", "tote_b", (CONVEYOR_INLET[0], -.95, on_rollers), dynamic=True, yaw=-90)
+        for first, second in BRANCH_PAIRS:
+            states[second]["tote_a"] = list(states[first]["tote_a"])
+            assert (first in BLOCKED) != (second in BLOCKED)
         for state in STATES:
             y = TOTE_ON_CONVEYOR[1] if state in BLOCKED else -.95
             states[state]["tote_b"] = [CONVEYOR_INLET[0], y, on_rollers, *turned]

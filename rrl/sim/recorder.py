@@ -30,6 +30,10 @@ class Recorder:
         self.jaws = [[{m.body(n).id for n in jaw} for jaw in arm["jaws"]] if "jaws" in arm
                      else [{m.body(n).id} for n in arm["fingers"]] for arm in env.robot["arms"].values()]
         self.arm_names = list(env.robot["arms"])
+        # Every body of the robot's kinematic tree: contact with any of them counts as "touched by the
+        # robot" (judge 2.6.0 never_touched).
+        root = m.body_rootid[m.body(env.robot["base_body"]).id]
+        self.robot_bodies = {b for b in range(m.nbody) if m.body_rootid[b] == root}
         self.last_step = -1
         self.last_contacts = None
         self.index = 0
@@ -54,17 +58,18 @@ class Recorder:
         holding_by = {obj: [arm for arm, jaws in zip(self.arm_names, self.jaws) if all(jaw & bodies for jaw in jaws)]
                       for obj, bodies in touches.items()}
         holding_by = {obj: arms for obj, arms in sorted(holding_by.items()) if arms}
-        return sorted(pairs), sorted(holding_by), holding_by
+        touched = sorted(obj for obj, bodies in touches.items() if bodies & self.robot_bodies)
+        return sorted(pairs), sorted(holding_by), holding_by, touched
 
     def sample(self, wall_time, force=False):
         m, d = self.env.model, self.env.data
         step = round(d.time / self.dt)
         if step == self.last_step:
             return None
-        contacts, holding, holding_by = self._contacts()
-        if not force and step % self.period and (contacts, holding_by) == self.last_contacts:
+        contacts, holding, holding_by, touched = self._contacts()
+        if not force and step % self.period and (contacts, holding_by, touched) == self.last_contacts:
             return None
-        self.last_contacts = contacts, holding_by
+        self.last_contacts = contacts, holding_by, touched
         self.last_step = step
         objects = {}
         velocity = np.empty(6)
@@ -74,7 +79,7 @@ class Recorder:
                                  lin_vel=velocity[3:].tolist())
         frame = dict(type="frame", index=self.index, sim_time=round(step * self.dt, 12),
                      wall_time=wall_time, objects=objects, holding=holding, holding_by=holding_by,
-                     contacts=[list(pair) for pair in contacts])
+                     touched_by_robot=touched, contacts=[list(pair) for pair in contacts])
         self.index += 1
         return frame
 
