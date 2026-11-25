@@ -215,7 +215,7 @@ def cup(asset, world):
     lining = Mesh()
     lining.lathe(((.021, -.046), (.021, -.045)), n=32)
     lining.lathe(((.0236, .036), (.024, .043), (.0236, .046), (.0212, .046),
-                   (.0204, .038), (.018, .006), (.007, .003)), n=32)
+                   (.0204, .038), (.018, .006), (.0001, .003)), n=32)
     mesh_geom(asset, body, "cup_brushed_rim", lining, "cup_steel")
 
 
@@ -284,9 +284,13 @@ def build():
         "layout": {"states": {"morning_01": {"travel_cup": [*PICK, TOP + CUP_HEIGHT/2, 1., 0., 0., 0.]}}},
         "objects": [{"name": "travel_cup", "half_extents": [CUP_RADIUS, CUP_RADIUS, CUP_HEIGHT/2],
                      "shape": "cylinder"}],
-        "regions": {"mat_target": {"min": [PLACE[0]-.095, PLACE[1]-.090, PAD_TOP-.001],
-                                   "max": [PLACE[0]+.095, PLACE[1]+.090, PAD_TOP+.12]}},
-        "surfaces": {"mat_target": "drying_mat"},
+        "regions": {
+            "mat_target": {"min": [PLACE[0]-.095, PLACE[1]-.090, PAD_TOP-.001],
+                           "max": [PLACE[0]+.095, PLACE[1]+.090, PAD_TOP+.12]},
+            "mat_support": {"min": [PLACE[0]-.109, PLACE[1]-.101, TOP],
+                            "max": [PLACE[0]+.109, PLACE[1]+.101, PAD_TOP]},
+        },
+        "surfaces": {"mat_support": "drying_mat"},
         "worktop_m": TOP,
         "drying_mat_m": {"xy": list(PLACE), "top": PAD_TOP},
     }

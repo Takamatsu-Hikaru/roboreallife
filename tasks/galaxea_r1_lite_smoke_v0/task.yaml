@@ -1,0 +1,49 @@
+id: galaxea_r1_lite_smoke_v0
+version: 0.1.0
+draft: true
+level: L1
+case_card:
+  source:
+    company: Galaxea Dynamics
+    product: GalaxeaManipSim R1 Lite
+    url: https://github.com/OpenGalaxea/GalaxeaManipSim/tree/abe7f5161eeaa150e6eaffdf443af5df7f23f356
+    date: '2025-08-18'
+  evidence_level: demo
+  real_action: 夹起台面方块。
+  work_unit: 右手夹持方块抬高至少 4 厘米，并停在台面上方。
+  our_changes: 固定底座和躯干，使用一只手夹起单一方块，验证 MuJoCo 的安装和接触。
+instruction: 用右手夹持方块抬高至少 4 厘米，并停在台面上方。
+scene:
+  config: scenes/galaxea_r1_lite_smoke_v0/layout.yaml
+  ref: scenes/galaxea_r1_lite_smoke_v0/scene.xml
+  robot: assets/robots/galaxea_r1_lite/robot.yaml
+  manifest: init_states.json
+  settle_steps: 200
+  control_period_s: 0.02
+  render_mode: fast
+  cameras:
+    head: {width: 640, height: 480}
+    left_wrist: {width: 320, height: 240}
+    right_wrist: {width: 320, height: 240}
+init_states:
+  - {id: "block_01", hash: "43c9d6d3de0e8ca845d1dfe74f08d15bb51fea28eca9204c6a01c39aa65b717b"}
+target: calibration_block
+conditions:
+  - name: lifted
+    kind: was_lifted
+    params: {object: $target, min_lift: 0.04}
+    basis: 右手夹持方块抬高至少 4 厘米
+  - name: above_table
+    kind: inside_region
+    params: {object: $target, region: raised, margin: 0}
+    basis: 停在台面上方
+stages: [lifted, above_table]
+success:
+  all: [lifted, above_table]
+  hold_s: 0.36
+control_modes: [ee_position, joint_position]
+budget: {max_sim_s: 10, max_decisions: 32, max_cost_usd: 1}
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+  - path: solutions.yaml#noop
+    expected_failures: [lifted, above_table]

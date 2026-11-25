@@ -1,0 +1,3 @@
+reference: {entrypoint: 'reference.py:Reference'}
+fixed_route: {entrypoint: 'reference.py:FixedRoute'}
+noop: {subject: noop}

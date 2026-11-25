@@ -1,0 +1,24 @@
+source: https://github.com/agilexrobotics/agx_arm_urdf/tree/680fa925cd00db7e2628563d2edc5540963045de
+license: MIT
+archive_sha256: 3747568795e855f2845dd97aec5bcb4f728f9cc7d37fdf8197d5ffcd86dcdd06
+mjcf: agilex_piper_x/piper_x.xml
+base_body: base_link
+arms:
+  right:
+    joints: [joint1, joint2, joint3, joint4, joint5, joint6]
+    ready: [0.0, 1.781, -1.653, 1.530, 0.0, 0.0]
+    tcp: gripper_tcp
+    fingers: [gripper_link1, gripper_link2]
+    gripper: {actuator: gripper_joint1, open: 0.05, closed: 0.0}
+cameras:
+  # Fixed workcell camera attached to the stationary arm base.
+  head:
+    body: base_link
+    pos: [0.17, -0.67, 0.67]
+    xyaxes: [0.970, -0.242, 0, 0.144, 0.578, 0.803]
+    fovy: 50
+  right_wrist:
+    body: gripper_base
+    pos: [0.065, 0, 0.054]
+    xyaxes: [0, 1, 0, 0.751, 0, 0.660]
+    fovy: 69

@@ -37,9 +37,16 @@ def revision():
         return "unknown"
 
 
+def _task_info(task, path):
+    info = dict(id=task.id, version=task.version, level=getattr(task, "level", None), path=path)
+    if track := getattr(task, "track", None):
+        info["track"] = track
+    return info
+
+
 def manifest(task, args, states, started):
     return dict(run_id=Path(args.out_dir).name, created_utc=started, finished_utc=now(),
-                task=dict(id=task.id, version=task.version, level=getattr(task, "level", None), path=str(args.task)),
+                task=_task_info(task, str(args.task)),
                 subject=args.subject, init_states=states, repeats=args.repeats, workers=args.workers,
                 versions=dict(code=revision(), rrl=__version__, judge=JUDGE_VERSION,
                               simulator=f"MuJoCo {mujoco.__version__}"),
@@ -63,7 +70,7 @@ def backfill(run_dir, task):
     report = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
     created = datetime.fromtimestamp((run_dir / "report.json").stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
     return dict(run_id=run_dir.name, created_utc=created, finished_utc=created, backfilled=True,
-                task=dict(id=task.id, version=task.version, level=task.level, path=None),
+                task=_task_info(task, None),
                 subject=sorted({h["subject"]["name"] for h in headers})[0] if headers else None,
                 init_states=sorted({h["init_state"] for h in headers}),
                 repeats=max((h["repeat_index"] for h in headers), default=0) + 1, workers=None,

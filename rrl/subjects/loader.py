@@ -10,6 +10,7 @@ import sys
 import yaml
 
 from rrl.schema import check
+from . import Subject
 from .scripted import SUBJECTS, Scripted
 
 
@@ -38,8 +39,8 @@ def subject_factory(task_dir, name):
     check(separator and class_name.isidentifier(), f"invalid subject entrypoint: {recipe['entrypoint']}")
     module = task_module(root, filename)
     factory = getattr(module, class_name, None)
-    check(isinstance(factory, type) and issubclass(factory, Scripted) and factory.name == name,
-          f"{name}: expected a Scripted class with a matching subject name")
+    check(isinstance(factory, type) and issubclass(factory, Subject) and factory.name == name,
+          f"{name}: expected a Subject class with a matching subject name")
     return factory
 
 

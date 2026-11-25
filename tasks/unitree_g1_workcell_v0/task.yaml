@@ -1,0 +1,55 @@
+id: unitree_g1_workcell_v0
+version: 0.1.0
+draft: true
+level: L1
+case_card:
+  source:
+    company: Unitree
+    product: Unitree G1
+    url: https://www.unitree.com/g1
+    date: '2026-11-26'
+  evidence_level: demo
+  real_action: 宇树以 G1 展示上肢和多指手动作。
+  work_unit: 用右手把零件盒推入绿色标记区，盒子留在台面上，保持正面朝上并停稳。
+  our_changes: 用 Menagerie G1 带手模型搭建固定骨盆的台面工位，以一段开掌接触验证位置控制。
+instruction: 用右手把零件盒推入绿色标记区，盒子留在台面上，保持正面朝上并停稳。
+scene:
+  config: scenes/unitree_workcell_v0/layout.yaml
+  ref: scenes/unitree_workcell_v0/scene.xml
+  robot: assets/robots/unitree_g1/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  cameras:
+    head: {width: 640, height: 480}
+    right_wrist: {width: 320, height: 240}
+init_states:
+  - {id: "workcell_01", hash: "0ff85b869d46354757e92440861eef2d16b4cc962637a38b85d7d65dd9de0c18"}
+target: supply_case
+conditions:
+  - name: inside
+    kind: inside_region
+    params: {object: $target, region: marked_zone, margin: 0}
+    basis: 推入绿色标记区
+  - name: supported
+    kind: supported_by
+    params: {object: $target, surface: worktop_surface}
+    basis: 盒子留在台面上
+  - name: upright
+    kind: upright
+    params: {object: $target, max_tilt_deg: 12}
+    basis: 保持正面朝上
+  - name: settled
+    kind: at_rest
+    params: {object: $target, max_speed: 0.01}
+    basis: 停稳
+success:
+  all: [inside, supported, upright, settled]
+  hold_s: 0.4
+control_modes: [ee_position, joint_position]
+budget: {max_sim_s: 12, max_decisions: 16, max_cost_usd: 1}
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+  - path: solutions.yaml#noop
+    expected_failures: [inside]

@@ -60,6 +60,37 @@ def at_rest(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     return (hypot(*f["objects"][p["object"]]["lin_vel"]) < p["max_speed"] for f in trace.frames)
 
 
+def placed_in_order(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
+    """Record the first settled placement of each assigned object on its support."""
+    objects = set(p["objects"])
+    order = p["surfaces"]
+    expected = dict(zip(order, p["objects"], strict=True))
+    grasped = set()
+    seen = set()
+    invalid = False
+    for frame in trace.frames:
+        grasped.update(frame["holding"])
+        new = set()
+        for first, second in frame["contacts"]:
+            obj, surface = (first, second) if first in objects else (second, first)
+            if expected.get(surface) != obj or obj not in grasped or obj in frame["holding"] or surface in seen:
+                continue
+            bounds = task.regions[surface]
+            body = frame["objects"][obj]
+            x, y, z = body["pos"]
+            _, qx, qy, _ = body["quat"]
+            if hypot(*body["lin_vel"]) > .02 or 1-2*(qx*qx+qy*qy) < cos(radians(8)):
+                continue
+            if not (bounds["min"][0] <= x <= bounds["max"][0]
+                    and bounds["min"][1] <= y <= bounds["max"][1] and z > bounds["max"][2]):
+                continue
+            new.add(surface)
+        if new:
+            invalid |= new != {order[len(seen)]}
+            seen.update(new)
+        yield not invalid and len(seen) == len(order)
+
+
 def was_grasped(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
     grasped = False
     for frame in trace.frames:
@@ -335,6 +366,7 @@ def others_undisturbed(trace: "Trace", task: "Task", p: dict) -> Iterator[bool]:
 
 # Parameter names are also used to validate YAML and offline overrides.
 PREDICATES = {
+    "placed_in_order": (placed_in_order, ("objects", "surfaces")),
     "inside_region": (inside_region, ("object", "region", "margin")),
     "supported_by": (supported_by, ("object", "surface")),
     "not_held": (not_held, ("object",)),

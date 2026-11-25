@@ -4,9 +4,9 @@
 
 | 机型 | 官方输入 | 摩尔接入路径 |
 | --- | --- | --- |
-| 星海图 Galaxea R1 Lite | 官方 `r1lite_description` 区分轮式双臂平台的多个版本，发行文件以实际 A1 系列手臂和夹爪组合为准。[官方模型及说明](https://github.com/userguide-galaxea/robot_descriptions) | 选定型号和末端，展开 URDF 的网格路径并导出保留机械臂碰撞的 MJCF。首版固定底盘，在 profile 中填写双手 TCP、夹爪行程和挂载相机。发布网格前确认对应版本授权。 |
-| AgileX PiPER-X | 官方提供独立的 `piper_x_description.urdf` 和 `piper_x_with_gripper_description.xacro`。单臂六轴，资源仓为 MIT。[官方模型](https://github.com/agilexrobotics/agx_arm_urdf/blob/main/README_EN.md) · [产品页](https://global.agilex.ai/products/piper-x) | 选普通夹爪构型，展开 Xacro 与 `package://` 路径，将 DAE 转成 MuJoCo 支持的可见网格，保留 STL 碰撞。输出一个单臂 profile，并在桌面任务上重新标定机座和腕相机。 |
-| Unitree G1 | 宇树发布多个 G1 关节与手部变体。Menagerie 的 `g1_with_hands.xml` 提供 BSD-3-Clause 的 MJCF。[宇树模型索引](https://github.com/unitreerobotics/unitree_rl_gym/tree/main/resources/robots/g1_description) · [Menagerie 模型与许可](https://github.com/google-deepmind/mujoco_menagerie/blob/main/unitree_g1/README.md) | 双足站立用全身平衡控制。固定工位若用简化固定底座，需要明确实际末端和抓取判定。多指手需要单独的闭合动作与接触判定。 |
+| 星海图 Galaxea R1 Lite | 官方 GalaxeaManipSim 的双 A1X、G1 夹爪和三相机构型。 | 固定底盘与躯干，保留关节、夹爪和相机链。[准备与验收](../assets/robots/galaxea_r1_lite/README.md) |
+| AgileX PiPER-X | 官方独立六轴 PiPER-X 和 AGX 平行夹爪。 | 固定底座保留关节与碰撞网格，挂载工作台和右腕相机。[转换与验收](../assets/robots/piper_x/README.md) |
+| Unitree G1 | Menagerie 的带手 G1 MJCF。 | 派生固定骨盆工位，保留原 43 条位置执行器与手部运动链。[工位与验收](unitree-g1-workcell.md) |
 
 ## 在摩尔检查接口
 
@@ -27,5 +27,6 @@ python -m tools.robot_profile --task tasks/home_kitchen_demo_v0
 ## 已验证的入口
 
 - 在 `mt-node` 通过居家厨房任务的正式场景入口，银河通用双臂的关节、TCP、夹爪和 `head`、`right_wrist` 相机映射通过预检。
-- 同节点已编译 Menagerie 的 Unitree G1 带手模型。模型有 43 条直接位置执行器、一个浮动基座。相机需另行挂载。模型包和 `unitree_g1_model.json` 在 `$RRL_ROOT/repo-codex-robot-intake/`。本轮确认模型加载和接口盘点。 [本次使用的 Menagerie 源版本](https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521/unitree_g1)
-- 星海图 R1 Lite 和 PiPER-X 的官方文件与导入路线已定位。后续需按实机版本导出模型、标定相机和 TCP，再用桌面 demo 验证夹取。
+- R1 Lite 右臂在 3.44 s 完成双侧夹爪接触夹取，方块最高抬升 73.1 mm。左臂夹取、移动底盘和活动躯干尚待实测。
+- PiPER-X 在 6.06 s 完成夹起、搬运、放置和松夹，试块最高抬升 81.31 mm、横移 140.22 mm。
+- G1 固定工位实测右腕关节位置控制和开掌推盒。盒子向前移动约 102 mm，3.34 s 在目标区通过。多指抓取和自由站立尚待实测。

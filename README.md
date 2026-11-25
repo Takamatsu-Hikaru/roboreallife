@@ -7,6 +7,8 @@
 
 [居家厨房演示 · 杯子抓放、场景和摩尔运行入口](lead/runs/home-demo-and-polish.md)
 
+[家居流程 · 主动找线索、顺序取放与评测](docs/household-workflows.md)
+
 [机器人模型接入 · Galbot、星海图、PiPER-X 和宇树](docs/robot-profiles.md)
 
 [任务入库 · 六项检查、基本关卡和反作弊变异测试](docs/admission.md)

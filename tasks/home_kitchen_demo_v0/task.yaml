@@ -1,7 +1,7 @@
 id: home_kitchen_demo_v0
 version: 0.1.0
 draft: true
-level: L1
+track: presentation
 case_card:
   source:
     company: Physical Intelligence
@@ -38,7 +38,7 @@ conditions:
     basis: 在沥水垫上
   - name: supported
     kind: supported_by
-    params: {object: $target, surface: mat_target}
+    params: {object: $target, surface: mat_support}
     basis: 放稳在沥水垫上
   - name: upright
     kind: upright

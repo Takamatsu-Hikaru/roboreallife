@@ -18,7 +18,8 @@ if TYPE_CHECKING:
 # 2.6.1: lifted_by_hands debounced like a grasp (0.1 s); never_touched refuses traces lacking touched_by_robot
 # 2.7.0: moved_at_grasp (a blocker was moved before the target was first held)
 # 2.7.1: stays_once_placed (an item let go in a region must not leave it again)
-JUDGE_VERSION = "2.7.1"
+# 2.7.2: placed_in_order uses recorded support contacts and releases for workflows
+JUDGE_VERSION = "2.7.2"
 
 
 def judge(task: "Task", trace: Trace, overrides: dict | None = None) -> dict:

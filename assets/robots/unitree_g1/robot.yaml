@@ -1,0 +1,40 @@
+source: https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521/unitree_g1
+license: BSD-3-Clause
+archive_sha256: 3e2c7158104a51c7e13707ca112baf01420af0c010eca8e556d68c52468ed266
+mjcf: unitree_g1_workcell/g1_workcell.xml
+base_body: pelvis
+# Position-controller gripper channel flexes the index proximal joint. Other hand
+# joints retain their own drives. The workcell demo pushes with the open hand.
+arms:
+  left:
+    joints: [left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_joint,
+             left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint]
+    ready: [0.20, 0.20, 0, 1.28, 0, 0, 0]
+    tcp: rrl_left_hand_tcp
+    fingers: [left_hand_index_1_link, left_hand_thumb_2_link]
+    jaws: [[left_hand_index_0_link, left_hand_index_1_link], [left_hand_thumb_1_link, left_hand_thumb_2_link]]
+    gripper: {actuator: left_hand_index_0_joint, open: 0.0, closed: -1.35}
+  right:
+    joints: [right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint,
+             right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint]
+    ready: [0.42, -0.15, 0.09, 0.12, 0.16, -0.52, 0.05]
+    tcp: rrl_right_hand_tcp
+    fingers: [right_hand_index_1_link, right_hand_thumb_2_link]
+    jaws: [[right_hand_index_0_link, right_hand_index_1_link], [right_hand_thumb_1_link, right_hand_thumb_2_link]]
+    gripper: {actuator: right_hand_index_0_joint, open: 0.0, closed: 1.35}
+cameras:
+  head:
+    body: torso_link
+    pos: [0.115, 0, 0.386]
+    xyaxes: [0, -1, 0, 0.58, 0, 0.815]
+    fovy: 66
+  left_wrist:
+    body: left_wrist_yaw_link
+    pos: [0.060, 0.040, 0.030]
+    xyaxes: [0, -1, 0, 0.30, 0, 0.954]
+    fovy: 75
+  right_wrist:
+    body: right_wrist_yaw_link
+    pos: [0.060, -0.040, 0.030]
+    xyaxes: [0, -1, 0, 0.30, 0, 0.954]
+    fovy: 75

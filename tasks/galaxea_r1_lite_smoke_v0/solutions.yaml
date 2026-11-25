@@ -1,0 +1,2 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {entrypoint: 'reference.py:Noop'}

@@ -82,7 +82,7 @@ def run(output, *, film):
         "final_tilt_deg": float(tilt),
         "final_speed_m_s": float(np.linalg.norm(obj["lin_vel"])),
         "released": env.task.target not in last["holding"],
-        "supported": sorted((env.task.target, "mat_target")) in last["contacts"],
+        "supported": sorted((env.task.target, "mat_support")) in last["contacts"],
         "sim_s": last["sim_time"],
         "video_fps": FPS,
         "video_frames": index,

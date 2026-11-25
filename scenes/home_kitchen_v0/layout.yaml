@@ -36,8 +36,17 @@ regions:
     - 0.755
     - -0.010000000000000009
     - 1.0310000000000001
+  mat_support:
+    min:
+    - 0.551
+    - -0.201
+    - 0.9
+    max:
+    - 0.769
+    - 0.0010000000000000009
+    - 0.911
 surfaces:
-  mat_target: drying_mat
+  mat_support: drying_mat
 worktop_m: 0.9
 drying_mat_m:
   xy:

@@ -1,0 +1,36 @@
+source: https://github.com/OpenGalaxea/GalaxeaManipSim/tree/abe7f5161eeaa150e6eaffdf443af5df7f23f356/galaxea_sim/assets/r1_lite
+license: Apache-2.0
+# SHA-256 of the sorted upstream file inventory written by build.py --fetch.
+archive_sha256: f8cf348cd94c70889a479e41aa35313b745e68d2f64ed2f7b5cf0f3efb7f410f
+mjcf: galaxea_r1_lite_abe7f516/r1_lite_fixed.xml
+base_body: base_link
+arms:
+  left:
+    joints: [left_arm_joint1, left_arm_joint2, left_arm_joint3, left_arm_joint4, left_arm_joint5, left_arm_joint6]
+    ready: [0, 2.50, -2.00, -0.50, 0, 0]
+    tcp: left_gripper_link_tcp
+    fingers: [left_gripper_finger_link1, left_gripper_finger_link2]
+    gripper: {actuator: left_gripper_finger_joint1, open: 0.05, closed: 0.0017}
+  right:
+    joints: [right_arm_joint1, right_arm_joint2, right_arm_joint3, right_arm_joint4, right_arm_joint5, right_arm_joint6]
+    ready: [0, 2.50, -2.00, -0.50, 0, 0]
+    tcp: right_gripper_link_tcp
+    fingers: [right_gripper_finger_link1, right_gripper_finger_link2]
+    gripper: {actuator: right_gripper_finger_joint1, open: 0.05, closed: 0.0017}
+# GalaxeaManipSim frames look along SAPIEN +X with +Z up. MJCF looks along -Z with +Y up.
+cameras:
+  head:
+    body: camera_head_left_link
+    pos: [0, 0, 0]
+    xyaxes: [1, 0, 0, 0, -1, 0]
+    fovy: 73.51
+  left_wrist:
+    body: left_D405_link
+    pos: [0, 0, 0]
+    xyaxes: [1, 0, 0, 0, -1, 0]
+    fovy: 58
+  right_wrist:
+    body: right_D405_link
+    pos: [0, 0, 0]
+    xyaxes: [1, 0, 0, 0, -1, 0]
+    fovy: 58

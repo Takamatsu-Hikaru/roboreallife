@@ -1,0 +1,221 @@
+id: home_pack_drinks_v0
+version: 0.1.0
+draft: true
+track: household
+case_card:
+  source:
+    company: Stanford Vision and Learning Lab
+    product: BEHAVIOR household demonstrations
+    url: https://behavior.stanford.edu/challenge/tasks/index.html
+    date: '2026'
+  evidence_level: demo
+  real_action: 家庭厨房的餐具准备与收台面是连续取放流程。
+  work_unit: 查看岛台两侧的便笺夹，找到有色便笺，将三盒茶罐依次放到托盘 1、2、3 号位。洋红便笺要求青罐、橙罐、白罐。青绿便笺要求橙罐、白罐、青罐。每盒从台面夹起、直立放稳在对应的托盘位置，松手。按指定顺序放稳。
+  our_changes: 使用固定底座测试多次取放和线索获取。场景用便笺或罐底色记提供路由。
+instruction: 查看岛台两侧的便笺夹，找到有色便笺，将三盒茶罐依次放到托盘 1、2、3 号位。洋红便笺要求青罐、橙罐、白罐。青绿便笺要求橙罐、白罐、青罐。
+scene:
+  config: scenes/home_kitchen_v0/home_pack_drinks_v0.yaml
+  ref: scenes/home_kitchen_v0/home_pack_drinks_v0.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  cameras:
+    head:
+      width: 640
+      height: 480
+    right_wrist:
+      width: 320
+      height: 240
+init_states:
+  - {id: "case_a", hash: "f40d6082ec656043289c67c625cdc7516c04827925c40f3d34b26bc7da2cfa9f", bind: {"cup_0_dest": "tray_0", "cup_0_support": "tray_0_support", "tray_0_object": "sea_cup", "cup_1_dest": "tray_1", "cup_1_support": "tray_1_support", "tray_1_object": "ochre_cup", "cup_2_dest": "tray_2", "cup_2_support": "tray_2_support", "tray_2_object": "cream_cup"}}
+  - {id: "case_b", hash: "12a1cbbd97a5ed8b494957f76fc6574a9c455e7a7649e796d5da68b257f2bd9c", bind: {"cup_1_dest": "tray_0", "cup_1_support": "tray_0_support", "tray_0_object": "ochre_cup", "cup_2_dest": "tray_1", "cup_2_support": "tray_1_support", "tray_1_object": "cream_cup", "cup_0_dest": "tray_2", "cup_0_support": "tray_2_support", "tray_2_object": "sea_cup"}}
+  - {id: "case_c", hash: "6c9a8294e04cf36faa0101f44c46d98f86fd42267781437c5ef1e976dfb88ebe", bind: {"cup_0_dest": "tray_0", "cup_0_support": "tray_0_support", "tray_0_object": "sea_cup", "cup_1_dest": "tray_1", "cup_1_support": "tray_1_support", "tray_1_object": "ochre_cup", "cup_2_dest": "tray_2", "cup_2_support": "tray_2_support", "tray_2_object": "cream_cup"}}
+  - {id: "case_d", hash: "9ef49a9dbbc938ff77005ba1328cfc348ac3371c08374ed4b98dce1f059af38a", bind: {"cup_1_dest": "tray_0", "cup_1_support": "tray_0_support", "tray_0_object": "ochre_cup", "cup_2_dest": "tray_1", "cup_2_support": "tray_1_support", "tray_1_object": "cream_cup", "cup_0_dest": "tray_2", "cup_0_support": "tray_2_support", "tray_2_object": "sea_cup"}}
+target: sea_cup
+conditions:
+- name: lift_0
+  kind: was_lifted
+  params:
+    object: sea_cup
+    min_lift: 0.035
+  basis: 从台面夹起
+- name: place_0
+  kind: inside_region
+  params:
+    object: sea_cup
+    region: $cup_0_dest
+    margin: 0
+  basis: 在对应的托盘位置
+- name: support_0
+  kind: supported_by
+  params:
+    object: sea_cup
+    surface: $cup_0_support
+  basis: 在对应的托盘位置
+- name: upright_0
+  kind: upright
+  params:
+    object: sea_cup
+    max_tilt_deg: 8
+  basis: 直立
+- name: release_0
+  kind: not_held
+  params:
+    object: sea_cup
+  basis: 松手
+- name: settle_0
+  kind: at_rest
+  params:
+    object: sea_cup
+    max_speed: 0.01
+  basis: 放稳
+- name: lift_1
+  kind: was_lifted
+  params:
+    object: ochre_cup
+    min_lift: 0.035
+  basis: 从台面夹起
+- name: place_1
+  kind: inside_region
+  params:
+    object: ochre_cup
+    region: $cup_1_dest
+    margin: 0
+  basis: 在对应的托盘位置
+- name: support_1
+  kind: supported_by
+  params:
+    object: ochre_cup
+    surface: $cup_1_support
+  basis: 在对应的托盘位置
+- name: upright_1
+  kind: upright
+  params:
+    object: ochre_cup
+    max_tilt_deg: 8
+  basis: 直立
+- name: release_1
+  kind: not_held
+  params:
+    object: ochre_cup
+  basis: 松手
+- name: settle_1
+  kind: at_rest
+  params:
+    object: ochre_cup
+    max_speed: 0.01
+  basis: 放稳
+- name: lift_2
+  kind: was_lifted
+  params:
+    object: cream_cup
+    min_lift: 0.035
+  basis: 从台面夹起
+- name: place_2
+  kind: inside_region
+  params:
+    object: cream_cup
+    region: $cup_2_dest
+    margin: 0
+  basis: 在对应的托盘位置
+- name: support_2
+  kind: supported_by
+  params:
+    object: cream_cup
+    surface: $cup_2_support
+  basis: 在对应的托盘位置
+- name: upright_2
+  kind: upright
+  params:
+    object: cream_cup
+    max_tilt_deg: 8
+  basis: 直立
+- name: release_2
+  kind: not_held
+  params:
+    object: cream_cup
+  basis: 松手
+- name: settle_2
+  kind: at_rest
+  params:
+    object: cream_cup
+    max_speed: 0.01
+  basis: 放稳
+- name: sequence
+  kind: placed_in_order
+  params:
+    objects:
+    - $tray_0_object
+    - $tray_1_object
+    - $tray_2_object
+    surfaces:
+    - tray_0_support
+    - tray_1_support
+    - tray_2_support
+  basis: 按指定顺序放稳
+- name: checkpoint_0
+  kind: placed_in_order
+  params:
+    objects:
+    - $tray_0_object
+    surfaces:
+    - tray_0_support
+  basis: 放稳
+- name: checkpoint_1
+  kind: placed_in_order
+  params:
+    objects:
+    - $tray_1_object
+    surfaces:
+    - tray_1_support
+  basis: 放稳
+- name: checkpoint_2
+  kind: placed_in_order
+  params:
+    objects:
+    - $tray_2_object
+    surfaces:
+    - tray_2_support
+  basis: 放稳
+stages:
+- checkpoint_0
+- checkpoint_1
+- checkpoint_2
+success:
+  all:
+  - lift_0
+  - place_0
+  - support_0
+  - upright_0
+  - release_0
+  - settle_0
+  - lift_1
+  - place_1
+  - support_1
+  - upright_1
+  - release_1
+  - settle_1
+  - lift_2
+  - place_2
+  - support_2
+  - upright_2
+  - release_2
+  - settle_2
+  - sequence
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 65
+  max_decisions: 125
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - place_0
+  - place_1
+  - place_2
