@@ -66,3 +66,4 @@ wrong_solutions:
   - {path: 'solutions.yaml#back_on_amr', expected_failures: [inside, supported, carried, set_down]}
   - {path: 'solutions.yaml#drop_high', expected_failures: [set_down]}
   - {path: 'solutions.yaml#declare_early', expected_failures: [inside, supported, carried, set_down, released]}
+  - {path: 'solutions.yaml#one_hand', expected_failures: [two_hands]}

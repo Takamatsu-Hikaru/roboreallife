@@ -4,6 +4,7 @@ not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
 back_on_amr: {entrypoint: 'wrong/back_on_amr.py:BackOnAmr'}
 drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
 declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+one_hand: {entrypoint: 'wrong/one_hand.py:OneHand'}
 always_conveyor:
   entrypoint: 'wrong/always_conveyor.py:AlwaysConveyor'
   probe: {attempt: 不看入口有没有被占，照常放上输送线（入口被占的初态）, expected_failures: [inside, supported, carried, set_down], state: amr_01}

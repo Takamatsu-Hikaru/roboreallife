@@ -215,3 +215,6 @@ wrong_solutions:
 - path: solutions.yaml#skip_push
   expected_failures:
   - pushed_on
+- path: solutions.yaml#one_hand
+  expected_failures:
+  - two_hands

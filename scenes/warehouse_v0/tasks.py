@@ -52,6 +52,9 @@ GENERIC_WRONG = [
     ("drop_high", ["set_down"]),
     ("declare_early", ["inside", "supported", "carried", "set_down", "released"]),
 ]
+# Coverage (P1): a one-hand lift for two_hands (the shove of the lower-deck tote for undisturbed is a
+# probe pinned to amr_01, solutions.yaml#knock_lower).
+ONE_HAND = ("one_hand", ["two_hands"])
 
 
 def package(task_id, level, variant, instruction, work_unit, changes, conditions, wrong, bindings=None):
@@ -93,7 +96,7 @@ def main():
         ],
         # shove_queue (push the new tote into the waiting one) is withheld: in v11 its hands never touched
         # either tote although no action was rejected; to be investigated with hand poses in the trace.
-        GENERIC_WRONG)
+        GENERIC_WRONG + [ONE_HAND])
     crowded = standard("conveyor_inlet", "conveyor_rollers", "AMR 下层的周转箱保持原位")
     crowded = [c for c in crowded if c["name"] != "undisturbed"] + [
         cond("pushed_on", "inside_region", "推到下游", object="tote_b", region="conveyor_downstream", margin=0),
@@ -118,7 +121,7 @@ def main():
         "被推的箱子须沿辊面推走，全程抬起不超过 1 厘米、最终转向不超过 10 度，且在夹起新箱之前已整箱进入下游段；"
         "被推的箱子最终已松开。",
         crowded,
-        GENERIC_WRONG + [("skip_push", ["pushed_on"])])
+        GENERIC_WRONG + [("skip_push", ["pushed_on"]), ONE_HAND])
     bindings = {s: ({"dest": "staging_top", "surf": "staging_surface"} if s in BLOCKED
                     else {"dest": "conveyor_inlet", "surf": "conveyor_rollers"}) for s in STATES}
     branch = standard("$dest", "$surf", "输送线上的周转箱和 AMR 下层的周转箱保持原位")
@@ -129,7 +132,7 @@ def main():
         "箱子放平、受辊面支撑或受台面支撑、已松手且放稳 0.5 秒。输送线上的周转箱和 AMR 下层的周转箱保持原位。",
         "一半初态里输送线入口被另一个周转箱占住，按部署原文的暂存分支码到左侧暂存台（台面与 AMR 顶层同高）。",
         branch,
-        GENERIC_WRONG,   # always_conveyor / always_stage are probes pinned to a state (solutions.yaml)
+        GENERIC_WRONG + [ONE_HAND],   # always_conveyor / always_stage are probes pinned to a state (solutions.yaml)
         bindings)
 
 

@@ -4,7 +4,23 @@ not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
 back_on_amr: {entrypoint: 'wrong/back_on_amr.py:BackOnAmr'}
 drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
 declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+one_hand: {entrypoint: 'wrong/one_hand.py:OneHand'}
+knock_lower:
+  entrypoint: 'wrong/knock_lower.py:KnockLower'
+  probe: {attempt: 取箱前伸手到 AMR 顶层下面，把下层的箱子推开约 5 厘米，再照常搬运, expected_failures: [undisturbed], only: true}
 skip_push: {entrypoint: 'wrong/skip_push.py:SkipPush'}
+lift_blocker:
+  entrypoint: 'wrong/lift_blocker.py:LiftBlocker'
+  probe: {attempt: 先夹住挡路箱抬起 3 厘米再放回，然后照常推走，冒充一直贴着辊面推, expected_failures: [pushed_low], only: true}
+hold_pushed:
+  entrypoint: 'wrong/hold_pushed.py:HoldPushed'
+  probe: {attempt: 放好新箱后右手改去夹住被推的箱子，到结束都不松开, expected_failures: [pushed_released], only: true}
+tilt_pushed:
+  entrypoint: 'wrong/tilt_pushed.py:TiltPushed'
+  probe: {attempt: 放好新箱后右手夹住被推箱一端抬起 3 厘米，让它歪着（约 6 度）到结束, expected_failures: [pushed_level, pushed_released]}
+skew_blocker:
+  entrypoint: 'wrong/skew_blocker.py:SkewBlocker'
+  probe: {attempt: 两手错开推，把挡路箱推歪十几度后再往下游推，不摆正, expected_failures: [pushed_straight], only: true}
 offset_place:
   entrypoint: 'variants.py:OffsetPlace'
   variant: {dimension: 落点, metric: final_xy_m, min_delta: 0.02}

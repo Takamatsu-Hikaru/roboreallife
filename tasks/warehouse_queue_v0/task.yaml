@@ -175,3 +175,6 @@ wrong_solutions:
   - carried
   - set_down
   - released
+- path: solutions.yaml#one_hand
+  expected_failures:
+  - two_hands

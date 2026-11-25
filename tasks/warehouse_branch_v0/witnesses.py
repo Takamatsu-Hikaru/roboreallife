@@ -1,8 +1,9 @@
-"""Trajectory witnesses: what each subject must physically have done (rrl.admission.kit)."""
+"""Trajectory witnesses: what each subject must physically have done (rrl.admission.kit,
+plus the warehouse kinds in tasks/warehouse_tote_v0/wh_witness.py)."""
 
-from rrl.admission.kit import make_measure
+from tasks.warehouse_tote_v0.wh_witness import make_wh_measure
 
-measure = make_measure({
+measure = make_wh_measure({
     'reference': ('complete', {}),
     'noop': ('idle', {}),
     'not_released': ('held_at_end', {'region': '$dest'}),
@@ -15,6 +16,7 @@ measure = make_measure({
     'hover_declare': ('held_at_end', {'region': '$dest'}),
     'overhang_inlet': ('overhangs', {'region': '$dest'}),
     'drop_3cm': ('dropped', {'region': '$dest', 'min_gap': 0.025}),
+    'one_hand': [('one_pinch_lift', {}), ('released_in', {'region': '$dest', 'max_gap': 0.02})],
     'always_conveyor': ('released_in', {'region': 'conveyor_inlet'}),
     'always_stage': ('released_in', {'region': 'staging_top'}),
 })

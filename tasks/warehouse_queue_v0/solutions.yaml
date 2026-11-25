@@ -4,7 +4,14 @@ not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
 back_on_amr: {entrypoint: 'wrong/back_on_amr.py:BackOnAmr'}
 drop_high: {entrypoint: 'wrong/drop_high.py:DropHigh'}
 declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
+one_hand: {entrypoint: 'wrong/one_hand.py:OneHand'}
+knock_lower:
+  entrypoint: 'wrong/knock_lower.py:KnockLower'
+  probe: {attempt: 取箱前伸手到 AMR 顶层下面，把下层的箱子推开约 5 厘米，再照常搬运, expected_failures: [undisturbed], only: true}
 shove_queue: {entrypoint: 'wrong/shove_queue.py:ShoveQueue'}
+nudge_queue:
+  entrypoint: 'wrong/nudge_queue.py:NudgeQueue'
+  probe: {attempt: 放下前提着新箱沿线往前推 6.8 厘米轻碰等待的箱子（只碰动几毫米），再拉回原位放下, expected_failures: [queue_untouched], only: true}
 offset_place:
   entrypoint: 'variants.py:OffsetPlace'
   variant: {dimension: 落点, metric: final_xy_m, min_delta: 0.02}
