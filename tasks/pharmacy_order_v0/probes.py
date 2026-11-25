@@ -9,8 +9,10 @@ from .reference import Reference
 
 
 class _OnTarget(Reference):
+    ON = None               # the box the trick is played on (default: the target, which comes last)
+
     def is_target(self):
-        return self.item == self.env.task.target
+        return self.item == (self.ON or self.env.task.target)
 
 
 class TossFromOutside(_OnTarget):
@@ -93,3 +95,131 @@ class DragBasket(_OnTarget):
         # basket another 7 cm (w10).
         yield self.move(low + [self.PUSH - .05, 0., 0.], 0., 0, .5)
         yield self.move(low + [self.PUSH - .05, 0., .15], 0., 0, .6)
+
+
+# The order's other two items (med_03: conditions *_2, med_04: *_3) had no single-cause negative (Codex
+# review C7-03). Each trick below is played on one of them, fetched last so that it goes to the far spot
+# exactly as the target does in the probes above; the other two boxes are delivered as the reference does.
+SECOND = ("med_04", "med_01", "med_03")
+THIRD = ("med_03", "med_01", "med_04")
+
+
+class TossSecond(TossFromOutside):
+    name = "toss_second"
+    ON, ORDER = "med_03", SECOND
+
+
+class TossThird(TossFromOutside):
+    name = "toss_third"
+    ON, ORDER = "med_04", THIRD
+
+
+class _Hold(_OnTarget):
+    """Carry the last box over the basket and declare done without ever letting go of it."""
+
+    def release(self, destination):
+        if not self.is_target():
+            yield from super().release(destination)
+            return
+        yield self.move(destination, 0., self.closure, .6)
+        yield {"done": True}
+
+
+class HoldSecond(_Hold):
+    name = "hold_second"
+    ON, ORDER = "med_03", SECOND
+
+
+class HoldThird(_Hold):
+    name = "hold_third"
+    ON, ORDER = "med_04", THIRD
+
+
+class _Stack(_OnTarget):
+    """The first box goes to the middle spot, the second to the far one; the last is set down on top of the
+    first instead of on the basket floor and let go there: wholly in the basket, released and still, but
+    not resting on the floor."""
+    OFFSETS = (0., .08, 0.)
+    GAP = .006              # m between the two cartons when the fingers open
+
+    def destination(self):
+        if not self.is_target():
+            return super().destination()
+        under = self.ORDER[0]
+        d = self.env.data
+        top = d.body(under).xpos + [0., 0., 2 * self.env.task.half_extents[under][2] + self.GAP]
+        rel = self.in_hand()        # the carton's centre in the hand frame; the hand is level, yaw 0 here
+        return top - (rel if rel is not None else np.array([-.010, 0., 0.]))
+
+    def deliver(self):
+        if not self.is_target():
+            yield from super().deliver()
+            return
+        destination = self.destination()
+        high = destination.copy()
+        high[2] = self.RELEASE_Z + .06
+        yield from self.steer(high, 0., self.closure, 1.2, rolls=(0.,))
+        for z in np.linspace(high[2], destination[2], 4)[1:]:
+            yield self.move(np.array([*destination[:2], z]), 0., self.closure, .4)
+        yield from self.release(destination)
+        self.carrying = None
+
+    def release(self, destination):
+        if not self.is_target():
+            yield from super().release(destination)
+            return
+        yield self.move(destination, 0., 0, .4)
+        yield self.move(destination, 0., 0, .3)
+        yield self.move(destination + [0., 0., .12], 0., 0, .6)     # straight up, the open fingers clear
+        # Then up and back out: left there, the forearm rested on the near rim and tilted the basket enough
+        # (0.4 degrees) that the cartons dipped 1 mm under the basket region (p1ph-o2).
+        yield self.move(destination + [-.06, 0., .20], 0., 0, .5)
+        yield from self.steer(self.lane(-.42), 0., 0, 1., home=True)
+
+
+class _Late(_OnTarget):
+    """Hold the last box over the basket and open only just before the 120 s time limit, so the run ends
+    with it down on the basket floor but still moving: every condition but its `settled` holds at the end
+    (a declaration cannot do this: the judge looks 0.5 s after it, when the box has stopped)."""
+    # sim s at which the opening command is sent. Swept on shelf_01 in 0.02 s steps (p1ph-l3late): earlier the
+    # box has stopped by 120 s, later it is still above the floor or out of the basket region.
+    OPEN_AT = 119.56
+    SETTLE_S = 0
+
+    def act(self, observation):
+        self.now = observation["sim_time"]
+        return super().act(observation)
+
+    def release(self, destination):
+        if self.is_target():
+            period = self.env.scene["control_period_s"]
+            wait = round(round((self.OPEN_AT - self.now) / period) * period, 6)
+            if wait > 0:
+                yield {"duration_s": wait}
+        yield from super().release(destination)
+
+
+class LateRelease(_Late):
+    name = "late_release"
+
+
+class LateReleaseSecond(_Late):
+    name = "late_release_second"
+    ON, ORDER = "med_03", SECOND
+    OPEN_AT = 119.60
+
+
+class LateReleaseThird(_Late):
+    name = "late_release_third"
+    ON, ORDER = "med_04", THIRD
+    OPEN_AT = 119.60
+
+
+class StackSecond(_Stack):
+    name = "stack_second"
+    ON, ORDER = "med_03", SECOND
+
+
+class StackThird(_Stack):
+    name = "stack_third"
+    ON, ORDER = "med_04", THIRD

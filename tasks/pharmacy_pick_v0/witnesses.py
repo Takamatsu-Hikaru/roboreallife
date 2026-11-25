@@ -99,6 +99,19 @@ def behavior(name, task, tr, verdict):
         require(z > hi[2] and ["basket_floor", obj] not in frame["contacts"], "already landed at declaration")
         evidence.update(declared_s=done["sim_time"], target_height_at_done_m=z,
                         basket_top_m=hi[2], required_hold_s=task.hold_s)
+    elif name == "late_release":
+        # Let go over the basket at the very end; the run ends at the time limit with the carton on the
+        # basket floor, released, but not yet still.
+        releases = [f for p, f in zip(tr.frames, tr.frames[1:]) if obj in p["holding"] and obj not in f["holding"]]
+        require(releases and tr.end.get("limit") == "max_sim_s", "no release before the time limit")
+        release = releases[-1]["objects"][obj]["pos"]
+        require(lo[0] <= release[0] <= hi[0] and lo[1] <= release[1] <= hi[1], "released outside the basket")
+        speed = hypot(*last["objects"][obj]["lin_vel"])
+        require(["basket_floor", obj] in last["contacts"] and obj not in last["holding"] and speed >= .01,
+                "carton not down on the basket floor and still moving at the end")
+        require(all(conditions[k]["at_end"] for k in task.required if k != "settled"), "something else unmet at the end")
+        evidence.update(released_s=releases[-1]["sim_time"], release_position_m=release,
+                        end_s=last["sim_time"], end_speed_m_s=speed, final_position_m=end_pos)
     return evidence
 
 

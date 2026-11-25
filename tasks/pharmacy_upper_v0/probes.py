@@ -28,3 +28,8 @@ class DragBasket(l1.DragBasket, Reference):
         yield self.move(point, 0., 0, .28)
         yield self.move(point, 0., 0, .56)
         yield self.move(point + [0., 0., .16], 0., 0, .5)
+
+
+class LateRelease(l1.LateRelease, Reference):
+    name = "late_release"
+    OPEN_AT = 119.58

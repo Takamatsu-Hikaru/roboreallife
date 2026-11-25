@@ -20,9 +20,12 @@ SLOTS = [[.70,round(CENTRE+(i-2)*.15,3),.76] for i in range(5)]
 #   upper   (L2): the five active boxes stand on the next level up (1.06 m) instead of 0.76 m.
 #   blocked (L4): med_01 stands in a back position, med_02 right in front of it; med_03-05 take three of
 #                 the other four front slots, the front slot next to the stack stays free (somewhere to
-#                 set med_02 aside).
+#                 set med_02 aside). A second back box (med_02_back, the same brand's 0.50 g pack) stands
+#                 behind one of med_03-05, so the target is not simply "the one box in the back row"
+#                 (Codex review C7-04).
 VARIANTS = ("base", "upper", "blocked")
 BACK_X = .775                   # back position: 7.5 cm behind the front slots (box depth 3.6 cm)
+DECOY = "med_02_back"           # L4 only: the other back box (asset med_02)
 STATES = [f"shelf_{i:02d}" for i in range(1, 21)]
 
 
@@ -46,6 +49,13 @@ def blocked_layout(states, top, half_z):
                          "med_02": [SLOTS[pair][0] + depth, y(pair), top + half_z, *quat]}
         for name, s in zip(("med_03", "med_04", "med_05"), others):
             layout[state][name] = [SLOTS[s][0], y(s), top + half_z, 1., 0., 0., 0.]
+        # The decoy stands behind a front box two or more slots away from the stack (one slot away, the
+        # open fingers reaching for the target would pass 1.7 cm from it), cycling through the candidates.
+        far = [s for s in others if abs(s - pair) >= 2]
+        decoy = far[cycle % len(far)]
+        turn = np.radians((3, -3, 0)[cycle % 3]) / 2
+        layout[state][DECOY] = [BACK_X + depth, y(decoy), top + half_z,
+                                float(np.cos(turn)), 0., 0., float(np.sin(turn))]
     return layout
 
 
@@ -97,6 +107,11 @@ def build(variant="base"):
                     place(sku,name_back,(SHELF_X+.245,round(CENTRE+(i-3)*.151,4),z),
                           dynamic=True,yaw=(i%3)-1)
                     stock_surfaces[name_back] = board
+                if variant == "blocked":
+                    # Built behind the last front slot; every initial state sets its own place.
+                    half_z = lib.meta("med_02")["dimensions_m"][2]/2
+                    place("med_02",DECOY,(BACK_X,SLOTS[-1][1],top+half_z),dynamic=True)
+                    stock_surfaces[DECOY] = board
                 continue
             for col in range(7):
                 # Product facings are grouped by SKU with uneven replenishment depth.

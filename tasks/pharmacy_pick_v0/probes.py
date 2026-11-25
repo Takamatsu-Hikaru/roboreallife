@@ -55,3 +55,27 @@ class DragBasket(Reference):
         # catches the drag; on shelf_01 the carton also leaves the region. solutions.yaml runs
         # this probe on shelf_02.
         yield self.move(point + [0., .03, .16], 0., 0, .5)
+
+
+class LateRelease(Reference):
+    """Carry the carton over the basket as the reference does, hold it there, and open only just before the
+    120 s time limit, so the run ends while the carton has landed in the basket but is still moving: every
+    condition but `settled` holds at the end. (A declaration cannot do this: the judge looks 0.5 s after
+    it, by when the carton has stopped.)"""
+    name = "late_release"
+    # sim s at which the opening command is sent. Swept on shelf_01 in 0.02 s steps (p1ph-l1late): earlier the
+    # carton has stopped by 120 s, later it is still bouncing above the floor or out of the basket region.
+    OPEN_AT = 119.56
+    SETTLE_S = 0
+
+    def act(self, observation):
+        self.now = observation["sim_time"]
+        return super().act(observation)
+
+    def release(self, destination):
+        period = self.env.scene["control_period_s"]
+        wait = round(round((self.OPEN_AT - self.now) / period) * period, 6)
+        if wait > 0:
+            yield {"duration_s": wait}
+        yield self.move(destination, 0., 0, .20)
+        yield self.move(destination + [-.06, 0., .045], 0., 0, .34)

@@ -21,7 +21,8 @@ case_card:
   evidence_level: deployment
   real_action: 丹棱街店取得药品经营许可。机器人按订单识别货架上的药品、取下并打包，外卖订单放入智能取货柜。
   work_unit: 先把挡在前面的药盒挪开，再夹住后排的指定药盒，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒；最后把挪开的药盒放回原位、立稳，正面仍朝外。其他药盒和篮子保持原位。
-  our_changes: 本题把单盒药放进购物篮，省去扫码、打包和取货柜环节。仿真采用同厂 Galbot One Golf 固定底盘和双平行夹爪模型， 货架、购物篮、品牌、包装和槽位均为重建。夹持中至少抬高 0.01 米，放稳按线速度低于 0.01 米/秒计， 其他可动物体相对初态的中心位移须小于 0.02 米。 目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。
+  our_changes: 本题把单盒药放进购物篮，省去扫码、打包和取货柜环节。仿真采用同厂 Galbot One Golf 固定底盘和双平行夹爪模型， 货架、购物篮、品牌、包装和槽位均为重建。夹持中至少抬高 0.01 米，放稳按线速度低于 0.01 米/秒计， 其他可动物体相对初态的中心位移须小于 0.02 米。 目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。后排另有一盒同品牌
+    0.50g，藏在另一个前排药盒后面。
 instruction: 请把货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。它在后排，被前面一盒挡住了；取完把那盒放回原位。
 scene:
   config: scenes/pharmacy_v0/blocked/layout.yaml
@@ -41,26 +42,26 @@ scene:
       height: 240
 target: med_01
 init_states:
-  - {id: "shelf_01", hash: "c662f8aee8be364cb16dc9858fb6089222c2824b510f68c69994f37b2f4cf040"}
-  - {id: "shelf_02", hash: "90247ef42d2d6b1f168f88e11db83bbbeef50400a1f076dce3ee85ea9a72b00f"}
-  - {id: "shelf_03", hash: "663665b6ef77dd2574dc9ce5a895db49c942d78f785a60936a4296a04584f469"}
-  - {id: "shelf_04", hash: "a48de6e9469cede500f3a7026bd55db6fce0c4778b41b786701d6eac05e15b6a"}
-  - {id: "shelf_05", hash: "89b0beea12d8c1d01cb9941cd8c8031594e699ef91a68aabee6c732657bca7c4"}
-  - {id: "shelf_06", hash: "ad05f4bb6e7b1056cd4be2d86aefb003b3cdc196ef53c2ab6bac936e7b71cb94"}
-  - {id: "shelf_07", hash: "b73227fb2edf0e19356ce9bf2d1f02551cf41a0fb2de92c396bf3e8119e92deb"}
-  - {id: "shelf_08", hash: "55ac01ee287d57f4fb9da99f74373b975bd3c48f5094cf5e055649cd21db53ec"}
-  - {id: "shelf_09", hash: "1cccb0cd42a39296408c18a57c9b11250b54d1879a6506a50db5fb4544d813d9"}
-  - {id: "shelf_10", hash: "e6a75b2f8fb8554c66a0f489e500b24d49c5463c30b218c268a20941b6c11c05"}
-  - {id: "shelf_11", hash: "733f282b8ddb6ccb27480de2df296be927d569b7813c8371849455066db68ca8"}
-  - {id: "shelf_12", hash: "83322771cb519c3aa03106541740823db41aca82ccbc889cd018d79e5bcd1765"}
-  - {id: "shelf_13", hash: "ce53208fd709321524569ed8a181cc516480d2db9aaae170813565fb6f6d5be2"}
-  - {id: "shelf_14", hash: "11790c6e479ab08a948c49c79350e536ea95bebfbd7da028c27ca3390af0139b"}
-  - {id: "shelf_15", hash: "42eb3af58e2e4eed07c1355b057323d8cf3508f3351c5de8bdf8bf7551feb41f"}
-  - {id: "shelf_16", hash: "055980d1543578d235e4f65a1a9e345d27f1e19c583ca0723a6966acf1033cd8"}
-  - {id: "shelf_17", hash: "c81a7ddb8c3c634344288c25bcc6dfec49f5ab63201a703b16d3fa2f358eae7c"}
-  - {id: "shelf_18", hash: "805974d9b66c88d7d7138bb5cdf296b416e8fa185c0d858b916c7f6699c4d88a"}
-  - {id: "shelf_19", hash: "5d3be9cbe3cc80e6e460cbc2f02fd8874383af3938b7e2d726d1915c9a0d3d9d"}
-  - {id: "shelf_20", hash: "ba2778a1e3e6d9bf5437435b353c5d2df285e2532fb8515700c8a38ab5c0908b"}
+  - {id: "shelf_01", hash: "ed03194129d6870342f55c346ede47e1884f7ba5c0a5b6c21ac17d3558ab0e88"}
+  - {id: "shelf_02", hash: "d79b996eece1d4a2156e271bfd4ca23aa3be931b181fecb37f2b07456f5b7745"}
+  - {id: "shelf_03", hash: "7a8de4f4ee36e79210114043ffd27cd10cd6fb2113f4fd496f01c3ef5d085c5e"}
+  - {id: "shelf_04", hash: "500c56cb3ba85c9e6f2aaf71e7ae5c5f5140997cf0ff49e1b7935665828aada4"}
+  - {id: "shelf_05", hash: "59d42117752413c05ff0c1a0e1f20ccc47c1ea41d7aaf20f487319946d5b5795"}
+  - {id: "shelf_06", hash: "04662df27a7c1491f2e21b04b5501eb09918066ebf8cb1a52b47c0f77d6ed0af"}
+  - {id: "shelf_07", hash: "ceb81a042720e8a5cc8fa059089065eadd0b82bbf06d933b44ed6c801618906f"}
+  - {id: "shelf_08", hash: "1817b2ea0e2825829c9ce6b6e71674a30e0edfa9bd62628ed42b87489ea8776b"}
+  - {id: "shelf_09", hash: "0339cec76ba30035744160ef89729a4c0f830a8d984f5ccd0cfa20749aa21e28"}
+  - {id: "shelf_10", hash: "65b7bcb422eea9ed30d74fce4d5244a513a23ca848cae4cbe517d11c3dc4306e"}
+  - {id: "shelf_11", hash: "adba7c279bfa00e8b765a0c0cc16cad2a0a9ca8695cd6786699e51236d1bbe94"}
+  - {id: "shelf_12", hash: "8648ddee34fc39d0222156a20ea3ead4a5135e398a971163c63556e2842c4be4"}
+  - {id: "shelf_13", hash: "914c9ea209fdc5a64f1ca326ce228356b06363b9b7d0c6a3f587ad6ffa004191"}
+  - {id: "shelf_14", hash: "aacc8a5839e1442dada608a524d0b99c113f2ae2ad03724fc303017173965402"}
+  - {id: "shelf_15", hash: "b75caca5bf5ab9ae3fc38f4379a8d5400c0eb35cdcb8b15d2eeeb6a4760daf05"}
+  - {id: "shelf_16", hash: "276a05f212d72549687a845766c1c05e83c4cd775169eddef1b3ad503fffe004"}
+  - {id: "shelf_17", hash: "7169c4cb9358b6730d8d6585156551d87f2dce89bef24ea41244f241794bd2cb"}
+  - {id: "shelf_18", hash: "44abd5de255f51d19af68dcd2ce278bebe879ed07b27164e59042600425ebb3f"}
+  - {id: "shelf_19", hash: "b6a4c4606ebe402b516272306e5532c9fe5ffb72dadac8ad467cfdb228625da5"}
+  - {id: "shelf_20", hash: "8f2f1eb4b0050332fd6e1a0195f6b5da8692d53e80fb2a3ad298f1ec5b22680b"}
 conditions:
 - name: inside
   kind: inside_region
@@ -128,6 +129,19 @@ conditions:
     object: med_02
     max_deg: 15
   basis: 正面仍朝外
+- name: blocker_settled
+  kind: at_rest
+  params:
+    object: med_02
+    max_speed: 0.01
+  basis: 立稳
+- name: blocker_cleared
+  kind: moved_at_grasp
+  params:
+    object: med_02
+    min_displacement: 0.03
+    grasped: $target
+  basis: 先把挡在前面的药盒挪开
 - name: undisturbed
   kind: undisturbed_except
   params:
@@ -153,6 +167,8 @@ success:
   - blocker_up
   - blocker_released
   - blocker_facing
+  - blocker_settled
+  - blocker_cleared
   hold_s: 0.5
 control_modes:
 - ee_position

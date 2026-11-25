@@ -8,6 +8,7 @@
 #   bash tools/pharmacy_suite.sh v3 admit         # full admission (reference, wrong, variants, probes)
 #   bash tools/pharmacy_suite.sh v3 none          # build, freeze, verify and probe only
 # TASK=pharmacy_order_v0 bash tools/pharmacy_suite.sh ...   # another pharmacy task (default: L1)
+# WORKERS=24 ... admit                                      # admission episodes run in parallel (default 8)
 set -euo pipefail
 tag=$1; solution=$2
 R=/data/rrl/roboreallife/runs
@@ -25,7 +26,7 @@ case "$solution" in
   admit)
     rm -rf "$out"
     export OPENBLAS_NUM_THREADS=1 LP_NUM_THREADS=4
-    python -m rrl admit --task "$task" -o "$out" --workers 8 >"$out.admit.log" 2>&1 && echo "ADMIT EXIT 0" || echo "ADMIT EXIT $?"
+    python -m rrl admit --task "$task" -o "$out" --workers "${WORKERS:-8}" >"$out.admit.log" 2>&1 && echo "ADMIT EXIT 0" || echo "ADMIT EXIT $?"
     grep -E '^- (PASS|FAIL)' "$out/report.md" || tail -20 "$out.admit.log" ;;
   wrong)
     rm -rf "$out"

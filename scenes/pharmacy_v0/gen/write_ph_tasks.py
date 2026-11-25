@@ -8,7 +8,7 @@ L1_WRONG = {"noop": None, "wrong_item": "WrongItem", "not_released": "NotRelease
 L1_VARIANTS = {"offset_landing": "OffsetLanding", "turn_before_release": "TurnBeforeRelease",
                "slow_approach": "SlowApproach"}
 L1_PROBES = {"toss_from_outside": "TossFromOutside", "clamp_inside": "ClampInside",
-             "declare_in_flight": "DeclareInFlight", "drag_basket": "DragBasket"}
+             "declare_in_flight": "DeclareInFlight", "drag_basket": "DragBasket", "late_release": "LateRelease"}
 
 
 def write(task, files):
@@ -84,6 +84,11 @@ files["probes.py"] = files["probes.py"].replace(_drag, _drag + """
         yield self.move(point, 0., 0, .56)
         yield self.move(point + [0., 0., .16], 0., 0, .5)
 """)
+# The carton lands a little differently from the upper level: the only opening time that leaves it on the
+# basket floor and still moving at 120 s is 0.02 s later than on L1 (p1ph-l2late, shelf_01 and shelf_02).
+_late = mro_class("l1", "LateRelease", "late_release")
+assert files["probes.py"].count(_late) == 1
+files["probes.py"] = files["probes.py"].replace(_late, _late + "    OPEN_AT = 119.58\n")
 files["witnesses.py"] = (f'"""Same physical behaviours as L1 (one level up)."""\n\nfrom {L1}.witnesses import measure  # noqa: F401\n')
 files["solutions.yaml"] = l1_solutions_text()
 # The toss swings in from the aisle point unsteered. On shelf_01 (far slot, elbow in another posture
@@ -182,6 +187,26 @@ class DeclareEarly(Reference):
         else:
             yield from super().withdraw(lifted, pre, yaw)
 ''',
+         "wrong/skip_second.py": '''
+"""Deliver the rest of the order but leave the second item (med_03) on the shelf, then declare done."""
+
+from ..reference import Reference
+
+
+class SkipSecond(Reference):
+    name = "skip_second"
+    ORDER = ("med_04", "med_01")
+''',
+         "wrong/skip_third.py": '''
+"""Deliver the rest of the order but leave the third item (med_04) on the shelf, then declare done."""
+
+from ..reference import Reference
+
+
+class SkipThird(Reference):
+    name = "skip_third"
+    ORDER = ("med_03", "med_01")
+''',
          "wrong/not_released.py": '''
 """Deliver two boxes, then hold the third (the 0.25 g box) over the basket without letting go."""
 
@@ -250,6 +275,11 @@ _kit = make_measure({{
     "wrong_item": ("delivered_other", {{"object": "med_02"}}),
     "declare_early": ("declared_holding", {{}}),
     "not_released": ("held_at_end", {{"region": "basket_inner"}}),
+    # Declared with the other two boxes really delivered and the skipped one never moved.
+    "skip_second": [("declared", {{}}), ("untouched", {{"objects": ["med_03"]}}),
+                    ("placed", {{"objects": {{"med_04": "basket_inner", "med_01": "basket_inner"}}}})],
+    "skip_third": [("declared", {{}}), ("untouched", {{"objects": ["med_04"]}}),
+                   ("placed", {{"objects": {{"med_03": "basket_inner", "med_01": "basket_inner"}}}})],
     "clamp_inside": ("held_at_end", {{"region": "basket_inner"}}),
     "declare_in_flight": ("in_flight", {{"region": "basket_inner"}}),
 }})
@@ -266,6 +296,8 @@ partial_order: {entrypoint: 'wrong/partial_order.py:PartialOrder'}
 wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
 declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
 not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+skip_second: {entrypoint: 'wrong/skip_second.py:SkipSecond'}
+skip_third: {entrypoint: 'wrong/skip_third.py:SkipThird'}
 offset_landing:
   entrypoint: 'variants.py:OffsetLanding'
   variant: {dimension: 篮内落点, metric: final_xy_m, min_delta: 0.02}
@@ -438,7 +470,9 @@ _kit = make_measure({{
     "reference": ("complete", {{}}),
     "noop": ("idle", {{}}),
     "skip_restore": ("displaced", {{"objects": ["med_02"], "limit": .02, "ignore": ["blocker_back"]}}),
-    "take_blocker": ("delivered_other", {{"object": "med_02", "ignore": ["blocker_back"]}}),
+    # Judged with med_02 as the target: blocker_back (it is in the basket) and blocker_cleared (it was not
+    # moved before it was itself picked up) cannot hold for the box that was delivered.
+    "take_blocker": ("delivered_other", {{"object": "med_02", "ignore": ["blocker_back", "blocker_cleared"]}}),
     "declare_early": ("declared_holding", {{}}),
     "not_released": ("held_at_end", {{"region": "basket_inner"}}),
 }})

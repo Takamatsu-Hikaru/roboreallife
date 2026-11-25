@@ -232,3 +232,13 @@ wrong_solutions:
 - path: solutions.yaml#not_released
   expected_failures:
   - released
+- path: solutions.yaml#skip_second
+  expected_failures:
+  - inside_2
+  - supported_2
+  - carried_2
+- path: solutions.yaml#skip_third
+  expected_failures:
+  - inside_3
+  - supported_3
+  - carried_3

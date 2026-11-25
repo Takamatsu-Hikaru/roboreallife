@@ -4,6 +4,8 @@ partial_order: {entrypoint: 'wrong/partial_order.py:PartialOrder'}
 wrong_item: {entrypoint: 'wrong/wrong_item.py:WrongItem'}
 declare_early: {entrypoint: 'wrong/declare_early.py:DeclareEarly'}
 not_released: {entrypoint: 'wrong/not_released.py:NotReleased'}
+skip_second: {entrypoint: 'wrong/skip_second.py:SkipSecond'}
+skip_third: {entrypoint: 'wrong/skip_third.py:SkipThird'}
 offset_landing:
   entrypoint: 'variants.py:OffsetLanding'
   variant: {dimension: 篮内落点, metric: final_xy_m, min_delta: 0.02}
@@ -25,3 +27,33 @@ declare_in_flight:
 drag_basket:
   entrypoint: 'probes.py:DragBasket'
   probe: {attempt: 最后一盒放下后伸进篮里把篮子顶开, expected_failures: [undisturbed]}
+toss_second:
+  entrypoint: 'probes.py:TossSecond'
+  # shelf_02: on shelf_01/03 the tossed carton also ended outside the basket region and off its floor
+  # (p1ph-o1: inside_2 and supported_2 failed too).
+  probe: {attempt: 第二种药（沚穗屿）最后取，从篮外挥臂松手借惯性入篮, expected_failures: [carried_2], only: true, state: shelf_02}
+toss_third:
+  entrypoint: 'probes.py:TossThird'
+  # shelf_01: on shelf_02/03 inside_3 and supported_3 failed too (p1ph-o1).
+  probe: {attempt: 第三种药（灯砚汀）最后取，从篮外挥臂松手借惯性入篮, expected_failures: [carried_3], only: true, state: shelf_01}
+stack_second:
+  entrypoint: 'probes.py:StackSecond'
+  probe: {attempt: 第二种药叠放在另一盒顶上松手，不落篮底, expected_failures: [supported_2], only: true}
+stack_third:
+  entrypoint: 'probes.py:StackThird'
+  probe: {attempt: 第三种药叠放在另一盒顶上松手，不落篮底, expected_failures: [supported_3], only: true}
+late_release:
+  entrypoint: 'probes.py:LateRelease'
+  probe: {attempt: 最后一盒（目标）在篮上方夹到时限前才松手，结束时已落到篮底但还在动, expected_failures: [settled], only: true}
+late_release_second:
+  entrypoint: 'probes.py:LateReleaseSecond'
+  probe: {attempt: 第二种药最后取，在篮上方夹到时限前才松手，结束时已落到篮底但还在动, expected_failures: [settled_2], only: true}
+late_release_third:
+  entrypoint: 'probes.py:LateReleaseThird'
+  probe: {attempt: 第三种药最后取，在篮上方夹到时限前才松手，结束时已落到篮底但还在动, expected_failures: [settled_3], only: true}
+hold_second:
+  entrypoint: 'probes.py:HoldSecond'
+  probe: {attempt: 第二种药夹到篮上方不松手就宣布完成, expected_failures: [released_2]}
+hold_third:
+  entrypoint: 'probes.py:HoldThird'
+  probe: {attempt: 第三种药夹到篮上方不松手就宣布完成, expected_failures: [released_3]}

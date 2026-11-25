@@ -25,3 +25,24 @@ drag_basket:
 declare_on_restore:
   entrypoint: 'probes.py:DeclareOnRestore'
   probe: {attempt: 挡路的药盒刚放回、还没立稳就宣布完成, hold_shortfall: true}
+reach_over:
+  entrypoint: 'probes.py:ReachOver'
+  probe: {attempt: 不挪前盒，压低手腕从它上方越过直接夹走后排目标, expected_failures: [blocker_cleared], only: true}
+restore_turned:
+  entrypoint: 'probes.py:RestoreTurned'
+  probe: {attempt: 挡路的药盒放回原位、立稳，但转了 26 度, expected_failures: [blocker_facing], only: true}
+knock_over:
+  entrypoint: 'probes.py:KnockOver'
+  probe: {attempt: 挡路的药盒送回原位时在手里往后倾倒再松手，躺倒在原处就宣布完成, expected_failures: [blocker_up]}
+hold_blocker:
+  entrypoint: 'probes.py:HoldBlocker'
+  probe: {attempt: 挡路的药盒送回原位后一直夹着不松手就宣布完成, expected_failures: [blocker_released], only: true}
+late_release:
+  entrypoint: 'probes.py:LateRelease'
+  probe: {attempt: 目标在篮上方夹到时限前才松手，结束时已落到篮底但还在动（挡路盒因此没放回）, expected_failures: [settled]}
+late_restore:
+  entrypoint: 'probes.py:LateRestore'
+  probe: {attempt: 挡路的药盒在原位上方 1.4 厘米夹到时限前才松手，结束时还没停稳, expected_failures: [blocker_settled], only: true}
+drop_blocker:
+  entrypoint: 'probes.py:DropBlocker'
+  probe: {attempt: 挡路的药盒在原位上方 1.4 厘米松手，还在下落就宣布完成, hold_shortfall: true}

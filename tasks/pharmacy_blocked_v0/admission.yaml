@@ -11,6 +11,7 @@ assets:
   - med_01
   assets/pharmacy/med_02/meta.yaml:
   - med_02
+  - med_02_back
   assets/pharmacy/med_03/meta.yaml:
   - med_03
   assets/pharmacy/med_04/meta.yaml:

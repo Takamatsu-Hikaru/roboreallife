@@ -100,7 +100,10 @@ def main():
          ("partial_order", ["inside", "supported", "carried"]),
          ("wrong_item", ["inside", "supported", "carried", "undisturbed"]),
          ("declare_early", ["inside", "supported", "carried"]),
-         ("not_released", ["released"])],
+         ("not_released", ["released"]),
+         # One box of the order left on the shelf, the other two delivered (Codex review C7-03).
+         ("skip_second", ["inside_2", "supported_2", "carried_2"]),
+         ("skip_third", ["inside_3", "supported_3", "carried_3"])],
         ["grasped", "lifted", "carried", "inside"])
 
     unit = ("先把挡在前面的药盒挪开，再夹住后排的指定药盒，在篮上方松手，整盒入篮、受篮底支撑、已松手且放稳 0.5 秒；"
@@ -120,15 +123,23 @@ def main():
         cond("blocker_released", "not_held", "放回原位、立稳", object="med_02"),
         # Position alone let the box go back turned round, label to the wall (independent review).
         cond("blocker_facing", "yaw_near_start", "正面仍朝外", object="med_02", max_deg=15),
+        # Put back and still, not let go mid-air or sliding (Codex review C7-02).
+        cond("blocker_settled", "at_rest", "立稳", object="med_02", max_speed=0.01),
+        # The blocker was really moved aside before the target was first held: a hand reaching over it
+        # took the target untouched and passed everything else (Codex review C7-01).
+        cond("blocker_cleared", "moved_at_grasp", "先把挡在前面的药盒挪开", object="med_02",
+             min_displacement=0.03, grasped="$target"),
         cond("undisturbed", "undisturbed_except", "其他药盒和篮子保持原位", max_displacement=0.02,
              movable=["$target", "med_02"]),
     ]
     package(
         "pharmacy_blocked_v0", "L4", "blocked",
         "请把货架上的「暄栖笺牌星苓胶囊 0.25g」放进购物篮。它在后排，被前面一盒挡住了；取完把那盒放回原位。",
-        unit, "目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。",
+        unit, "目标药盒在后排（离前排 7.5 厘米），正前方挡着另一盒；紧挨着有一个空槽可以临时放。"
+        "后排另有一盒同品牌 0.50g，藏在另一个前排药盒后面。",
         conds,
-        [*BASE["success"]["all"], "blocker_back", "blocker_up", "blocker_released", "blocker_facing"],
+        [*BASE["success"]["all"], "blocker_back", "blocker_up", "blocker_released", "blocker_facing",
+         "blocker_settled", "blocker_cleared"],
         [("noop", ["inside", "supported", "carried"]),
          ("skip_restore", ["blocker_back"]),
          ("take_blocker", ["inside", "supported", "carried"]),
