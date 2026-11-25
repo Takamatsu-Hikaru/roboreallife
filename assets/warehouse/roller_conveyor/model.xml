@@ -1,26 +1,35 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="roller_conveyor">
   <asset>
-    <material name="roller_conveyor_frame" rgba="0.3 0.45 0.62 1" roughness="0.4" metallic="0.6" />
-    <material name="roller_conveyor_roller" rgba="0.8 0.82 0.84 1" roughness="0.25" metallic="0.9" />
-    <material name="roller_conveyor_rail" rgba="0.92 0.93 0.94 1" roughness="0.3" metallic="0.8" />
-    <material name="roller_conveyor_leg" rgba="0.35 0.37 0.4 1" roughness="0.5" metallic="0.5" />
-    <material name="roller_conveyor_sensor" rgba="0.95 0.65 0.1 1" roughness="0.4" metallic="0.0" />
-    <material name="roller_conveyor_reflector" rgba="0.85 0.12 0.1 1" roughness="0.2" metallic="0.0" />
+    <texture name="roller_conveyor_frame_rgb" type="2d" file="panel.png" />
+    <material name="roller_conveyor_frame" rgba="1 1 1 1" roughness="0.53" metallic="0.34">
+      <layer role="rgb" texture="roller_conveyor_frame_rgb" />
+    </material>
+    <material name="roller_conveyor_roller" rgba="0.7 0.73 0.74 1" roughness="0.37" metallic="0.63" />
+    <material name="roller_conveyor_roller_end" rgba="0.43 0.48 0.5 1" roughness="0.47" metallic="0.46" />
+    <material name="roller_conveyor_rail" rgba="0.69 0.72 0.74 1" roughness="0.49" metallic="0.38" />
+    <material name="roller_conveyor_leg" rgba="0.45 0.49 0.51 1" roughness="0.55" metallic="0.42" />
+    <material name="roller_conveyor_sensor" rgba="0.87 0.48 0.1 1" roughness="0.5" metallic="0.0" />
+    <material name="roller_conveyor_reflector" rgba="0.64 0.7 0.69 1" roughness="0.38" metallic="0.0" />
+    <material name="roller_conveyor_sensor_lens" rgba="0.04 0.087 0.094 1" roughness="0.25" metallic="0.0" />
     <mesh name="roller_conveyor_roller" file="roller.obj" />
+    <mesh name="roller_conveyor_roller_end" file="roller_end.obj" />
     <mesh name="roller_conveyor_frame" file="frame.obj" />
     <mesh name="roller_conveyor_rail" file="rail.obj" />
     <mesh name="roller_conveyor_leg" file="leg.obj" />
     <mesh name="roller_conveyor_sensor" file="sensor.obj" />
+    <mesh name="roller_conveyor_sensor_lens" file="sensor_lens.obj" />
     <mesh name="roller_conveyor_reflector" file="reflector.obj" />
   </asset>
   <worldbody>
     <body name="roller_conveyor">
       <geom name="view_roller" type="mesh" mesh="roller_conveyor_roller" material="roller_conveyor_roller" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_roller_end" type="mesh" mesh="roller_conveyor_roller_end" material="roller_conveyor_roller_end" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_frame" type="mesh" mesh="roller_conveyor_frame" material="roller_conveyor_frame" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_rail" type="mesh" mesh="roller_conveyor_rail" material="roller_conveyor_rail" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_leg" type="mesh" mesh="roller_conveyor_leg" material="roller_conveyor_leg" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_sensor" type="mesh" mesh="roller_conveyor_sensor" material="roller_conveyor_sensor" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_sensor_lens" type="mesh" mesh="roller_conveyor_sensor_lens" material="roller_conveyor_sensor_lens" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="view_reflector" type="mesh" mesh="roller_conveyor_reflector" material="roller_conveyor_reflector" contype="0" conaffinity="0" group="2" mass="0" />
       <geom name="roller_00" type="cylinder" pos="0.05 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />
       <geom name="roller_01" type="cylinder" pos="0.125 0 0.715" size="0.025 0.23" mass="1.752577" friction="0.35 0.005 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071068 0.7071068 0 0" />

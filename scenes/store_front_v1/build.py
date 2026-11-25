@@ -51,6 +51,8 @@ CARTON_XY = (.49, -.02)         # supply tray with the three gum bottles in a ro
 # housing (+-6.6 cm, its trailing edge level with the TCP) swept the neighbours' caps (g1).
 GUM_YS = (-.075, 0., .075)
 STATES = [f"counter_{i:02d}" for i in range(1, 11)]
+TROFFER_COLUMNS = (.60, 2.40, 4.20, 6.00)
+TROFFER_ROWS = (-2.55, -.85, .85, 2.55)
 
 
 def numbers(values):
@@ -100,44 +102,98 @@ def finishes(asset):
     # Roughness 0.25 mirrored the dark surroundings and the floor rendered near black (first draft).
     # The texture holds 8 x 8 tiles: 0.208 repeats per metre gives 0.60 m tiles. Its roughness map makes
     # the glazed tiles near-mirrors that reflect the dark surroundings (tiles rendered black, grout
-    # white), so only colour and normal are used, with a uniform 0.55 roughness.
-    mat = ET.SubElement(asset, "material", name="sf_floor", rgba=".97 .96 .93 1", roughness=".55",
+    # white), so only colour and normal are used, with a satin finish under the window light.
+    mat = ET.SubElement(asset, "material", name="sf_floor", rgba=".97 .96 .93 1", roughness=".64",
                         texrepeat=".208 .208", texuniform="true")
     for role in ("rgb", "normal"):
         ET.SubElement(mat, "layer", role=role, texture=f"sf_floor_{role}")
     for name, rgb, rough, metal in (
         ("sf_wall", (.95, .95, .93), .8, 0), ("sf_ceiling", (.97, .97, .96), .9, 0),
-        ("sf_counter_top", (.88, .86, .80), .48, 0),
+        ("sf_counter_top", (.88, .86, .80), .62, 0),
         ("sf_counter_body", (.92, .92, .90), .5, 0), ("sf_kick", (.15, .15, .16), .6, 0),
         ("sf_pos", (.12, .13, .14), .35, .2), ("sf_pos_light", (.85, .86, .87), .4, .1),
         ("sf_steel", (.68, .71, .73), .68, .30),
         ("sf_hot_glass_mat", (.88, .95, .94, .16), .12, 0),
         ("sf_hot_gasket", (.26, .33, .34), .74, .08),
-        ("sf_warm_light", (1., .78, .45), .3, 0), ("sf_rack", (.94, .94, .93), .4, .3),
+        ("sf_warm_light", (1., .78, .45), .3, 0), ("sf_rack", (.94, .94, .93), .56, .15),
         ("sf_brand_green", (.10, .55, .32), .5, 0), ("sf_brand_blue", (.10, .35, .70), .5, 0),
-        ("sf_led", (.96, .98, 1.), .3, 0), ("sf_cabinet", (.18, .18, .20), .5, .1),
+        ("sf_troffer_diffuser", (1., .86, .69), .43, 0), ("sf_cold_diffuser", (.77, .88, 1.), .40, 0),
+        ("sf_cabinet", (.18, .18, .20), .5, .1),
         ("sf_tray", (.20, .45, .30), .5, 0),
+        ("sf_frame", (.28, .30, .30), .55, .1), ("sf_walkway", (.57, .58, .55), .90, 0),
+        ("sf_asphalt", (.31, .34, .34), .96, 0), ("sf_leaf", (.26, .40, .28), .94, 0),
+        ("sf_entry_mat", (.19, .22, .21), .96, 0), ("sf_sill", (.70, .70, .64), .74, 0),
+        ("sf_storefront_glass", (.70, .83, .82, .14), .49, 0),
+        ("sf_exterior_sky", (.78, .88, .97), .92, 0),
     ):
         rgba = rgb if len(rgb) == 4 else (*rgb, 1)
         mat = ET.SubElement(asset, "material", name=name, rgba=numbers(rgba), roughness=str(rough), metallic=str(metal))
-        if name in ("sf_led", "sf_warm_light"):
-            mat.set("emission", ".9")
+        if name in ("sf_troffer_diffuser", "sf_cold_diffuser", "sf_warm_light", "sf_exterior_sky"):
+            mat.set("emission", ".96" if name == "sf_exterior_sky" else ".9")
+
+
+def storefront(world):
+    """Side glazing and a double entrance in the visual-only shell."""
+    y = -4.0
+    window_left, entry_left, entry_right = -.45, 3.15, 5.27
+    head, sill = 2.54, .44
+    for name, lo, hi in (("left", -3., window_left), ("right", entry_right, 7.)):
+        box(world, f"sf_storefront_wall_{name}", ((lo + hi) / 2, y, 1.4),
+            ((hi - lo) / 2, .05, 1.4), "sf_wall")
+    box(world, "sf_storefront_header", ((window_left + entry_right) / 2, y, (2.8 + head) / 2),
+        ((entry_right - window_left) / 2, .05, (2.8 - head) / 2), "sf_wall")
+    box(world, "sf_storefront_kneewall", ((window_left + entry_left) / 2, y, sill / 2),
+        ((entry_left - window_left) / 2, .05, sill / 2), "sf_wall")
+    box(world, "sf_storefront_sill", ((window_left + entry_left) / 2, y, sill + .012),
+        ((entry_left - window_left) / 2, .076, .017), "sf_sill")
+    mullions = (window_left, .75, 1.95, entry_left, 4.21, entry_right)
+    for i, x in enumerate(mullions):
+        bottom = sill if i < 3 else 0
+        box(world, f"sf_storefront_mullion_{i}", (x, y, (head + bottom) / 2),
+            (.025, .051, (head - bottom) / 2), "sf_frame")
+    for i, (lo, hi) in enumerate(zip(mullions, mullions[1:])):
+        x, width = (lo + hi) / 2, (hi - lo) / 2 - .025
+        bottom = sill if i < 3 else .065
+        for z in (bottom, head):
+            box(world, f"sf_storefront_rail_{i}_{z}", (x, y, z), (width, .045, .021), "sf_frame")
+        # Clear glazing is represented by its safety band. The clear opening lets both renderers
+        # cast the directional light and its mullion shadows through the facade.
+        box(world, f"sf_storefront_glass_band_{i}", (x, y, 1.18), (width, .002, .034), "sf_storefront_glass")
+        if i >= 3:
+            handle = hi - .080 if i == 3 else lo + .080
+            box(world, f"sf_storefront_pull_{i}", (handle, y + .075, 1.04), (.013, .016, .22), "sf_frame")
+    box(world, "sf_storefront_mat", (4.21, -3.69, .003), (1.03, .27, .003), "sf_entry_mat")
+    box(world, "sf_storefront_walkway", (1.6, -5.58, -.017), (10.3, 1.58, .025), "sf_walkway")
+    box(world, "sf_storefront_road", (1.6, -9.20, -.020), (10.3, 2.04, .025), "sf_asphalt")
+    box(world, "sf_storefront_farwalk", (1.6, -12.67, -.017), (10.3, 1.43, .025), "sf_walkway")
+    for i, outer_y in enumerate((-7.16, -11.24)):
+        box(world, f"sf_storefront_curb_{i}", (1.6, outer_y, .056), (10.3, .076, .049), "sf_sill")
+    for i, x in enumerate((-3.16, -.78, 1.60, 3.98, 6.36)):
+        box(world, f"sf_storefront_paving_joint_{i}", (x, -5.54, .009), (.005, 1.53, .001), "sf_asphalt")
+    box(world, "sf_storefront_planter", (2.83, -10.74, .20), (.88, .32, .21), "sf_sill")
+    for i, (x, z, r) in enumerate(((2.23, .47, .28), (2.60, .56, .34), (2.96, .51, .30), (3.42, .45, .26))):
+        ET.SubElement(world, "geom", name=f"sf_storefront_shrub_{i}", type="ellipsoid",
+                      pos=numbers((x, -10.74, z)), size=numbers((r, r * .82, r * .91)),
+                      material="sf_leaf", contype="0", conaffinity="0")
+    # The backdrop stops below the incoming rays, so the directional key reaches the glazing.
+    box(world, "sf_storefront_sky", (1.6, -14.10, 2.02), (10.3, .012, 2.05), "sf_exterior_sky")
 
 
 def room(world):
     """10 x 8 m shop with ceiling-mounted linear luminaires."""
     box(world, "sf_floor", (2.0, 0, -.004), (5.0, 4.0, .005), "sf_floor", group=2)
     for name, pos, half in (("sf_wall_back", (-1.0, 0, 1.4), (.05, 4.0, 1.4)), ("sf_wall_front", (7.0, 0, 1.4), (.05, 4.0, 1.4)),
-                            ("sf_wall_left", (2.0, 4.0, 1.4), (5.0, .05, 1.4)), ("sf_wall_right", (2.0, -4.0, 1.4), (5.0, .05, 1.4))):
+                            ("sf_wall_left", (2.0, 4.0, 1.4), (5.0, .05, 1.4))):
         box(world, name, pos, half, "sf_wall")
+    storefront(world)
     box(world, "sf_ceiling", (2.0, 0, 2.85), (5.0, 4.0, .03), "sf_ceiling")
     # Brand band above the back counter (green / blue stripes, fictional chain colours).
     box(world, "sf_band_green", (-.945, 0, 2.30), (.004, 4.0, .05), "sf_brand_green")
     box(world, "sf_band_blue", (-.945, 0, 2.20), (.004, 4.0, .05), "sf_brand_blue")
-    for i, x in enumerate((.60, 2.40, 4.20, 6.00)):
-        for j, y in enumerate((-2.55, -.85, .85, 2.55)):
+    for i, x in enumerate(TROFFER_COLUMNS):
+        for j, y in enumerate(TROFFER_ROWS):
             box(world, f"sf_troffer_housing_{i}_{j}", (x, y, 2.817), (.71, .069, .009), "sf_rack")
-            box(world, f"sf_troffer_strip_{i}_{j}", (x, y, 2.804), (.68, .047, .007), "sf_led")
+            box(world, f"sf_troffer_strip_{i}_{j}", (x, y, 2.804), (.68, .047, .007), "sf_troffer_diffuser")
 
 
 def counter_wood(assets):
@@ -593,7 +649,7 @@ def sales_floor(world, assets, labels, cards):
 
 
 def cold_wall(world, assets, labels):
-    ET.SubElement(assets, "material", name="sf_cold_pane", rgba=".77 .89 .95 .10", roughness=".17")
+    ET.SubElement(assets, "material", name="sf_cold_pane", rgba=".77 .89 .95 .10", roughness=".42")
     ET.SubElement(assets, "material", name="sf_cold_aluminium", rgba=".64 .67 .68 1", metallic=".2", roughness=".48")
     box(world, "sf_cold_back", (5.63, -.01, 1.0), (.022, 2.96, 1.0), "sf_pos_light")
     box(world, "sf_cold_plinth", (5.48, -.01, .06), (.15, 2.96, .06), "sf_cabinet")
@@ -609,7 +665,7 @@ def cold_wall(world, assets, labels):
         for z in (.135, 1.925):
             box(world, f"sf_cold_rail_{k}_{z}", (5.337, y, z), (.021, .335, .017), "sf_cold_aluminium")
         box(world, f"sf_cold_glass_{k}", (5.343, y, 1.03), (.002, .336, .879), "sf_cold_pane")
-        box(world, f"sf_cold_led_{k}", (5.372, y + .326, 1.03), (.004, .007, .875), "sf_led")
+        box(world, f"sf_cold_led_{k}", (5.372, y + .326, 1.03), (.004, .007, .875), "sf_cold_diffuser")
         hy = y - .324
         for j, z in enumerate((.85, 1.15)):
             box(world, f"sf_cold_mount_{k}_{j}", (5.311, hy, z), (.025, .014, .012), "sf_cabinet")
@@ -641,23 +697,48 @@ def cold_wall(world, assets, labels):
 
 
 def lights(world):
-    for i, (x, y) in enumerate(((.6, -.85), (.6, .85), (2.4, -.85), (2.4, .85), (4.2, -.85), (4.2, .85), (6.0, .85))):
-        ET.SubElement(world, "light", name=f"troffer_{i}", pos=numbers((x, y, 2.78)), dir="0 0 -1", type="spot",
-                      diffuse=".55 .56 .58", specular=".025 .025 .025", intensity="270000" if i < 2 else "190000",
-                      cutoff="80", exponent="2", bulbradius=".35", castshadow=str(i < 2).lower())
-    for i, (x, y) in enumerate(((-.4, 0.), (2.4, -2.4), (2.4, 2.4), (5.5, 0.))):
-        ET.SubElement(world, "light", name=f"gi_fill_{i}", pos=numbers((x, y, 2.6)), dir="0 0 -1", type="spot",
-                      diffuse=".34 .34 .35", specular="0 0 0", intensity="260000", cutoff="88", exponent="1", castshadow="false")
-    ET.SubElement(world, "light", name="gi_bounce", pos="1.5 0 1.0", dir="0 0 1", type="spot", diffuse=".25 .25 .25",
-                  specular="0 0 0", intensity="400000", cutoff="88", exponent="1", castshadow="false")
+    ET.SubElement(world, "light", name="window_daylight", type="directional", dir="-.14 .96 -.48",
+                  diffuse=".90 .83 .73", intensity="40000", bulbradius=".24", castshadow="true")
+    # Linear RGB approximates a 4000 K diffuser. Daylight keeps the aisles closer to neutral.
+    for i, x in enumerate(TROFFER_COLUMNS):
+        for j, y in enumerate(TROFFER_ROWS):
+            shadow = (i, j) in ((0, 1), (2, 2))
+            ET.SubElement(world, "light", name=f"troffer_{i}_{j}", pos=numbers((x, y, 2.77)),
+                          dir="0 0 -1", type="spot", diffuse=".68 .45 .28", specular=".025 .025 .025",
+                          intensity="240000" if i == 0 else "170000", cutoff="77", softness=".56",
+                          bulbradius=".46", castshadow=str(shadow).lower())
+    for i, x in enumerate((1.05, 3.95)):
+        ET.SubElement(world, "light", name=f"gi_window_{i}", pos=numbers((x, -3.76, 1.83)),
+                      dir="-.15 1 -.42", type="spot", diffuse=".54 .52 .46", specular="0 0 0",
+                      intensity="104000", cutoff="76", softness=".72", castshadow="false")
+    # Low-contrast skylight over the exterior pavement and pedestrian setback.
+    for i, x in enumerate((.65, 4.10)):
+        ET.SubElement(world, "light", name=f"exterior_sky_fill_{i}", pos=numbers((x, -8.20, 5.1)),
+                      dir="0 -.42 -1", type="spot", diffuse=".62 .72 .82", specular="0 0 0",
+                      intensity="540000", cutoff="59", softness=".60", castshadow="false")
+    for i, x in enumerate((.12, 2.16, 4.66)):
+        for j, y in enumerate((-1.7, 1.7)):
+            ET.SubElement(world, "light", name=f"gi_ceiling_{i}_{j}", pos=numbers((x, y, .85)),
+                          dir="0 0 1", type="spot", diffuse=".38 .36 .34", specular="0 0 0",
+                          intensity="154000", cutoff="88", softness=".68", castshadow="false")
+    for i, y in enumerate((-1.90, -.59, .72, 2.03)):
+        ET.SubElement(world, "light", name=f"gi_stock_wall_{i}", pos=numbers((.55, y, 2.56)),
+                      dir="-1 0 -.49", type="spot", diffuse=".44 .39 .34", specular="0 0 0",
+                      intensity="57000", cutoff="73", softness=".72", castshadow="false")
     for i, y in enumerate((-.72, .76)):
         ET.SubElement(world, "light", name=f"gi_counter_{i}", pos=numbers((-.13, y, .54)), dir="1 0 -.12", type="spot",
                       diffuse=".53 .49 .42", specular="0 0 0", intensity="36000", cutoff="86", exponent="1", castshadow="false")
     for i, y in enumerate((-.81, .91)):
         ET.SubElement(world, "light", name=f"gi_counter_front_{i}", pos=numbers((2.01, y, 1.28)), dir="-1 0 -.40", type="spot",
                       diffuse=".43 .39 .34", specular="0 0 0", intensity="47000", cutoff="78", exponent="1", castshadow="false")
-    ET.SubElement(world, "light", name="gi_ceiling", pos="4.5 0 1.25", dir="0 0 1", type="spot",
-                  diffuse=".30 .30 .31", specular="0 0 0", intensity="290000", cutoff="89", exponent="1", castshadow="false")
+    for i, y in enumerate((-2.23, -.75, .73, 2.21)):
+        for j, z in enumerate((.93, 1.71)):
+            ET.SubElement(world, "light", name=f"cold_stock_{i}_{j}", pos=numbers((5.365, y, z)),
+                          dir="1 0 -.80", type="spot", diffuse=".47 .63 .84", specular="0 0 0",
+                          intensity="2800", cutoff="73", softness=".61", castshadow="false")
+        ET.SubElement(world, "light", name=f"gi_cold_aisle_{i}", pos=numbers((4.54, y, 1.38)),
+                      dir="1 0 -.27", type="spot", diffuse=".42 .52 .64", specular="0 0 0",
+                      intensity="17400", cutoff="70", softness=".71", castshadow="false")
     # Warm light inside the hot case.
     x, y = HOT_CASE
     ET.SubElement(world, "light", name="hot_case_lamp", pos=numbers((x, y, TOP + .46)), dir="0 0 -1", type="spot",
@@ -678,6 +759,8 @@ def build():
     lib = AssetLibrary(REPO / "assets/store_front")
     scene = ET.Element("mujoco", model="store_front_v1")
     ET.SubElement(scene, "option", cone="elliptic", impratio="10", noslip_iterations="5")
+    # Keep the original clipping distances when the visual-only street expands the scene bounds.
+    ET.SubElement(scene, "statistic", extent="18.38508545944616")
     assets = ET.SubElement(scene, "asset")
     world = ET.SubElement(scene, "worldbody")
     finishes(assets)

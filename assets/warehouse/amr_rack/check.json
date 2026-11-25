@@ -1,7 +1,7 @@
 {
   "asset": "amr_rack",
   "version": "1.0.0",
-  "metadata_sha256": "50fc77566c1f9c26de668ec2b9c6f7d7c2093ecca6a5aeb36af636a6c597dea1",
+  "metadata_sha256": "19afd2aa50e9270a9d66babed90c3dff5b78120f6da2c6b159ffa668c2db2b62",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -16,9 +16,9 @@
   },
   "dimensions_m": {
     "visual": [
-      0.8000000119209322,
+      0.8000000119209323,
       0.560000002384188,
-      0.7699999883940697
+      0.7699999693745113
     ],
     "collision": [
       0.8,

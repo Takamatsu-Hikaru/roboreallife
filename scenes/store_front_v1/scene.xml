@@ -1,17 +1,18 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="store_front_v1">
   <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <statistic extent="18.38508545944616" />
   <asset>
     <texture name="sf_floor_rgb" type="2d" file="floor_rgb.png" />
     <texture name="sf_floor_roughness" type="2d" file="floor_roughness.png" />
     <texture name="sf_floor_normal" type="2d" file="floor_normal.png" />
-    <material name="sf_floor" rgba=".97 .96 .93 1" roughness=".55" texrepeat=".208 .208" texuniform="true">
+    <material name="sf_floor" rgba=".97 .96 .93 1" roughness=".64" texrepeat=".208 .208" texuniform="true">
       <layer role="rgb" texture="sf_floor_rgb" />
       <layer role="normal" texture="sf_floor_normal" />
     </material>
     <material name="sf_wall" rgba="0.95 0.95 0.93 1" roughness="0.8" metallic="0" />
     <material name="sf_ceiling" rgba="0.97 0.97 0.96 1" roughness="0.9" metallic="0" />
-    <material name="sf_counter_top" rgba="0.88 0.86 0.8 1" roughness="0.48" metallic="0" />
+    <material name="sf_counter_top" rgba="0.88 0.86 0.8 1" roughness="0.62" metallic="0" />
     <material name="sf_counter_body" rgba="0.92 0.92 0.9 1" roughness="0.5" metallic="0" />
     <material name="sf_kick" rgba="0.15 0.15 0.16 1" roughness="0.6" metallic="0" />
     <material name="sf_pos" rgba="0.12 0.13 0.14 1" roughness="0.35" metallic="0.2" />
@@ -20,12 +21,21 @@
     <material name="sf_hot_glass_mat" rgba="0.88 0.95 0.94 0.16" roughness="0.12" metallic="0" />
     <material name="sf_hot_gasket" rgba="0.26 0.33 0.34 1" roughness="0.74" metallic="0.08" />
     <material name="sf_warm_light" rgba="1 0.78 0.45 1" roughness="0.3" metallic="0" emission=".9" />
-    <material name="sf_rack" rgba="0.94 0.94 0.93 1" roughness="0.4" metallic="0.3" />
+    <material name="sf_rack" rgba="0.94 0.94 0.93 1" roughness="0.56" metallic="0.15" />
     <material name="sf_brand_green" rgba="0.1 0.55 0.32 1" roughness="0.5" metallic="0" />
     <material name="sf_brand_blue" rgba="0.1 0.35 0.7 1" roughness="0.5" metallic="0" />
-    <material name="sf_led" rgba="0.96 0.98 1 1" roughness="0.3" metallic="0" emission=".9" />
+    <material name="sf_troffer_diffuser" rgba="1 0.86 0.69 1" roughness="0.43" metallic="0" emission=".9" />
+    <material name="sf_cold_diffuser" rgba="0.77 0.88 1 1" roughness="0.4" metallic="0" emission=".9" />
     <material name="sf_cabinet" rgba="0.18 0.18 0.2 1" roughness="0.5" metallic="0.1" />
     <material name="sf_tray" rgba="0.2 0.45 0.3 1" roughness="0.5" metallic="0" />
+    <material name="sf_frame" rgba="0.28 0.3 0.3 1" roughness="0.55" metallic="0.1" />
+    <material name="sf_walkway" rgba="0.57 0.58 0.55 1" roughness="0.9" metallic="0" />
+    <material name="sf_asphalt" rgba="0.31 0.34 0.34 1" roughness="0.96" metallic="0" />
+    <material name="sf_leaf" rgba="0.26 0.4 0.28 1" roughness="0.94" metallic="0" />
+    <material name="sf_entry_mat" rgba="0.19 0.22 0.21 1" roughness="0.96" metallic="0" />
+    <material name="sf_sill" rgba="0.7 0.7 0.64 1" roughness="0.74" metallic="0" />
+    <material name="sf_storefront_glass" rgba="0.7 0.83 0.82 0.14" roughness="0.49" metallic="0" />
+    <material name="sf_exterior_sky" rgba="0.78 0.88 0.97 1" roughness="0.92" metallic="0" emission=".96" />
     <texture name="sf_counter_wood" type="2d" file="counter_wood.png" colorspace="sRGB" />
     <material name="sf_counter_wood" texture="sf_counter_wood" roughness=".64" />
     <material name="sf_counter_wrap" rgba=".42 .36 .30 1" roughness=".72" />
@@ -77,7 +87,7 @@
     <mesh name="sf_stock_numbers" file="sf_stock_numbers.obj" />
     <mesh name="sf_stock_gondolas" file="sf_stock_gondolas.obj" />
     <mesh name="sf_stock_gondola_prices" file="sf_stock_gondola_prices.obj" />
-    <material name="sf_cold_pane" rgba=".77 .89 .95 .10" roughness=".17" />
+    <material name="sf_cold_pane" rgba=".77 .89 .95 .10" roughness=".42" />
     <material name="sf_cold_aluminium" rgba=".64 .67 .68 1" metallic=".2" roughness=".48" />
     <mesh name="sf_stock_drinks" file="sf_stock_drinks.obj" />
     <texture name="takeout_bag_kraft_rgb" type="2d" file="../../assets/store_front/takeout_bag/print.png" />
@@ -159,42 +169,86 @@
     <geom name="sf_wall_back" type="box" pos="-1 0 1.4" size="0.05 4 1.4" material="sf_wall" contype="0" conaffinity="0" />
     <geom name="sf_wall_front" type="box" pos="7 0 1.4" size="0.05 4 1.4" material="sf_wall" contype="0" conaffinity="0" />
     <geom name="sf_wall_left" type="box" pos="2 4 1.4" size="5 0.05 1.4" material="sf_wall" contype="0" conaffinity="0" />
-    <geom name="sf_wall_right" type="box" pos="2 -4 1.4" size="5 0.05 1.4" material="sf_wall" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_wall_left" type="box" pos="-1.725 -4 1.4" size="1.275 0.05 1.4" material="sf_wall" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_wall_right" type="box" pos="6.135 -4 1.4" size="0.865 0.05 1.4" material="sf_wall" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_header" type="box" pos="2.41 -4 2.67" size="2.86 0.05 0.13" material="sf_wall" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_kneewall" type="box" pos="1.35 -4 0.22" size="1.8 0.05 0.22" material="sf_wall" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_sill" type="box" pos="1.35 -4 0.452" size="1.8 0.076 0.017" material="sf_sill" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_0" type="box" pos="-0.45 -4 1.49" size="0.025 0.051 1.05" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_1" type="box" pos="0.75 -4 1.49" size="0.025 0.051 1.05" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_2" type="box" pos="1.95 -4 1.49" size="0.025 0.051 1.05" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_3" type="box" pos="3.15 -4 1.27" size="0.025 0.051 1.27" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_4" type="box" pos="4.21 -4 1.27" size="0.025 0.051 1.27" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mullion_5" type="box" pos="5.27 -4 1.27" size="0.025 0.051 1.27" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_0_0.44" type="box" pos="0.15 -4 0.44" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_0_2.54" type="box" pos="0.15 -4 2.54" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_glass_band_0" type="box" pos="0.15 -4 1.18" size="0.575 0.002 0.034" material="sf_storefront_glass" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_1_0.44" type="box" pos="1.35 -4 0.44" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_1_2.54" type="box" pos="1.35 -4 2.54" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_glass_band_1" type="box" pos="1.35 -4 1.18" size="0.575 0.002 0.034" material="sf_storefront_glass" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_2_0.44" type="box" pos="2.55 -4 0.44" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_2_2.54" type="box" pos="2.55 -4 2.54" size="0.575 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_glass_band_2" type="box" pos="2.55 -4 1.18" size="0.575 0.002 0.034" material="sf_storefront_glass" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_3_0.065" type="box" pos="3.68 -4 0.065" size="0.505 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_3_2.54" type="box" pos="3.68 -4 2.54" size="0.505 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_glass_band_3" type="box" pos="3.68 -4 1.18" size="0.505 0.002 0.034" material="sf_storefront_glass" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_pull_3" type="box" pos="4.13 -3.925 1.04" size="0.013 0.016 0.22" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_4_0.065" type="box" pos="4.74 -4 0.065" size="0.505 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_rail_4_2.54" type="box" pos="4.74 -4 2.54" size="0.505 0.045 0.021" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_glass_band_4" type="box" pos="4.74 -4 1.18" size="0.505 0.002 0.034" material="sf_storefront_glass" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_pull_4" type="box" pos="4.29 -3.925 1.04" size="0.013 0.016 0.22" material="sf_frame" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_mat" type="box" pos="4.21 -3.69 0.003" size="1.03 0.27 0.003" material="sf_entry_mat" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_walkway" type="box" pos="1.6 -5.58 -0.017" size="10.3 1.58 0.025" material="sf_walkway" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_road" type="box" pos="1.6 -9.2 -0.02" size="10.3 2.04 0.025" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_farwalk" type="box" pos="1.6 -12.67 -0.017" size="10.3 1.43 0.025" material="sf_walkway" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_curb_0" type="box" pos="1.6 -7.16 0.056" size="10.3 0.076 0.049" material="sf_sill" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_curb_1" type="box" pos="1.6 -11.24 0.056" size="10.3 0.076 0.049" material="sf_sill" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_paving_joint_0" type="box" pos="-3.16 -5.54 0.009" size="0.005 1.53 0.001" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_paving_joint_1" type="box" pos="-0.78 -5.54 0.009" size="0.005 1.53 0.001" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_paving_joint_2" type="box" pos="1.6 -5.54 0.009" size="0.005 1.53 0.001" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_paving_joint_3" type="box" pos="3.98 -5.54 0.009" size="0.005 1.53 0.001" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_paving_joint_4" type="box" pos="6.36 -5.54 0.009" size="0.005 1.53 0.001" material="sf_asphalt" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_planter" type="box" pos="2.83 -10.74 0.2" size="0.88 0.32 0.21" material="sf_sill" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_shrub_0" type="ellipsoid" pos="2.23 -10.74 0.47" size="0.28 0.2296 0.2548" material="sf_leaf" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_shrub_1" type="ellipsoid" pos="2.6 -10.74 0.56" size="0.34 0.2788 0.3094" material="sf_leaf" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_shrub_2" type="ellipsoid" pos="2.96 -10.74 0.51" size="0.3 0.246 0.273" material="sf_leaf" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_shrub_3" type="ellipsoid" pos="3.42 -10.74 0.45" size="0.26 0.2132 0.2366" material="sf_leaf" contype="0" conaffinity="0" />
+    <geom name="sf_storefront_sky" type="box" pos="1.6 -14.1 2.02" size="10.3 0.012 2.05" material="sf_exterior_sky" contype="0" conaffinity="0" />
     <geom name="sf_ceiling" type="box" pos="2 0 2.85" size="5 4 0.03" material="sf_ceiling" contype="0" conaffinity="0" />
     <geom name="sf_band_green" type="box" pos="-0.945 0 2.3" size="0.004 4 0.05" material="sf_brand_green" contype="0" conaffinity="0" />
     <geom name="sf_band_blue" type="box" pos="-0.945 0 2.2" size="0.004 4 0.05" material="sf_brand_blue" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_0_0" type="box" pos="0.6 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_0_0" type="box" pos="0.6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_0" type="box" pos="0.6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_0_1" type="box" pos="0.6 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_0_1" type="box" pos="0.6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_1" type="box" pos="0.6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_0_2" type="box" pos="0.6 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_0_2" type="box" pos="0.6 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_2" type="box" pos="0.6 0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_0_3" type="box" pos="0.6 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_0_3" type="box" pos="0.6 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_0_3" type="box" pos="0.6 2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_1_0" type="box" pos="2.4 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_1_0" type="box" pos="2.4 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_0" type="box" pos="2.4 -2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_1_1" type="box" pos="2.4 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_1_1" type="box" pos="2.4 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_1" type="box" pos="2.4 -0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_1_2" type="box" pos="2.4 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_1_2" type="box" pos="2.4 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_2" type="box" pos="2.4 0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_1_3" type="box" pos="2.4 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_1_3" type="box" pos="2.4 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_1_3" type="box" pos="2.4 2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_2_0" type="box" pos="4.2 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_2_0" type="box" pos="4.2 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_0" type="box" pos="4.2 -2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_2_1" type="box" pos="4.2 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_2_1" type="box" pos="4.2 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_1" type="box" pos="4.2 -0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_2_2" type="box" pos="4.2 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_2_2" type="box" pos="4.2 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_2" type="box" pos="4.2 0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_2_3" type="box" pos="4.2 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_2_3" type="box" pos="4.2 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_2_3" type="box" pos="4.2 2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_3_0" type="box" pos="6 -2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_3_0" type="box" pos="6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_0" type="box" pos="6 -2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_3_1" type="box" pos="6 -0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_3_1" type="box" pos="6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_1" type="box" pos="6 -0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_3_2" type="box" pos="6 0.85 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_3_2" type="box" pos="6 0.85 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_2" type="box" pos="6 0.85 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_troffer_housing_3_3" type="box" pos="6 2.55 2.817" size="0.71 0.069 0.009" material="sf_rack" contype="0" conaffinity="0" />
-    <geom name="sf_troffer_strip_3_3" type="box" pos="6 2.55 2.804" size="0.68 0.047 0.007" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_troffer_strip_3_3" type="box" pos="6 2.55 2.804" size="0.68 0.047 0.007" material="sf_troffer_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_counter_body" type="box" pos="0.71 0.15 0.435" size="0.31 1.4 0.435" material="sf_counter_body" contype="1" conaffinity="1" />
     <geom name="sf_counter_top" type="box" pos="0.68 0.15 0.885" size="0.36 1.42 0.015" material="sf_counter_top" contype="1" conaffinity="1" />
     <geom name="sf_counter_body_front_backing" type="box" pos="1.02 0.15 0.485" size="0.00025 1.4 0.385" material="sf_counter_wrap" contype="0" conaffinity="0" />
@@ -441,7 +495,7 @@
     <geom name="sf_cold_rail_0_0.135" type="box" pos="5.337 -2.6 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_0_1.925" type="box" pos="5.337 -2.6 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_0" type="box" pos="5.343 -2.6 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_0" type="box" pos="5.372 -2.274 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_0" type="box" pos="5.372 -2.274 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_0_0" type="box" pos="5.311 -2.924 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_0_1" type="box" pos="5.311 -2.924 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_0" type="capsule" pos="5.282 -2.924 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -450,7 +504,7 @@
     <geom name="sf_cold_rail_1_0.135" type="box" pos="5.337 -1.86 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_1_1.925" type="box" pos="5.337 -1.86 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_1" type="box" pos="5.343 -1.86 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_1" type="box" pos="5.372 -1.534 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_1" type="box" pos="5.372 -1.534 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_1_0" type="box" pos="5.311 -2.184 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_1_1" type="box" pos="5.311 -2.184 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_1" type="capsule" pos="5.282 -2.184 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -459,7 +513,7 @@
     <geom name="sf_cold_rail_2_0.135" type="box" pos="5.337 -1.12 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_2_1.925" type="box" pos="5.337 -1.12 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_2" type="box" pos="5.343 -1.12 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_2" type="box" pos="5.372 -0.794 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_2" type="box" pos="5.372 -0.794 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_2_0" type="box" pos="5.311 -1.444 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_2_1" type="box" pos="5.311 -1.444 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_2" type="capsule" pos="5.282 -1.444 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -468,7 +522,7 @@
     <geom name="sf_cold_rail_3_0.135" type="box" pos="5.337 -0.38 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_3_1.925" type="box" pos="5.337 -0.38 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_3" type="box" pos="5.343 -0.38 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_3" type="box" pos="5.372 -0.054 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_3" type="box" pos="5.372 -0.054 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_3_0" type="box" pos="5.311 -0.704 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_3_1" type="box" pos="5.311 -0.704 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_3" type="capsule" pos="5.282 -0.704 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -477,7 +531,7 @@
     <geom name="sf_cold_rail_4_0.135" type="box" pos="5.337 0.36 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_4_1.925" type="box" pos="5.337 0.36 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_4" type="box" pos="5.343 0.36 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_4" type="box" pos="5.372 0.686 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_4" type="box" pos="5.372 0.686 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_4_0" type="box" pos="5.311 0.036 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_4_1" type="box" pos="5.311 0.036 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_4" type="capsule" pos="5.282 0.036 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -486,7 +540,7 @@
     <geom name="sf_cold_rail_5_0.135" type="box" pos="5.337 1.1 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_5_1.925" type="box" pos="5.337 1.1 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_5" type="box" pos="5.343 1.1 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_5" type="box" pos="5.372 1.426 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_5" type="box" pos="5.372 1.426 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_5_0" type="box" pos="5.311 0.776 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_5_1" type="box" pos="5.311 0.776 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_5" type="capsule" pos="5.282 0.776 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -495,7 +549,7 @@
     <geom name="sf_cold_rail_6_0.135" type="box" pos="5.337 1.84 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_6_1.925" type="box" pos="5.337 1.84 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_6" type="box" pos="5.343 1.84 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_6" type="box" pos="5.372 2.166 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_6" type="box" pos="5.372 2.166 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_6_0" type="box" pos="5.311 1.516 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_6_1" type="box" pos="5.311 1.516 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_6" type="capsule" pos="5.282 1.516 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
@@ -504,28 +558,58 @@
     <geom name="sf_cold_rail_7_0.135" type="box" pos="5.337 2.58 0.135" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_rail_7_1.925" type="box" pos="5.337 2.58 1.925" size="0.021 0.335 0.017" material="sf_cold_aluminium" contype="0" conaffinity="0" />
     <geom name="sf_cold_glass_7" type="box" pos="5.343 2.58 1.03" size="0.002 0.336 0.879" material="sf_cold_pane" contype="0" conaffinity="0" />
-    <geom name="sf_cold_led_7" type="box" pos="5.372 2.906 1.03" size="0.004 0.007 0.875" material="sf_led" contype="0" conaffinity="0" />
+    <geom name="sf_cold_led_7" type="box" pos="5.372 2.906 1.03" size="0.004 0.007 0.875" material="sf_cold_diffuser" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_7_0" type="box" pos="5.311 2.256 0.85" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_mount_7_1" type="box" pos="5.311 2.256 1.15" size="0.025 0.014 0.012" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_cold_handle_7" type="capsule" pos="5.282 2.256 1" size=".012 .15" material="sf_cabinet" contype="0" conaffinity="0" />
     <geom name="sf_stock_drinks" type="mesh" mesh="sf_stock_drinks" material="sf_stock_labels" contype="0" conaffinity="0" />
-    <light name="troffer_0" pos="0.6 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="270000" cutoff="80" exponent="2" bulbradius=".35" castshadow="true" />
-    <light name="troffer_1" pos="0.6 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="270000" cutoff="80" exponent="2" bulbradius=".35" castshadow="true" />
-    <light name="troffer_2" pos="2.4 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
-    <light name="troffer_3" pos="2.4 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
-    <light name="troffer_4" pos="4.2 -0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
-    <light name="troffer_5" pos="4.2 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
-    <light name="troffer_6" pos="6 0.85 2.78" dir="0 0 -1" type="spot" diffuse=".55 .56 .58" specular=".025 .025 .025" intensity="190000" cutoff="80" exponent="2" bulbradius=".35" castshadow="false" />
-    <light name="gi_fill_0" pos="-0.4 0 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
-    <light name="gi_fill_1" pos="2.4 -2.4 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
-    <light name="gi_fill_2" pos="2.4 2.4 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
-    <light name="gi_fill_3" pos="5.5 0 2.6" dir="0 0 -1" type="spot" diffuse=".34 .34 .35" specular="0 0 0" intensity="260000" cutoff="88" exponent="1" castshadow="false" />
-    <light name="gi_bounce" pos="1.5 0 1.0" dir="0 0 1" type="spot" diffuse=".25 .25 .25" specular="0 0 0" intensity="400000" cutoff="88" exponent="1" castshadow="false" />
+    <light name="window_daylight" type="directional" dir="-.14 .96 -.48" diffuse=".90 .83 .73" intensity="40000" bulbradius=".24" castshadow="true" />
+    <light name="troffer_0_0" pos="0.6 -2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="240000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_0_1" pos="0.6 -0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="240000" cutoff="77" softness=".56" bulbradius=".46" castshadow="true" />
+    <light name="troffer_0_2" pos="0.6 0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="240000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_0_3" pos="0.6 2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="240000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_1_0" pos="2.4 -2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_1_1" pos="2.4 -0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_1_2" pos="2.4 0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_1_3" pos="2.4 2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_2_0" pos="4.2 -2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_2_1" pos="4.2 -0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_2_2" pos="4.2 0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="true" />
+    <light name="troffer_2_3" pos="4.2 2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_3_0" pos="6 -2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_3_1" pos="6 -0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_3_2" pos="6 0.85 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="troffer_3_3" pos="6 2.55 2.77" dir="0 0 -1" type="spot" diffuse=".68 .45 .28" specular=".025 .025 .025" intensity="170000" cutoff="77" softness=".56" bulbradius=".46" castshadow="false" />
+    <light name="gi_window_0" pos="1.05 -3.76 1.83" dir="-.15 1 -.42" type="spot" diffuse=".54 .52 .46" specular="0 0 0" intensity="104000" cutoff="76" softness=".72" castshadow="false" />
+    <light name="gi_window_1" pos="3.95 -3.76 1.83" dir="-.15 1 -.42" type="spot" diffuse=".54 .52 .46" specular="0 0 0" intensity="104000" cutoff="76" softness=".72" castshadow="false" />
+    <light name="exterior_sky_fill_0" pos="0.65 -8.2 5.1" dir="0 -.42 -1" type="spot" diffuse=".62 .72 .82" specular="0 0 0" intensity="540000" cutoff="59" softness=".60" castshadow="false" />
+    <light name="exterior_sky_fill_1" pos="4.1 -8.2 5.1" dir="0 -.42 -1" type="spot" diffuse=".62 .72 .82" specular="0 0 0" intensity="540000" cutoff="59" softness=".60" castshadow="false" />
+    <light name="gi_ceiling_0_0" pos="0.12 -1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_ceiling_0_1" pos="0.12 1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_ceiling_1_0" pos="2.16 -1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_ceiling_1_1" pos="2.16 1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_ceiling_2_0" pos="4.66 -1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_ceiling_2_1" pos="4.66 1.7 0.85" dir="0 0 1" type="spot" diffuse=".38 .36 .34" specular="0 0 0" intensity="154000" cutoff="88" softness=".68" castshadow="false" />
+    <light name="gi_stock_wall_0" pos="0.55 -1.9 2.56" dir="-1 0 -.49" type="spot" diffuse=".44 .39 .34" specular="0 0 0" intensity="57000" cutoff="73" softness=".72" castshadow="false" />
+    <light name="gi_stock_wall_1" pos="0.55 -0.59 2.56" dir="-1 0 -.49" type="spot" diffuse=".44 .39 .34" specular="0 0 0" intensity="57000" cutoff="73" softness=".72" castshadow="false" />
+    <light name="gi_stock_wall_2" pos="0.55 0.72 2.56" dir="-1 0 -.49" type="spot" diffuse=".44 .39 .34" specular="0 0 0" intensity="57000" cutoff="73" softness=".72" castshadow="false" />
+    <light name="gi_stock_wall_3" pos="0.55 2.03 2.56" dir="-1 0 -.49" type="spot" diffuse=".44 .39 .34" specular="0 0 0" intensity="57000" cutoff="73" softness=".72" castshadow="false" />
     <light name="gi_counter_0" pos="-0.13 -0.72 0.54" dir="1 0 -.12" type="spot" diffuse=".53 .49 .42" specular="0 0 0" intensity="36000" cutoff="86" exponent="1" castshadow="false" />
     <light name="gi_counter_1" pos="-0.13 0.76 0.54" dir="1 0 -.12" type="spot" diffuse=".53 .49 .42" specular="0 0 0" intensity="36000" cutoff="86" exponent="1" castshadow="false" />
     <light name="gi_counter_front_0" pos="2.01 -0.81 1.28" dir="-1 0 -.40" type="spot" diffuse=".43 .39 .34" specular="0 0 0" intensity="47000" cutoff="78" exponent="1" castshadow="false" />
     <light name="gi_counter_front_1" pos="2.01 0.91 1.28" dir="-1 0 -.40" type="spot" diffuse=".43 .39 .34" specular="0 0 0" intensity="47000" cutoff="78" exponent="1" castshadow="false" />
-    <light name="gi_ceiling" pos="4.5 0 1.25" dir="0 0 1" type="spot" diffuse=".30 .30 .31" specular="0 0 0" intensity="290000" cutoff="89" exponent="1" castshadow="false" />
+    <light name="cold_stock_0_0" pos="5.365 -2.23 0.93" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="cold_stock_0_1" pos="5.365 -2.23 1.71" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="gi_cold_aisle_0" pos="4.54 -2.23 1.38" dir="1 0 -.27" type="spot" diffuse=".42 .52 .64" specular="0 0 0" intensity="17400" cutoff="70" softness=".71" castshadow="false" />
+    <light name="cold_stock_1_0" pos="5.365 -0.75 0.93" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="cold_stock_1_1" pos="5.365 -0.75 1.71" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="gi_cold_aisle_1" pos="4.54 -0.75 1.38" dir="1 0 -.27" type="spot" diffuse=".42 .52 .64" specular="0 0 0" intensity="17400" cutoff="70" softness=".71" castshadow="false" />
+    <light name="cold_stock_2_0" pos="5.365 0.73 0.93" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="cold_stock_2_1" pos="5.365 0.73 1.71" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="gi_cold_aisle_2" pos="4.54 0.73 1.38" dir="1 0 -.27" type="spot" diffuse=".42 .52 .64" specular="0 0 0" intensity="17400" cutoff="70" softness=".71" castshadow="false" />
+    <light name="cold_stock_3_0" pos="5.365 2.21 0.93" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="cold_stock_3_1" pos="5.365 2.21 1.71" dir="1 0 -.80" type="spot" diffuse=".47 .63 .84" specular="0 0 0" intensity="2800" cutoff="73" softness=".61" castshadow="false" />
+    <light name="gi_cold_aisle_3" pos="4.54 2.21 1.38" dir="1 0 -.27" type="spot" diffuse=".42 .52 .64" specular="0 0 0" intensity="17400" cutoff="70" softness=".71" castshadow="false" />
     <light name="hot_case_lamp" pos="0.76 0.64 1.36" dir="0 0 -1" type="spot" diffuse=".9 .72 .49" specular="0 0 0" intensity="9600" cutoff="75" exponent="1" castshadow="false" />
     <light name="gi_hot_opening" pos="0.4 0.64 1.21" dir="1 0 -.55" type="spot" diffuse=".65 .59 .52" specular="0 0 0" intensity="9600" cutoff="65" exponent="1" castshadow="false" />
     <body name="takeout_bag" pos="0.7 -0.3 1.0675000000000001" quat="0.7071067811865476 0 0 0.7071067811865475">

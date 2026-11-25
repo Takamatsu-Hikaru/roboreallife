@@ -70,32 +70,70 @@ def box(parent, name, pos, half, material, *, collision=False, quat=None, group=
 def finishes(asset, out):
     # MuJoCo reads PNG, not JPEG: convert the ambientCG originals (kept unchanged) into the scene folder.
     import os
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageEnhance, ImageOps
+
     floor = REPO / "assets/third_party/ambientcg_concrete034"
-    for role, file in (("rgb", "color.jpg"), ("roughness", "roughness.jpg"), ("normal", "normalgl.jpg")):
+    color = Image.open(floor / "color.jpg").convert("RGB")
+    color = Image.blend(color, Image.new("RGB", color.size, (167, 164, 156)), .45)
+    roughness = Image.open(floor / "roughness.jpg").convert("RGB").point(lambda value: 177 + .21 * value)
+    normal = Image.open(floor / "normalgl.jpg").convert("RGB")
+    normal = Image.blend(normal, Image.new("RGB", normal.size, (128, 128, 255)), .72)
+    for role, pixels in (("rgb", ImageEnhance.Color(color).enhance(.45)), ("roughness", roughness),
+                         ("normal", normal)):
         target = HERE / f"floor_{role}.png"
-        # Always regenerate (deterministic): a copy truncated by an interrupted pull was once committed.
-        Image.open(floor / file).convert("RGB").save(target, optimize=True)
+        pixels.save(target, optimize=True)
         ET.SubElement(asset, "texture", name=f"wh_floor_{role}", type="2d",
                       file=Path(os.path.relpath(target, out)).as_posix())
     floor_mat = ET.SubElement(asset, "material", name="wh_floor", rgba=".95 .95 .93 1", roughness=".7",
-                              texrepeat=".5 .5", texuniform="true")
+                              texrepeat=".34 .34", texuniform="true")
     for role in ("rgb", "roughness", "normal"):
         ET.SubElement(floor_mat, "layer", role=role, texture=f"wh_floor_{role}")
     for name, rgb, rough, metal in (
-        ("wh_wall", (.72, .75, .78), .8, .1), ("wh_wall_band", (.20, .32, .48), .6, .2),
-        ("wh_ceiling", (.55, .57, .60), .7, .4), ("wh_safety", (.95, .76, .08), .55, 0),
-        ("wh_walkway", (.22, .45, .30), .6, 0), ("wh_upright", (.12, .30, .62), .4, .5),
-        ("wh_beam", (.93, .45, .08), .45, .4), ("wh_pallet", (.62, .48, .30), .85, 0),
-        ("wh_carton", (.70, .55, .38), .85, 0), ("wh_carton_dark", (.55, .42, .29), .9, 0),
-        ("wh_wrap", (.86, .88, .90, .22), .2, 0), ("wh_lamp", (.96, .97, 1.0), .3, 0),
-        ("wh_lamp_body", (.30, .32, .34), .4, .6), ("wh_guard", (.95, .76, .08), .4, .3),
+        ("wh_wall", (.82, .82, .79), .86, 0), ("wh_wall_band", (.53, .55, .53), .8, 0),
+        ("wh_ceiling", (.79, .81, .81), .77, .08), ("wh_column", (.60, .64, .65), .62, .22),
+        ("wh_safety", (.91, .66, .07), .78, 0), ("wh_paint", (.83, .84, .76), .85, 0),
+        ("wh_walkway", (.21, .40, .29), .78, 0), ("wh_joint", (.34, .34, .32), .9, 0),
+        ("wh_upright", (.15, .27, .43), .59, .19), ("wh_beam", (.82, .34, .10), .58, .1),
+        ("wh_pallet", (.53, .40, .25), .9, 0), ("wh_carton", (.64, .49, .32), .88, 0),
+        ("wh_carton_dark", (.54, .39, .23), .9, 0), ("wh_tape", (.76, .65, .46), .62, 0),
+        ("wh_wrap", (.89, .92, .93, .13), .37, 0), ("wh_paper", (.90, .90, .84), .85, 0),
+        ("wh_lamp", (1., .97, .90), .64, 0), ("wh_lamp_body", (.24, .27, .29), .62, .22),
+        ("wh_guard", (.95, .68, .07), .57, .1), ("wh_red", (.74, .12, .07), .52, .11),
+        ("wh_door", (.57, .61, .60), .68, .25), ("wh_stage_steel", (.53, .59, .59), .57, .34),
+        ("wh_charge", (.39, .77, .48), .61, 0),
     ):
-        # Stretch wrap is see-through film; everything else is opaque.
         mat = ET.SubElement(asset, "material", name=name, rgba=numbers(rgb if len(rgb) == 4 else (*rgb, 1)),
                             roughness=str(rough), metallic=str(metal))
-        if name == "wh_lamp":
-            mat.set("emission", "1")
+        if name in ("wh_lamp", "wh_charge"):
+            mat.set("emission", "1.5" if name == "wh_lamp" else ".55")
+
+    # Print reproducible stock and dock signs without using reference photographs as textures.
+    signs = {
+        "dock": ("DOCK 02", "OUTBOUND / KEEP CLEAR"),
+        "charge_sign": ("AMR  /  01", "CHARGING POINT"),
+        "workcell": ("H-02", "TOTE TRANSFER"),
+        "rack_e1": ("A 01", "PALLET STORAGE"),
+        "rack_e2": ("A 02", "PALLET STORAGE"),
+        "rack_n": ("B 01", "OUTBOUND BUFFER"),
+        "shipping": ("LOT  08-24", "OUTBOUND   /   012"),
+    }
+    for name, (heading, subtitle) in signs.items():
+        pixels = Image.new("RGB", (384, 168), "#e6e5db")
+        draw = ImageDraw.Draw(pixels)
+        draw.rectangle((8, 8, 375, 160), outline="#242d32", width=4)
+        draw.text((24, 18), heading, font_size=48, fill="#182930")
+        draw.text((24, 78), subtitle, font_size=25, fill="#182930")
+        if name == "shipping":
+            for index in (0, 2, 3, 5, 8, 9, 11, 12, 14, 17, 19, 20, 22, 23, 26, 28, 29, 31):
+                draw.rectangle((27 + 8*index, 118, 29 + 8*index, 148), fill="#182930")
+        if name.startswith("rack_") or name == "shipping":
+            # The aisle-facing surface uses the box's local -X UV coordinates.
+            pixels = ImageOps.mirror(pixels)
+        target = HERE / f"sign_{name}.png"
+        pixels.save(target)
+        texture = f"wh_sign_{name}"
+        ET.SubElement(asset, "texture", name=texture, type="2d", file=Path(os.path.relpath(target, out)).as_posix())
+        ET.SubElement(asset, "material", name=texture, texture=texture, rgba="1 1 1 1", roughness=".85")
 
 
 def hall(world):
@@ -104,8 +142,8 @@ def hall(world):
     for name, pos, half in (("wh_wall_e", (5.0, 0, 3.0), (.05, 4.0, 3.0)), ("wh_wall_w", (-4.0, 0, 3.0), (.05, 4.0, 3.0)),
                             ("wh_wall_n", (.5, 4.0, 3.0), (4.5, .05, 3.0)), ("wh_wall_s", (.5, -4.0, 3.0), (4.5, .05, 3.0))):
         box(world, name, pos, half, "wh_wall")
-    for name, pos, half in (("wh_band_e", (4.94, 0, .6), (.01, 4.0, .6)), ("wh_band_w", (-3.94, 0, .6), (.01, 4.0, .6)),
-                            ("wh_band_n", (.5, 3.94, .6), (4.5, .01, .6)), ("wh_band_s", (.5, -3.94, .6), (4.5, .01, .6))):
+    for name, pos, half in (("wh_band_e", (4.94, 0, .28), (.01, 4.0, .28)), ("wh_band_w", (-3.94, 0, .28), (.01, 4.0, .28)),
+                            ("wh_band_n", (.5, 3.94, .28), (4.5, .01, .28)), ("wh_band_s", (.5, -3.94, .28), (4.5, .01, .28))):
         box(world, name, pos, half, "wh_wall_band")
     box(world, "wh_roof", (.5, 0, 6.05), (4.5, 4.0, .05), "wh_ceiling")
     # Floor markings (100 mm yellow lines): the robot cell and the AMR stop box, a green walkway.
@@ -118,10 +156,42 @@ def hall(world):
     outline("wh_cell", -.70, .30, -1.70, .70)
     outline("wh_amr_box", .30, 1.20, -.40, .40)
     box(world, "wh_walkway", (-1.6, 0, .0012), (.45, 3.9, .0012), "wh_walkway", group=2)
+    for index, x in enumerate(np.arange(-1.96, 2.64, .34)):
+        box(world, f"wh_crossing_{index}", (x, 2.08, .0019), (.092, .38, .0012), "wh_paint", group=2)
+    for index, y in enumerate((-2.05, 1.55, 3.12)):
+        box(world, f"wh_sawcut_{index}", (1.52, y, .00101), (2.65, .003, .00006), "wh_joint", group=2)
     # Guard posts at the cell corners.
     for i, (x, y) in enumerate(((-.70, .70), (-.70, -1.70), (.30, .70))):
         ET.SubElement(world, "geom", name=f"wh_post_{i}", type="cylinder", pos=numbers((x, y, .55)),
                       size=".05 .55", material="wh_guard", contype="1", conaffinity="1")
+
+
+def dock(world):
+    """Dock door, building structure and charging station behind the operating cell."""
+    for i, x in enumerate((-3.62, .08, 3.15)):
+        box(world, f"wh_column_{i}", (x, 3.78, 3.), (.09, .13, 3.), "wh_column")
+        box(world, f"wh_roof_beam_{i}", (x, 0, 5.72), (.09, 3.96, .13), "wh_column")
+    box(world, "wh_conduit", (.49, 3.87, 3.74), (4.39, .034, .024), "wh_lamp_body")
+    box(world, "wh_dock_frame", (-1.81, 3.90, 1.60), (1.18, .065, 1.60), "wh_lamp_body")
+    for i in range(15):
+        z = .108 + i * .209
+        box(world, f"wh_dock_slat_{i}", (-1.81, 3.82, z), (1.12, .039, .099), "wh_door")
+    box(world, "wh_dock_sign", (-1.81, 3.85, 3.46), (.34, .012, .146), "wh_sign_dock")
+    box(world, "wh_charge_base", (3.15, 2.99, .12), (.30, .23, .12), "wh_lamp_body")
+    box(world, "wh_charge_cabinet", (3.15, 3.13, .61), (.19, .14, .52), "wh_door")
+    box(world, "wh_charge_socket", (3.15, 2.982, .40), (.09, .012, .075), "wh_lamp_body")
+    box(world, "wh_charge_status", (3.15, 2.982, .97), (.076, .012, .015), "wh_charge")
+    box(world, "wh_charge_sign", (3.15, 3.62, 1.48), (.25, .025, .108), "wh_sign_charge_sign")
+    box(world, "wh_workcell_sign", (.08, 3.63, 1.71), (.19, .025, .083), "wh_sign_workcell")
+    x, y = (-.47, 3.78)
+    ET.SubElement(world, "geom", name="wh_extinguisher", type="cylinder", pos=numbers((x, y, .77)),
+                  size=".086 .23", material="wh_red", contype="0", conaffinity="0")
+    box(world, "wh_extinguisher_handle", (x, y, 1.025), (.065, .028, .02), "wh_lamp_body")
+    box(world, "wh_extinguisher_id", (x, y - .085, .81), (.041, .008, .053), "wh_paper")
+    for i, x in enumerate((2.45, 3.05, 3.65)):
+        box(world, f"wh_aisle_guard_post_{i}", (x, 1.61, .46), (.046, .046, .46), "wh_guard")
+    for i, z in enumerate((.32, .80)):
+        box(world, f"wh_aisle_guard_rail_{i}", (3.05, 1.61, z), (.63, .035, .039), "wh_guard")
 
 
 def racking(world):
@@ -131,39 +201,67 @@ def racking(world):
         for i, dy in enumerate((-1.35, 1.35)):
             for j, dx in enumerate((-.5, .5)):
                 box(frame, f"{name}_up_{i}_{j}", (dx, dy, 2.25), (.045, .045, 2.25), "wh_upright")
+                box(frame, f"{name}_shoe_{i}_{j}", (dx, dy, .018), (.081, .079, .017), "wh_lamp_body")
+                box(frame, f"{name}_toe_{i}_{j}", (dx, dy, .155), (.067, .066, .137), "wh_beam")
         for k, z in enumerate((1.5, 3.0, 4.4)):
             for j, dx in enumerate((-.5, .5)):
                 box(frame, f"{name}_beam_{k}_{j}", (dx, 0, z), (.03, 1.32, .06), "wh_beam")
+            for i, dy in enumerate((-1.32, 1.32)):
+                box(frame, f"{name}_brace_{k}_{i}", (0, dy, z - .70), (.82, .019, .018), "wh_column",
+                    quat=(.887, 0, (-1)**k * .462, 0))
+        box(frame, f"{name}_sign", (-.546, -.99, 2.98), (.012, .22, .096), f"wh_sign_{name[3:]}")
         for k, z in enumerate((0., 1.56, 3.06)):
             for p, dy in enumerate((-.68, .68)):
-                box(frame, f"{name}_pal_{k}_{p}", (0, dy, z + .07), (.50, .60, .07), "wh_pallet")
-                h = (.55, .75, .45)[(k + p) % 3]
-                box(frame, f"{name}_load_{k}_{p}", (0, dy, z + .14 + h/2), (.48, .58, h/2),
-                    "wh_carton" if (k + p) % 2 else "wh_carton_dark")
-                box(frame, f"{name}_wrap_{k}_{p}", (-.485, dy, z + .14 + h/2), (.003, .585, h/2 - .01), "wh_wrap")
+                label = f"{name}_{k}_{p}"
+                for i, slat_y in enumerate((-.46, -.23, 0, .23, .46)):
+                    box(frame, f"{label}_deck_{i}", (0, dy + slat_y, z + .113), (.50, .101, .017), "wh_pallet")
+                for i, stringer_x in enumerate((-.41, 0, .41)):
+                    box(frame, f"{label}_skid_{i}", (stringer_x, dy, z + .048), (.052, .56, .047), "wh_pallet")
+                h = (.29, .37, .25)[(k + p) % 3]
+                for j in range(2 if (k + p) % 3 else 3):
+                    for i, carton_y in enumerate((-.283, .283)):
+                        carton_z = z + .131 + (j + .5) * h
+                        tint = "wh_carton" if (i + j + p) % 3 else "wh_carton_dark"
+                        box(frame, f"{label}_carton_{j}_{i}", (0, dy + carton_y, carton_z),
+                            (.461, .279, h / 2 - .003), tint)
+                        box(frame, f"{label}_tape_{j}_{i}", (-.462, dy + carton_y, carton_z),
+                            (.001, .019, h / 2 - .003), "wh_tape")
+                if (k + p) % 3:
+                    for i in range(3):
+                        box(frame, f"{label}_wrap_{i}", (-.465 - .001*i, dy, z + .22 + i*.13),
+                            (.001, .566, .064), "wh_wrap")
+                box(frame, f"{label}_ship_label", (-.470, dy + .215, z + .30), (.002, .063, .027), "wh_sign_shipping")
     bay("wh_rack_e1", 4.3, -1.5, 0.)
     bay("wh_rack_e2", 4.3, 1.5, 0.)
     bay("wh_rack_n", 1.4, 3.3, np.pi/2)
 
 
 def lights(world):
-    # High-bay luminaires (round, ~5000 K) under the roof. Each casts from a spot just below its lens;
-    # "gi_" fills stand in for light bounced off the floor, walls and racking in the rasteriser only
-    # (rrl.sim.quality skips them).
-    for i, (x, y) in enumerate(((.3, -.6), (.3, 1.6), (2.6, -.6), (2.6, 1.6), (-1.8, -.6), (-1.8, 1.6))):
-        ET.SubElement(world, "geom", name=f"wh_lamp_body_{i}", type="cylinder", pos=numbers((x, y, 5.30)),
-                      size=".26 .08", material="wh_lamp_body", contype="0", conaffinity="0")
-        ET.SubElement(world, "geom", name=f"wh_lamp_lens_{i}", type="cylinder", pos=numbers((x, y, 5.215)),
-                      size=".24 .005", material="wh_lamp", contype="0", conaffinity="0")
-        ET.SubElement(world, "light", name=f"high_bay_{i}", pos=numbers((x, y, 5.15)), dir="0 0 -1", type="spot",
-                      diffuse=".55 .56 .58", specular=".1 .1 .1", intensity="450000", cutoff="70", exponent="2",
-                      bulbradius=".24", castshadow=str(i < 2).lower())
-    for i, (x, y) in enumerate(((-1.2, -2.2), (-1.2, 1.8), (1.8, -2.2), (1.8, 2.0), (-2.8, 0.), (3.4, 0.))):
-        ET.SubElement(world, "light", name=f"gi_fill_{i}", pos=numbers((x, y, 3.0)), dir="0 0 -1", type="spot",
-                      diffuse=".34 .34 .35", specular="0 0 0", intensity="400000", cutoff="88", exponent="1",
-                      castshadow="false")
-    ET.SubElement(world, "light", name="gi_bounce", pos="0 0 1.2", dir="0 0 1", type="spot", diffuse=".25 .25 .25",
-                  specular="0 0 0", intensity="600000", cutoff="88", exponent="1", castshadow="false")
+    # Linear high bays with overlapping pools. One offset row shapes the workcell's contact shadows.
+    for i, x in enumerate((-2.45, .48, 3.42)):
+        for j, y in enumerate((-2.16, .02, 2.20)):
+            name = f"high_bay_{i}_{j}"
+            box(world, f"{name}_housing", (x, y, 5.38), (.070, .81, .043), "wh_lamp_body")
+            box(world, f"{name}_lens", (x, y, 5.332), (.053, .786, .006), "wh_lamp")
+            for end, dy in enumerate((-.67, .67)):
+                box(world, f"{name}_stem_{end}", (x, y + dy, 5.665), (.009, .009, .243), "wh_column")
+                ET.SubElement(world, "light", name=f"{name}_{end}", pos=numbers((x, y + dy*.7, 5.30)),
+                              dir="0 0 -1", type="spot", cutoff="75", exponent="1",
+                              diffuse=".79 .79 .75", intensity="202000", bulbradius=".43",
+                              castshadow=str((i, j, end) in ((1, 1, 0), (0, 1, 1))).lower())
+    for i, (x, y, dx, dy) in enumerate(((-1.65, -1.50, .6, .55), (-1.65, 1.13, .7, -.47),
+                                         (1.93, -1.64, -.54, .52), (1.80, 1.54, -.50, -.57))):
+        ET.SubElement(world, "light", name=f"gi_wh_wall_{i}", pos=numbers((x, y, 2.53)),
+                      dir=numbers((-dx, -dy, .22)), type="spot", cutoff="80", exponent="1",
+                      diffuse=".59 .62 .65", intensity="94000", castshadow="false")
+    ET.SubElement(world, "light", name="gi_wh_deck", pos="-1.35 1.2 2.25", dir=".58 -.56 -.48",
+                  type="spot", cutoff="85", exponent="1", diffuse=".72 .75 .75",
+                  intensity="94000", castshadow="false")
+    # Approximate the upward bounce from the polished floor in the fast renderer.
+    for i, x in enumerate((-2.2, .55, 3.3)):
+        ET.SubElement(world, "light", name=f"gi_wh_roof_{i}", pos=numbers((x, 0, 3.38)),
+                      dir="0 0 1", type="spot", cutoff="77", softness=".74",
+                      diffuse=".64 .65 .64", intensity="124000", castshadow="false")
 
 
 def camera(world, name, eye, look, fovy):
@@ -177,7 +275,7 @@ def camera(world, name, eye, look, fovy):
 def staging_stand(world):
     """A plain steel staging table (0.36 x 0.36 m, top at deck height) with a floor placard."""
     x, y = STAGE_XY
-    box(world, "wh_stage_top", (x, y, DECK - .01), (.18, .18, .01), "wh_upright", collision=True)
+    box(world, "wh_stage_top", (x, y, DECK - .01), (.18, .18, .01), "wh_stage_steel", collision=True)
     box(world, "wh_stage_lip", (x, y, DECK - .025), (.17, .17, .005), "wh_lamp_body")
     for i, (dx, dy) in enumerate(((-.16, -.16), (-.16, .16), (.16, -.16), (.16, .16))):
         box(world, f"wh_stage_leg_{i}", (x + dx, y + dy, (DECK - .02)/2), (.015, .015, (DECK - .02)/2), "wh_lamp_body",
@@ -197,6 +295,7 @@ def build(variant="base"):
     world = ET.SubElement(scene, "worldbody")
     finishes(assets, out)
     hall(world)
+    dock(world)
     racking(world)
     lights(world)
     objects = []
@@ -262,6 +361,7 @@ def build(variant="base"):
     camera(world, "review_conveyor", (.9, -1.6, 1.4), (-.05, -.40, .80), 60)
     camera(world, "review_top", (.15, -.25, 3.2), (.15, -.30, .3), 70)
     camera(world, "review_hall", (-3.5, -3.3, 3.0), (1.5, .5, 1.2), 62)
+    camera(world, "review_high_bay", (-3.5, -3.3, 3.1), (1.5, .5, 2.3), 67)
 
     conveyor = lib.meta("roller_conveyor")
     rollers = [f"conveyor_roller_{i:02d}" for i in range(len(np.arange(.05, conveyor["dimensions_m"][0] - .02,

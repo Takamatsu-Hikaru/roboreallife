@@ -1,7 +1,7 @@
 {
   "asset": "tote_b",
   "version": "1.0.0",
-  "metadata_sha256": "005db0eff6d25eea681236ea993812deb255cf6f216d9a011a7d80bb0dd57f8b",
+  "metadata_sha256": "94f093ebd4b9a886bacf1a97b246057e723795046638c8df1b5817ed5d5c40ee",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -16,7 +16,7 @@
   },
   "dimensions_m": {
     "visual": [
-      0.20000000298023277,
+      0.20000000903782833,
       0.30000001192092973,
       0.1469999998807911
     ],

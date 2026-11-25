@@ -1,7 +1,7 @@
 {
   "asset": "roller_conveyor",
   "version": "1.0.0",
-  "metadata_sha256": "1dc8ac469a88a4e54bd9316f8bd5209cf2729960ca39ffe296fe3b96b827dd4f",
+  "metadata_sha256": "253029c0db3fca44ce57ec1067523c9bcf8acc6c42baba8fbe18afabe7ddb327",
   "mujoco": "4.0.1",
   "passed": true,
   "checks": {
@@ -18,7 +18,7 @@
     "visual": [
       1.2000000476837207,
       0.560000002384188,
-      0.8000000079600609
+      0.8000000079600604
     ],
     "collision": [
       1.2000000000000002,
