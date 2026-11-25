@@ -74,10 +74,11 @@ def finishes(asset, out):
 
     floor = REPO / "assets/third_party/ambientcg_concrete034"
     color = Image.open(floor / "color.jpg").convert("RGB")
-    color = Image.blend(color, Image.new("RGB", color.size, (167, 164, 156)), .45)
-    roughness = Image.open(floor / "roughness.jpg").convert("RGB").point(lambda value: 177 + .21 * value)
+    color = ImageEnhance.Contrast(color).enhance(1.28)
+    color = Image.blend(color, Image.new("RGB", color.size, (163, 166, 162)), .22)
+    roughness = Image.open(floor / "roughness.jpg").convert("RGB").point(lambda value: 155 + .26 * value)
     normal = Image.open(floor / "normalgl.jpg").convert("RGB")
-    normal = Image.blend(normal, Image.new("RGB", normal.size, (128, 128, 255)), .72)
+    normal = Image.blend(normal, Image.new("RGB", normal.size, (128, 128, 255)), .58)
     for role, pixels in (("rgb", ImageEnhance.Color(color).enhance(.45)), ("roughness", roughness),
                          ("normal", normal)):
         target = HERE / f"floor_{role}.png"
@@ -88,9 +89,18 @@ def finishes(asset, out):
                               texrepeat=".34 .34", texuniform="true")
     for role in ("rgb", "roughness", "normal"):
         ET.SubElement(floor_mat, "layer", role=role, texture=f"wh_floor_{role}")
+    # Paper fibre and fine creases are visible on the cartons without assigning different box meshes.
+    rng = np.random.default_rng(262)
+    fibre = rng.normal(0, 3, (384, 384)) + rng.normal(0, 3, (384, 1))
+    kraft = Image.fromarray(np.clip(232 + fibre, 0, 255).astype(np.uint8)).convert("RGB")
+    target = HERE / "kraft_rgb.png"
+    kraft.save(target, optimize=True)
+    ET.SubElement(asset, "texture", name="wh_kraft", type="2d",
+                  file=Path(os.path.relpath(target, out)).as_posix(), colorspace="sRGB")
     for name, rgb, rough, metal in (
         ("wh_wall", (.82, .82, .79), .86, 0), ("wh_wall_band", (.53, .55, .53), .8, 0),
-        ("wh_ceiling", (.79, .81, .81), .77, .08), ("wh_column", (.60, .64, .65), .62, .22),
+        ("wh_ceiling", (.83, .85, .85), .79, 0), ("wh_column", (.60, .64, .65), .62, .13),
+        ("wh_roof_rib", (.60, .64, .67), .66, .12),
         ("wh_safety", (.91, .66, .07), .78, 0), ("wh_paint", (.83, .84, .76), .85, 0),
         ("wh_walkway", (.21, .40, .29), .78, 0), ("wh_joint", (.34, .34, .32), .9, 0),
         ("wh_upright", (.15, .27, .43), .59, .19), ("wh_beam", (.82, .34, .10), .58, .1),
@@ -106,6 +116,9 @@ def finishes(asset, out):
                             roughness=str(rough), metallic=str(metal))
         if name in ("wh_lamp", "wh_charge"):
             mat.set("emission", "1.5" if name == "wh_lamp" else ".55")
+        if name in ("wh_carton", "wh_carton_dark"):
+            mat.set("texture", "wh_kraft")
+            mat.set("texrepeat", "1.4 1.4")
 
     # Print reproducible stock and dock signs without using reference photographs as textures.
     signs = {
@@ -146,6 +159,8 @@ def hall(world):
                             ("wh_band_n", (.5, 3.94, .28), (4.5, .01, .28)), ("wh_band_s", (.5, -3.94, .28), (4.5, .01, .28))):
         box(world, name, pos, half, "wh_wall_band")
     box(world, "wh_roof", (.5, 0, 6.05), (4.5, 4.0, .05), "wh_ceiling")
+    for index, y in enumerate(np.arange(-3.6, 3.61, .60)):
+        box(world, f"wh_roof_purlin_{index}", (.5, y, 5.936), (4.42, .028, .064), "wh_roof_rib")
     # Floor markings (100 mm yellow lines): the robot cell and the AMR stop box, a green walkway.
     line = .05
     def outline(name, x0, x1, y0, y1):
@@ -246,22 +261,17 @@ def lights(world):
             for end, dy in enumerate((-.67, .67)):
                 box(world, f"{name}_stem_{end}", (x, y + dy, 5.665), (.009, .009, .243), "wh_column")
                 ET.SubElement(world, "light", name=f"{name}_{end}", pos=numbers((x, y + dy*.7, 5.30)),
-                              dir="0 0 -1", type="spot", cutoff="75", exponent="1",
-                              diffuse=".79 .79 .75", intensity="202000", bulbradius=".43",
+                              dir="0 0 -1", type="spot", cutoff="78", softness=".68",
+                              diffuse=".78 .80 .79", intensity="177000", bulbradius=".54",
                               castshadow=str((i, j, end) in ((1, 1, 0), (0, 1, 1))).lower())
-    for i, (x, y, dx, dy) in enumerate(((-1.65, -1.50, .6, .55), (-1.65, 1.13, .7, -.47),
-                                         (1.93, -1.64, -.54, .52), (1.80, 1.54, -.50, -.57))):
-        ET.SubElement(world, "light", name=f"gi_wh_wall_{i}", pos=numbers((x, y, 2.53)),
-                      dir=numbers((-dx, -dy, .22)), type="spot", cutoff="80", exponent="1",
-                      diffuse=".59 .62 .65", intensity="94000", castshadow="false")
     ET.SubElement(world, "light", name="gi_wh_deck", pos="-1.35 1.2 2.25", dir=".58 -.56 -.48",
                   type="spot", cutoff="85", exponent="1", diffuse=".72 .75 .75",
-                  intensity="94000", castshadow="false")
-    # Approximate the upward bounce from the polished floor in the fast renderer.
-    for i, x in enumerate((-2.2, .55, 3.3)):
-        ET.SubElement(world, "light", name=f"gi_wh_roof_{i}", pos=numbers((x, 0, 3.38)),
-                      dir="0 0 1", type="spot", cutoff="77", softness=".74",
-                      diffuse=".64 .65 .64", intensity="124000", castshadow="false")
+                  intensity="75000", castshadow="false")
+    # Omnidirectional fill approximates the wall/floor bounce without spot cutoffs across the walls.
+    for i, x in enumerate((-2.1, .5, 3.1)):
+        for j, y in enumerate((-1.70, 1.70)):
+            ET.SubElement(world, "light", name=f"gi_wh_bounce_{i}_{j}", pos=numbers((x, y, 3.92)),
+                          type="point", diffuse=".62 .65 .66", intensity="168000", castshadow="false")
 
 
 def camera(world, name, eye, look, fovy):

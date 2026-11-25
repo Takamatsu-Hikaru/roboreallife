@@ -71,7 +71,7 @@ def build(variant="base"):
     ET.SubElement(scene, "option", cone="elliptic", impratio="10", noslip_iterations="5")
     assets = ET.SubElement(scene,"asset")
     world = ET.SubElement(scene,"worldbody")
-    shopfit.finishes(assets)
+    shopfit.finishes(assets, HERE)
     objects, stock_surfaces, instances = [], {}, {}
 
     def place(asset, name, pos, *, dynamic=False, yaw=0):

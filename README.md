@@ -5,6 +5,10 @@
 
 [药店取放 · 跑参考解、查看报告与复核七种错解](docs/sim-step1c.md)
 
+[居家厨房演示 · 杯子抓放、场景和摩尔运行入口](lead/runs/home-demo-and-polish.md)
+
+[机器人模型接入 · Galbot、星海图、PiPER-X 和宇树](docs/robot-profiles.md)
+
 [任务入库 · 六项检查、基本关卡和反作弊变异测试](docs/admission.md)
 
 [RoboRealLife Proposal · 首批任务、评测协议与对照实验](<research/2026-11-18/RoboRealLife Proposal.md>)

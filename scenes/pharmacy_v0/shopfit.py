@@ -28,18 +28,34 @@ def tube(parent, name, start, end, radius, material):
                   size=str(radius), material=material, contype="0", conaffinity="0")
 
 
-def finishes(asset):
+def finishes(asset, scene_dir):
+    from PIL import Image, ImageEnhance
+
+    # The room asset still supplies its collision floor and UV mesh. Replace the floor
+    # finish when assembling this shop, using the same material slots from the room asset.
+    tiles = scene_dir.parents[1] / "assets/third_party/ambientcg_tiles107"
+    color = Image.open(tiles / "color.jpg").convert("RGB")
+    color = ImageEnhance.Color(color).enhance(.26)
+    color = Image.blend(color, Image.new("RGB", color.size, (184, 178, 161)), .42)
+    color.save(scene_dir / "pharmacy_floor_rgb.png", optimize=True)
+    ET.SubElement(asset, "texture", name="room_terrazzo_rgb", type="2d", file="pharmacy_floor_rgb.png")
+    # A uniform matte finish prevents specular pools on the large imported UV mesh.
+    ET.SubElement(asset, "material", name="room_terrazzo", rgba="1 1 1 1", texture="room_terrazzo_rgb",
+                  roughness=".82", metallic="0", texrepeat="1.5 1.7")
+
     for name, rgb, rough, metal in (
-        ("powder", (.77,.80,.78), .54, .16), ("steel", (.56,.63,.62), .32, .71),
-        ("caster", (.085,.10,.105), .8, 0), ("worktop", (.85,.87,.83), .49, .08),
+        ("powder", (.77,.80,.78), .58, .09), ("steel", (.54,.59,.61), .39, .64),
+        ("caster", (.085,.10,.105), .8, 0), ("worktop", (.86,.88,.85), .56, .03),
         ("graphite", (.085,.097,.101), .38, .22), ("keycap", (.18,.19,.19), .62, 0),
         ("mint", (.14,.36,.31), .57, .05), ("diffuser", (.98,.98,.94), .74, .01),
         # Dispensing-station and back-of-shop finishes matched to the deployment photo.
-        ("enclosure", (.90,.91,.89), .46, .05), ("safety_yellow", (.93,.70,.06), .42, 0),
+        ("enclosure", (.87,.90,.91), .49, .12), ("safety_yellow", (.93,.70,.06), .42, 0),
         ("stop_red", (.78,.06,.05), .30, 0), ("button_white", (.93,.93,.91), .35, 0),
         ("status_green", (.20,.95,.55), .2, 0), ("bin_black", (.035,.037,.04), .72, 0),
-        ("liner", (.03,.032,.035), .55, 0), ("crate_white", (.94,.95,.94), .52, 0),
+        ("liner", (.032,.034,.037), .33, 0), ("crate_white", (.94,.95,.94), .52, 0),
         ("ceiling_tile", (.93,.94,.92), .9, 0),
+        ("service_frame", (.56,.61,.60), .72, .10), ("service_leaf", (.72,.76,.72), .76, 0),
+        ("service_glass", (.30,.42,.43), .56, .09),
     ):
         ET.SubElement(asset, "material", name=name, rgba=numbers((*rgb,1)),
                       roughness=str(rough), metallic=str(metal))
@@ -114,6 +130,11 @@ def terminal(world, assets):
     box(body,"tower_hood",(.035,0,1.849),(.170,.286,.015),"worktop")
     box(body,"hood_lip",(-.131,0,1.822),(.004,.278,.012),"powder")
     box(body,"status_lamp",(-.124,.255,1.80),(.004,.010,.006),"status_green")
+    for i, (y, height, depth, width) in enumerate(((-.106,.161,.126,.111),(.122,.103,.111,.095))):
+        box(body,f"cabinet_carton_{i}",(.029,y,1.864+height/2),
+            (depth,width,height/2),"corrugated" if i else "corrugated_dark")
+        box(body,f"cabinet_carton_tape_{i}",(.029,y,1.865+height),
+            (depth,.018,.001),"packing_tape")
     box(body,"bracket",(.118,0,1.40),(.010,.05,.06),"steel")
     monitor = ET.SubElement(body,"body",name="terminal_panel",pos=".080 0 1.40",
                             quat=".996195 0 .087156 0")
@@ -196,9 +217,15 @@ def waste_bin(world, assets, centre):
     for i,(x,y,sx,sy,sz) in enumerate(((0,0,.150,.140,.022),(.05,-.03,.09,.07,.034),(-.06,.045,.08,.06,.028))):
         ET.SubElement(area,"geom",name=f"liner_bunch_{i}",type="ellipsoid",pos=numbers((x,y,top+.005)),
                       size=numbers((sx,sy,sz)),material="liner",contype="0",conaffinity="0")
-    for i,(x,y) in enumerate(((hx+.004,-.07),(hx+.004,.06),(-.08,hy+.004),(.09,-(hy+.004)))):
+    folds = (
+        (hx+.004,-.094,hx+.007,-.080,.033), (hx+.004,-.026,hx+.005,-.047,.058),
+        (hx+.004,.039,hx+.007,.021,.052), (hx+.004,.082,hx+.006,.094,.037),
+        (-.090,hy+.004,-.072,hy+.007,.047), (.042,hy+.004,.025,hy+.006,.056),
+        (.092,-(hy+.004),.082,-(hy+.006),.063),
+    )
+    for i,(x,y,tip_x,tip_y,drop) in enumerate(folds):
         ET.SubElement(area,"geom",name=f"liner_fold_{i}",type="capsule",
-                      fromto=numbers((x,y,top-.07,x,y,top+.002)),size=".008",material="liner",
+                      fromto=numbers((x,y,top-drop,tip_x,tip_y,top+.001)),size=".006",material="liner",
                       contype="0",conaffinity="0")
 
 
@@ -225,6 +252,14 @@ def enclosure(world):
     box(world,"wall_south",(-2.40,-3.96,1.48),(3.50,.04,1.48),"room_paint")
     box(world,"wall_west",(-3.20,0,1.48),(.04,4.0,1.48),"room_paint")
     box(world,"ceiling",(-2.40,0,2.985),(3.50,4.0,.025),"ceiling_tile")
+    # Visual backdrop on the far staff-room wall, beyond the picking aisle.
+    box(world,"service_door_frame",(-1.23,-3.916,1.11),(.56,.034,1.11),"service_frame")
+    box(world,"service_door",(-1.23,-3.876,1.06),(.504,.012,1.06),"service_leaf")
+    box(world,"service_window_frame",(-1.23,-3.860,1.55),(.272,.009,.330),"service_frame")
+    box(world,"service_window",(-1.23,-3.848,1.55),(.249,.004,.306),"service_glass")
+    tube(world,"service_door_pull",(-1.60,-3.839,1.01),(-1.47,-3.839,1.01),.012,"steel")
+    box(world,"south_wall_skirt",(-3.56,-3.911,.075),(1.71,.011,.075),"room_baseboard")
+    box(world,"west_wall_skirt",(-3.145,0,.075),(.011,3.91,.075),"room_baseboard")
 
 
 def illumination(world):
@@ -238,21 +273,21 @@ def illumination(world):
         box(world,f"ceiling_panel_{i}_lens",(x,y,2.928),(.13,.54,.003),"diffuser")
         if i < 3:
             ET.SubElement(world,"light",name=f"panel_light_{i}",pos=f".10 {y} 2.90",dir="0.25 0 -1",
-                          type="spot",diffuse=".50 .51 .52",specular=".10 .10 .10",intensity="260000",
-                          cutoff="80",exponent="2",bulbradius=".28",castshadow=str(i < 2).lower())
+                          type="spot",diffuse=".58 .61 .62",specular=".04 .04 .04",intensity="201000",
+                          cutoff="78",softness=".66",bulbradius=".49",castshadow=str(i < 2).lower())
     # "gi_" lights exist for the rasteriser only (rrl.sim.quality skips them): Filament neither lets
     # glowing lenses light the room nor bounces light off the pale walls, floor and shelves.
     for i,(x,y) in enumerate(rest):
         ET.SubElement(world,"light",name=f"gi_fill_{i}",pos=f"{x} {y} 2.85",dir="0 0 -1",type="spot",
-                      diffuse=".40 .40 .41",specular="0 0 0",intensity="150000",cutoff="88",exponent="1",
+                      diffuse=".42 .43 .43",specular="0 0 0",intensity="112000",cutoff="83",softness=".63",
                       castshadow="false")
-    for i,y in enumerate((-1.2,1.2)):
-        ET.SubElement(world,"light",name=f"gi_bounce_{i}",pos=f"-1.0 {y} 1.2",dir="0 0 1",type="spot",
-                      diffuse=".22 .22 .22",specular="0 0 0",intensity="300000",cutoff="88",exponent="1",
-                      castshadow="false")
-    ET.SubElement(world,"light",name="gi_aisle",pos="-1.30 -.30 2.30",dir=".86 .08 -.50",type="spot",
-                  diffuse=".34 .34 .34",specular=".04 .04 .04",intensity="200000",cutoff="70",
-                  exponent="1",castshadow="false")
+    for i,y in enumerate((-1.35,1.35)):
+        ET.SubElement(world,"light",name=f"gi_bounce_{i}",pos=f"-1.43 {y} 1.84",type="point",
+                      diffuse=".57 .60 .62",intensity="87000",castshadow="false")
+    for i,y in enumerate((-.72,.73)):
+        ET.SubElement(world,"light",name=f"gi_aisle_{i}",pos=f"-.80 {y} 1.62",dir=".97 0 -.23",
+                      type="spot",diffuse=".47 .48 .47",specular="0 0 0",intensity="72000",cutoff="73",
+                      softness=".69",castshadow="false")
 
 
 def camera(world, name, eye, look, fovy):

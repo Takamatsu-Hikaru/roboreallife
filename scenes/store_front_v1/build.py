@@ -93,7 +93,7 @@ def sign(world, assets, name, pos, size, file, quat=None):
 
 
 def finishes(asset):
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageOps
     # Polished 600 mm floor tiles: ambientCG Tiles107 (CC0), converted to PNG (MuJoCo reads PNG).
     floor = REPO / "assets/third_party/ambientcg_tiles107"
     for role, file in (("rgb", "color.jpg"), ("roughness", "roughness.jpg"), ("normal", "normalgl.jpg")):
@@ -103,13 +103,13 @@ def finishes(asset):
     # The texture holds 8 x 8 tiles: 0.208 repeats per metre gives 0.60 m tiles. Its roughness map makes
     # the glazed tiles near-mirrors that reflect the dark surroundings (tiles rendered black, grout
     # white), so only colour and normal are used, with a satin finish under the window light.
-    mat = ET.SubElement(asset, "material", name="sf_floor", rgba=".97 .96 .93 1", roughness=".64",
+    mat = ET.SubElement(asset, "material", name="sf_floor", rgba=".96 .97 .99 1", roughness=".60",
                         texrepeat=".208 .208", texuniform="true")
     for role in ("rgb", "normal"):
         ET.SubElement(mat, "layer", role=role, texture=f"sf_floor_{role}")
     for name, rgb, rough, metal in (
         ("sf_wall", (.95, .95, .93), .8, 0), ("sf_ceiling", (.97, .97, .96), .9, 0),
-        ("sf_counter_top", (.88, .86, .80), .62, 0),
+        ("sf_counter_top", (.97, .97, .97), .47, 0),
         ("sf_counter_body", (.92, .92, .90), .5, 0), ("sf_kick", (.15, .15, .16), .6, 0),
         ("sf_pos", (.12, .13, .14), .35, .2), ("sf_pos_light", (.85, .86, .87), .4, .1),
         ("sf_steel", (.68, .71, .73), .68, .30),
@@ -125,11 +125,30 @@ def finishes(asset):
         ("sf_entry_mat", (.19, .22, .21), .96, 0), ("sf_sill", (.70, .70, .64), .74, 0),
         ("sf_storefront_glass", (.70, .83, .82, .14), .49, 0),
         ("sf_exterior_sky", (.78, .88, .97), .92, 0),
+        ("sf_street_plaster", (.69, .68, .61), .85, 0), ("sf_street_glass", (.32, .40, .43), .35, .10),
     ):
         rgba = rgb if len(rgb) == 4 else (*rgb, 1)
         mat = ET.SubElement(asset, "material", name=name, rgba=numbers(rgba), roughness=str(rough), metallic=str(metal))
         if name in ("sf_troffer_diffuser", "sf_cold_diffuser", "sf_warm_light", "sf_exterior_sky"):
             mat.set("emission", ".96" if name == "sf_exterior_sky" else ".9")
+
+    # Crop one grout-free patch of CC0 terrazzo and grade it as fine, satin solid surface.
+    terrazzo = Image.open(REPO / "assets/third_party/terrazzo_tiles/diff.jpg").convert("L")
+    chips = ImageOps.autocontrast(terrazzo.crop((20, 20, 236, 236)), cutoff=2)
+    slab = ImageOps.colorize(chips, "#e0ddd5", "#f8f6ef")
+    slab.save(HERE / "counter_solid_surface.png", optimize=True)
+    ceiling = Image.new("RGB", (256, 256), "#f0f0ed")
+    draw = ImageDraw.Draw(ceiling)
+    draw.rectangle((0, 0, 255, 255), outline="#d1d0cb", width=2)
+    draw.rectangle((2, 2, 253, 253), outline="#e2e2dc", width=1)
+    ceiling.save(HERE / "ceiling_panel.png", optimize=True)
+    for material, file, repeat in (("sf_counter_top", "counter_solid_surface.png", "3.1 3.1"),
+                                   ("sf_ceiling", "ceiling_panel.png", "1.67 1.67")):
+        ET.SubElement(asset, "texture", name=material, type="2d", file=file, colorspace="sRGB")
+        surface = asset.find(f"material[@name='{material}']")
+        surface.set("texture", material)
+        surface.set("texrepeat", repeat)
+        surface.set("texuniform", "true")
 
 
 def storefront(world):
@@ -175,6 +194,16 @@ def storefront(world):
         ET.SubElement(world, "geom", name=f"sf_storefront_shrub_{i}", type="ellipsoid",
                       pos=numbers((x, -10.74, z)), size=numbers((r, r * .82, r * .91)),
                       material="sf_leaf", contype="0", conaffinity="0")
+    # A low facade across the pedestrian setback gives the glass a real exterior depth cue.
+    far_y = -13.66
+    box(world, "sf_storefront_street_facade", (1.65, far_y, 1.12), (5.65, .12, 1.12), "sf_street_plaster")
+    box(world, "sf_storefront_street_coping", (1.65, far_y, 2.24), (5.68, .16, .045), "sf_sill")
+    for i, x in enumerate((-2.67, -.91, .85, 2.61, 4.37, 6.13)):
+        box(world, f"sf_storefront_street_window_frame_{i}", (x, far_y + .13, 1.35),
+            (.55, .014, .56), "sf_frame")
+        for pane, offset in enumerate((-.268, .268)):
+            box(world, f"sf_storefront_street_window_{i}_{pane}", (x + offset, far_y + .15, 1.35),
+                (.247, .008, .509), "sf_street_glass")
     # The backdrop stops below the incoming rays, so the directional key reaches the glazing.
     box(world, "sf_storefront_sky", (1.6, -14.10, 2.02), (10.3, .012, 2.05), "sf_exterior_sky")
 
@@ -698,14 +727,14 @@ def cold_wall(world, assets, labels):
 
 def lights(world):
     ET.SubElement(world, "light", name="window_daylight", type="directional", dir="-.14 .96 -.48",
-                  diffuse=".90 .83 .73", intensity="40000", bulbradius=".24", castshadow="true")
+                  diffuse=".91 .92 .89", intensity="31200", bulbradius=".34", castshadow="true")
     # Linear RGB approximates a 4000 K diffuser. Daylight keeps the aisles closer to neutral.
     for i, x in enumerate(TROFFER_COLUMNS):
         for j, y in enumerate(TROFFER_ROWS):
             shadow = (i, j) in ((0, 1), (2, 2))
             ET.SubElement(world, "light", name=f"troffer_{i}_{j}", pos=numbers((x, y, 2.77)),
-                          dir="0 0 -1", type="spot", diffuse=".68 .45 .28", specular=".025 .025 .025",
-                          intensity="240000" if i == 0 else "170000", cutoff="77", softness=".56",
+                          dir="0 0 -1", type="spot", diffuse=".66 .51 .36", specular=".025 .025 .025",
+                          intensity="220000" if i == 0 else "157000", cutoff="77", softness=".63",
                           bulbradius=".46", castshadow=str(shadow).lower())
     for i, x in enumerate((1.05, 3.95)):
         ET.SubElement(world, "light", name=f"gi_window_{i}", pos=numbers((x, -3.76, 1.83)),
@@ -716,6 +745,10 @@ def lights(world):
         ET.SubElement(world, "light", name=f"exterior_sky_fill_{i}", pos=numbers((x, -8.20, 5.1)),
                       dir="0 -.42 -1", type="spot", diffuse=".62 .72 .82", specular="0 0 0",
                       intensity="540000", cutoff="59", softness=".60", castshadow="false")
+    # The visible side of the opposite building is in shade and receives diffuse skylight.
+    for i, x in enumerate((-2.7, 1.15, 5.0)):
+        ET.SubElement(world, "light", name=f"facade_skylight_{i}", pos=numbers((x, -11.2, 2.68)),
+                      type="point", diffuse=".73 .81 .88", intensity="125000", castshadow="false")
     for i, x in enumerate((.12, 2.16, 4.66)):
         for j, y in enumerate((-1.7, 1.7)):
             ET.SubElement(world, "light", name=f"gi_ceiling_{i}_{j}", pos=numbers((x, y, .85)),

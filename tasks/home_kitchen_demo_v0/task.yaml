@@ -1,0 +1,64 @@
+id: home_kitchen_demo_v0
+version: 0.1.0
+draft: true
+level: L1
+case_card:
+  source:
+    company: Physical Intelligence
+    product: π0.5 in the home
+    url: https://www.pi.website/blog/pi05
+    date: '2025-04-22'
+  evidence_level: demo
+  real_action: 在住宅厨房中拿起台面餐具，放进水槽。
+  work_unit: 从台面拿起旅行杯，将杯子直立放稳在沥水垫上，再松手。
+  our_changes: 用固定底盘 Galbot 复现桌面内的一次转放，承接面采用靠近机器人一侧的干燥沥水垫。
+instruction: 请从台面拿起旅行杯，将杯子直立放稳在沥水垫上，再松手。
+scene:
+  config: scenes/home_kitchen_v0/layout.yaml
+  ref: scenes/home_kitchen_v0/scene.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  cameras:
+    head: {width: 640, height: 480}
+    right_wrist: {width: 320, height: 240}
+init_states:
+  - {id: "morning_01", hash: "bbaac98c61185ae5f2659255bdea2a2c53938332242363f1820162a5e371d193"}
+target: travel_cup
+conditions:
+  - name: lifted
+    kind: was_lifted
+    params: {object: $target, min_lift: 0.035}
+    basis: 从台面拿起旅行杯
+  - name: inside
+    kind: inside_region
+    params: {object: $target, region: mat_target, margin: 0}
+    basis: 在沥水垫上
+  - name: supported
+    kind: supported_by
+    params: {object: $target, surface: mat_target}
+    basis: 放稳在沥水垫上
+  - name: upright
+    kind: upright
+    params: {object: $target, max_tilt_deg: 8}
+    basis: 直立
+  - name: released
+    kind: not_held
+    params: {object: $target}
+    basis: 松手
+  - name: settled
+    kind: at_rest
+    params: {object: $target, max_speed: 0.01}
+    basis: 放稳
+stages: [lifted, inside]
+success:
+  all: [lifted, inside, supported, upright, released, settled]
+  hold_s: 0.5
+control_modes: [ee_position, joint_position]
+budget: {max_sim_s: 24, max_decisions: 65, max_cost_usd: 1}
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+  - path: solutions.yaml#noop
+    expected_failures: [lifted, inside, supported]
