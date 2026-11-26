@@ -1,0 +1,173 @@
+id: home_box_mat_v0
+version: 0.1.0
+draft: true
+level: L1
+case_card:
+  source:
+    company: 1X Technologies
+    product: NEO 家用人形机器人，开放预订时以收拾家务为主要用途
+    url: https://www.businesswire.com/news/home/20251027434628/en/1X-Launches-NEO-The-Robot-Redefining-Life-at-Home
+    date: '2025-10-27'
+    publisher: Business Wire
+  evidence_level: demo
+  real_action: 1X 开放 NEO 家用人形机器人预订，宣传让机器人按清单完成日常家务、把家收拾整齐，2026 年交付；较难的任务由远程操作员协助。
+  work_unit: 把岛台上洗好的保鲜盒拿到沥水垫上，盒底朝下、整盒在垫上、受垫支撑、已松手且放稳 0.5 秒；垫上的玻璃杯保持原位。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人站在厨房岛台前，代替 NEO。厨房、茶罐、托盘和杯具均为重建，品牌虚构。物体按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米；松手时物体底面离落点表面不超过 0.02 米、倾斜不超过 10 度。参考解用右手，题目不限定用哪只手。沥水垫上已有一只玻璃杯，十个初态里它在垫的四角之一；保鲜盒起点在岛台近侧八个位置附近，带小幅平移和转角。
+instruction: 请把台面上洗好的保鲜盒放到沥水垫上，盒底朝下放稳，别碰垫上的玻璃杯。
+scene:
+  config: scenes/home_kitchen_v1/layout_cup.yaml
+  ref: scenes/home_kitchen_v1/scene_cup.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    left_wrist:
+      width: 320
+      height: 240
+    right_wrist:
+      width: 320
+      height: 240
+target: food_box
+init_states:
+  - {id: "home_01", hash: "53862e128fcfd3ca296c74e3192b0b44d252fcbe7a82ba64e242bb677b5023f8"}
+  - {id: "home_02", hash: "8d8c75efe15010683bbefd096482ee9bd3c4e1bb71c356a0a2cb2ffe7e895f93"}
+  - {id: "home_03", hash: "94d90e8e3ab58c10d19ee5acf8ea8793074c50a6cdb4b9accec28bb8c8bee9cf"}
+  - {id: "home_04", hash: "b68c5a05890a9d5d155e59b69c58f8a99923c8abf63085b5700641f0512349cf"}
+  - {id: "home_05", hash: "3eb408214de52a1bb1ccd657cfa204db431ff867ffb5078948337f603858285b"}
+  - {id: "home_06", hash: "bd3a50e6758effca12fdc71d8cc9cf11485c1b36fc2884a48b4123fb67e73f1e"}
+  - {id: "home_07", hash: "0c6af818a17193fdb137db1c4fae1f491a042f076e68db5cb74231b4dfd29555"}
+  - {id: "home_08", hash: "af1b6afed66d7363bcfbb00a86293ef4476304357c901b0e3f38f088b42ce9c1"}
+  - {id: "home_09", hash: "f00156a7361422e2e0e043d1faab389c8eab74deb599d1b262c173bdba58b0fa"}
+  - {id: "home_10", hash: "35203e42939f638216375c019f17a49dc51d29f889395bb745b3921e45887de3"}
+conditions:
+- name: inside
+  kind: inside_region
+  params:
+    object: food_box
+    region: mat
+    margin: 0
+  basis: 放到沥水垫上
+- name: supported
+  kind: supported_by
+  params:
+    object: food_box
+    surface: mat_floor
+  basis: 受垫支撑
+- name: upright
+  kind: upright
+  params:
+    object: food_box
+    max_tilt_deg: 10
+  basis: 盒底朝下放稳
+- name: released
+  kind: not_held
+  params:
+    object: food_box
+  basis: 已松手
+- name: settled
+  kind: at_rest
+  params:
+    object: food_box
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried
+  kind: was_carried_into
+  params:
+    object: food_box
+    region: mat
+    min_lift: 0.02
+  basis: 放到沥水垫上
+- name: set_down
+  kind: was_set_down
+  params:
+    object: food_box
+    region: mat
+    max_gap: 0.02
+  basis: 盒底朝下放稳
+- name: undisturbed
+  kind: undisturbed_except
+  params:
+    max_displacement: 0.02
+    movable:
+    - food_box
+  basis: 别碰垫上的玻璃杯
+- name: glass_untouched
+  kind: never_touched
+  params:
+    object: glass_tumbler
+    by:
+    - robot
+    - food_box
+  basis: 别碰垫上的玻璃杯
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 把岛台上洗好的保鲜盒拿到
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.02
+  basis: 夹持中至少抬高 0.02 米
+stages:
+- grasped
+- lifted
+- carried
+- inside
+success:
+  all:
+  - inside
+  - supported
+  - upright
+  - released
+  - settled
+  - carried
+  - set_down
+  - undisturbed
+  - glass_untouched
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 25
+  max_decisions: 60
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released
+  - set_down
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down
+- path: solutions.yaml#off_mat
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+- path: solutions.yaml#hit_glass
+  expected_failures:
+  - undisturbed
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside
+  - supported
+  - carried
+  - set_down
+  - released

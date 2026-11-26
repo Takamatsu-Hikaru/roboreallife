@@ -1,0 +1,25 @@
+id: tea_white
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.056
+- 0.056
+- 0.1
+mass_kg: 0.16
+measurement_basis: 设计标称方形马口铁茶叶罐（56×56×100 mm）装 50 g 内容物的工程估重；白茶。
+friction:
+- 0.7
+- 0.01
+- 0.0001
+friction_basis: 哑光涂装马口铁的设计接触参数，未经实测标定。
+origin: geometric centre
+label: 白茶
+set: 山岚茶舍
+sha256:
+  lid.obj: 5eb9e2acbef5aa400fd5971e88d928566e5ee34ca16080db95d5f2f16acd2fca
+  lid.png: 5cba2832e1f4c1a89c886677df24acdba01836521432b51cf41c9d920864d913
+  lid_print.obj: 2d488e1f933a1d638fc37da1cdf6f64a815310580030d636cfb74838f275ac1c
+  model.xml: 71c75df0de8d46898cb3c6d5b26e549704169cb4189e88d5473ca9ac94504b62
+  print.obj: b7b23f74abc76bdc8bac717d330bcfa119eb5ff4785758f00c2d0440307747b2
+  print.png: 41da96a66e1697c627604ff661d019e5fc01fcc7c1937d1de0f8cba2478d7264

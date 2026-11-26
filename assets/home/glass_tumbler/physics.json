@@ -1,0 +1,51 @@
+{
+  "asset": "glass_tumbler",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "slide",
+    "expected_deg": 30.96,
+    "event": "slide",
+    "at_deg": 31.39,
+    "tip_deg_theory": 37.16,
+    "slide_deg_theory": 30.96,
+    "mu": 0.6,
+    "com_height_m": 0.0475,
+    "downhill_edge_m": 0.036,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.06,
+    "mu": 0.6,
+    "far_edge_m": 0.036,
+    "trials": [
+      {
+        "push_height_m": 0.024,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.0855,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 2.916,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 1e-06,
+    "rotation_deg": 0.0014,
+    "passed": true
+  },
+  "passed": true
+}

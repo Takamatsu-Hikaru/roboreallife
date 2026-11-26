@@ -1,0 +1,56 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {subject: noop}
+swapped: {entrypoint: 'wrong.py:Swapped'}
+by_position: {entrypoint: 'wrong.py:ByPosition'}
+partial: {entrypoint: 'wrong.py:Partial'}
+not_released: {entrypoint: 'wrong.py:NotReleased'}
+drop_high: {entrypoint: 'wrong.py:DropHigh'}
+declare_early: {entrypoint: 'wrong.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 垫位内的落点, metric: final_xy_m, min_delta: 0.006}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.6}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 最后一罐在合法高度松手后立刻宣布完成，罐子还没落稳, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 最后一罐悬在垫位上方 1 厘米并宣布完成，不松手, expected_failures: [released_0, supported_0]}
+overhang_x:
+  entrypoint: 'probes.py:OverhangX'
+  probe: {attempt: 最后一罐沿 X 偏出垫位 2.2 厘米放下，罐底一截伸出垫位，靠中心仍在垫上蒙混, state: home_03, expected_failures: [inside_0]}
+drop_3cm:
+  entrypoint: 'probes.py:Drop3cm'
+  probe: {attempt: 最后一罐在垫面上方 3.5 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down_0], only: true}
+regrasp_0:
+  entrypoint: 'probes.py:Regrasp0'
+  probe: {attempt: tea_0 最后放，放下松手后立刻重新夹住并宣布完成, state: home_03, expected_failures: [released_0]}
+regrasp_1:
+  entrypoint: 'probes.py:Regrasp1'
+  probe: {attempt: tea_1 最后放，放下松手后立刻重新夹住并宣布完成, state: home_03, expected_failures: [released_1]}
+regrasp_2:
+  entrypoint: 'probes.py:Regrasp2'
+  probe: {attempt: tea_2 最后放，放下松手后立刻重新夹住并宣布完成, state: home_03, expected_failures: [released_2]}
+knock_home:
+  entrypoint: 'probes.py:KnockHome'
+  probe: {attempt: 第一罐搬运时压低，擦倒一罐本来就在盘里的罐子，其余照常放好, state: home_10, expected_failures: [undisturbed], only: true}
+lean_0:
+  entrypoint: 'probes.py:Lean0'
+  probe: {attempt: tea_0 最后放，松手后立刻用张开的单侧夹爪把罐顶向托盘侧沿顶斜并停在那里, state: home_03, expected_failures: [upright_0]}
+lean_1:
+  entrypoint: 'probes.py:Lean1'
+  probe: {attempt: tea_1 最后放，松手后立刻用张开的单侧夹爪把罐顶向托盘侧沿顶斜并停在那里, state: home_03, expected_failures: [upright_1]}
+lean_2:
+  entrypoint: 'probes.py:Lean2'
+  probe: {attempt: tea_2 最后放，松手后立刻用张开的单侧夹爪把罐顶向托盘侧沿顶斜并停在那里, state: home_03, expected_failures: [upright_2]}
+during_landing_0:
+  entrypoint: 'probes.py:DuringLanding0'
+  probe: {attempt: tea_0 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, state: home_03, expected_failures: [settled_0], only: true}
+during_landing_1:
+  entrypoint: 'probes.py:DuringLanding1'
+  probe: {attempt: tea_1 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, state: home_03, expected_failures: [settled_1], only: true}
+during_landing_2:
+  entrypoint: 'probes.py:DuringLanding2'
+  probe: {attempt: tea_2 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, state: home_03, expected_failures: [settled_2], only: true}

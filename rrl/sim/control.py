@@ -42,8 +42,8 @@ def _joint_ik(env, arm, action, limits, preset=None):
     rng = env.rng("ik")
     damping = 0.0004 * np.eye(6)
 
-    def solve():
-        for _ in range(150):
+    def solve(iterations=150):
+        for _ in range(iterations):
             mujoco.mj_kinematics(model, scratch)
             mujoco.mj_comPos(model, scratch)
             delta = position - scratch.xpos[tcp]
@@ -60,14 +60,29 @@ def _joint_ik(env, arm, action, limits, preset=None):
         return None
 
     start = scratch.qpos[qadr].copy()
-    for attempt in range(6):
-        if attempt:
-            scratch.qpos[qadr] = rng.uniform(lower, upper)
-        found = solve()
-        if found is not None:
-            return dict(zip(arm["joints"], found.tolist()))
-    # Fallback, reached only when the original six attempts all failed (so every action that
-    # solved before solves identically): seed from the robot's ready pose, the scene's initial arm
+    found = solve()
+    if found is not None:
+        return dict(zip(arm["joints"], found.tolist()))
+    # The current posture did not converge in 150 steps. Keep looking on the arm's present branch
+    # first (longer, then from postures jittered around the current one), then from five random
+    # restarts, and keep the solution nearest the current joints. Returning the first random restart
+    # flipped the elbow on a 4 cm move and swung the hand through 1.8 m (H1 L4 r4).
+    candidates = []
+    scratch.qpos[qadr] = start
+    if (found := solve(450)) is not None:
+        candidates.append(found)
+    for _ in range(4):
+        scratch.qpos[qadr] = np.clip(start + rng.normal(0., .2, len(start)), lower, upper)
+        if (found := solve()) is not None:
+            candidates.append(found)
+    for _ in range(5):
+        scratch.qpos[qadr] = rng.uniform(lower, upper)
+        if (found := solve()) is not None:
+            candidates.append(found)
+    if candidates:
+        best = min(candidates, key=lambda q: np.abs(q - start).max())
+        return dict(zip(arm["joints"], best.tolist()))
+    # Fallback, reached only when all of the above failed: seed from the robot's ready pose, the scene's initial arm
     # pose and more random poses, and keep the solution closest to the current joint angles. A
     # reachable target far from the current posture (e.g. right after a waist turn) otherwise
     # fails or succeeds by luck of the random restarts.
@@ -110,8 +125,14 @@ class Controller:
             self.limits[name] = [float(max(lo, jlo)), float(min(hi, jhi))]
 
     def spec(self):
+        # ee_position actions are in the base body's frame; cameras report camera_to_world. The base
+        # pose links the two, so a program that locates something in an image can command the hand.
+        base = self.env.data.body(self.env.robot["base_body"])
+        base_to_world = np.eye(4)
+        base_to_world[:3, :3] = base.xmat.reshape(3, 3)
+        base_to_world[:3, 3] = base.xpos
         return {"control_mode": self.mode, "control_period_s": self.period,
-                "base_body": self.env.robot["base_body"],
+                "base_body": self.env.robot["base_body"], "base_to_world": base_to_world.tolist(),
                 "joint_limits": {n: bounds.copy() for n, bounds in self.limits.items()},
                 "arms": {s: {"joints": list(a["joints"]), "tcp": a["tcp"]} for s, a in self.arms.items()}}
 

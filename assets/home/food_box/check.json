@@ -1,0 +1,36 @@
+{
+  "asset": "food_box",
+  "version": "1.0.0",
+  "metadata_sha256": "9c7e3285d2b78a0959d5359b456f92f73f869bc8fdc7736817af233e9c649f19",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.11999999731779147,
+      0.07999999821186098,
+      0.05999999865889561
+    ],
+    "collision": [
+      0.12,
+      0.08,
+      0.06
+    ]
+  },
+  "mass_kg": 0.12,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 2.468229196418098e-10,
+  "max_angular_rad_s": 1.1436073690224354e-08,
+  "max_penetration_m": 7.240218932792405e-05,
+  "vertical_jitter_m": 0.0
+}

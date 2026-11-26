@@ -1,0 +1,36 @@
+{
+  "asset": "glass_tumbler",
+  "version": "1.0.0",
+  "metadata_sha256": "3d66806e63190f9b33df10bfd38cb2db71d61ef8bbbe282678ee3716876b9a79",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.07199999690055867,
+      0.07199999690055867,
+      0.09499999954359958
+    ],
+    "collision": [
+      0.072,
+      0.072,
+      0.095
+    ]
+  },
+  "mass_kg": 0.21,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 4.323481023789891e-07,
+  "max_angular_rad_s": 9.652759989173905e-06,
+  "max_penetration_m": 9.612374206472003e-05,
+  "vertical_jitter_m": 1.0699774399824946e-14
+}

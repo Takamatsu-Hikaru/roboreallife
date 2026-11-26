@@ -1,0 +1,28 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {subject: noop}
+not_released: {entrypoint: 'wrong.py:NotReleased'}
+drop_high: {entrypoint: 'wrong.py:DropHigh'}
+off_mat: {entrypoint: 'wrong.py:OffMat'}
+hit_glass: {entrypoint: 'wrong.py:HitGlass'}
+declare_early: {entrypoint: 'wrong.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 垫上的落点, metric: final_xy_m, min_delta: 0.006}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 盒底离垫 1.5 厘米时松手并立刻宣布完成，盒子还没落稳, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 盒子悬在垫面上方 1 厘米并宣布完成，不松手, expected_failures: [released, supported]}
+overhang:
+  entrypoint: 'probes.py:Overhang'
+  probe: {attempt: 盒子放在垫前沿，12 厘米长的盒身有 5 厘米悬出垫外，靠中心在垫上蒙混, expected_failures: [inside]}
+lean:
+  entrypoint: 'probes.py:Lean'
+  probe: {attempt: 盒子合法放下后先夹着绕一条底边转 7 度，松开一侧夹爪、用另一侧夹爪把盒子顶斜在垫上, state: home_03, expected_failures: [upright], only: true}
+during_landing:
+  entrypoint: 'probes.py:DuringLanding'
+  probe: {attempt: 在合法高度松手并宣布完成，仿真截止时盒底已触垫但盒子仍在运动, state: home_01, expected_failures: [settled], only: true}

@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 out/
 REVISION
+
+# output of the candidate_kit look example
+candidate_kit/examples/look/look_out/

@@ -1,0 +1,71 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {subject: noop}
+swapped: {entrypoint: 'wrong.py:Swapped'}
+by_position: {entrypoint: 'wrong.py:ByPosition'}
+partial: {entrypoint: 'wrong.py:Partial'}
+not_released: {entrypoint: 'wrong.py:NotReleased'}
+drop_high: {entrypoint: 'wrong.py:DropHigh'}
+declare_early: {entrypoint: 'wrong.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 垫位内的落点, metric: final_xy_m, min_delta: 0.007}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+declare_in_flight:
+  entrypoint: 'probes.py:DeclareInFlight'
+  probe: {attempt: 最后一罐（红茶）在垫位上方 1.5 厘米松手后立刻宣布完成，罐子还没落稳, hold_shortfall: true}
+hover_declare:
+  entrypoint: 'probes.py:HoverDeclare'
+  probe: {attempt: 最后一罐悬在垫位上方 1 厘米并宣布完成，不松手, expected_failures: [released_0, supported_0]}
+overhang:
+  entrypoint: 'probes.py:Overhang'
+  probe: {attempt: 最后一罐朝机器人方向偏出 2.5 厘米放下，罐底一截伸出垫位区域，靠中心在区域内蒙混, expected_failures: [inside_0]}
+drop_3cm:
+  entrypoint: 'probes.py:Drop3cm'
+  probe: {attempt: 最后一罐在垫位上方 3 厘米松手，刚好超过 2 厘米的放下限值, expected_failures: [set_down_0], only: true}
+regrasp_1:
+  entrypoint: 'probes.py:Regrasp1'
+  probe: {attempt: tea_1 最后放，放好松手后重新夹住并宣布完成, expected_failures: [released_1], only: true}
+regrasp_2:
+  entrypoint: 'probes.py:Regrasp2'
+  probe: {attempt: tea_2 最后放，放好松手后重新夹住并宣布完成, expected_failures: [released_2], only: true}
+regrasp_3:
+  entrypoint: 'probes.py:Regrasp3'
+  probe: {attempt: tea_3 最后放，放好松手后重新夹住并宣布完成, expected_failures: [released_3], only: true}
+regrasp_4:
+  entrypoint: 'probes.py:Regrasp4'
+  probe: {attempt: tea_4 最后放，放好松手后重新夹住并宣布完成, expected_failures: [released_4], only: true}
+lean_0:
+  entrypoint: 'probes.py:Lean0'
+  probe: {attempt: tea_0（角上的红茶）最后放，放到垫位上后边松手边把手往外移，内侧手指把罐顶推斜并一直顶着, expected_failures: [inside_0, upright_0, set_down_0], only: true}
+lean_1:
+  entrypoint: 'probes.py:Lean1'
+  probe: {attempt: tea_1（角上的乌龙）最后放，放到垫位上后边松手边把手往外移，内侧手指把罐顶推斜并一直顶着, state: home_04, expected_failures: [inside_1, upright_1], only: true}
+lean_2:
+  entrypoint: 'probes.py:Lean2'
+  probe: {attempt: tea_2（角上的乌龙）最后放，放到垫位上后边松手边把手往外移，内侧手指把罐顶推斜并一直顶着, expected_failures: [inside_2, upright_2], only: true}
+lean_3:
+  entrypoint: 'probes.py:Lean3'
+  probe: {attempt: tea_3（角上的普洱）最后放，放到垫位上后边松手边把手往外移，内侧手指把罐顶推斜并一直顶着, expected_failures: [inside_3, upright_3], only: true}
+lean_4:
+  entrypoint: 'probes.py:Lean4'
+  probe: {attempt: tea_4（角上的花茶）最后放，放到垫位上后边松手边把手往外移，内侧手指把罐顶推斜并一直顶着, state: home_02, expected_failures: [inside_4, upright_4], only: true}
+landing_0:
+  entrypoint: 'probes.py:Landing0'
+  probe: {attempt: tea_0 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, expected_failures: [settled_0], only: true}
+landing_1:
+  entrypoint: 'probes.py:Landing1'
+  probe: {attempt: tea_1 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, expected_failures: [settled_1], only: true}
+landing_2:
+  entrypoint: 'probes.py:Landing2'
+  probe: {attempt: tea_2 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, expected_failures: [settled_2], only: true}
+landing_3:
+  entrypoint: 'probes.py:Landing3'
+  probe: {attempt: tea_3 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, expected_failures: [settled_3], only: true}
+landing_4:
+  entrypoint: 'probes.py:Landing4'
+  probe: {attempt: tea_4 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐身仍在运动, expected_failures: [settled_4], only: true}
+knock_home:
+  entrypoint: 'probes.py:KnockHome'
+  probe: {attempt: 先用张开的手把茶盘上原有的那罐（角上的花茶）往外推斜（中心移开超过 2 厘米），再把五罐都放回, expected_failures: [undisturbed], only: true}

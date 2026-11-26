@@ -1,0 +1,36 @@
+{
+  "asset": "coffee_tin",
+  "version": "1.0.0",
+  "metadata_sha256": "00fcb2a5393a5380399656cc0ad6be6d300e6978ef16e587a445f667f793cd83",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.05600000172853485,
+      0.05600000172853485,
+      0.10020000115036964
+    ],
+    "collision": [
+      0.056,
+      0.056,
+      0.1
+    ]
+  },
+  "mass_kg": 0.18,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.8991127044500566e-10,
+  "max_angular_rad_s": 3.430704175797277e-09,
+  "max_penetration_m": 7.240217364386237e-05,
+  "vertical_jitter_m": 1.3734152704003577e-13
+}

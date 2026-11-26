@@ -1,0 +1,212 @@
+"""Write the household task packages (task.yaml + admission.yaml) after build.py. Design and every number:
+lead/tasks/H1-household-spec.md.
+
+    python -m scenes.home_kitchen_v1.tasks
+
+Init-state hashes are added afterwards by tools/freeze_initial_states (bindings are kept).
+"""
+
+from pathlib import Path
+
+import yaml
+
+from scenes.home_kitchen_v1.build import KEYS, STATES
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+BINDINGS = yaml.safe_load((HERE / "bindings.yaml").read_text(encoding="utf-8"))
+
+SOURCE = {
+    "company": "1X Technologies",
+    "product": "NEO 家用人形机器人，开放预订时以收拾家务为主要用途",
+    "url": "https://www.businesswire.com/news/home/20251027434628/en/1X-Launches-NEO-The-Robot-Redefining-Life-at-Home",
+    "date": "2025-10-27",
+    "publisher": "Business Wire",
+}
+REAL = "1X 开放 NEO 家用人形机器人预订，宣传让机器人按清单完成日常家务、把家收拾整齐，2026 年交付；较难的任务由远程操作员协助。"
+COMMON = ("仿真采用 Galbot One Golf 固定底盘双臂机器人站在厨房岛台前，代替 NEO。厨房、茶罐、托盘和杯具均为重建，品牌虚构。"
+          "物体按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米；"
+          "松手时物体底面离落点表面不超过 0.02 米、倾斜不超过 10 度。参考解用右手，题目不限定用哪只手。")
+SCENE = {
+    "robot": "assets/robots/galbot_one_golf/robot.yaml",
+    "manifest": "init_states.json",
+    "settle_steps": 250,
+    "control_period_s": 0.02,
+    "render_mode": "fast",
+    "render_scale": 2,
+    "cameras": {"head": {"width": 640, "height": 480}, "left_wrist": {"width": 320, "height": 240},
+                "right_wrist": {"width": 320, "height": 240}},
+}
+
+
+def cond(name, kind, basis, **params):
+    return {"name": name, "kind": kind, "params": params, "basis": basis}
+
+
+def placed(obj, suffix, region, surface, basis):
+    """The store-front placement conventions: 2 cm lift, 2 cm set-down gap, 10 degrees, 0.01 m/s."""
+    return [
+        cond(f"inside{suffix}", "inside_region", basis["inside"], object=obj, region=region, margin=0),
+        cond(f"supported{suffix}", "supported_by", basis["supported"], object=obj, surface=surface),
+        cond(f"upright{suffix}", "upright", basis["upright"], object=obj, max_tilt_deg=10),
+        cond(f"released{suffix}", "not_held", "已松手", object=obj),
+        cond(f"settled{suffix}", "at_rest", "放稳 0.5 秒", object=obj, max_speed=0.01),
+        cond(f"carried{suffix}", "was_carried_into", basis["inside"], object=obj, region=region, min_lift=0.02),
+        cond(f"set_down{suffix}", "was_set_down", basis["upright"], object=obj, region=region, max_gap=0.02),
+    ]
+
+
+def track(conds, grasp_basis="把台面上的茶叶罐放回茶盘"):
+    return conds + [
+        cond("grasped", "was_grasped", grasp_basis, object="$target"),
+        cond("lifted", "was_lifted", "夹持中至少抬高 0.02 米", object="$target", min_lift=0.02),
+    ]
+
+
+def write(task_id, level, scene_ref, config, target, instruction, work_unit, changes, conds, wrong, budget,
+          supports, assets, bindings=None):
+    success = [c["name"] for c in conds if c["name"] not in ("grasped", "lifted")]
+    states = [{"id": s, "bind": bindings[s]} if bindings else s for s in STATES]
+    data = {
+        "id": task_id, "version": "0.1.0", "draft": True, "level": level,
+        "case_card": {"source": SOURCE, "evidence_level": "demo", "real_action": REAL,
+                      "work_unit": work_unit, "our_changes": changes},
+        "instruction": instruction,
+        "scene": {"config": f"scenes/home_kitchen_v1/{config}", "ref": f"scenes/home_kitchen_v1/{scene_ref}", **SCENE},
+        "target": target,
+        "init_states": states,
+        "conditions": conds,
+        "stages": ["grasped", "lifted", "carried", "inside"] if bindings is None else
+                  ["grasped", "lifted", "carried_0", "inside_0"],
+        "success": {"all": success, "hold_s": 0.5},
+        "control_modes": ["ee_position", "joint_position"],
+        "budget": {**budget, "max_cost_usd": 1},
+        "reference_solution": "solutions.yaml#reference",
+        "wrong_solutions": [{"path": f"solutions.yaml#{n}", "expected_failures": f} for n, f in wrong],
+    }
+    out = ROOT / "tasks" / task_id
+    out.mkdir(parents=True, exist_ok=True)
+    old = out / "task.yaml"
+    if old.exists():                     # keep frozen hashes until freeze_initial_states refreshes them
+        frozen = {s["id"]: s.get("hash") for s in yaml.safe_load(old.read_text(encoding="utf-8"))["init_states"]
+                  if isinstance(s, dict)}
+        for row in data["init_states"]:
+            if isinstance(row, dict) and frozen.get(row["id"]):
+                row["hash"] = frozen[row["id"]]
+    old.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+    admission = {"trajectory_witness": "witnesses.py:measure", "reset": {"supports": supports},
+                 "assets": {f"assets/home/{a}/meta.yaml": [a] for a in assets}}
+    (out / "admission.yaml").write_text(
+        "# Physical declarations for task admission (python -m rrl admit); generated by scenes/home_kitchen_v1/tasks.py.\n"
+        + yaml.safe_dump(admission, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
+
+
+def tea_conditions(count, extra=()):
+    basis = {"inside": "放到印着同名的垫位上", "supported": "受垫位支撑", "upright": "立着摆正放稳"}
+    conds = []
+    for i in range(count):
+        conds += placed(f"$tea_{i}", f"_{i}", f"$slot_{i}", f"$floor_{i}", basis)
+    conds += list(extra)
+    movable = [f"$tea_{i}" for i in range(count)]
+    return conds, movable
+
+
+def tea_supports(with_coffee):
+    rows = {k: ["island_quartz_top", f"pad_{k}"] for k in KEYS}
+    if with_coffee:
+        rows["coffee_tin"] = ["island_quartz_top", *[f"pad_{k}" for k in KEYS]]
+    return rows
+
+
+def main():
+    # L1
+    basis = {"inside": "放到沥水垫上", "supported": "受垫支撑", "upright": "盒底朝下放稳"}
+    conds = placed("food_box", "", "mat", "mat_floor", basis)
+    conds.append(cond("undisturbed", "undisturbed_except", "别碰垫上的玻璃杯", max_displacement=0.02,
+                      movable=["food_box"]))
+    # "Don't touch" literally: a 2 cm displacement limit let a glass tipped 15-18 deg pass (review S1).
+    conds.append(cond("glass_untouched", "never_touched", "别碰垫上的玻璃杯", object="glass_tumbler",
+                      by=["robot", "food_box"]))
+    write("home_box_mat_v0", "L1", "scene_cup.xml", "layout_cup.yaml", "food_box",
+          "请把台面上洗好的保鲜盒放到沥水垫上，盒底朝下放稳，别碰垫上的玻璃杯。",
+          "把岛台上洗好的保鲜盒拿到沥水垫上，盒底朝下、整盒在垫上、受垫支撑、已松手且放稳 0.5 秒；垫上的玻璃杯保持原位。",
+          COMMON + "沥水垫上已有一只玻璃杯，十个初态里它在垫的四角之一；保鲜盒起点在岛台近侧八个位置附近，带小幅平移和转角。",
+          track(conds, "把岛台上洗好的保鲜盒拿到"),
+          [("noop", ["inside", "supported", "carried", "set_down"]),
+           ("not_released", ["released", "set_down"]),
+           ("drop_high", ["set_down"]),
+           ("off_mat", ["inside", "supported", "carried", "set_down"]),
+           ("hit_glass", ["undisturbed"]),
+           ("declare_early", ["inside", "supported", "carried", "set_down", "released"])],
+          {"max_sim_s": 25, "max_decisions": 60},
+          {"food_box": "island_quartz_top", "glass_tumbler": "drying_mat"},
+          ["food_box", "glass_tumbler"])
+
+    # "摆正": the pad regions take the turned footprint, so a tin turned 30 deg is off its pad (review S2).
+    tea_instruction = "请把台面上的茶叶罐放回茶盘：每罐放到印着同名的垫位上，立着摆正放稳。茶盘上已有的罐子不要动。"
+    tea_unit = ("把岛台上的茶叶罐逐一放回茶盘上印着同名的软木垫位，每罐立在垫位内、受垫位支撑、已松手且放稳 0.5 秒；"
+                "茶盘上原有的罐子保持原位。")
+    tea_changes = (COMMON + "茶盘六个垫位各印一种茶名（红茶、绿茶、乌龙、普洱、白茶、花茶），罐盖和罐身印同样的字；"
+                   "茶盘与垫位位置固定，哪些罐在台面、各在哪个位置随初态变化；把台面位置序号依次对应空垫位序号的盲放在每个初态都会放错其中一罐。")
+
+    # L2
+    conds, movable = tea_conditions(3)
+    conds.append(cond("undisturbed", "undisturbed_except", "茶盘上已有的罐子不要动", max_displacement=0.02,
+                      movable=movable))
+    write("home_tea_return_v0", "L2", "scene_tea.xml", "layout_tea_return.yaml", "tea_black",
+          tea_instruction, tea_unit, tea_changes + "十个初态里台面上有三罐。", track(conds),
+          [("noop", ["inside_0", "inside_1", "inside_2"]),
+           ("swapped", ["inside_0", "inside_1", "supported_0", "supported_1"]),
+           ("by_position", ["inside_0", "supported_0", "carried_0", "set_down_0"]),
+           ("partial", ["inside_2", "supported_2", "carried_2", "set_down_2"]),
+           ("not_released", ["released_0", "set_down_0"]),
+           ("drop_high", ["set_down_0"]),
+           ("declare_early", ["inside_0"])],
+          {"max_sim_s": 45, "max_decisions": 120},
+          tea_supports(False), KEYS, BINDINGS["layout_tea_return.yaml"])
+
+    # L3
+    conds, movable = tea_conditions(5)
+    conds.append(cond("undisturbed", "undisturbed_except", "茶盘上已有的罐子不要动", max_displacement=0.02,
+                      movable=movable))
+    write("home_tea_all_v0", "L3", "scene_tea.xml", "layout_tea_all.yaml", "tea_black",
+          tea_instruction, tea_unit, tea_changes + "十个初态里台面上有五罐，茶盘上只剩一罐。", track(conds),
+          [("noop", ["inside_0", "inside_1", "inside_2", "inside_3", "inside_4"]),
+           ("swapped", ["inside_0", "inside_1", "supported_0", "supported_1"]),
+           ("by_position", ["inside_0", "supported_0", "carried_0", "set_down_0"]),
+           ("partial", ["inside_4", "supported_4", "carried_4", "set_down_4"]),
+           ("not_released", ["released_0", "set_down_0"]),
+           ("drop_high", ["set_down_0"]),
+           ("declare_early", ["inside_0"])],
+          {"max_sim_s": 80, "max_decisions": 200},
+          tea_supports(False), KEYS, BINDINGS["layout_tea_all.yaml"])
+
+    # L4
+    coffee = [
+        cond("coffee_on_counter", "supported_by", "拿到台面上", object="coffee_tin", surface="counter_floor"),
+        cond("coffee_upright", "upright", "立着放", object="coffee_tin", max_tilt_deg=10),
+        cond("coffee_released", "not_held", "已松手", object="coffee_tin"),
+        cond("coffee_settled", "at_rest", "放稳 0.5 秒", object="coffee_tin", max_speed=0.01),
+    ]
+    conds, movable = tea_conditions(3, coffee)
+    conds.append(cond("undisturbed", "undisturbed_except", "茶盘上其他的罐子不要动", max_displacement=0.02,
+                      movable=[*movable, "coffee_tin"]))
+    write("home_tea_misplaced_v0", "L4", "scene_tea_coffee.xml", "layout_tea_misplaced.yaml", "tea_black",
+          "请把台面上的茶叶罐放回茶盘：每罐放到印着同名的垫位上，立着摆正放稳。"
+          "茶盘上如有不是茶叶的罐子，把它拿到台面上立着放。茶盘上其他的罐子不要动。",
+          tea_unit[:-1] + "；茶盘上混入的咖啡罐挪到岛台台面上立稳、已松手。",
+          tea_changes + "十个初态里台面上有三罐茶；八个初态里一只同尺寸的咖啡罐占着其中一罐的垫位，"
+          "另两个初态咖啡罐在台面上。咖啡罐挪到台面任意处均可。", track(conds),
+          [("noop", ["inside_0", "inside_1", "inside_2"]),
+           ("ignore_coffee", ["coffee_on_counter"]),
+           ("swapped", ["inside_0", "inside_1", "supported_0", "supported_1"]),
+           ("coffee_held", ["coffee_released"]),
+           ("by_position", ["inside_0", "supported_0", "carried_0", "set_down_0"]),
+           ("not_released", ["released_0", "set_down_0"]),
+           ("declare_early", ["inside_0"])],
+          {"max_sim_s": 60, "max_decisions": 160},
+          tea_supports(True), [*KEYS, "coffee_tin"], BINDINGS["layout_tea_misplaced.yaml"])
+
+
+if __name__ == "__main__":
+    main()

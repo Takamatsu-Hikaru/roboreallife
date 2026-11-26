@@ -15,6 +15,14 @@ from .scripted import SUBJECTS, Scripted
 
 
 def subject_factory(task_dir, name):
+    if name.startswith("program:"):
+        # A candidate's submission directory outside the task package, run as its own process that
+        # only sees observations (rrl/subjects/program.py). Never bound to the environment.
+        from functools import partial
+        from .program import Program
+        directory = Path(name.partition(":")[2]).resolve()
+        check((directory / "program.yaml").is_file(), f"{name}: no program.yaml in {directory}")
+        return partial(Program, directory)
     root = Path(task_dir).resolve()
     if name.endswith(".py"):
         module = task_module(root, name)

@@ -1,0 +1,20 @@
+id: glass_tumbler
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.072
+- 0.072
+- 0.095
+mass_kg: 0.21
+measurement_basis: 设计标称 300 ml 钠钙玻璃直身杯（Ø72×95 mm，空杯）的工程估重。
+friction:
+- 0.6
+- 0.01
+- 0.0001
+friction_basis: 玻璃的设计接触参数，未经实测标定。
+origin: geometric centre
+sha256:
+  base.obj: d847e70ff02d96797c19bf1ba12c8c9dbdc3cc9f183cbc1b9a3b21764aede8a0
+  glass.obj: 0eea3e4bb8fbabbb6b2ac9855e0318e61a25be38a76369caf51f95a518699901
+  model.xml: b0c54dd7e5fe7a67449697248d2185f665c525870429a6ae3431039a32efeeeb

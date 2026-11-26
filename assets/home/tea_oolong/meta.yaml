@@ -1,0 +1,25 @@
+id: tea_oolong
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.056
+- 0.056
+- 0.1
+mass_kg: 0.16
+measurement_basis: 设计标称方形马口铁茶叶罐（56×56×100 mm）装 50 g 内容物的工程估重；乌龙。
+friction:
+- 0.7
+- 0.01
+- 0.0001
+friction_basis: 哑光涂装马口铁的设计接触参数，未经实测标定。
+origin: geometric centre
+label: 乌龙
+set: 山岚茶舍
+sha256:
+  lid.obj: 5eb9e2acbef5aa400fd5971e88d928566e5ee34ca16080db95d5f2f16acd2fca
+  lid.png: 04f3b3704840aa85fbe68ab0922000c91d6a71487f1fb1c8237256bad25a3e7d
+  lid_print.obj: 2d488e1f933a1d638fc37da1cdf6f64a815310580030d636cfb74838f275ac1c
+  model.xml: ef87012fb0d002f9cc610602447ff333d14ee34f204c0c41ac6017ae980da2f1
+  print.obj: b7b23f74abc76bdc8bac717d330bcfa119eb5ff4785758f00c2d0440307747b2
+  print.png: c96319304d748586fb7d0bbbf975da11a8a90671035c4a2e323eb55046448b21

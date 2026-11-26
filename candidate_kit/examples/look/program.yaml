@@ -1,0 +1,4 @@
+entry: program.py
+control_mode: ee_position
+act_timeout_s: 60
+name: look

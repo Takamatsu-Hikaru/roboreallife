@@ -1,0 +1,51 @@
+{
+  "asset": "tea_puer",
+  "mujoco": "4.0.1",
+  "option": {
+    "cone": "elliptic",
+    "impratio": "10",
+    "noslip_iterations": "5"
+  },
+  "tilt": {
+    "expected_event": "tip",
+    "expected_deg": 29.25,
+    "event": "tip",
+    "at_deg": 29.86,
+    "tip_deg_theory": 29.25,
+    "slide_deg_theory": 34.99,
+    "mu": 0.7,
+    "com_height_m": 0.05,
+    "downhill_edge_m": 0.028,
+    "passed": true
+  },
+  "push": {
+    "threshold_height_m": 0.04,
+    "mu": 0.7,
+    "far_edge_m": 0.028,
+    "trials": [
+      {
+        "push_height_m": 0.016,
+        "expected": "slide",
+        "event": "slide"
+      },
+      {
+        "push_height_m": 0.072,
+        "expected": "tip",
+        "event": "tip"
+      }
+    ],
+    "passed": true
+  },
+  "drop": {
+    "rebound_m": 0.0,
+    "settled_after_s": 0.41,
+    "upright_after": true,
+    "report_only": true
+  },
+  "rest": {
+    "drift_m": 0.0,
+    "rotation_deg": 0.0,
+    "passed": true
+  },
+  "passed": true
+}

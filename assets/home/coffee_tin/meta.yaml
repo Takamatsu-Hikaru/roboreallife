@@ -1,0 +1,25 @@
+id: coffee_tin
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.056
+- 0.056
+- 0.1
+mass_kg: 0.18
+measurement_basis: 设计标称方形马口铁咖啡罐（56×56×100 mm）装 50 g 内容物的工程估重；咖啡。
+friction:
+- 0.7
+- 0.01
+- 0.0001
+friction_basis: 哑光涂装马口铁的设计接触参数，未经实测标定。
+origin: geometric centre
+label: 咖啡
+set: 山岚咖啡
+sha256:
+  lid.obj: 5eb9e2acbef5aa400fd5971e88d928566e5ee34ca16080db95d5f2f16acd2fca
+  lid.png: e0a55c02940d3be557ca7a209f4366f116e4fd2b46239b0fff3795b875babc53
+  lid_print.obj: 2d488e1f933a1d638fc37da1cdf6f64a815310580030d636cfb74838f275ac1c
+  model.xml: 6f2dd73b60d827c31dc09b2bfaf079fe4f4566ffd717ecc8eee73c3c0809e4a7
+  print.obj: b7b23f74abc76bdc8bac717d330bcfa119eb5ff4785758f00c2d0440307747b2
+  print.png: d22fc55037111f4b69975ec563b787fa9323d373d9baecad9487b73fc8b24812

@@ -33,7 +33,7 @@ try {
     $stamp = if ($head) { $head + $(if ($dirty) { '+dirty' } else { '' }) } else { 'unknown' }
     # Windows' own bsdtar: Git's msys tar crashes inside sandboxed agents (no shared-memory mapping).
     # Only source paths are shipped (caches and venvs may be unreadable inside a sandbox).
-    $include = @('rrl', 'tests', 'tasks', 'docs', 'tools', 'assets', 'scenes', 'README.md', 'SPEC.md',
+    $include = @('rrl', 'tests', 'tasks', 'docs', 'tools', 'assets', 'scenes', 'candidate_kit', 'README.md', 'SPEC.md',
                  'pyproject.toml', 'requirements.txt') | Where-Object { Test-Path $_ }
     # Several agents share this checkout and keep writing into it: a directory created and removed
     # while tar walks the tree fails the pack ("Couldn't visit directory"), retried or not. Snapshot the

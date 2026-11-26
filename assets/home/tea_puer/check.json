@@ -1,0 +1,36 @@
+{
+  "asset": "tea_puer",
+  "version": "1.0.0",
+  "metadata_sha256": "06b6613e9270cb394799a4bb2d3bb2b44204952101dd4d7170b3f725ebd0ac2a",
+  "mujoco": "4.0.1",
+  "passed": true,
+  "checks": {
+    "dimensions": true,
+    "mass": true,
+    "friction": true,
+    "supported": true,
+    "penetration": true,
+    "linear_speed": true,
+    "angular_speed": true,
+    "jitter": true
+  },
+  "dimensions_m": {
+    "visual": [
+      0.05600000172853485,
+      0.05600000172853485,
+      0.10020000115036964
+    ],
+    "collision": [
+      0.056,
+      0.056,
+      0.1
+    ]
+  },
+  "mass_kg": 0.16,
+  "drop_height_m": 0.1,
+  "settled_window_s": 0.25,
+  "max_linear_m_s": 1.8977273842171022e-10,
+  "max_angular_rad_s": 3.4383408042004783e-09,
+  "max_penetration_m": 7.240217433199941e-05,
+  "vertical_jitter_m": 6.770972671432673e-14
+}

@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="home_kitchen_v1">
+  <compiler angle="radian" />
+  <option cone="elliptic" impratio="10" noslip_iterations="5" />
+  <statistic extent="10" />
+  <asset>
+    <texture name="oak_floor_rgb" type="2d" file="../home_kitchen_v0/oak_floor_rgb.png" />
+    <texture name="oak_floor_normal" type="2d" file="../home_kitchen_v0/oak_floor_normal.png" />
+    <texture name="oak_floor_roughness" type="2d" file="../home_kitchen_v0/oak_floor_roughness.png" />
+    <material name="oak_floor" rgba="1 0.98 0.92 1" roughness="0.65" metallic="0" emission="0" texrepeat="0.59 0.59" texuniform="true">
+      <layer role="rgb" texture="oak_floor_rgb" />
+      <layer role="normal" texture="oak_floor_normal" />
+      <layer role="roughness" texture="oak_floor_roughness" />
+    </material>
+    <texture name="quartz_rgb" type="2d" file="../home_kitchen_v0/quartz_rgb.png" />
+    <material name="quartz" rgba="1 0.98 0.96 1" roughness="0.68" metallic="0" emission="0" texrepeat="2.2 2.2" texuniform="true">
+      <layer role="rgb" texture="quartz_rgb" />
+    </material>
+    <material name="plaster" rgba="0.83 0.8 0.74 1" roughness="0.91" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="ceiling" rgba="0.86 0.85 0.8 1" roughness="0.85" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="olive" rgba="0.24 0.36 0.3 1" roughness="0.56" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="olive_edge" rgba="0.18 0.28 0.23 1" roughness="0.68" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="cabinet" rgba="0.75 0.71 0.62 1" roughness="0.67" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="oak_trim" rgba="0.52 0.35 0.2 1" roughness="0.62" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="chalk_tile" rgba="0.83 0.83 0.77 1" roughness="0.45" metallic="0.05" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="grout" rgba="0.57 0.55 0.49 1" roughness="0.91" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="rubber" rgba="0.065 0.069 0.065 1" roughness="0.66" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="sink" rgba="0.49 0.55 0.57 1" roughness="0.41" metallic="0.54" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="brass" rgba="0.63 0.48 0.24 1" roughness="0.44" metallic="0.42" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="glass_dark" rgba="0.07 0.075 0.073 1" roughness="0.33" metallic="0.14" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="mat" rgba="0.22 0.27 0.27 1" roughness="0.93" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="mat_ribs" rgba="0.29 0.34 0.34 1" roughness="0.88" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="cup_blue" rgba="0.16 0.4 0.46 1" roughness="0.36" metallic="0.04" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="cup_steel" rgba="0.57 0.65 0.68 1" roughness="0.33" metallic="0.59" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="linen" rgba="0.66 0.55 0.42 1" roughness="0.93" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="linen_stripe" rgba="0.27 0.38 0.39 1" roughness="0.9" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="glaze" rgba="0.79 0.81 0.73 1" roughness="0.29" metallic="0.03" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="fruit" rgba="0.76 0.35 0.095 1" roughness="0.66" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="terra" rgba="0.51 0.29 0.2 1" roughness="0.77" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="leaves" rgba="0.15 0.31 0.17 1" roughness="0.77" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <material name="lamp" rgba="1 0.86 0.62 1" roughness="0.6" metallic="0" emission="1.45" texrepeat="1 1" texuniform="true" />
+    <material name="sky" rgba="0.58 0.7 0.83 1" roughness="0.8" metallic="0" emission="1.1" texrepeat="1 1" texuniform="true" />
+    <material name="patio" rgba="0.52 0.51 0.44 1" roughness="0.89" metallic="0" emission="0" texrepeat="1 1" texuniform="true" />
+    <mesh name="breakfast_plate" file="../home_kitchen_v0/breakfast_plate.obj" />
+    <mesh name="breakfast_bowl" file="../home_kitchen_v0/breakfast_bowl.obj" />
+    <material name="walnut" rgba=".42 .27 .16 1" roughness=".55" metallic="0" />
+    <material name="walnut_edge" rgba=".34 .21 .12 1" roughness=".6" metallic="0" />
+    <texture name="pad_tea_black_rgb" type="2d" file="pad_tea_black.png" />
+    <material name="pad_tea_black" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_black_rgb" />
+    </material>
+    <mesh name="pad_tea_black_print" file="pad_tea_black_print.obj" />
+    <texture name="pad_tea_green_rgb" type="2d" file="pad_tea_green.png" />
+    <material name="pad_tea_green" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_green_rgb" />
+    </material>
+    <mesh name="pad_tea_green_print" file="pad_tea_green_print.obj" />
+    <texture name="pad_tea_oolong_rgb" type="2d" file="pad_tea_oolong.png" />
+    <material name="pad_tea_oolong" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_oolong_rgb" />
+    </material>
+    <mesh name="pad_tea_oolong_print" file="pad_tea_oolong_print.obj" />
+    <texture name="pad_tea_puer_rgb" type="2d" file="pad_tea_puer.png" />
+    <material name="pad_tea_puer" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_puer_rgb" />
+    </material>
+    <mesh name="pad_tea_puer_print" file="pad_tea_puer_print.obj" />
+    <texture name="pad_tea_white_rgb" type="2d" file="pad_tea_white.png" />
+    <material name="pad_tea_white" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_white_rgb" />
+    </material>
+    <mesh name="pad_tea_white_print" file="pad_tea_white_print.obj" />
+    <texture name="pad_tea_flower_rgb" type="2d" file="pad_tea_flower.png" />
+    <material name="pad_tea_flower" rgba="1 1 1 1" roughness="0.82" metallic="0">
+      <layer role="rgb" texture="pad_tea_flower_rgb" />
+    </material>
+    <mesh name="pad_tea_flower_print" file="pad_tea_flower_print.obj" />
+    <material name="cork_side" rgba=".72 .58 .42 1" roughness=".85" metallic="0" />
+    <texture name="tea_black_print_rgb" type="2d" file="../../assets/home/tea_black/print.png" />
+    <material name="tea_black_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_black_print_rgb" />
+    </material>
+    <material name="tea_black_lid" rgba="0.7019608 0.1960784 0.1647059 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_black_lid_print_rgb" type="2d" file="../../assets/home/tea_black/lid.png" />
+    <material name="tea_black_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_black_lid_print_rgb" />
+    </material>
+    <mesh name="tea_black_print" file="../../assets/home/tea_black/print.obj" />
+    <mesh name="tea_black_lid" file="../../assets/home/tea_black/lid.obj" />
+    <mesh name="tea_black_lid_print" file="../../assets/home/tea_black/lid_print.obj" />
+    <texture name="tea_green_print_rgb" type="2d" file="../../assets/home/tea_green/print.png" />
+    <material name="tea_green_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_green_print_rgb" />
+    </material>
+    <material name="tea_green_lid" rgba="0.2392157 0.5411765 0.2745098 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_green_lid_print_rgb" type="2d" file="../../assets/home/tea_green/lid.png" />
+    <material name="tea_green_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_green_lid_print_rgb" />
+    </material>
+    <mesh name="tea_green_print" file="../../assets/home/tea_green/print.obj" />
+    <mesh name="tea_green_lid" file="../../assets/home/tea_green/lid.obj" />
+    <mesh name="tea_green_lid_print" file="../../assets/home/tea_green/lid_print.obj" />
+    <texture name="tea_oolong_print_rgb" type="2d" file="../../assets/home/tea_oolong/print.png" />
+    <material name="tea_oolong_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_oolong_print_rgb" />
+    </material>
+    <material name="tea_oolong_lid" rgba="0.7215686 0.5137255 0.1647059 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_oolong_lid_print_rgb" type="2d" file="../../assets/home/tea_oolong/lid.png" />
+    <material name="tea_oolong_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_oolong_lid_print_rgb" />
+    </material>
+    <mesh name="tea_oolong_print" file="../../assets/home/tea_oolong/print.obj" />
+    <mesh name="tea_oolong_lid" file="../../assets/home/tea_oolong/lid.obj" />
+    <mesh name="tea_oolong_lid_print" file="../../assets/home/tea_oolong/lid_print.obj" />
+    <texture name="tea_puer_print_rgb" type="2d" file="../../assets/home/tea_puer/print.png" />
+    <material name="tea_puer_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_puer_print_rgb" />
+    </material>
+    <material name="tea_puer_lid" rgba="0.4313725 0.2627451 0.1882353 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_puer_lid_print_rgb" type="2d" file="../../assets/home/tea_puer/lid.png" />
+    <material name="tea_puer_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_puer_lid_print_rgb" />
+    </material>
+    <mesh name="tea_puer_print" file="../../assets/home/tea_puer/print.obj" />
+    <mesh name="tea_puer_lid" file="../../assets/home/tea_puer/lid.obj" />
+    <mesh name="tea_puer_lid_print" file="../../assets/home/tea_puer/lid_print.obj" />
+    <texture name="tea_white_print_rgb" type="2d" file="../../assets/home/tea_white/print.png" />
+    <material name="tea_white_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_white_print_rgb" />
+    </material>
+    <material name="tea_white_lid" rgba="0.4980392 0.5490196 0.5764706 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_white_lid_print_rgb" type="2d" file="../../assets/home/tea_white/lid.png" />
+    <material name="tea_white_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_white_lid_print_rgb" />
+    </material>
+    <mesh name="tea_white_print" file="../../assets/home/tea_white/print.obj" />
+    <mesh name="tea_white_lid" file="../../assets/home/tea_white/lid.obj" />
+    <mesh name="tea_white_lid_print" file="../../assets/home/tea_white/lid_print.obj" />
+    <texture name="tea_flower_print_rgb" type="2d" file="../../assets/home/tea_flower/print.png" />
+    <material name="tea_flower_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_flower_print_rgb" />
+    </material>
+    <material name="tea_flower_lid" rgba="0.7686275 0.3372549 0.4862745 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_flower_lid_print_rgb" type="2d" file="../../assets/home/tea_flower/lid.png" />
+    <material name="tea_flower_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_flower_lid_print_rgb" />
+    </material>
+    <mesh name="tea_flower_print" file="../../assets/home/tea_flower/print.obj" />
+    <mesh name="tea_flower_lid" file="../../assets/home/tea_flower/lid.obj" />
+    <mesh name="tea_flower_lid_print" file="../../assets/home/tea_flower/lid_print.obj" />
+  </asset>
+  <worldbody>
+    <geom name="oak_plank_floor" type="box" pos="0.7 0 -0.013" size="2.45 2.2 0.014" material="oak_floor" contype="0" conaffinity="0" />
+    <geom name="plaster_back" type="box" pos="-1.76 0 1.34" size="0.03 2.23 1.34" material="plaster" contype="0" conaffinity="0" />
+    <geom name="plaster_front" type="box" pos="3.16 0 1.34" size="0.03 2.23 1.34" material="plaster" contype="0" conaffinity="0" />
+    <geom name="plaster_splash_side" type="box" pos="0.7 2.23 1.34" size="2.46 0.034 1.34" material="plaster" contype="0" conaffinity="0" />
+    <geom name="plaster_ceiling" type="box" pos="0.7 0 2.692" size="2.47 2.24 0.021" material="ceiling" contype="0" conaffinity="0" />
+    <geom name="window_side_left" type="box" pos="-1.37 -2.23 1.34" size="0.39 0.035 1.34" material="plaster" contype="0" conaffinity="0" />
+    <geom name="window_side_right" type="box" pos="2.74 -2.23 1.34" size="0.43 0.035 1.34" material="plaster" contype="0" conaffinity="0" />
+    <geom name="window_knee" type="box" pos="0.665 -2.23 0.405" size="1.645 0.035 0.405" material="plaster" contype="0" conaffinity="0" />
+    <geom name="window_header" type="box" pos="0.665 -2.23 2.506" size="1.645 0.035 0.174" material="plaster" contype="0" conaffinity="0" />
+    <geom name="window_mullion_0" type="box" pos="-0.98 -2.23 1.571" size="0.022 0.036 0.761" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_mullion_1" type="box" pos="0.115 -2.23 1.571" size="0.022 0.036 0.761" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_mullion_2" type="box" pos="1.21 -2.23 1.571" size="0.022 0.036 0.761" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_mullion_3" type="box" pos="2.31 -2.23 1.571" size="0.022 0.036 0.761" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_rail_0" type="box" pos="0.665 -2.23 0.82" size="1.644 0.034 0.016" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_rail_1" type="box" pos="0.665 -2.23 1.68" size="1.644 0.034 0.016" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_rail_2" type="box" pos="0.665 -2.23 2.315" size="1.644 0.034 0.016" material="rubber" contype="0" conaffinity="0" />
+    <geom name="window_sill" type="box" pos="0.665 -2.19 0.825" size="1.69 0.12 0.026" material="oak_trim" contype="0" conaffinity="0" />
+    <geom name="patio_floor" type="box" pos="0.7 -6.95 -0.06" size="5.2 4.73 0.026" material="patio" contype="0" conaffinity="0" />
+    <geom name="patio_wall" type="box" pos="0.7 -5.91 0.44" size="3.6 0.055 0.45" material="plaster" contype="0" conaffinity="0" />
+    <geom name="outside_sky" type="box" pos="0.7 -11.62 2.07" size="7.8 0.02 2.09" material="sky" contype="0" conaffinity="0" />
+    <geom name="garden_shrub_0" type="ellipsoid" pos="-1.45 -5.6 0.63" size=".51 .36 .47" material="leaves" contype="0" conaffinity="0" />
+    <geom name="garden_shrub_1" type="ellipsoid" pos="-0.48 -5.6 0.63" size=".51 .36 .47" material="leaves" contype="0" conaffinity="0" />
+    <geom name="garden_shrub_2" type="ellipsoid" pos="0.95 -5.6 0.63" size=".51 .36 .47" material="leaves" contype="0" conaffinity="0" />
+    <geom name="garden_shrub_3" type="ellipsoid" pos="2.06 -5.6 0.63" size=".51 .36 .47" material="leaves" contype="0" conaffinity="0" />
+    <geom name="garden_shrub_4" type="ellipsoid" pos="3.1 -5.6 0.63" size=".51 .36 .47" material="leaves" contype="0" conaffinity="0" />
+    <geom name="wall_base_0" type="box" pos="-0.58 1.881 0.475" size="0.342 0.3 0.365" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_kick_0" type="box" pos="-0.58 1.945 0.055" size="0.34 0.22 0.052" material="rubber" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_0_0" type="box" pos="-0.58 1.555 0.303" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_0_0" type="cylinder" size="0.006" fromto="-0.683 1.522 0.39 -0.477 1.522 0.39" material="brass" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_0_1" type="box" pos="-0.58 1.555 0.625" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_0_1" type="cylinder" size="0.006" fromto="-0.683 1.522 0.712 -0.477 1.522 0.712" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_case_0" type="box" pos="-0.58 2.016 1.968" size="0.341 0.185 0.329" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_door_0_-1" type="box" pos="-0.751 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_0_-1" type="cylinder" size="0.011" fromto="-0.664 1.769 1.744 -0.664 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_door_0_1" type="box" pos="-0.409 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_0_1" type="cylinder" size="0.011" fromto="-0.496 1.769 1.744 -0.496 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="under_cabinet_0" type="box" pos="-0.58 1.843 1.627" size="0.26 0.014 0.009" material="lamp" contype="0" conaffinity="0" />
+    <geom name="wall_base_1" type="box" pos="0.12 1.881 0.475" size="0.342 0.3 0.365" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_kick_1" type="box" pos="0.12 1.945 0.055" size="0.34 0.22 0.052" material="rubber" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_1_0" type="box" pos="0.12 1.555 0.303" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_1_0" type="cylinder" size="0.006" fromto="0.017 1.522 0.39 0.223 1.522 0.39" material="brass" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_1_1" type="box" pos="0.12 1.555 0.625" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_1_1" type="cylinder" size="0.006" fromto="0.017 1.522 0.712 0.223 1.522 0.712" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_case_1" type="box" pos="0.12 2.016 1.968" size="0.341 0.185 0.329" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_door_1_-1" type="box" pos="-0.051 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_1_-1" type="cylinder" size="0.011" fromto="0.036 1.769 1.744 0.036 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_door_1_1" type="box" pos="0.291 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_1_1" type="cylinder" size="0.011" fromto="0.204 1.769 1.744 0.204 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="under_cabinet_1" type="box" pos="0.12 1.843 1.627" size="0.26 0.014 0.009" material="lamp" contype="0" conaffinity="0" />
+    <geom name="wall_base_2" type="box" pos="0.82 1.881 0.4165" size="0.342 0.3 0.3065" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_kick_2" type="box" pos="0.82 1.945 0.055" size="0.34 0.22 0.052" material="rubber" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_2_0" type="box" pos="0.82 1.555 0.303" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_2_0" type="cylinder" size="0.006" fromto="0.717 1.522 0.39 0.923 1.522 0.39" material="brass" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_2_1" type="box" pos="0.82 1.555 0.625" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_2_1" type="cylinder" size="0.006" fromto="0.717 1.522 0.712 0.923 1.522 0.712" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_case_2" type="box" pos="0.82 2.016 1.968" size="0.341 0.185 0.329" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_door_2_-1" type="box" pos="0.649 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_2_-1" type="cylinder" size="0.011" fromto="0.736 1.769 1.744 0.736 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_door_2_1" type="box" pos="0.991 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_2_1" type="cylinder" size="0.011" fromto="0.904 1.769 1.744 0.904 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="under_cabinet_2" type="box" pos="0.82 1.843 1.627" size="0.26 0.014 0.009" material="lamp" contype="0" conaffinity="0" />
+    <geom name="wall_base_3" type="box" pos="1.52 1.881 0.475" size="0.342 0.3 0.365" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_kick_3" type="box" pos="1.52 1.945 0.055" size="0.34 0.22 0.052" material="rubber" contype="0" conaffinity="0" />
+    <geom name="oven_edge" type="box" pos="1.52 1.561 0.525" size="0.297 0.028 0.302" material="sink" contype="0" conaffinity="0" />
+    <geom name="oven_front" type="box" pos="1.52 1.53 0.49" size="0.274 0.01 0.228" material="glass_dark" contype="0" conaffinity="0" />
+    <geom name="oven_rail" type="cylinder" size="0.009" fromto="1.28 1.502 0.684 1.76 1.502 0.684" material="sink" contype="0" conaffinity="0" />
+    <geom name="oven_knob_-1" type="cylinder" size="0.022" fromto="1.37 1.512 0.777 1.37 1.536 0.777" material="glass_dark" contype="0" conaffinity="0" />
+    <geom name="oven_knob_1" type="cylinder" size="0.022" fromto="1.67 1.512 0.777 1.67 1.536 0.777" material="glass_dark" contype="0" conaffinity="0" />
+    <geom name="wall_base_4" type="box" pos="2.22 1.881 0.475" size="0.342 0.3 0.365" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_kick_4" type="box" pos="2.22 1.945 0.055" size="0.34 0.22 0.052" material="rubber" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_4_0" type="box" pos="2.22 1.555 0.303" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_4_0" type="cylinder" size="0.006" fromto="2.117 1.522 0.39 2.323 1.522 0.39" material="brass" contype="0" conaffinity="0" />
+    <geom name="wall_drawer_4_1" type="box" pos="2.22 1.555 0.625" size="0.334 0.02 0.147" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="wall_pull_4_1" type="cylinder" size="0.006" fromto="2.117 1.522 0.712 2.323 1.522 0.712" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_case_4" type="box" pos="2.22 2.016 1.968" size="0.341 0.185 0.329" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_door_4_-1" type="box" pos="2.049 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_4_-1" type="cylinder" size="0.011" fromto="2.136 1.769 1.744 2.136 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="upper_door_4_1" type="box" pos="2.391 1.816 1.968" size="0.164 0.024 0.316" material="cabinet" contype="0" conaffinity="0" />
+    <geom name="upper_knob_4_1" type="cylinder" size="0.011" fromto="2.304 1.769 1.744 2.304 1.791 1.744" material="brass" contype="0" conaffinity="0" />
+    <geom name="under_cabinet_4" type="box" pos="2.22 1.843 1.627" size="0.26 0.014 0.009" material="lamp" contype="0" conaffinity="0" />
+    <geom name="splash_grout" type="box" pos="0.82 2.19 1.26" size="1.76 0.025 0.388" material="grout" contype="0" conaffinity="0" />
+    <geom name="tile_0_0" type="box" pos="-0.812 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_1_0" type="box" pos="-0.551 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_2_0" type="box" pos="-0.29 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_3_0" type="box" pos="-0.029 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_4_0" type="box" pos="0.232 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_5_0" type="box" pos="0.493 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_6_0" type="box" pos="0.754 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_7_0" type="box" pos="1.015 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_8_0" type="box" pos="1.276 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_9_0" type="box" pos="1.537 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_10_0" type="box" pos="1.798 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_11_0" type="box" pos="2.059 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_12_0" type="box" pos="2.32 2.161 1" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_0_1" type="box" pos="-0.732 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_1_1" type="box" pos="-0.471 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_2_1" type="box" pos="-0.21 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_3_1" type="box" pos="0.051 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_4_1" type="box" pos="0.312 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_5_1" type="box" pos="0.573 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_6_1" type="box" pos="0.834 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_7_1" type="box" pos="1.095 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_8_1" type="box" pos="1.356 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_9_1" type="box" pos="1.617 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_10_1" type="box" pos="1.878 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_11_1" type="box" pos="2.139 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_12_1" type="box" pos="2.4 2.161 1.164" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_0_2" type="box" pos="-0.812 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_1_2" type="box" pos="-0.551 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_2_2" type="box" pos="-0.29 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_3_2" type="box" pos="-0.029 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_4_2" type="box" pos="0.232 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_5_2" type="box" pos="0.493 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_6_2" type="box" pos="0.754 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_7_2" type="box" pos="1.015 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_8_2" type="box" pos="1.276 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_9_2" type="box" pos="1.537 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_10_2" type="box" pos="1.798 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_11_2" type="box" pos="2.059 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_12_2" type="box" pos="2.32 2.161 1.328" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_0_3" type="box" pos="-0.732 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_1_3" type="box" pos="-0.471 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_2_3" type="box" pos="-0.21 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_3_3" type="box" pos="0.051 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_4_3" type="box" pos="0.312 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_5_3" type="box" pos="0.573 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_6_3" type="box" pos="0.834 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_7_3" type="box" pos="1.095 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_8_3" type="box" pos="1.356 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_9_3" type="box" pos="1.617 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_10_3" type="box" pos="1.878 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_11_3" type="box" pos="2.139 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="tile_12_3" type="box" pos="2.4 2.161 1.492" size="0.127 0.013 0.078" material="chalk_tile" contype="0" conaffinity="0" />
+    <geom name="wall_worktop_start" type="box" pos="-0.255 1.866 0.876" size="0.675 0.355 0.024" material="quartz" contype="0" conaffinity="0" />
+    <geom name="wall_worktop_end" type="box" pos="1.835 1.866 0.876" size="0.735 0.355 0.024" material="quartz" contype="0" conaffinity="0" />
+    <geom name="sink_quartz_front" type="box" pos="0.76 1.565 0.876" size="0.341 0.054 0.024" material="quartz" contype="0" conaffinity="0" />
+    <geom name="sink_quartz_back" type="box" pos="0.76 2.117 0.876" size="0.341 0.104 0.024" material="quartz" contype="0" conaffinity="0" />
+    <geom name="sink_base" type="box" pos="0.76 1.82 0.738" size="0.324 0.199 0.012" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_side_-1" type="box" pos="0.432 1.82 0.815" size="0.014 0.217 0.079" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_front_-1" type="box" pos="0.76 1.609 0.815" size="0.335 0.011 0.079" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_side_1" type="box" pos="1.088 1.82 0.815" size="0.014 0.217 0.079" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_front_1" type="box" pos="0.76 2.031 0.815" size="0.335 0.011 0.079" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_tap_base" type="cylinder" size="0.027" fromto="0.78 2.09 0.899 0.78 2.09 0.941" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_tap_riser" type="cylinder" size="0.012" fromto="0.78 2.09 0.928 0.78 2.09 1.154" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_tap_spout" type="cylinder" size="0.011" fromto="0.78 1.905 1.15 0.78 2.093 1.15" material="sink" contype="0" conaffinity="0" />
+    <geom name="sink_tap_end" type="cylinder" size="0.013" fromto="0.78 1.904 1.084 0.78 1.904 1.152" material="sink" contype="0" conaffinity="0" />
+    <geom name="cooker_surface" type="box" pos="1.52 1.805 0.904" size="0.297 0.235 0.005" material="glass_dark" contype="0" conaffinity="0" />
+    <geom name="cooker_hood" type="box" pos="1.52 1.951 1.68" size="0.345 0.238 0.049" material="sink" contype="0" conaffinity="0" />
+    <geom name="cooker_hood_duct" type="box" pos="1.52 2.044 1.988" size="0.132 0.118 0.29" material="sink" contype="0" conaffinity="0" />
+    <geom name="island_toe_kick" type="box" pos="0.68 0.015 0.066" size="0.225 0.557 0.061" material="rubber" contype="0" conaffinity="0" />
+    <geom name="island_case" type="box" pos="0.69 0.015 0.492" size="0.26 0.575 0.375" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_quartz_top" type="box" pos="0.69 0.015 0.878" size="0.291 0.619 0.022" material="quartz" contype="1" conaffinity="1" />
+    <geom name="island_drawer_0_0" type="box" pos="0.955 -0.394 0.343" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_0_0" type="box" pos="0.969 -0.394 0.343" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_0_0" type="cylinder" size="0.007" fromto="0.987 -0.484 0.433 0.987 -0.304 0.433" material="brass" contype="0" conaffinity="0" />
+    <geom name="island_drawer_0_1" type="box" pos="0.955 -0.394 0.678" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_0_1" type="box" pos="0.969 -0.394 0.678" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_0_1" type="cylinder" size="0.007" fromto="0.987 -0.484 0.768 0.987 -0.304 0.768" material="brass" contype="0" conaffinity="0" />
+    <geom name="island_drawer_1_0" type="box" pos="0.955 0.015 0.343" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_1_0" type="box" pos="0.969 0.015 0.343" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_1_0" type="cylinder" size="0.007" fromto="0.987 -0.075 0.433 0.987 0.105 0.433" material="brass" contype="0" conaffinity="0" />
+    <geom name="island_drawer_1_1" type="box" pos="0.955 0.015 0.678" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_1_1" type="box" pos="0.969 0.015 0.678" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_1_1" type="cylinder" size="0.007" fromto="0.987 -0.075 0.768 0.987 0.105 0.768" material="brass" contype="0" conaffinity="0" />
+    <geom name="island_drawer_2_0" type="box" pos="0.955 0.423 0.343" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_2_0" type="box" pos="0.969 0.423 0.343" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_2_0" type="cylinder" size="0.007" fromto="0.987 0.333 0.433 0.987 0.513 0.433" material="brass" contype="0" conaffinity="0" />
+    <geom name="island_drawer_2_1" type="box" pos="0.955 0.423 0.678" size="0.014 0.194 0.158" material="olive_edge" contype="0" conaffinity="0" />
+    <geom name="island_panel_2_1" type="box" pos="0.969 0.423 0.678" size="0.01 0.182 0.146" material="olive" contype="0" conaffinity="0" />
+    <geom name="island_pull_2_1" type="cylinder" size="0.007" fromto="0.987 0.333 0.768 0.987 0.513 0.768" material="brass" contype="0" conaffinity="0" />
+    <geom name="breakfast_board" type="box" pos="2.04 1.774 0.912" size="0.19 0.125 0.012" material="oak_trim" contype="0" conaffinity="0" quat="0.9962 0 0 0.08716" />
+    <geom name="breakfast_bowl" type="mesh" mesh="breakfast_bowl" pos="2.31 1.83 0.9" material="glaze" contype="0" conaffinity="0" density="0" />
+    <geom name="orange_0" type="ellipsoid" pos="2.261 1.82 0.947" size=".032 .031 .034" material="fruit" contype="0" conaffinity="0" />
+    <geom name="orange_1" type="ellipsoid" pos="2.33 1.79 0.949" size=".032 .031 .034" material="fruit" contype="0" conaffinity="0" />
+    <geom name="orange_2" type="ellipsoid" pos="2.35 1.87 0.957" size=".032 .031 .034" material="fruit" contype="0" conaffinity="0" />
+    <geom name="window_plant_pot" type="cylinder" size="0.069" fromto="-0.8 -2.116 0.852 -0.8 -2.116 0.982" material="terra" contype="0" conaffinity="0" />
+    <geom name="window_pot_rim" type="cylinder" size="0.075" fromto="-0.8 -2.116 0.967 -0.8 -2.116 0.991" material="terra" contype="0" conaffinity="0" />
+    <geom name="window_leaf_0" type="ellipsoid" pos="-0.721 -2.116 1.052" size=".042 .028 .066" euler="0 0.63 0" material="leaves" contype="0" conaffinity="0" />
+    <geom name="window_leaf_1" type="ellipsoid" pos="-0.7605 -2.047584 1.07" size=".042 .028 .066" euler="0.545596 0.315 1.047198" material="leaves" contype="0" conaffinity="0" />
+    <geom name="window_leaf_2" type="ellipsoid" pos="-0.8395 -2.047584 1.088" size=".042 .028 .066" euler="0.545596 -0.315 2.094395" material="leaves" contype="0" conaffinity="0" />
+    <geom name="window_leaf_3" type="ellipsoid" pos="-0.879 -2.116 1.052" size=".042 .028 .066" euler="7.715275e-17 -0.63 3.141593" material="leaves" contype="0" conaffinity="0" />
+    <geom name="window_leaf_4" type="ellipsoid" pos="-0.8395 -2.184416 1.07" size=".042 .028 .066" euler="-0.545596 -0.315 4.18879" material="leaves" contype="0" conaffinity="0" />
+    <geom name="window_leaf_5" type="ellipsoid" pos="-0.7605 -2.184416 1.088" size=".042 .028 .066" euler="-0.545596 0.315 5.235988" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_plant_pot" type="cylinder" size="0.069" fromto="-0.57 1.89 0.9 -0.57 1.89 1.03" material="terra" contype="0" conaffinity="0" />
+    <geom name="counter_pot_rim" type="cylinder" size="0.075" fromto="-0.57 1.89 1.015 -0.57 1.89 1.039" material="terra" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_0" type="ellipsoid" pos="-0.491 1.89 1.1" size=".042 .028 .066" euler="0 0.63 0" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_1" type="ellipsoid" pos="-0.5305 1.958416 1.118" size=".042 .028 .066" euler="0.545596 0.315 1.047198" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_2" type="ellipsoid" pos="-0.6095 1.958416 1.136" size=".042 .028 .066" euler="0.545596 -0.315 2.094395" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_3" type="ellipsoid" pos="-0.649 1.89 1.1" size=".042 .028 .066" euler="7.715275e-17 -0.63 3.141593" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_4" type="ellipsoid" pos="-0.6095 1.821584 1.118" size=".042 .028 .066" euler="-0.545596 -0.315 4.18879" material="leaves" contype="0" conaffinity="0" />
+    <geom name="counter_leaf_5" type="ellipsoid" pos="-0.5305 1.821584 1.136" size=".042 .028 .066" euler="-0.545596 0.315 5.235988" material="leaves" contype="0" conaffinity="0" />
+    <light name="window_sun" type="directional" dir="-.31 .92 -.46" diffuse=".91 .90 .84" intensity="35300" bulbradius=".24" castshadow="true" />
+    <geom name="ceiling_diffuser_0" type="cylinder" size="0.078" fromto="-0.68 0.65 2.642 -0.68 0.65 2.658" material="lamp" contype="0" conaffinity="0" />
+    <light name="ceiling_pool_0" type="spot" pos="-0.68 0.65 2.626" dir="0 -0.12 -1" diffuse="0.85 0.74 0.6" intensity="78000" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <geom name="ceiling_diffuser_1" type="cylinder" size="0.078" fromto="1.1 0.65 2.642 1.1 0.65 2.658" material="lamp" contype="0" conaffinity="0" />
+    <light name="ceiling_pool_1" type="spot" pos="1.1 0.65 2.626" dir="0 -0.12 -1" diffuse="0.85 0.74 0.6" intensity="78000" softness=".62" cutoff="75" bulbradius=".34" castshadow="true" />
+    <geom name="ceiling_diffuser_2" type="cylinder" size="0.078" fromto="2.51 0.65 2.642 2.51 0.65 2.658" material="lamp" contype="0" conaffinity="0" />
+    <light name="ceiling_pool_2" type="spot" pos="2.51 0.65 2.626" dir="0 -0.12 -1" diffuse="0.85 0.74 0.6" intensity="78000" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="warm_strip_0" type="spot" pos="-0.58 1.805 1.594" dir="0 0.34 -1" diffuse="0.91 0.7 0.47" intensity="5800" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="warm_strip_1" type="spot" pos="0.12 1.805 1.594" dir="0 0.34 -1" diffuse="0.91 0.7 0.47" intensity="5800" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="warm_strip_2" type="spot" pos="0.82 1.805 1.594" dir="0 0.34 -1" diffuse="0.91 0.7 0.47" intensity="5800" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="warm_strip_3" type="spot" pos="2.22 1.805 1.594" dir="0 0.34 -1" diffuse="0.91 0.7 0.47" intensity="5800" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="window_wash_0" type="spot" pos="-0.15 -1.96 1.99" dir="-0.19 1 -0.36" diffuse="0.76 0.82 0.86" intensity="79000" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="gi_ceiling_bounce_0" type="spot" pos="-0.15 -0.18 1.31" dir="0 0.08 1" diffuse="0.79 0.76 0.67" intensity="82400" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="window_wash_1" type="spot" pos="1.45 -1.96 1.99" dir="-0.19 1 -0.36" diffuse="0.76 0.82 0.86" intensity="79000" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="gi_ceiling_bounce_1" type="spot" pos="1.45 -0.18 1.31" dir="0 0.08 1" diffuse="0.79 0.76 0.67" intensity="82400" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <light name="gi_cabinet_daylight" type="spot" pos="0.8 0.21 1.92" dir="0 1 0.08" diffuse="0.83 0.84 0.83" intensity="155000" softness=".62" cutoff="86" bulbradius=".34" castshadow="false" />
+    <light name="gi_west_wall" type="spot" pos="0.1 -0.29 1.62" dir="-1 0 0.12" diffuse="0.88 0.85 0.79" intensity="131000" softness=".62" cutoff="84" bulbradius=".34" castshadow="false" />
+    <light name="gi_east_wall" type="spot" pos="1.77 -0.14 1.55" dir="1 0 0.14" diffuse="0.83 0.82 0.76" intensity="112000" softness=".62" cutoff="84" bulbradius=".34" castshadow="false" />
+    <light name="patio_skylight_0" type="spot" pos="-0.4 -4.5 3.5" dir="0 -0.55 -1" diffuse="0.66 0.75 0.86" intensity="82000" softness=".62" cutoff="79" bulbradius=".34" castshadow="false" />
+    <light name="patio_skylight_1" type="spot" pos="2.45 -4.5 3.5" dir="0 -0.55 -1" diffuse="0.66 0.75 0.86" intensity="82000" softness=".62" cutoff="79" bulbradius=".34" castshadow="false" />
+    <light name="gi_robot_fill" type="spot" pos="1.52 0.3 1.35" dir="-1 -0.16 -0.12" diffuse="0.78 0.74 0.67" intensity="31500" softness=".62" cutoff="75" bulbradius=".34" castshadow="false" />
+    <camera name="overview" pos="2.58 -1.71 1.78" xyaxes="0.6866235 0.7270132 -0 -0.1785498 0.1686303 0.9693729" fovy="51" />
+    <camera name="review_counter" pos="1.27 -0.65 1.42" xyaxes="0.6695425 0.7427737 -0 -0.316372 0.2851804 0.9047546" fovy="47" />
+    <camera name="review_top" pos="0.56 0 2.05" xyaxes="0 -1 0 0.9975891 0 0.0693975" fovy="52" />
+    <camera name="review_side" pos="0.62 -0.95 1.35" xyaxes="1 -0 0 0 0.388057 0.9216354" fovy="50" />
+    <geom name="tea_tray" type="box" pos="0.6725 0 0.905" size="0.08 0.135 0.005" material="walnut" contype="1" conaffinity="1" />
+    <geom name="tea_tray_rim_x0" type="box" pos="0.5945 0 0.913" size="0.002 0.135 0.003" material="walnut_edge" contype="0" conaffinity="0" />
+    <geom name="tea_tray_rim_y0" type="box" pos="0.6725 -0.133 0.913" size="0.076 0.002 0.003" material="walnut_edge" contype="0" conaffinity="0" />
+    <geom name="tea_tray_rim_x1" type="box" pos="0.7505 0 0.913" size="0.002 0.135 0.003" material="walnut_edge" contype="0" conaffinity="0" />
+    <geom name="tea_tray_rim_y1" type="box" pos="0.6725 0.133 0.913" size="0.076 0.002 0.003" material="walnut_edge" contype="0" conaffinity="0" />
+    <geom name="pad_tea_black" type="box" pos="0.63 -0.09 0.911" size="0.032 0.032 0.001" material="pad_tea_black" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_black_print" type="mesh" mesh="pad_tea_black_print" material="pad_tea_black" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_green" type="box" pos="0.63 0 0.911" size="0.032 0.032 0.001" material="pad_tea_green" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_green_print" type="mesh" mesh="pad_tea_green_print" material="pad_tea_green" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_oolong" type="box" pos="0.63 0.09 0.911" size="0.032 0.032 0.001" material="pad_tea_oolong" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_oolong_print" type="mesh" mesh="pad_tea_oolong_print" material="pad_tea_oolong" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_puer" type="box" pos="0.715 -0.09 0.911" size="0.032 0.032 0.001" material="pad_tea_puer" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_puer_print" type="mesh" mesh="pad_tea_puer_print" material="pad_tea_puer" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_white" type="box" pos="0.715 0 0.911" size="0.032 0.032 0.001" material="pad_tea_white" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_white_print" type="mesh" mesh="pad_tea_white_print" material="pad_tea_white" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_flower" type="box" pos="0.715 0.09 0.911" size="0.032 0.032 0.001" material="pad_tea_flower" contype="1" conaffinity="1" rgba="0 0 0 0" />
+    <geom name="pad_tea_flower_print" type="mesh" mesh="pad_tea_flower_print" material="pad_tea_flower" contype="0" conaffinity="0" density="0" />
+    <geom name="pad_tea_black_side" type="box" pos="0.63 -0.09 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <geom name="pad_tea_green_side" type="box" pos="0.63 0 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <geom name="pad_tea_oolong_side" type="box" pos="0.63 0.09 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <geom name="pad_tea_puer_side" type="box" pos="0.715 -0.09 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <geom name="pad_tea_white_side" type="box" pos="0.715 0 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <geom name="pad_tea_flower_side" type="box" pos="0.715 0.09 0.9108" size="0.0318 0.0318 0.0008" material="cork_side" contype="0" conaffinity="0" />
+    <body name="tea_black" pos="0.63 -0.09 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_black_free" />
+      <geom name="tea_black_view_print" type="mesh" mesh="tea_black_print" material="tea_black_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_black_view_lid" type="mesh" mesh="tea_black_lid" material="tea_black_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_black_view_lid_print" type="mesh" mesh="tea_black_lid_print" material="tea_black_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_black_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tea_green" pos="0.63 0.0 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_green_free" />
+      <geom name="tea_green_view_print" type="mesh" mesh="tea_green_print" material="tea_green_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_green_view_lid" type="mesh" mesh="tea_green_lid" material="tea_green_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_green_view_lid_print" type="mesh" mesh="tea_green_lid_print" material="tea_green_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_green_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tea_oolong" pos="0.63 0.09 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_oolong_free" />
+      <geom name="tea_oolong_view_print" type="mesh" mesh="tea_oolong_print" material="tea_oolong_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_oolong_view_lid" type="mesh" mesh="tea_oolong_lid" material="tea_oolong_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_oolong_view_lid_print" type="mesh" mesh="tea_oolong_lid_print" material="tea_oolong_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_oolong_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tea_puer" pos="0.715 -0.09 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_puer_free" />
+      <geom name="tea_puer_view_print" type="mesh" mesh="tea_puer_print" material="tea_puer_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_puer_view_lid" type="mesh" mesh="tea_puer_lid" material="tea_puer_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_puer_view_lid_print" type="mesh" mesh="tea_puer_lid_print" material="tea_puer_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_puer_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tea_white" pos="0.715 0.0 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_white_free" />
+      <geom name="tea_white_view_print" type="mesh" mesh="tea_white_print" material="tea_white_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_white_view_lid" type="mesh" mesh="tea_white_lid" material="tea_white_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_white_view_lid_print" type="mesh" mesh="tea_white_lid_print" material="tea_white_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_white_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="tea_flower" pos="0.715 0.09 0.9620000000000001" quat="1.0 0 0 0.0">
+      <freejoint name="tea_flower_free" />
+      <geom name="tea_flower_view_print" type="mesh" mesh="tea_flower_print" material="tea_flower_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_flower_view_lid" type="mesh" mesh="tea_flower_lid" material="tea_flower_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_flower_view_lid_print" type="mesh" mesh="tea_flower_lid_print" material="tea_flower_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tea_flower_tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

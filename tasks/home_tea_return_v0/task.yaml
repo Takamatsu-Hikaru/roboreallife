@@ -1,0 +1,272 @@
+id: home_tea_return_v0
+version: 0.1.0
+draft: true
+level: L2
+case_card:
+  source:
+    company: 1X Technologies
+    product: NEO 家用人形机器人，开放预订时以收拾家务为主要用途
+    url: https://www.businesswire.com/news/home/20251027434628/en/1X-Launches-NEO-The-Robot-Redefining-Life-at-Home
+    date: '2025-10-27'
+    publisher: Business Wire
+  evidence_level: demo
+  real_action: 1X 开放 NEO 家用人形机器人预订，宣传让机器人按清单完成日常家务、把家收拾整齐，2026 年交付；较难的任务由远程操作员协助。
+  work_unit: 把岛台上的茶叶罐逐一放回茶盘上印着同名的软木垫位，每罐立在垫位内、受垫位支撑、已松手且放稳 0.5 秒；茶盘上原有的罐子保持原位。
+  our_changes: 仿真采用 Galbot One Golf 固定底盘双臂机器人站在厨房岛台前，代替 NEO。厨房、茶罐、托盘和杯具均为重建，品牌虚构。物体按刚体处理，夹持中至少抬高 0.02 米；放稳按线速度低于 0.01 米/秒计，其他物品中心位移须小于 0.02 米；松手时物体底面离落点表面不超过 0.02 米、倾斜不超过 10 度。参考解用右手，题目不限定用哪只手。茶盘六个垫位各印一种茶名（红茶、绿茶、乌龙、普洱、白茶、花茶），罐盖和罐身印同样的字；茶盘与垫位位置固定，哪些罐在台面、各在哪个位置随初态变化；把台面位置序号依次对应空垫位序号的盲放在每个初态都会放错其中一罐。十个初态里台面上有三罐。
+instruction: 请把台面上的茶叶罐放回茶盘：每罐放到印着同名的垫位上，立着摆正放稳。茶盘上已有的罐子不要动。
+scene:
+  config: scenes/home_kitchen_v1/layout_tea_return.yaml
+  ref: scenes/home_kitchen_v1/scene_tea.xml
+  robot: assets/robots/galbot_one_golf/robot.yaml
+  manifest: init_states.json
+  settle_steps: 250
+  control_period_s: 0.02
+  render_mode: fast
+  render_scale: 2
+  cameras:
+    head:
+      width: 640
+      height: 480
+    left_wrist:
+      width: 320
+      height: 240
+    right_wrist:
+      width: 320
+      height: 240
+target: tea_black
+init_states:
+  - {id: "home_01", hash: "e7b3341c384be6adb9db57b0286b9e040911acc94c9d59c8ea9ebfd027789532", bind: {"target": "tea_puer", "tea_0": "tea_puer", "slot_0": "slot_tea_puer", "floor_0": "slot_tea_puer_floor", "tea_1": "tea_white", "slot_1": "slot_tea_white", "floor_1": "slot_tea_white_floor", "tea_2": "tea_flower", "slot_2": "slot_tea_flower", "floor_2": "slot_tea_flower_floor"}}
+  - {id: "home_02", hash: "a941f80ebad6831da8827b7b73489b4f0e0d319699ddb3d44ad9e9fe8b48b2b1", bind: {"target": "tea_green", "tea_0": "tea_green", "slot_0": "slot_tea_green", "floor_0": "slot_tea_green_floor", "tea_1": "tea_oolong", "slot_1": "slot_tea_oolong", "floor_1": "slot_tea_oolong_floor", "tea_2": "tea_white", "slot_2": "slot_tea_white", "floor_2": "slot_tea_white_floor"}}
+  - {id: "home_03", hash: "a2420ac3ddfadbc4e7ea6ae549939c77d2a2cf4d83c34b7e0ae9d2184bccdfbb", bind: {"target": "tea_black", "tea_0": "tea_black", "slot_0": "slot_tea_black", "floor_0": "slot_tea_black_floor", "tea_1": "tea_puer", "slot_1": "slot_tea_puer", "floor_1": "slot_tea_puer_floor", "tea_2": "tea_flower", "slot_2": "slot_tea_flower", "floor_2": "slot_tea_flower_floor"}}
+  - {id: "home_04", hash: "3b3c25f85a75a19efa5ccdf79bb1fc33785fc6b63faf6b643cfa1cc5a23d076e", bind: {"target": "tea_oolong", "tea_0": "tea_oolong", "slot_0": "slot_tea_oolong", "floor_0": "slot_tea_oolong_floor", "tea_1": "tea_puer", "slot_1": "slot_tea_puer", "floor_1": "slot_tea_puer_floor", "tea_2": "tea_white", "slot_2": "slot_tea_white", "floor_2": "slot_tea_white_floor"}}
+  - {id: "home_05", hash: "4591845fa700eecc7ce834523a68508bb834b14423a95fded656cceafe9b0654", bind: {"target": "tea_green", "tea_0": "tea_green", "slot_0": "slot_tea_green", "floor_0": "slot_tea_green_floor", "tea_1": "tea_puer", "slot_1": "slot_tea_puer", "floor_1": "slot_tea_puer_floor", "tea_2": "tea_flower", "slot_2": "slot_tea_flower", "floor_2": "slot_tea_flower_floor"}}
+  - {id: "home_06", hash: "8fe9f25cf230b2d2d742ee1195221440fb307ea495d87e42b8d2df716c429a16", bind: {"target": "tea_black", "tea_0": "tea_black", "slot_0": "slot_tea_black", "floor_0": "slot_tea_black_floor", "tea_1": "tea_green", "slot_1": "slot_tea_green", "floor_1": "slot_tea_green_floor", "tea_2": "tea_white", "slot_2": "slot_tea_white", "floor_2": "slot_tea_white_floor"}}
+  - {id: "home_07", hash: "d7776104fc16e092aa11341ec0472a458bb1778132cc9b3aaea5d3b34718d2b7", bind: {"target": "tea_green", "tea_0": "tea_green", "slot_0": "slot_tea_green", "floor_0": "slot_tea_green_floor", "tea_1": "tea_oolong", "slot_1": "slot_tea_oolong", "floor_1": "slot_tea_oolong_floor", "tea_2": "tea_flower", "slot_2": "slot_tea_flower", "floor_2": "slot_tea_flower_floor"}}
+  - {id: "home_08", hash: "6633d4801c6dd6a9e8944e44a6f12910d4711ade6cf56fdd3a4b7a84804d6169", bind: {"target": "tea_black", "tea_0": "tea_black", "slot_0": "slot_tea_black", "floor_0": "slot_tea_black_floor", "tea_1": "tea_green", "slot_1": "slot_tea_green", "floor_1": "slot_tea_green_floor", "tea_2": "tea_oolong", "slot_2": "slot_tea_oolong", "floor_2": "slot_tea_oolong_floor"}}
+  - {id: "home_09", hash: "9815c7ef7f38f29026912a47dcce59577be31bc3de2f6910f4820052848fd281", bind: {"target": "tea_black", "tea_0": "tea_black", "slot_0": "slot_tea_black", "floor_0": "slot_tea_black_floor", "tea_1": "tea_puer", "slot_1": "slot_tea_puer", "floor_1": "slot_tea_puer_floor", "tea_2": "tea_white", "slot_2": "slot_tea_white", "floor_2": "slot_tea_white_floor"}}
+  - {id: "home_10", hash: "dae12e581df53c97fe2f92d75efb4abf32ed0a82789f4ee79701c3ee805b604e", bind: {"target": "tea_black", "tea_0": "tea_black", "slot_0": "slot_tea_black", "floor_0": "slot_tea_black_floor", "tea_1": "tea_oolong", "slot_1": "slot_tea_oolong", "floor_1": "slot_tea_oolong_floor", "tea_2": "tea_flower", "slot_2": "slot_tea_flower", "floor_2": "slot_tea_flower_floor"}}
+conditions:
+- name: inside_0
+  kind: inside_region
+  params:
+    object: $tea_0
+    region: $slot_0
+    margin: 0
+  basis: 放到印着同名的垫位上
+- name: supported_0
+  kind: supported_by
+  params:
+    object: $tea_0
+    surface: $floor_0
+  basis: 受垫位支撑
+- name: upright_0
+  kind: upright
+  params:
+    object: $tea_0
+    max_tilt_deg: 10
+  basis: 立着摆正放稳
+- name: released_0
+  kind: not_held
+  params:
+    object: $tea_0
+  basis: 已松手
+- name: settled_0
+  kind: at_rest
+  params:
+    object: $tea_0
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried_0
+  kind: was_carried_into
+  params:
+    object: $tea_0
+    region: $slot_0
+    min_lift: 0.02
+  basis: 放到印着同名的垫位上
+- name: set_down_0
+  kind: was_set_down
+  params:
+    object: $tea_0
+    region: $slot_0
+    max_gap: 0.02
+  basis: 立着摆正放稳
+- name: inside_1
+  kind: inside_region
+  params:
+    object: $tea_1
+    region: $slot_1
+    margin: 0
+  basis: 放到印着同名的垫位上
+- name: supported_1
+  kind: supported_by
+  params:
+    object: $tea_1
+    surface: $floor_1
+  basis: 受垫位支撑
+- name: upright_1
+  kind: upright
+  params:
+    object: $tea_1
+    max_tilt_deg: 10
+  basis: 立着摆正放稳
+- name: released_1
+  kind: not_held
+  params:
+    object: $tea_1
+  basis: 已松手
+- name: settled_1
+  kind: at_rest
+  params:
+    object: $tea_1
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried_1
+  kind: was_carried_into
+  params:
+    object: $tea_1
+    region: $slot_1
+    min_lift: 0.02
+  basis: 放到印着同名的垫位上
+- name: set_down_1
+  kind: was_set_down
+  params:
+    object: $tea_1
+    region: $slot_1
+    max_gap: 0.02
+  basis: 立着摆正放稳
+- name: inside_2
+  kind: inside_region
+  params:
+    object: $tea_2
+    region: $slot_2
+    margin: 0
+  basis: 放到印着同名的垫位上
+- name: supported_2
+  kind: supported_by
+  params:
+    object: $tea_2
+    surface: $floor_2
+  basis: 受垫位支撑
+- name: upright_2
+  kind: upright
+  params:
+    object: $tea_2
+    max_tilt_deg: 10
+  basis: 立着摆正放稳
+- name: released_2
+  kind: not_held
+  params:
+    object: $tea_2
+  basis: 已松手
+- name: settled_2
+  kind: at_rest
+  params:
+    object: $tea_2
+    max_speed: 0.01
+  basis: 放稳 0.5 秒
+- name: carried_2
+  kind: was_carried_into
+  params:
+    object: $tea_2
+    region: $slot_2
+    min_lift: 0.02
+  basis: 放到印着同名的垫位上
+- name: set_down_2
+  kind: was_set_down
+  params:
+    object: $tea_2
+    region: $slot_2
+    max_gap: 0.02
+  basis: 立着摆正放稳
+- name: undisturbed
+  kind: undisturbed_except
+  params:
+    max_displacement: 0.02
+    movable:
+    - $tea_0
+    - $tea_1
+    - $tea_2
+  basis: 茶盘上已有的罐子不要动
+- name: grasped
+  kind: was_grasped
+  params:
+    object: $target
+  basis: 把台面上的茶叶罐放回茶盘
+- name: lifted
+  kind: was_lifted
+  params:
+    object: $target
+    min_lift: 0.02
+  basis: 夹持中至少抬高 0.02 米
+stages:
+- grasped
+- lifted
+- carried_0
+- inside_0
+success:
+  all:
+  - inside_0
+  - supported_0
+  - upright_0
+  - released_0
+  - settled_0
+  - carried_0
+  - set_down_0
+  - inside_1
+  - supported_1
+  - upright_1
+  - released_1
+  - settled_1
+  - carried_1
+  - set_down_1
+  - inside_2
+  - supported_2
+  - upright_2
+  - released_2
+  - settled_2
+  - carried_2
+  - set_down_2
+  - undisturbed
+  hold_s: 0.5
+control_modes:
+- ee_position
+- joint_position
+budget:
+  max_sim_s: 45
+  max_decisions: 120
+  max_cost_usd: 1
+reference_solution: solutions.yaml#reference
+wrong_solutions:
+- path: solutions.yaml#noop
+  expected_failures:
+  - inside_0
+  - inside_1
+  - inside_2
+- path: solutions.yaml#swapped
+  expected_failures:
+  - inside_0
+  - inside_1
+  - supported_0
+  - supported_1
+- path: solutions.yaml#by_position
+  expected_failures:
+  - inside_0
+  - supported_0
+  - carried_0
+  - set_down_0
+- path: solutions.yaml#partial
+  expected_failures:
+  - inside_2
+  - supported_2
+  - carried_2
+  - set_down_2
+- path: solutions.yaml#not_released
+  expected_failures:
+  - released_0
+  - set_down_0
+- path: solutions.yaml#drop_high
+  expected_failures:
+  - set_down_0
+- path: solutions.yaml#declare_early
+  expected_failures:
+  - inside_0

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="tea_flower">
+  <asset>
+    <texture name="tea_flower_print_rgb" type="2d" file="print.png" />
+    <material name="tea_flower_print" rgba="1 1 1 1" roughness="0.42" metallic="0.08">
+      <layer role="rgb" texture="tea_flower_print_rgb" />
+    </material>
+    <material name="tea_flower_lid" rgba="0.7686275 0.3372549 0.4862745 1" roughness="0.36" metallic="0.12" />
+    <texture name="tea_flower_lid_print_rgb" type="2d" file="lid.png" />
+    <material name="tea_flower_lid_print" rgba="1 1 1 1" roughness="0.4" metallic="0.0">
+      <layer role="rgb" texture="tea_flower_lid_print_rgb" />
+    </material>
+    <mesh name="tea_flower_print" file="print.obj" />
+    <mesh name="tea_flower_lid" file="lid.obj" />
+    <mesh name="tea_flower_lid_print" file="lid_print.obj" />
+  </asset>
+  <worldbody>
+    <body name="tea_flower">
+      <geom name="view_print" type="mesh" mesh="tea_flower_print" material="tea_flower_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_lid" type="mesh" mesh="tea_flower_lid" material="tea_flower_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_lid_print" type="mesh" mesh="tea_flower_lid_print" material="tea_flower_lid_print" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="tin" type="box" pos="0 0 0" condim="4" size="0.028 0.028 0.05" mass="0.16" friction="0.7 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

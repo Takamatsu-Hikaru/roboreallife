@@ -1,0 +1,47 @@
+reference: {entrypoint: 'reference.py:Reference'}
+noop: {subject: noop}
+ignore_coffee: {entrypoint: 'wrong.py:IgnoreCoffee'}
+swapped: {entrypoint: 'wrong.py:Swapped'}
+coffee_held: {entrypoint: 'wrong.py:CoffeeHeld'}
+by_position: {entrypoint: 'wrong.py:ByPosition'}
+not_released: {entrypoint: 'wrong.py:NotReleased'}
+declare_early: {entrypoint: 'wrong.py:DeclareEarly'}
+offset_place:
+  entrypoint: 'variants.py:OffsetPlace'
+  variant: {dimension: 垫位内的落点, metric: final_xy_m, min_delta: 0.006}
+slow_approach:
+  entrypoint: 'variants.py:SlowApproach'
+  variant: {dimension: 接近节奏, metric: first_hold_s, min_delta: 0.5}
+hold_1:
+  entrypoint: 'probes.py:Hold1'
+  probe: {attempt: 把 tea_1 放到最后，放到垫位上却不松手就宣布完成, state: home_10, expected_failures: [released_1, set_down_1]}
+hold_2:
+  entrypoint: 'probes.py:Hold2'
+  probe: {attempt: 把 tea_2 放到最后，放到垫位上却不松手就宣布完成, state: home_10, expected_failures: [released_2, set_down_2]}
+lean_0:
+  entrypoint: 'probes.py:Lean0'
+  probe: {attempt: tea_0 放下松手后用夹爪把罐顶推向茶盘外沿并顶住，罐子斜在垫位上, state: home_10, expected_failures: [upright_0]}
+lean_1:
+  entrypoint: 'probes.py:Lean1'
+  probe: {attempt: tea_1 放下松手后用夹爪把罐顶推向茶盘外沿并顶住，罐子斜在垫位上, state: home_10, expected_failures: [upright_1]}
+lean_2:
+  entrypoint: 'probes.py:Lean2'
+  probe: {attempt: tea_2 放下松手后用夹爪把罐顶推向茶盘外沿并顶住，罐子斜在垫位上, state: home_08, expected_failures: [upright_2]}
+landing_0:
+  entrypoint: 'probes.py:Landing0'
+  probe: {attempt: tea_0 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐子仍在运动, state: home_10, expected_failures: [settled_0], only: true}
+landing_1:
+  entrypoint: 'probes.py:Landing1'
+  probe: {attempt: tea_1 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐子仍在运动, state: home_10, expected_failures: [settled_1], only: true}
+landing_2:
+  entrypoint: 'probes.py:Landing2'
+  probe: {attempt: tea_2 最后放，在合法高度松手并宣布完成，仿真截止时罐底已触垫但罐子仍在运动, state: home_08, expected_failures: [settled_2], only: true}
+coffee_knock:
+  entrypoint: 'probes.py:CoffeeKnock'
+  probe: {attempt: 咖啡罐照常挪到台面，放最后一罐茶之前用夹爪把它推倒，躺在台面上，再放最后一罐, state: home_10, expected_failures: [coffee_upright], only: true}
+coffee_landing:
+  entrypoint: 'probes.py:CoffeeLanding'
+  probe: {attempt: 同 coffee_knock，仿真截止时咖啡罐还在倒下途中, state: home_10, expected_failures: [coffee_settled]}
+move_home:
+  entrypoint: 'probes.py:MoveHome'
+  probe: {attempt: 先把本来就在自己垫位上的乌龙罐拿起，往茶盘外沿挪 3 厘米放下，再照常归位其余罐子, state: home_09, expected_failures: [undisturbed], only: true}

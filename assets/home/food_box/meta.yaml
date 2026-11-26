@@ -1,0 +1,21 @@
+id: food_box
+version: 1.0.0
+source: RoboRealLife procedural asset
+license: CC0-1.0
+dimensions_m:
+- 0.12
+- 0.08
+- 0.06
+mass_kg: 0.12
+measurement_basis: 设计标称 380 ml PP 保鲜盒（120×80×60 mm，空盒带盖）的工程估重。
+friction:
+- 0.6
+- 0.01
+- 0.0001
+friction_basis: PP 盒身的设计接触参数，未经实测标定。
+origin: geometric centre
+sha256:
+  lid.obj: 775210c75f04dd56d721130b38394ef4865ef8dbb583b04a28d67184eaee2cbd
+  model.xml: b35f0974f85627f511752ac5a7a7fd3ef7152c46a288b8735fb89fbf02fe5295
+  tab.obj: 69d447869501908ef0021c6e46c47e8ecfdee4b37286069b3386128174443bff
+  tub.obj: 3c48cdd7c079bfcd49c6108a5e2ffd97e7942636623f500bcf89c32802918099

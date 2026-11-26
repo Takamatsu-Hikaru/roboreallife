@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="food_box">
+  <asset>
+    <material name="food_box_tub" rgba="0.9 0.92 0.91 0.62" roughness="0.28" metallic="0.0" />
+    <material name="food_box_lid" rgba="0.29 0.5 0.66 1" roughness="0.45" metallic="0.0" />
+    <material name="food_box_tab" rgba="0.22 0.4 0.54 1" roughness="0.5" metallic="0.0" />
+    <mesh name="food_box_tub" file="tub.obj" />
+    <mesh name="food_box_lid" file="lid.obj" />
+    <mesh name="food_box_tab" file="tab.obj" />
+  </asset>
+  <worldbody>
+    <body name="food_box">
+      <geom name="view_tub" type="mesh" mesh="food_box_tub" material="food_box_tub" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_lid" type="mesh" mesh="food_box_lid" material="food_box_lid" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="view_tab" type="mesh" mesh="food_box_tab" material="food_box_tab" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="box" type="box" pos="0 0 0" condim="4" size="0.06 0.04 0.03" mass="0.12" friction="0.6 0.01 0.0001" contype="1" conaffinity="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

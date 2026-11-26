@@ -61,7 +61,7 @@ class CameraPolicy(Subject):
 
     def act(self, obs):
         assert set(obs) == {"instruction", "sim_time", "feedback", "images", "proprioception", "spec"}
-        assert set(obs["spec"]) == {"control_mode", "control_period_s", "base_body", "arms",
+        assert set(obs["spec"]) == {"control_mode", "control_period_s", "base_body", "base_to_world", "arms",
                                     "joint_limits", "cameras", "budget"}
         assert set(obs["proprioception"]) == {"joints", "grippers"}
         assert not hasattr(self, "env")
