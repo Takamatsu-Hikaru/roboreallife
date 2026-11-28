@@ -1,6 +1,6 @@
 # 药店取药场景 参考图
 
-图片目录：`out/refs/pharmacy/`（不进 git）。原件在 `lead/reference/galbot_pharmacy_photo.png`。
+图片目录：`out/refs/pharmacy/`（不进 git）。原件在 内部记录（未公开）。
 用途：仅作建模参考（布局、设备、材质、灯光），不放进产出物。
 
 | 文件 | 内容 | 来源 | 类别 |

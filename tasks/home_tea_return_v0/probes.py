@@ -1,4 +1,4 @@
-"""Adversarial subjects for the three-tin tea return (lead/tasks/H1-household-spec.md section 4).
+"""Adversarial subjects for the three-tin tea return (docs/tasks-household-h1.md section 4).
 
 The reference places tea_0 (the bound target) last, so the release probes act on it. The per-tin probes
 (regrasp_<i>, lean_<i>, during_landing_<i>) place tea_i last instead.

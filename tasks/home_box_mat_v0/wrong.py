@@ -1,4 +1,4 @@
-"""Wrong solutions for the food box -> drying mat task (lead/tasks/H1-household-spec.md section 2).
+"""Wrong solutions for the food box -> drying mat task (docs/tasks-household-h1.md section 2).
 
 Each one is the reference with one hook of scenes/home_kitchen_v1/policy.py changed (BoxToMat.target(),
 HOLD, RELEASE_GAP_OVERRIDE), except hit_glass, which re-sequences the reference's own primitives (lead

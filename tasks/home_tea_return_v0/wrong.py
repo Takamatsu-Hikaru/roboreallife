@@ -1,4 +1,4 @@
-"""Wrong solutions (lead/tasks/H1-household-spec.md sections 4 and 6b). Each changes the reference only
+"""Wrong solutions (docs/tasks-household-h1.md sections 4 and 6b). Each changes the reference only
 through the TeaTray hooks of scenes/home_kitchen_v1/policy.py; all of them act on tea_0, the bound target
 (the out tin first in pad order). The reference already places tea_0 last (front row last, and within a
 row +Y first); the explicit orders below keep it so."""

@@ -1,5 +1,5 @@
 """Write the household task packages (task.yaml + admission.yaml) after build.py. Design and every number:
-lead/tasks/H1-household-spec.md.
+docs/tasks-household-h1.md.
 
     python -m scenes.home_kitchen_v1.tasks
 

@@ -1,4 +1,4 @@
-"""Adversarial subjects for the food box -> drying mat task (lead/tasks/H1-household-spec.md section 2)."""
+"""Adversarial subjects for the food box -> drying mat task (docs/tasks-household-h1.md section 2)."""
 
 import mujoco
 import numpy as np

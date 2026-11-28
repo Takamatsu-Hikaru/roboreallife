@@ -3,7 +3,7 @@
     python assets/build/home.py && python -m scenes.home_kitchen_v1.build
 
 Writes three fixtures (the cup/drying-mat counter, the tea tray counter, and the tea tray counter with a
-coffee tin) and one layout per task. Design: lead/tasks/H1-household-spec.md. Hashes are added by
+coffee tin) and one layout per task. Design: docs/tasks-household-h1.md. Hashes are added by
 tools/freeze_initial_states after scenes/home_kitchen_v1/tasks.py has written the task packages.
 """
 

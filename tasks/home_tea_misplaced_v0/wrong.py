@@ -1,4 +1,4 @@
-"""Wrong solutions for the tea tray with an intruding coffee tin (lead/tasks/H1-household-spec.md sections
+"""Wrong solutions for the tea tray with an intruding coffee tin (docs/tasks-household-h1.md sections
 6 and 6b). Each one is the reference with hooks of scenes/home_kitchen_v1/policy.py changed (COFFEE, order(),
 SLOT_OF, STOP_AFTER, HOLD_LAST); the declared failures are in scenes/home_kitchen_v1/tasks.py.
 

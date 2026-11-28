@@ -1,4 +1,4 @@
-"""Adversarial subjects for home_tea_all_v0 (design: lead/tasks/H1-household-spec.md sections 4-5).
+"""Adversarial subjects for home_tea_all_v0 (design: docs/tasks-household-h1.md sections 4-5).
 
 Probes act on the target (tea_0) or on the tin placed last; LAST picks which bound tin (tea_<i>) is
 placed last, so every per-tin condition is broken by some probe. Directions are chosen so the open

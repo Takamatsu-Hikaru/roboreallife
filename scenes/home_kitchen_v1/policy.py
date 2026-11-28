@@ -1,4 +1,4 @@
-"""Scripted right-arm policies shared by the household task packages (design: lead/tasks/H1-household-spec.md).
+"""Scripted right-arm policies shared by the household task packages (design: docs/tasks-household-h1.md).
 
 Privileged poses in, ordinary right-arm end-effector actions out, as in tasks/store_front_gum_v1. The hand
 is pitched 80 deg down with the fingers closing along world Y, the TCP 6 mm over the top of the object

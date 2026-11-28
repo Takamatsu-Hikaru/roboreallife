@@ -1,4 +1,4 @@
-"""Adversarial subjects for the tea tray with an intruding coffee tin (lead/tasks/H1-household-spec.md
+"""Adversarial subjects for the tea tray with an intruding coffee tin (docs/tasks-household-h1.md
 sections 4 and 6). Most run on home_10: tea_0 black (front, -Y edge), tea_1 puer (back, -Y edge), tea_2
 flower (back, +Y edge); green, oolong and white stand home; the coffee tin starts on the black pad and
 the reference moves it to the counter spot (0.545, -0.09). lean_2 and landing_2 run on home_08 (tea_2

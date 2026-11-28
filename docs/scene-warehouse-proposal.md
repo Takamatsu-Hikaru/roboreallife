@@ -9,7 +9,7 @@
 
 ## 出处
 
-Agility Robotics Digit × GXO（部署）、Boston Dynamics Stretch × DHL（规模运营），见 `lead/runs/R3-demos-and-robot-models.md`。Digit 的实际动作是**双手**抬起周转箱，从货架或 AMR 搬到输送线。
+Agility Robotics Digit × GXO（部署）、Boston Dynamics Stretch × DHL（规模运营），见 内部记录（未公开）。Digit 的实际动作是**双手**抬起周转箱，从货架或 AMR 搬到输送线。
 
 ## 为什么没有直接做
 

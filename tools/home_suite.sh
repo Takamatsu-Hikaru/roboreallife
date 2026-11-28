@@ -7,7 +7,7 @@
 #   TASK=home_tea_return_v0 bash tools/home_suite.sh h1 wrong       # wrong solutions, 2 states each
 #   TASK=home_tea_return_v0 bash tools/home_suite.sh h1 admit       # full admission
 #   TASK=home_tea_return_v0 bash tools/home_suite.sh h1 none        # build, freeze, verify and probe only
-# Design: lead/tasks/H1-household-spec.md.
+# Design: docs/tasks-household-h1.md.
 set -euo pipefail
 tag=$1; solution=$2
 R=/data/rrl/roboreallife/runs

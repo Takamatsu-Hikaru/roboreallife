@@ -106,7 +106,7 @@ def terminal(world, assets):
     # A dispensing terminal on the neighbouring bay, outside the picking lane.
     body = ET.SubElement(world, "body", name="terminal", pos=".41 1.00 0")
     box(body,"terminal_foot",(.018,0,.055),(.149,.245,.055),"graphite")
-    # Reference photo (lead/reference/galbot_pharmacy_photo.png): a tall enclosed dispensing station
+    # Reference photo (Galbot pharmacy deployment photo, not redistributed): a tall enclosed dispensing station
     # with the monitor in an upper recess, a stepped output chute beside the keyboard, and red
     # mushroom emergency stops on yellow guards low on the front. Collision boxes (cabinet, bench,
     # panel) keep their footprint; everything else is visual.

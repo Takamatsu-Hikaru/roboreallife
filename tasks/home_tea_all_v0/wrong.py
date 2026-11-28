@@ -1,4 +1,4 @@
-"""Wrong solutions for home_tea_all_v0 (design: lead/tasks/H1-household-spec.md sections 5 and 6b).
+"""Wrong solutions for home_tea_all_v0 (design: docs/tasks-household-h1.md sections 5 and 6b).
 
 Each changes the reference only through the TeaTray hooks (order(), SLOT_OF, STOP_AFTER, HOLD_LAST,
 RELEASE_GAP_LAST). Binding names follow the task: tea_0..tea_4 are the tins off their pads, in pad
